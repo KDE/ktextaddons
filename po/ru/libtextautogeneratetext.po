@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 18:45+0000\n"
-"PO-Revision-Date: 2026-11-27 07:58+0200\n"
+"POT-Creation-Date: 2026-11-28 12:19+0000\n"
+"PO-Revision-Date: 2026-11-28 15:10+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -192,68 +192,68 @@ msgstr "<b>Модуль:</b> %1<br><b>Модель:</b> %2<br><b>Имя экзе
 msgid "<br><b>Tools:</b> %1"
 msgstr "<br><b>Инструменты:</b> %1"
 
-#: core/textautogeneratemanager.cpp:171
+#: core/textautogeneratemanager.cpp:164
 #, kde-format
 msgid "Tools"
 msgstr "Инструменты"
 
-#: core/textautogeneratemanager.cpp:173
+#: core/textautogeneratemanager.cpp:166
 #, kde-format
 msgid "Small"
 msgstr "Маленький"
 
-#: core/textautogeneratemanager.cpp:175
+#: core/textautogeneratemanager.cpp:168
 #, kde-format
 msgid "Medium"
 msgstr "Средний"
 
-#: core/textautogeneratemanager.cpp:177
+#: core/textautogeneratemanager.cpp:170
 #, kde-format
 msgid "Big"
 msgstr "Большой"
 
-#: core/textautogeneratemanager.cpp:179
+#: core/textautogeneratemanager.cpp:172
 #, kde-format
 msgid "Huge"
 msgstr "Огромный"
 
-#: core/textautogeneratemanager.cpp:181
+#: core/textautogeneratemanager.cpp:174
 #, kde-format
 msgid "Multilingual"
 msgstr "Многоязычный"
 
-#: core/textautogeneratemanager.cpp:183
+#: core/textautogeneratemanager.cpp:176
 #: widgets/promptswidget/textautogeneratepromptcategorycombobox.cpp:20
 #, kde-format
 msgid "Code"
 msgstr "Код"
 
-#: core/textautogeneratemanager.cpp:185
+#: core/textautogeneratemanager.cpp:178
 #, kde-format
 msgid "Math"
 msgstr "Математика"
 
-#: core/textautogeneratemanager.cpp:187
+#: core/textautogeneratemanager.cpp:180
 #, kde-format
 msgid "Vision"
 msgstr "Распознавание изображений"
 
-#: core/textautogeneratemanager.cpp:189
+#: core/textautogeneratemanager.cpp:182
 #, kde-format
 msgid "Embedding"
 msgstr "Векторизация"
 
-#: core/textautogeneratemanager.cpp:191
+#: core/textautogeneratemanager.cpp:184
 #, kde-format
 msgid "Reasoning"
 msgstr "Рассуждение"
 
-#: core/textautogeneratemanager.cpp:193
+#: core/textautogeneratemanager.cpp:186
 #, kde-format
 msgid "Cloud"
 msgstr "Облако"
 
-#: core/textautogeneratemanager.cpp:195
+#: core/textautogeneratemanager.cpp:188
 #, kde-format
 msgid "Thinking"
 msgstr "Размышление"
@@ -4598,12 +4598,10 @@ msgid "Remove Skill"
 msgstr "Удаление навыка"
 
 #: widgets/promptswidget/textautogenerateselectskillwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search skill…"
-msgstr "Поиск…"
+msgstr "Поиск навыка…"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:24
 #, kde-format
@@ -4928,25 +4926,25 @@ msgstr "Вместить"
 msgid "Save Image"
 msgstr "Сохранить изображение"
 
-#: widgets/view/textautogeneratebaselistview.cpp:88
+#: widgets/view/textautogeneratebaselistview.cpp:96
 #, kde-format
 msgctxt "@action"
 msgid "Copy Selection"
 msgstr "Копировать выделенное"
 
-#: widgets/view/textautogeneratebaselistview.cpp:88
+#: widgets/view/textautogeneratebaselistview.cpp:96
 #, kde-format
 msgctxt "@action"
 msgid "Copy"
 msgstr "Копировать"
 
-#: widgets/view/textautogeneratebaselistview.cpp:102
+#: widgets/view/textautogeneratebaselistview.cpp:110
 #, kde-format
 msgctxt "@action"
 msgid "Copy URL"
 msgstr "Копировать URL"
 
-#: widgets/view/textautogeneratebaselistview.cpp:114
+#: widgets/view/textautogeneratebaselistview.cpp:122
 #, kde-format
 msgctxt "@action"
 msgid "Select All"

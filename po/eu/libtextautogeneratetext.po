@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 18:45+0000\n"
+"POT-Creation-Date: 2026-11-28 12:19+0000\n"
 "PO-Revision-Date: 2026-09-28 21:07+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -205,68 +205,68 @@ msgstr ""
 msgid "<br><b>Tools:</b> %1"
 msgstr "<br><b>Tresnak:</b> %1"
 
-#: core/textautogeneratemanager.cpp:171
+#: core/textautogeneratemanager.cpp:164
 #, kde-format
 msgid "Tools"
 msgstr "Tresnak"
 
-#: core/textautogeneratemanager.cpp:173
+#: core/textautogeneratemanager.cpp:166
 #, kde-format
 msgid "Small"
 msgstr "Txikia"
 
-#: core/textautogeneratemanager.cpp:175
+#: core/textautogeneratemanager.cpp:168
 #, kde-format
 msgid "Medium"
 msgstr "Ertaina"
 
-#: core/textautogeneratemanager.cpp:177
+#: core/textautogeneratemanager.cpp:170
 #, kde-format
 msgid "Big"
 msgstr "Handia"
 
-#: core/textautogeneratemanager.cpp:179
+#: core/textautogeneratemanager.cpp:172
 #, kde-format
 msgid "Huge"
 msgstr "Itzela"
 
-#: core/textautogeneratemanager.cpp:181
+#: core/textautogeneratemanager.cpp:174
 #, kde-format
 msgid "Multilingual"
 msgstr "Eleaniztuna"
 
-#: core/textautogeneratemanager.cpp:183
+#: core/textautogeneratemanager.cpp:176
 #: widgets/promptswidget/textautogeneratepromptcategorycombobox.cpp:20
 #, kde-format
 msgid "Code"
 msgstr "Kodea"
 
-#: core/textautogeneratemanager.cpp:185
+#: core/textautogeneratemanager.cpp:178
 #, kde-format
 msgid "Math"
 msgstr "Matematika"
 
-#: core/textautogeneratemanager.cpp:187
+#: core/textautogeneratemanager.cpp:180
 #, kde-format
 msgid "Vision"
 msgstr "Ikusmena"
 
-#: core/textautogeneratemanager.cpp:189
+#: core/textautogeneratemanager.cpp:182
 #, kde-format
 msgid "Embedding"
 msgstr "Txertatzea"
 
-#: core/textautogeneratemanager.cpp:191
+#: core/textautogeneratemanager.cpp:184
 #, kde-format
 msgid "Reasoning"
 msgstr "Arrazoiketa"
 
-#: core/textautogeneratemanager.cpp:193
+#: core/textautogeneratemanager.cpp:186
 #, kde-format
 msgid "Cloud"
 msgstr "Hodeia"
 
-#: core/textautogeneratemanager.cpp:195
+#: core/textautogeneratemanager.cpp:188
 #, kde-format
 msgid "Thinking"
 msgstr "Arrazoitzen…"
@@ -4799,25 +4799,25 @@ msgstr "Ikuspegira egokitu"
 msgid "Save Image"
 msgstr "Irudia gorde"
 
-#: widgets/view/textautogeneratebaselistview.cpp:88
+#: widgets/view/textautogeneratebaselistview.cpp:96
 #, kde-format
 msgctxt "@action"
 msgid "Copy Selection"
 msgstr "Hautapena kopiatu"
 
-#: widgets/view/textautogeneratebaselistview.cpp:88
+#: widgets/view/textautogeneratebaselistview.cpp:96
 #, kde-format
 msgctxt "@action"
 msgid "Copy"
 msgstr "Kopiatu"
 
-#: widgets/view/textautogeneratebaselistview.cpp:102
+#: widgets/view/textautogeneratebaselistview.cpp:110
 #, kde-format
 msgctxt "@action"
 msgid "Copy URL"
 msgstr "URLa kopiatu"
 
-#: widgets/view/textautogeneratebaselistview.cpp:114
+#: widgets/view/textautogeneratebaselistview.cpp:122
 #, kde-format
 msgctxt "@action"
 msgid "Select All"
