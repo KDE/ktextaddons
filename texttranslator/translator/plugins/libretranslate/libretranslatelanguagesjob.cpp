@@ -18,7 +18,15 @@ LibreTranslateLanguagesJob::LibreTranslateLanguagesJob(QObject *parent)
 {
 }
 
-LibreTranslateLanguagesJob::~LibreTranslateLanguagesJob() = default;
+LibreTranslateLanguagesJob::~LibreTranslateLanguagesJob()
+{
+    if (mReply) {
+        // Owner destroyed while the request is still running: cancel it
+        mReply->disconnect(this);
+        mReply->abort();
+        delete mReply;
+    }
+}
 
 bool LibreTranslateLanguagesJob::canStart() const
 {
@@ -40,6 +48,7 @@ void LibreTranslateLanguagesJob::start()
     qCDebug(TRANSLATOR_LIBRETRANSLATE_LOG) << " url " << url;
 
     QNetworkReply *reply = TextTranslator::TranslatorEngineAccessManager::self()->networkManager()->get(request);
+    mReply = reply;
     connect(reply, &QNetworkReply::errorOccurred, this, [this](QNetworkReply::NetworkError error) {
         Q_EMIT networkError(error);
     });

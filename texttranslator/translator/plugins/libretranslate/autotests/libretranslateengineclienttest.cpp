@@ -7,6 +7,9 @@
 #include "libretranslateengineclienttest.h"
 
 #include "../libretranslateengineclient.h"
+#include "../libretranslateengineutil.h"
+#include <KConfigGroup>
+#include <KSharedConfig>
 #include <QStandardPaths>
 #include <QTest>
 #include <TextTranslator/TranslatorEnginePlugin>
@@ -18,6 +21,9 @@ LibreTranslateEngineClientTest::LibreTranslateEngineClientTest(QObject *parent)
     : QObject{parent}
 {
     QStandardPaths::setTestModeEnabled(true);
+    // Avoid DNS lookup and real network access when the client fetches the languages list
+    KConfigGroup myGroup(KSharedConfig::openConfig(), LibreTranslateEngineUtil::groupName());
+    myGroup.writeEntry(LibreTranslateEngineUtil::serverUrlKey(), u"http://127.0.0.1:1"_s);
 }
 
 void LibreTranslateEngineClientTest::shouldHaveDefaultValues()

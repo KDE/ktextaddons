@@ -8,6 +8,7 @@
 #include <QMap>
 #include <QNetworkReply>
 #include <QObject>
+#include <QPointer>
 #include <QStringList>
 
 class LibreTranslateLanguagesJob : public QObject
@@ -40,4 +41,5 @@ Q_SIGNALS:
 private:
     void parseReply(QNetworkReply *reply);
     LibreTranslateLanguagesInfo mInfo;
+    QPointer<QNetworkReply> mReply;
 };
