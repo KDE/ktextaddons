@@ -152,7 +152,11 @@ configure_package_config_file(
     INSTALL_DESTINATION ${CMAKECONFIG_INSTALL_DIR}
 )
 
-ecm_generate_qdoc(KF6TextAddonsCore textaddonscore.qdocconf)
+ecm_generate_qdoc(KF6TextAddonsCore textaddonscore.qdocconf
+    HEADERS
+        ${TEXTADDONSCORE_INCLUDES_FILES}
+        textaddonscore_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KF6TextAddonsCore
     PACKAGE_NAME "KF6TextAddonsCore"

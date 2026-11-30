@@ -7,11 +7,6 @@ description = TextAutoCorrection Widgets provides some autocorrection widgets li
 
 documentationinheaders = true
 
-headers += \
-    autocorrectionlanguage.h \
-    autocorrectionwidget.h \
-    autocorrector.h \
-    textautocorrectionwidgets_qdocmoduleheader.h
 sourcedirs += .
 
 excludedirs += \

@@ -196,7 +196,11 @@ install(
     DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF}/TextAutoCorrectionCore/
     COMPONENT Devel
 )
-ecm_generate_qdoc(KF6TextAutoCorrectionCore textautocorrectioncore.qdocconf)
+ecm_generate_qdoc(KF6TextAutoCorrectionCore textautocorrectioncore.qdocconf
+    HEADERS
+        ${TextAutoCorrectionCore_autocorrection_list_HEADERS}
+        textautocorrectioncore_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KF6TextAutoCorrectionCore
     PACKAGE_NAME "KF6TextAutoCorrectionCore"

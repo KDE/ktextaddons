@@ -333,7 +333,11 @@ if(BUILD_TESTING)
     add_subdirectory(misc/autotests)
     add_subdirectory(whatsnewng/tests)
 endif()
-ecm_generate_qdoc(KF6TextAddonsWidgets textaddonswidgets.qdocconf)
+ecm_generate_qdoc(KF6TextAddonsWidgets textaddonswidgets.qdocconf
+    HEADERS
+        ${TEXTAUTOGENERATE_INCLUDES_FILES}
+        textaddonswidgets_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KF6TextAddonsWidgets
     PACKAGE_NAME "KF6TextAddonsWidgets"

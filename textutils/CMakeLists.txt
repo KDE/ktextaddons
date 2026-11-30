@@ -227,7 +227,11 @@ install(
 if(BUILD_TESTING)
     add_subdirectory(autotests)
 endif()
-ecm_generate_qdoc(KF6TextUtils textutils.qdocconf)
+ecm_generate_qdoc(KF6TextUtils textutils.qdocconf
+    HEADERS
+        ${TEXTUTILS_FILES}
+        textutils_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KF6TextUtils
     PACKAGE_NAME "KF6TextUtils"

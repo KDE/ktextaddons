@@ -521,4 +521,8 @@ ecm_installed_library_check_include_strings(KF6TextAutoGenerateTextCore
     PREFIX TextAutoGenerateText
 )
 
-ecm_generate_qdoc(KF6TextAutoGenerateTextCore textautogeneratetextcore.qdocconf)
+ecm_generate_qdoc(KF6TextAutoGenerateTextCore textautogeneratetextcore.qdocconf
+    HEADERS
+        ${TextAutoGenerateTextCoreIncludeFiles}
+        textautogeneratetextcore_qdocmoduleheader.h
+)

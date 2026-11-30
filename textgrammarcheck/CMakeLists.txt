@@ -216,7 +216,11 @@ install(
     DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF}/TextGrammarCheck/textgrammarcheck
     COMPONENT Devel
 )
-ecm_generate_qdoc(KF6TextGrammarCheck textgrammarcheck.qdocconf)
+ecm_generate_qdoc(KF6TextGrammarCheck textgrammarcheck.qdocconf
+    HEADERS
+        ${TEXTGRAMMARCHECK_FILES}
+        textgrammarcheck_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KF6TextGrammarCheck
     PACKAGE_NAME "KF6TextGrammarCheck"

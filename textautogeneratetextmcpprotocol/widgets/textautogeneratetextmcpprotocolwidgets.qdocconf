@@ -7,15 +7,6 @@ description = TextAutoGenerateTextMcpProtocolWidgets provides mcp protocol suppo
 
 documentationinheaders = true
 
-headers += \
-    client/addmcpserverdialog.h \
-    client/addmcpserverrootswidget.h \
-    client/addmcpserverwidget.h \
-    client/mcpserverlistview.h \
-    client/mcpserverwidget.h \
-    server/mcpprotocolserverconfiguredialog.h \
-    server/mcpprotocolserverconfigurewidget.h \
-    textautogeneratetextmcpprotocolwidgets_qdocmoduleheader.h
 sourcedirs += .
 
 excludedirs += \
