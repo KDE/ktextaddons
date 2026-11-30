@@ -509,8 +509,21 @@ QList<TextAutoGenerateMessage>::const_iterator TextAutoGenerateMessagesModel::fi
 
 QHash<int, QByteArray> TextAutoGenerateMessagesModel::roleNames() const
 {
-    // TODO
-    return {};
+    auto roles = QAbstractListModel::roleNames();
+    roles.insert(MessageHtmlGeneratedRole, "messagehtml"_ba);
+    roles.insert(SenderRole, "sender"_ba);
+    roles.insert(FinishedRole, "finished"_ba);
+    roles.insert(DateTimeRole, "datetime"_ba);
+    roles.insert(DateTimeStrRole, "datetimestr"_ba);
+    roles.insert(UuidRole, "uuid"_ba);
+    roles.insert(MouseHoverRole, "mousehover"_ba);
+    roles.insert(EditingRole, "editing"_ba);
+    roles.insert(WaitingAnswerRole, "waitinganswer"_ba);
+    roles.insert(ModelInfoRole, "modelinfo"_ba);
+    roles.insert(OriginalMessageRole, "originalmessage"_ba);
+    roles.insert(ToolsRole, "tools"_ba);
+    roles.insert(AnswerUuidRole, "answeruuid"_ba);
+    return roles;
 }
 
 #include "moc_textautogeneratemessagesmodel.cpp"

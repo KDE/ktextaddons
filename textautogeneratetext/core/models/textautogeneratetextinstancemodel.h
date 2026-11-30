@@ -138,6 +138,12 @@ public:
      */
     [[nodiscard]] bool hasAtLeastALocalInstance() const;
 
+    /*!
+     * \brief roleNames
+     * \return
+     */
+    [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
+
 private:
     void connectPlugin(TextAutoGenerateTextInstance *instance);
     QList<TextAutoGenerateTextInstance *> mTextInstances;

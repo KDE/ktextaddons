@@ -7,6 +7,7 @@
 #include "core/textautogeneratetextplugin.h"
 #include "textautogeneratetextcore_debug.h"
 
+using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 TextAutoGenerateTextInstanceModel::TextAutoGenerateTextInstanceModel(QObject *parent)
     : QAbstractListModel{parent}
@@ -259,8 +260,21 @@ Qt::ItemFlags TextAutoGenerateTextInstanceModel::flags(const QModelIndex &index)
     if (!index.isValid()) {
         return Qt::NoItemFlags;
     }
-
     return Qt::ItemIsUserCheckable | QAbstractListModel::flags(index);
+}
+
+QHash<int, QByteArray> TextAutoGenerateTextInstanceModel::roleNames() const
+{
+    auto roles = QAbstractListModel::roleNames();
+    roles.insert(Name, "name"_ba);
+    roles.insert(PluginName, "pluginname"_ba);
+    roles.insert(PluginIdentifier, "pluginidentifier"_ba);
+    roles.insert(Uuid, "uuid"_ba);
+    roles.insert(Enabled, "enabled"_ba);
+    roles.insert(IsDefault, "isdefault"_ba);
+    roles.insert(TranslatedPluginName, "translatedpluginname"_ba);
+    roles.insert(IsLocalServer, "islocalserver"_ba);
+    return roles;
 }
 
 #include "moc_textautogeneratetextinstancemodel.cpp"
