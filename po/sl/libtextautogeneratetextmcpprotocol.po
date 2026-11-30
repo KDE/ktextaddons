@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 19:21+0000\n"
-"PO-Revision-Date: 2026-11-14 07:15+0100\n"
+"PO-Revision-Date: 2026-11-29 15:43+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -59,12 +59,12 @@ msgstr "Streamble HTTP"
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
 msgid "Too many confirmations are pending"
-msgstr ""
+msgstr "Preveč potrditev je na čakanju"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:117
 #, kde-format
 msgid "MCP tool asks confirmation"
-msgstr ""
+msgstr "Orodje MCP zahteva potrditev"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:118
 #, kde-format
@@ -72,21 +72,23 @@ msgid ""
 "Run \"%1\"?\n"
 "%2"
 msgstr ""
+"Naj zaženem \"%1\"?\n"
+"%2"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:131
 #, kde-format
 msgid "Action refused by user"
-msgstr ""
+msgstr "Uporabnik je zavrnil dejanje"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:135
 #, kde-format
 msgid "Accept"
-msgstr ""
+msgstr "Sprejmi"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:146
 #, kde-format
 msgid "Reject"
-msgstr ""
+msgstr "Zavrni"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:128
 #, kde-format
@@ -121,12 +123,12 @@ msgstr "Strežnik se je ustavil"
 #: core/server/mcpprotocolserverutils.cpp:142
 #, kde-format
 msgid "List of Tools:"
-msgstr ""
+msgstr "Seznam orodij:"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
 msgid "Authentication failed: the server rejected the access token."
-msgstr ""
+msgstr "Avtentikacija neuspela: strežnik je zavrnil žeton za dostop."
 
 #: plugins/client/mcpclientutils.cpp:132
 #, kde-format
@@ -134,34 +136,37 @@ msgid ""
 "Authentication required. The server uses OAuth authorization, which is not "
 "supported: set an access token in the server settings."
 msgstr ""
+"Zahtevana je avtentikacija. Strežnik uporablja avtorizacijo OAuth, ki ni "
+"podprta: v nastavitvah strežnika določite žeton za dostop."
 
 #: plugins/client/mcpclientutils.cpp:134
 #, kde-format
 msgid "Authentication required: set an access token in the server settings."
 msgstr ""
+"Zahtevana je avtentikacija: v nastavitvah strežnika določite žeton za dostop."
 
 #: plugins/client/mcpclientutils.cpp:137
 #, kde-format
 msgid ""
 "Access denied: the access token does not grant the required permissions."
-msgstr ""
+msgstr "Dostop zavrnjen: žeton za dostop ne zagotavlja zahtevanih dovoljenj."
 
 #: plugins/client/mcpclientutils.cpp:138
 #, kde-format
 msgid ""
 "Access denied: the access token does not grant the required permissions (%1)."
 msgstr ""
+"Dostop zavrnjen: žeton za dostop ne zagotavlja zahtevanih dovoljenj (%1)."
 
 #: plugins/client/mcpclientutils.cpp:140
 #, kde-format
 msgid "Access denied by the server."
-msgstr ""
+msgstr "Dostop je zavrnil strežnik."
 
 #: plugins/client/mcpclientutils.cpp:143
-#, fuzzy, kde-format
-#| msgid "Server started"
+#, kde-format
 msgid "Server message: %1"
-msgstr "Strežnik je zagnan"
+msgstr "Sporočilo strežnika: %1"
 
 #: plugins/client/sse/mcpclientsse.cpp:43
 #: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:64
@@ -406,19 +411,15 @@ msgid "Add"
 msgstr "Dodaj"
 
 #: widgets/client/addmcpstdioserverenvironmentwidget.cpp:84
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Do you want to remove this server (%1)?"
+#, kde-format
 msgid "Do you want to remove this variable."
-msgstr "Ali želite odstraniti ta strežnik (%1)?"
+msgstr "Ali želite odstraniti to spremenljivko."
 
 #: widgets/client/addmcpstdioserverenvironmentwidget.cpp:85
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Remove Header"
+#, kde-format
 msgctxt "@title:window"
 msgid "Remove Variable"
-msgstr "Odstrani glavo"
+msgstr "Odstrani spremenljivko"
 
 #: widgets/client/addmcpstdioserverwidget.cpp:26
 #, kde-format
@@ -567,12 +568,10 @@ msgid "Configure Tools…"
 msgstr "Konfiguriraj orodja…"
 
 #: widgets/client/mcpserverlistview.cpp:96
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Import…"
+#, kde-format
 msgctxt "@action"
 msgid "Export…"
-msgstr "Uvozi…"
+msgstr "Izvozi…"
 
 #: widgets/client/mcpserverlistview.cpp:103
 #, kde-format
@@ -629,56 +628,50 @@ msgid "Add MCP Server"
 msgstr "Dodaj strežnik MCP"
 
 #: widgets/client/mcpserverwidget.cpp:238
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Import Server…"
+#, kde-format
 msgctxt "@title:window"
 msgid "Import Servers"
-msgstr "Uvozi strežnik…"
+msgstr "Uvozi strežnike"
 
 #: widgets/client/mcpserverwidget.cpp:238
 #: widgets/client/mcpserverwidget.cpp:269
 #, kde-format
 msgid "JSON Files (*.json)"
-msgstr ""
+msgstr "Datoteke JSON (*.json)"
 
 #: widgets/client/mcpserverwidget.cpp:245
 #, kde-format
 msgid "An error occurred when importing server."
-msgstr ""
+msgstr "Pri uvozu strežnika je prišlo do napake."
 
 #: widgets/client/mcpserverwidget.cpp:245
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Import Server…"
+#, kde-format
 msgctxt "@title:window"
 msgid "Import Server"
-msgstr "Uvozi strežnik…"
+msgstr "Uvozi strežnik"
 
 #: widgets/client/mcpserverwidget.cpp:267
 #: widgets/client/mcpserverwidget.cpp:279
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Import Server…"
+#, kde-format
 msgctxt "@title:window"
 msgid "Export Server"
-msgstr "Uvozi strežnik…"
+msgstr "Uvozi strežnik"
 
 #: widgets/client/mcpserverwidget.cpp:279
 #, kde-format
 msgid "An error occurred when exporting server."
-msgstr ""
+msgstr "Pri izvozu strežnika je prišlo do napake."
 
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:27
 #, kde-format
 msgid "Enabled"
-msgstr ""
+msgstr "Omogočeno"
 
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
-msgstr ""
+msgstr "Zahtevaj potrditev pred zagonom orodij, ki spreminjajo podatke"
 
 #: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
 #, kde-format

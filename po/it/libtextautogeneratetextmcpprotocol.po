@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 19:21+0000\n"
-"PO-Revision-Date: 2026-11-18 11:27+0100\n"
+"PO-Revision-Date: 2026-11-28 13:21+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -58,12 +58,12 @@ msgstr "Streamable HTTP"
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
 msgid "Too many confirmations are pending"
-msgstr ""
+msgstr "Ci sono troppe conferme in attesa"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:117
 #, kde-format
 msgid "MCP tool asks confirmation"
-msgstr ""
+msgstr "Lo strumento MCP richiede una conferma"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:118
 #, kde-format
@@ -71,21 +71,23 @@ msgid ""
 "Run \"%1\"?\n"
 "%2"
 msgstr ""
+"Vuoi eseguire «%1»?\n"
+"%2"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:131
 #, kde-format
 msgid "Action refused by user"
-msgstr ""
+msgstr "Azione rifiutata dall'utente"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:135
 #, kde-format
 msgid "Accept"
-msgstr ""
+msgstr "Accetta"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:146
 #, kde-format
 msgid "Reject"
-msgstr ""
+msgstr "Rifiuta"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:128
 #, kde-format
@@ -120,7 +122,7 @@ msgstr "Server fermato"
 #: core/server/mcpprotocolserverutils.cpp:142
 #, kde-format
 msgid "List of Tools:"
-msgstr ""
+msgstr "Elenco degli strumenti:"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
@@ -665,13 +667,13 @@ msgstr "Si è verificato un errore durante l'esportazione del server."
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:27
 #, kde-format
 msgid "Enabled"
-msgstr ""
+msgstr "Abilitato"
 
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
-msgstr ""
+msgstr "Chiedi conferma prima di eseguire strumenti che modificano i dati"
 
 #: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
 #, kde-format

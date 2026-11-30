@@ -3151,6 +3151,8 @@ msgid ""
 "GLM-OCR is a multimodal OCR model for complex document understanding, built "
 "on the GLM-V encoder-decoder architecture."
 msgstr ""
+"GLM-OCR es un modelo de OCR multimodal para la comprensión de documentos "
+"complejos, basado en la arquitectura codificador-decodificador GLM-V."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:375
 #, kde-format

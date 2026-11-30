@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-28 12:19+0000\n"
-"PO-Revision-Date: 2026-11-20 11:39+0100\n"
+"PO-Revision-Date: 2026-11-28 13:21+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -3969,7 +3969,7 @@ msgstr "Prompt"
 #, kde-format
 msgctxt "@title:tab"
 msgid "Skills"
-msgstr "Skill"
+msgstr "Abilità"
 
 #: widgets/configure/textautogeneratetextconfigurepromptsagentswidget.cpp:39
 #, kde-format
@@ -4545,12 +4545,10 @@ msgid "Command Completion:"
 msgstr "Completamento dei comandi:"
 
 #: widgets/promptswidget/textautogeneratesearchpromptwidget.cpp:28
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search prompt…"
-msgstr "Cerca…"
+msgstr "Cerca prompt…"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:27
 #, kde-format
@@ -4576,12 +4574,10 @@ msgid "Remove Agent"
 msgstr "Rimuovi agente"
 
 #: widgets/promptswidget/textautogenerateselectagentwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search agent…"
-msgstr "Cerca…"
+msgstr "Cerca agente…"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:29
 #, kde-format
@@ -4630,12 +4626,10 @@ msgid "Remove Skill"
 msgstr "Rimuovi abilità"
 
 #: widgets/promptswidget/textautogenerateselectskillwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search skill…"
-msgstr "Cerca…"
+msgstr "Cerca le abilità…"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:24
 #, kde-format
