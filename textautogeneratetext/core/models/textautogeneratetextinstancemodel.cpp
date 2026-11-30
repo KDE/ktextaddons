@@ -154,14 +154,14 @@ bool TextAutoGenerateTextInstanceModel::hasAtLeastALocalInstance() const
 void TextAutoGenerateTextInstanceModel::setCurrentInstance(const QByteArray &newCurrentinstance)
 {
     if (mCurrentinstance != newCurrentinstance) {
-        auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
+        const auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
             return instance->instanceUuid() == newCurrentinstance;
         };
         const auto answerIt = std::find_if(mTextInstances.constBegin(), mTextInstances.constEnd(), matchesUuid);
 
         // Notify for old current instance row before changing state
-        auto notifyRow = [&](const QByteArray &uuid) {
-            auto it = std::find_if(mTextInstances.constBegin(), mTextInstances.constEnd(), [&](TextAutoGenerateTextInstance *instance) {
+        const auto notifyRow = [&](const QByteArray &uuid) {
+            const auto it = std::find_if(mTextInstances.constBegin(), mTextInstances.constEnd(), [&](TextAutoGenerateTextInstance *instance) {
                 return instance->instanceUuid() == uuid;
             });
             if (it != mTextInstances.constEnd()) {
@@ -200,7 +200,7 @@ TextAutoGenerateTextPlugin *TextAutoGenerateTextInstanceModel::currentPlugin() c
         }
         return nullptr;
     }
-    auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
+    const auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
         return (instance->instanceUuid() == mCurrentinstance) && instance->enabled();
     };
     if (const auto answerIt = std::find_if(mTextInstances.constBegin(), mTextInstances.constEnd(), matchesUuid); answerIt != mTextInstances.constEnd()) {
@@ -225,7 +225,7 @@ void TextAutoGenerateTextInstanceModel::addInstance(TextAutoGenerateTextInstance
 
 void TextAutoGenerateTextInstanceModel::removeInstance(const QByteArray &uuid)
 {
-    auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
+    const auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
         return instance->instanceUuid() == uuid;
     };
     if (const auto answerIt = std::find_if(mTextInstances.constBegin(), mTextInstances.constEnd(), matchesUuid); answerIt != mTextInstances.constEnd()) {
@@ -243,7 +243,7 @@ void TextAutoGenerateTextInstanceModel::removeInstance(const QByteArray &uuid)
 
 TextAutoGenerateTextPlugin *TextAutoGenerateTextInstanceModel::editInstance(const QByteArray &uuid)
 {
-    auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
+    const auto matchesUuid = [&](TextAutoGenerateTextInstance *instance) {
         return instance->instanceUuid() == uuid;
     };
     if (const auto answerIt = std::find_if(mTextInstances.constBegin(), mTextInstances.constEnd(), matchesUuid); answerIt != mTextInstances.constEnd()) {

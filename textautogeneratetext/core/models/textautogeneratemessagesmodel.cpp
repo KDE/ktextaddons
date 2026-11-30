@@ -272,7 +272,7 @@ void TextAutoGenerateMessagesModel::changeInProgress(const QByteArray &uuid, boo
     if (auto it = findMessage(uuid); it != mMessages.end()) {
         (*it).setInProgress(inProgress);
         const int i = std::distance(mMessages.begin(), it);
-        auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
+        const auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
             const QModelIndex index = createIndex(rowNumber, 0);
             Q_EMIT dataChanged(index, index, roles);
         };
@@ -332,7 +332,7 @@ void TextAutoGenerateMessagesModel::replaceContent(const QByteArray &uuid,
             (*it).setMessageAttachments(attachments);
         }
         const int i = std::distance(mMessages.begin(), it);
-        auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
+        const auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
             const QModelIndex index = createIndex(rowNumber, 0);
             Q_EMIT dataChanged(index, index, roles);
         };
@@ -421,7 +421,7 @@ bool TextAutoGenerateMessagesModel::setData(const QModelIndex &idx, const QVaria
 
 QModelIndex TextAutoGenerateMessagesModel::indexForUuid(const QByteArray &uuid) const
 {
-    auto it = findMessage(uuid);
+    const auto it = findMessage(uuid);
     if (it == mMessages.cend()) {
         return {};
     }
