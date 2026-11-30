@@ -252,6 +252,11 @@ public:
      * \param messageInfo
      */
     void updateMessageInfo(const QByteArray &uuid, const TextAutoGenerateAnswerInfo &messageInfo);
+    /*!
+     * \brief roleNames
+     * \return
+     */
+    [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
 Q_SIGNALS:
     /*!
      * Emitted when the conversation is cleared.

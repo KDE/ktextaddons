@@ -507,4 +507,10 @@ QList<TextAutoGenerateMessage>::const_iterator TextAutoGenerateMessagesModel::fi
     return rit == mMessages.crend() ? mMessages.cend() : std::prev(rit.base());
 }
 
+QHash<int, QByteArray> TextAutoGenerateMessagesModel::roleNames() const
+{
+    // TODO
+    return {};
+}
+
 #include "moc_textautogeneratemessagesmodel.cpp"
