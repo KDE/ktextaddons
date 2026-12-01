@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtexttranslator\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 18:32+0000\n"
+"POT-Creation-Date: 2026-11-30 07:25+0000\n"
 "PO-Revision-Date: 2023-08-14 21:57+0200\n"
 "Last-Translator: Frederik Schwarzer <schwarzer@kde.org>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -594,12 +594,12 @@ msgid "Server Url:"
 msgstr "Server-Adresse:"
 
 #: translator/plugins/libretranslate/libretranslateengineplugin.cpp:36
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:32
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:40
 #, kde-format
 msgid "Server url is not defined."
 msgstr "Server-Adresse ist nicht angegeben."
 
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:76
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:85
 #, kde-format
 msgid "Server returned an invalid languages list."
 msgstr ""

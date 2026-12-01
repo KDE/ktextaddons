@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 18:32+0000\n"
+"POT-Creation-Date: 2026-11-30 07:25+0000\n"
 "PO-Revision-Date: 2026-10-22 20:02+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -579,12 +579,12 @@ msgid "Server Url:"
 msgstr "Palvelimen verkko-osoite:"
 
 #: translator/plugins/libretranslate/libretranslateengineplugin.cpp:36
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:32
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:40
 #, kde-format
 msgid "Server url is not defined."
 msgstr "Palvelimen verkko-osoitetta ei ole määritetty."
 
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:76
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:85
 #, kde-format
 msgid "Server returned an invalid languages list."
 msgstr ""

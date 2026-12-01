@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 18:32+0000\n"
+"POT-Creation-Date: 2026-11-30 07:25+0000\n"
 "PO-Revision-Date: 2026-11-28 10:20+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -582,12 +582,12 @@ msgid "Server Url:"
 msgstr "Адрес на сървър:"
 
 #: translator/plugins/libretranslate/libretranslateengineplugin.cpp:36
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:32
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:40
 #, kde-format
 msgid "Server url is not defined."
 msgstr "URL адресът на сървъра не е зададен."
 
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:76
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:85
 #, kde-format
 msgid "Server returned an invalid languages list."
 msgstr "Сървърът върна невалиден списък с езици."

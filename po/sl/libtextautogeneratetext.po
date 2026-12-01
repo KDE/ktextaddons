@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-28 12:19+0000\n"
-"PO-Revision-Date: 2026-11-06 06:42+0100\n"
+"PO-Revision-Date: 2026-11-30 15:05+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -2981,6 +2981,8 @@ msgid ""
 "AutoTrust's decision models return choices, yes/no probabilities, and "
 "ratings for the questions you supply."
 msgstr ""
+"Modeli odločanja AutoTrust vračajo izbire, verjetnosti za odgovora da/ne ter "
+"ocene za vprašanja, ki jih posredujete."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:355
 #, kde-format
@@ -2989,6 +2991,9 @@ msgid ""
 "for areas such as agentic tool use, coding and general reasoning with an "
 "emphasis on token efficient usage."
 msgstr ""
+"Beam je odprt model podjetja Reflection, zasnovan za zagotavljanje visoke "
+"zmogljivosti na področjih, kot so uporaba orodij s strani agentov, "
+"programiranje in splošno sklepanje, s poudarkom na učinkoviti rabi žetonov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:358
 #, kde-format
@@ -2996,6 +3001,9 @@ msgid ""
 "Bonsai 2 from Prism ML is a family of vision models built for ternary "
 "weights - smaller models with close to full-precision quality."
 msgstr ""
+"Bonsai 2 podjetja Prism ML je družina modelov za računalniški vid, "
+"zasnovanih za ternarne uteži – gre za manjše modele, ki dosegajo kakovost, "
+"skoraj enakovredno tisti pri polni natančnosti."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:359
 #, kde-format
@@ -3003,6 +3011,8 @@ msgid ""
 "Clef is a 27B multimodal model created by Cloudflare that turns a state and "
 "a schema of typed questions into decisions."
 msgstr ""
+"Clef je 27-milijardni (27B) multimodalni model, ki ga je razvil Cloudflare "
+"in ki stanje ter shemo tipiziranih vprašanj pretvarja v odločitve."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:360
 #, kde-format
@@ -3010,16 +3020,22 @@ msgid ""
 "Clef-Flash is a 9B multimodal model that turns a state and a schema of typed "
 "questions into decisions."
 msgstr ""
+"Clef-Flash je 9B multimodalni model, ki stanje in shemo tipiziranih vprašanj "
+"pretvori v odločitve."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:361
 #, kde-format
 msgid "d1 is a 3B decision model from Liquid AI, built on LFM2.5-VL-3B."
 msgstr ""
+"d1 je 3B model za odločanje podjetja Liquid AI, zgrajen na osnovi modela "
+"LFM2.5-VL-3B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:362
 #, kde-format
 msgid "d1-omni is a multimodal 600M decision model from Liquid AI."
 msgstr ""
+"d1-omni je multimodalni model odločanja s 600 milijoni parametrov, ki ga je "
+"razvilo podjetje Liquid AI."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:363
 #, kde-format
@@ -3027,6 +3043,8 @@ msgid ""
 "Turn text, structured data, and images into scored choices, yes/no answers, "
 "and ratings."
 msgstr ""
+"Pretvorite besedilo, strukturirane podatke in slike v ovrednotene izbire, "
+"odgovore »da/ne« ter ocene."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:364
 #, kde-format
@@ -3034,6 +3052,8 @@ msgid ""
 "DeepSeek-V4-Pro is a frontier Mixture-of-Experts model with a large context "
 "window and three reasoning modes."
 msgstr ""
+"DeepSeek-V4-Pro je napreden model tipa »mešanica strokovnjakov« z velikim "
+"kontekstnim oknom in tremi načini sklepanja."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:366
 #, kde-format
@@ -3041,14 +3061,17 @@ msgid ""
 "DeepSeek-V4.1-Flash is designed for greater capability, faster inference, "
 "higher throughput, and scaling to larger models."
 msgstr ""
+"DeepSeek-V4.1-Flash je zasnovan za večjo zmogljivost, hitrejše sklepanje, "
+"večjo prepustnost in prilagajanje meril na večje modele."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:367
-#, fuzzy, kde-format
-#| msgid "EmbeddingGemma is a 300M parameter embedding model from Google."
+#, kde-format
 msgid ""
 "EmbeddingGemma 2 is a multimodal embedding model from Google built on the "
 "Gemma 4 architecture."
-msgstr "EmbeddingGemma je Googlov model vdelave s s 300M parametrov."
+msgstr ""
+"EmbeddingGemma 2 je Googlov multimodalni model za vdelave, zgrajen na "
+"arhitekturi Gemma 4."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:368
 #, kde-format
@@ -3056,11 +3079,15 @@ msgid ""
 "Flint is a 39.8 billion-parameter mixture-of-experts model from Recursive, "
 "built for coding agents."
 msgstr ""
+"Flint je model mešanice strokovnjakov s 39,8 milijardami parametrov podjetja "
+"Recursive, izdelan za agente za kodiranje."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:369
 #, kde-format
 msgid "GLM-5.2 is Z.ai's flagship model for the era of long-horizon tasks."
 msgstr ""
+"GLM-5.2 je vodilni model podjetja Z.ai za obdobje nalog z dolgim ​​časovnim "
+"obdobjem."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:370
 #, kde-format
@@ -3068,6 +3095,9 @@ msgid ""
 "Z.ai's flagship model and the most capable open-weights model for coding, "
 "with major gains on long-horizon agentic tasks."
 msgstr ""
+"Vodilni model podjetja Z.ai in najzmogljivejši model z odprtimi utežmi za "
+"programiranje, ki prinaša znatne izboljšave pri dolgoročnih nalogah, ki jih "
+"izvajajo avtonomni agenti."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:372
 #, kde-format
@@ -3075,6 +3105,9 @@ msgid ""
 "Z.ai's first natively multimodal model, approaching Claude Opus 4.8 on "
 "coding and agentic benchmarks with just 18B active parameters."
 msgstr ""
+"Prvi izvorno multimodalni model podjetja Z.ai, ki se na merilih uspešnosti "
+"za programiranje in delovanje v vlogi agenta približuje modelu Claude Opus "
+"4.8, pri čemer uporablja le 18B aktivnih parametrov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:373
 #, kde-format
@@ -3082,6 +3115,8 @@ msgid ""
 "GLM-OCR is a multimodal OCR model for complex document understanding, built "
 "on the GLM-V encoder-decoder architecture."
 msgstr ""
+"GLM-OCR je multimodalen model OCR za razumevanje kompleksnih dokumentov, "
+"zasnovan na arhitekturi kodirnika in dekodirnika GLM-V."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:375
 #, kde-format
@@ -3091,6 +3126,10 @@ msgid ""
 "generation (RAG), tool use, and structured JSON output. Released under "
 "Apache 2.0 license."
 msgstr ""
+"Modeli IBM Granite so družina odprtih temeljnih modelov, pripravljenih za "
+"poslovno rabo, ki podpirajo večjezičnost, programiranje, generiranje z "
+"obogatenim iskanjem (RAG), uporabo orodij in strukturiran izpis v formatu "
+"JSON. Izdani so pod licenco Apache 2.0."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:378
 #, kde-format
@@ -3099,6 +3138,9 @@ msgid ""
 "Research that evaluates whether LLM prompts and responses meet specified "
 "harm criteria."
 msgstr ""
+"Granite Guardian 4.1 je specializiran varnostni in presojevalni model "
+"podjetja IBM Research, ki ocenjuje, ali pozivi in ​​odzivi LLM izpolnjujejo "
+"določena merila za škodljivost."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:381
 #, kde-format
@@ -3108,6 +3150,10 @@ msgid ""
 "generation (RAG), tool use, thinking and structured JSON output. Released "
 "under Apache 2.0 license."
 msgstr ""
+"Modeli IBM Granite so družina odprtih temeljnih modelov, pripravljenih za "
+"poslovno rabo, ki podpirajo večjezičnost, programiranje, generiranje z "
+"obogatenim iskanjem (RAG), uporabo orodij, procese razmišljanja in "
+"strukturiran izpis v formatu JSON. Izdani so pod licenco Apache 2.0."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:384
 #, kde-format
@@ -3115,6 +3161,9 @@ msgid ""
 "594B Mixture-of-Experts model (17B active) with image input and up to 1M "
 "tokens of context, built for agentic coding and knowledge work."
 msgstr ""
+"Model tipa »mešanica ekspertov« (Mixture-of-Experts) s 594B parametrov (17B "
+"aktivnih), ki podpira slikovni vnos in kontekst do 1M žetonov; zasnovan je "
+"za avtonomno programiranje in delo z znanjem."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:385
 #, kde-format
@@ -3122,6 +3171,8 @@ msgid ""
 "Kev scores answers to structured questions about a supplied text state in a "
 "single forward pass."
 msgstr ""
+"Kev v enem samem prehodu naprej pridobi odgovore na strukturirana vprašanja "
+"o podanem besedilu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:387
 #, kde-format
@@ -3130,6 +3181,10 @@ msgid ""
 "practical capabilities in long-horizon coding, coding-driven design, "
 "proactive autonomous execution, and swarm-based task orchestration."
 msgstr ""
+"Kimi K2.6 je odprtokodni, izvorni večmodalni agentski model, ki izboljšuje "
+"praktične zmogljivosti na področjih dolgoročnega programiranja, načrtovanja "
+"na podlagi kode, proaktivnega samostojnega izvajanja in orkestracije nalog s "
+"pomočjo rojev."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:390
 #, kde-format
@@ -3138,6 +3193,11 @@ msgid ""
 "K2.6, with substantial improvements on real-world long-horizon coding tasks "
 "and roughly 30% lower thinking-token usage."
 msgstr ""
+"Kimi K2.7 Code je agentni model podjetja Moonshot AI, osredotočen na "
+"programiranje in zasnovan na podlagi različice Kimi K2.6; prinaša znatne "
+"izboljšave pri reševanju kompleksnih, dolgoročnih programerskih nalog v "
+"realnih pogojih ter približno 30% manjšo porabo žetonov za proces "
+"razmišljanja."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:392
 #, kde-format
@@ -3145,6 +3205,8 @@ msgid ""
 "Kimi K3 is an open-weight, native multimodal agentic model and Moonshot AI's "
 "most capable model to date."
 msgstr ""
+"Kimi K3 je večmodalni agentski model, ki podpira različne velikosti vhodnih "
+"podatkov in je doslej najzmogljivejši model podjetja Moonshot AI."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:394
 #, kde-format
@@ -3154,6 +3216,11 @@ msgid ""
 "window and major gains in coding, 3D creation, financial research, and "
 "factual accuracy."
 msgstr ""
+"Kimi K3.1 Pro je agentni model z odprto težo in izvorno multimodalno zasnovo "
+"ter doslej najzmogljivejši model podjetja Moonshot AI v razredu 3T; "
+"odlikujejo ga kontekstno okno z zmogljivostjo 1M žetonov ter znatno "
+"izboljšane sposobnosti na področjih programiranja, ustvarjanja 3D-vsebin, "
+"finančnih raziskav in dejanske točnosti."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:397
 #, kde-format
@@ -3161,6 +3228,9 @@ msgid ""
 "Laguna S 2.1 is Poolside's most capable model to date, designed for long-"
 "horizon work. 70.2% on Terminal-Bench 2.1 at 118B-A8B."
 msgstr ""
+"Laguna S 2.1 je doslej najzmogljivejši model podjetja Poolside, zasnovan za "
+"naloge z dolgim ​​časovnim horizontom. Na preizkusu Terminal-Bench 2.1 je "
+"dosegel 70,2 % pri konfiguraciji 118B-A8B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:399
 #, kde-format
@@ -3169,6 +3239,10 @@ msgid ""
 "activated parameters per token designed for agentic coding and long-horizon "
 "work on a local machine."
 msgstr ""
+"Laguna XS 2.1 je model tipa »mešanica ekspertov« (Mixture-of-Experts) s "
+"skupno 33B parametrov, pri čemer so za vsak žeton aktivirane 3B parametrov; "
+"zasnovan je za avtonomno programiranje in dolgoročne naloge na lokalnem "
+"računalniku."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:402
 #, kde-format
@@ -3177,6 +3251,10 @@ msgid ""
 "activated parameters per token designed for agentic coding and long-horizon "
 "work on a local machine."
 msgstr ""
+"Laguna XS.2 je model tipa »mešanica ekspertov« (Mixture-of-Experts) s skupno "
+"33B parametrov, pri čemer so za vsak žeton aktivirane 3B parametrov; "
+"zasnovan je za avtonomno programiranje in dolgoročne naloge na lokalnem "
+"računalniku."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:404
 #, kde-format
@@ -3184,6 +3262,8 @@ msgid ""
 "Laya is a 421M decision model from Convai Innovations, fine-tuned from "
 "ModernBERT-large."
 msgstr ""
+"Laya je model za odločanje s 421M parametrov podjetja Convai Innovations, ki "
+"je bil dodatno usposobljen na podlagi modela ModernBERT-large."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:405
 #, kde-format
@@ -3191,6 +3271,8 @@ msgid ""
 "LFM2.5-8B-A1B, an edge model built for fast, reliable tool calling on "
 "consumer hardware."
 msgstr ""
+"LFM2.5-8B-A1B, model za robno računalništvo, zasnovan za hitro in zanesljivo "
+"klicanje orodij na strojni opremi za potrošnike."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:406
 #, kde-format
@@ -3198,11 +3280,13 @@ msgid ""
 "LFM3-1.7B is a tri-hybrid model for local agents and specialized "
 "applications."
 msgstr ""
+"LFM3-1.7B je trihibridni model za lokalne agente in specializirane "
+"aplikacije."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:407
 #, kde-format
 msgid "LFM3-Audio-2B is a compact, fully featured audio model."
-msgstr ""
+msgstr "LFM3-Audio-2B je kompakten zvočni model s polnim naborom funkcij."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:408
 #, kde-format
@@ -3210,12 +3294,15 @@ msgid ""
 "A single end-to-end model that understands text, images, video and audio, "
 "and answers in text and speech."
 msgstr ""
+"Enoten model, ki deluje od začetka do konca, razume besedilo, slike, "
+"videoposnetke in zvok ter odgovarja v obliki besedila in govora."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:409
 #, kde-format
 msgid ""
 "LFM3-VL-2B is a vision-language model for on-device visual understanding."
 msgstr ""
+"LFM3-VL-2B je model vizualnega jezika za vizualno razumevanje na napravi."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:410
 #, kde-format
@@ -3223,11 +3310,13 @@ msgid ""
 "MedGemma is a collection of Gemma 3 variants that are trained for "
 "performance on medical text and image comprehension."
 msgstr ""
+"MedGemma je zbirka različic modela Gemma 3, ki so usposobljene za učinkovito "
+"razumevanje medicinskih besedil in slik."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:411
 #, kde-format
 msgid "MedGemma 1.5 4B is an updated version of the MedGemma 4B model."
-msgstr ""
+msgstr "MedGemma 1.5 4B je posodobljena različica modela MedGemma 4B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:412
 #, kde-format
@@ -3235,6 +3324,8 @@ msgid ""
 "MiMo-V2.6-Distill-Qwen-9B is Xiaomi MiMo's 9B model for code and agent "
 "workflows."
 msgstr ""
+"MiMo-V2.6-Distill-Qwen-9B je model z 9Bp arametrov iz nabora Xiaomi MiMo, "
+"namenjen delovnim procesom, povezanim s kodo in agenti."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:414
 #, kde-format
@@ -3242,6 +3333,9 @@ msgid ""
 "Xiaomi's efficiency-balanced MiMo-V2.6 checkpoint, with 309B total "
 "parameters, 15B active, omnimodal input, and a 1M token context."
 msgstr ""
+"Xiaomijev model MiMo-V2.6, uravnotežen glede učinkovitosti, s skupno 309B "
+"parametrov (od katerih je 15B aktivnih), podporo za večmodalne vnose in "
+"kontekstnim oknom velikosti 1M žetonov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:415
 #, kde-format
@@ -3249,6 +3343,8 @@ msgid ""
 "Xiaomi's flagship MiMo-V2.6 checkpoint, with 1.02T total parameters, 42B "
 "active, omnimodal input, and a 1M token context."
 msgstr ""
+"Xiaomijev vodilni model MiMo-V2.6 s skupno 1,02B parametrov, od katerih je "
+"42B aktivnih, z omnimodalnim vhodom in kontekstom velikosti 1M žetonov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:416
 #, kde-format
@@ -3256,6 +3352,9 @@ msgid ""
 "A GPT-4o Level MLLM for Single Image, Multi Image and High-FPS Video "
 "Understanding on Your Phone."
 msgstr ""
+"Večmodalni veliki jezikovni model (MLLM) na ravni GPT-4o za razumevanje "
+"posameznih slik, več slik in videoposnetkov z visokim številom sličic na "
+"sekundo – na vašem telefonu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:417
 #, kde-format
@@ -3263,6 +3362,8 @@ msgid ""
 "A Pocket-Sized MLLM for Ultra-Efficient Image and Video Understanding on "
 "Your Phone."
 msgstr ""
+"Žepni večmodalni veliki jezikovni model (MLLM) za izjemno učinkovito "
+"razumevanje slik in videoposnetkov na vašem telefonu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:418
 #, kde-format
@@ -3270,6 +3371,8 @@ msgid ""
 "MiniMax M3: Coding & Agentic Frontier. 1M context window. Native "
 "Multimodality."
 msgstr ""
+"MiniMax M3: kodiranje in agentska meja. 1M kontekstno okno. Domača "
+"multimodalnost."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:420
 #, kde-format
@@ -3278,6 +3381,10 @@ msgid ""
 "agentic tasks, coding, Computer Use and cybersecurity, while making online "
 "inference nearly three times faster and reducing usage costs by 70%."
 msgstr ""
+"Kot model Flash naslednje generacije prinaša M3.1 Flash velik napredek pri "
+"nalogah, ki vključujejo delovanje agentov, programiranju, uporabi "
+"računalnika in kibernetski varnosti, hkrati pa omogoča skoraj trikrat "
+"hitrejše spletno sklepanje in znižuje stroške uporabe za 70%."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:423
 #, kde-format
@@ -3286,6 +3393,10 @@ msgid ""
 "Its granular Mixture-of-Experts design activates 52B of 1.05T total "
 "parameters, with a 1.6B vision encoder handling images."
 msgstr ""
+"Mistral Large 4 je Mistralov večmodalni model za splošno rabo z odprtimi "
+"parametri. Njegova zasnova, ki temelji na podrobno razčlenjeni arhitekturi "
+"»mešanice ekspertov« (Mixture-of-Experts), aktivira 52B od skupno 1,05B "
+"parametrov, za obdelavo slik pa skrbi vizualni kodirnik z 1,6B parametrov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:426
 #, kde-format
@@ -3293,6 +3404,9 @@ msgid ""
 "Mistral Medium 3.5 is the first flagship model of Mistral AI that merged "
 "instruction-following, reasoning, and coding in a single set of 128B weights."
 msgstr ""
+"Mistral Medium 3.5 je prvi vodilni model podjetja Mistral AI, ki je v enem "
+"samem nizu 128B parametrov združil sledenje navodilom, sklepanje in "
+"programiranje."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:429
 #, kde-format
@@ -3301,6 +3415,10 @@ msgid ""
 "licensed under Apache 2.0 and runs on a single GPU - tuned for tool use, "
 "long tasks, and failure recovery."
 msgstr ""
+"Metin najnovejši odprti model, zasnovan za lokalne agente, ki delujejo "
+"neprekinjeno. Ima 30B parametrov, je licenciran pod pogoji Apache 2.0 in "
+"deluje na enem grafičnem procesorju (GPU) – prilagojen je za uporabo orodij, "
+"dolgotrajne naloge in odpravljanje napak."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:432
 #, kde-format
@@ -3310,6 +3428,11 @@ msgid ""
 "work, it excels at long-horizon tasks, complex software engineering, and "
 "multi-step reasoning."
 msgstr ""
+"Muse Spark Open je izvorno multimodalni model s skupno 816B parametrov (od "
+"katerih je 42B aktivnih) in kontekstnim oknom velikosti 1M žetonov. Zasnovan "
+"je za programiranje in delo v vlogi avtonomnega agenta; odlikuje se pri "
+"nalogah, ki zahtevajo dolgoročno načrtovanje, kompleksnem inženirstvu "
+"programske opreme in večstopenjskem sklepanju."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:434
 #, kde-format
@@ -3317,6 +3440,8 @@ msgid ""
 "NVIDIA Nemotron 3 Ultra is built for high-throughput reasoning and long-"
 "running agent workflows."
 msgstr ""
+"NVIDIA Nemotron 3 Ultra je zasnovan za sklepanje z visoko prepustnostjo in "
+"dolgotrajne delovne procese agentov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:435
 #, kde-format
@@ -3324,6 +3449,8 @@ msgid ""
 "Nemotron 3.5 Bolt is NVIDIA's compact vision-language model for local "
 "coding, reasoning, and tool use."
 msgstr ""
+"Nemotron 3.5 Bolt je Nvidijin kompakten model za vid in jezik, namenjen "
+"lokalnemu programiranju, sklepanju in uporabi orodij."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:437
 #, kde-format
@@ -3331,6 +3458,9 @@ msgid ""
 "NVIDIA Nemotron 3.5 Lightning is an open 30B mixture-of-experts (MoE) model "
 "with 3B active parameters built for always-on agents."
 msgstr ""
+"NVIDIA Nemotron 3.5 Lightning je odprt model z arhitekturo »mešanice "
+"ekspertov« (MoE), ki obsega 30B parametrov, od katerih so 3B aktivnih; "
+"zasnovan je za agente, ki delujejo neprekinjeno."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:438
 #, kde-format
@@ -3338,6 +3468,8 @@ msgid ""
 "Nemotron 3.5 Super is NVIDIA's vision-language model for coding, reasoning, "
 "tool use, and document understanding."
 msgstr ""
+"Nemotron 3.5 Super je Nvidijin model za vid in jezik, namenjen "
+"programiranju, sklepanju, uporabi orodij in razumevanju dokumentov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:440
 #, kde-format
@@ -3346,11 +3478,17 @@ msgid ""
 "unifies video, audio, image, and text understanding to support enterprise-"
 "grade Q&A, summarization, transcription, and document intelligence workflows."
 msgstr ""
+"NVIDIA Nemotron 3 Nano Omni je multimodalni veliki jezikovni model, ki "
+"združuje razumevanje videa, zvoka, slik in besedila ter podpira poslovne "
+"rešitve za odgovarjanje na vprašanja, povzemanje, prepisovanje in obdelavo "
+"dokumentov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:442
 #, kde-format
 msgid "A 9B decision model from Bespoke Labs for fast, typed classification."
 msgstr ""
+"Model odločanja 9B podjetja Bespoke Labs za hitro klasifikacijo na podlagi "
+"tipov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:443
 #, kde-format
@@ -3358,6 +3496,8 @@ msgid ""
 "A 9B decision model from Bespoke Labs for fast classification, routing, and "
 "scoring."
 msgstr ""
+"Model odločanja 9B podjetja Bespoke Labs za hitro klasifikacijo, usmerjanje "
+"in točkovanje."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:445
 #, kde-format
@@ -3366,14 +3506,16 @@ msgid ""
 "Experts model with 3B active parameters, built for agentic software "
 "engineering."
 msgstr ""
+"North Mini Code je Cohereov prvi model za razvijalce – model tipa »mešanica "
+"ekspertov« (Mixture-of-Experts) s 30B parametrov, od katerih je 3B aktivnih; "
+"zasnovan je za avtonomni programski inženiring."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:447
-#, fuzzy, kde-format
-#| msgid ""
-#| "Alibaba's performant long context models for agentic and coding tasks."
+#, kde-format
 msgid "A self-improving family of open-source models for agentic coding."
 msgstr ""
-"Alibabini zmogljivi modeli dolgega konteksta za naloge agentov in kodiranja."
+"Družina odprtokodnih modelov za samostojno programiranje, ki se samodejno "
+"izboljšujejo."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:448
 #, kde-format
@@ -3381,6 +3523,8 @@ msgid ""
 "Ornith-1.5 is a major step toward building foundation models through end-to-"
 "end self-improvement."
 msgstr ""
+"Ornith-1.5 je pomemben korak k izgradnji temeljnih modelov s pomočjo "
+"celovitega samoizboljševanja."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:450
 #, kde-format
@@ -3389,6 +3533,10 @@ msgid ""
 "audio as it generates, making it useful for reading assistant replies, "
 "narrating passages, and adding a voice to local apps."
 msgstr ""
+"Phonon je Gradiumova družina tehnologij za pretvorbo besedila v govor. Med "
+"generiranjem pretvarja zapisano besedilo v govor, zato je uporabna za branje "
+"odgovorov pomočnikov, pripovedovanje odlomkov in dodajanje glasu lokalnim "
+"aplikacijam."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:452
 #, kde-format
@@ -3396,6 +3544,8 @@ msgid ""
 "pplx-decider is a 27B decision model from Perplexity, fine-tuned from "
 "Qwen3.8-27B."
 msgstr ""
+"pplx-decider je 27B model za odločanje podjetja Perplexity, dodatno "
+"usposobljen na podlagi modela Qwen3.8-27B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:453
 #, kde-format
@@ -3403,6 +3553,8 @@ msgid ""
 "pplx-decider-flash is a 4B decision model from Perplexity, built on "
 "Qwen3.5-4B."
 msgstr ""
+"pplx-decider-flash je model za odločanje s 4B parametrov podjetja "
+"Perplexity, zgrajen na osnovi modela Qwen3.5-4B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:455
 #, kde-format
@@ -3410,6 +3562,9 @@ msgid ""
 "Qwen3-Coder-Next is a coding-focused language model from Alibaba's Qwen "
 "team, optimized for agentic coding workflows and local development."
 msgstr ""
+"Qwen3-Coder-Next je jezikovni model, osredotočen na programiranje, ki "
+"prihaja iz Alibabine ekipe Qwen; optimiziran je za avtonomne delovne procese "
+"programiranja in lokalni razvoj."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:456
 #, kde-format
@@ -3417,17 +3572,21 @@ msgid ""
 "Qwen3.8 delivers substantial gains across coding, professional work, "
 "research, and long-horizon agentic tasks."
 msgstr ""
+"Qwen3.8 prinaša znatne izboljšave pri kodiranju, strokovnem delu, raziskavah "
+"in dolgoročnih agentskih nalogah."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:457
 #, kde-format
 msgid "An experimental preview of the architecture that will underpin Qwen4."
-msgstr ""
+msgstr "Eksperimentalni predogled arhitekture, na kateri bo temeljil Qwen4."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:458
 #, kde-format
 msgid ""
 "65B dense model built for agentic coding, with up to 1M tokens of context."
 msgstr ""
+"Gost model s 65B parametrov, zasnovan za avtonomno programiranje, s "
+"kontekstom do 1M žetonov."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:459
 #, kde-format
@@ -3435,11 +3594,15 @@ msgid ""
 "A 2B decision model from Strands Agents for fast classification, routing, "
 "and scoring."
 msgstr ""
+"Model odločanja 2B podjetja Strands Agents za hitro klasifikacijo, "
+"usmerjanje in točkovanje."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:460
 #, kde-format
 msgid "A 4B decision model from Together AI for fast classification."
 msgstr ""
+"Model odločanja s 4B parametrov od podjetja Together AI za hitro "
+"klasifikacijo."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:506
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:510
@@ -3747,27 +3910,22 @@ msgid "Tool Plugins"
 msgstr "Vtičniki orodij"
 
 #: widgets/configure/textautogeneratetextconfigurepromptsagentswidget.cpp:35
-#, fuzzy, kde-format
-#| msgid "Prompt"
+#, kde-format
 msgctxt "@title:tab"
 msgid "Prompts"
-msgstr "Poziv"
+msgstr "Pozivi"
 
 #: widgets/configure/textautogeneratetextconfigurepromptsagentswidget.cpp:37
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Skill"
+#, kde-format
 msgctxt "@title:tab"
 msgid "Skills"
-msgstr "Veščina"
+msgstr "Veščine"
 
 #: widgets/configure/textautogeneratetextconfigurepromptsagentswidget.cpp:39
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Agent"
+#, kde-format
 msgctxt "@title:tab"
 msgid "Agents"
-msgstr "Agent"
+msgstr "Agenti"
 
 #: widgets/configure/textautogeneratetextconfigurepromptwidget.cpp:24
 #, kde-format
@@ -4334,12 +4492,10 @@ msgid "Command Completion:"
 msgstr "Dopolnjevanje ukazov:"
 
 #: widgets/promptswidget/textautogeneratesearchpromptwidget.cpp:28
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search prompt…"
-msgstr "Išči…"
+msgstr "Išči poziv…"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:27
 #, kde-format
@@ -4365,12 +4521,10 @@ msgid "Remove Agent"
 msgstr "Odstrani agenta"
 
 #: widgets/promptswidget/textautogenerateselectagentwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search agent…"
-msgstr "Išči…"
+msgstr "Išči agenta…"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:29
 #, kde-format
@@ -4419,12 +4573,10 @@ msgid "Remove Skill"
 msgstr "Odstrani veščino"
 
 #: widgets/promptswidget/textautogenerateselectskillwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search skill…"
-msgstr "Išči…"
+msgstr "Išči veščino…"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:24
 #, kde-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 18:32+0000\n"
+"POT-Creation-Date: 2026-11-30 07:25+0000\n"
 "PO-Revision-Date: 2025-03-09 17:16+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-i18n-doc@kde.org>\n"
@@ -584,12 +584,12 @@ msgid "Server Url:"
 msgstr "சேவையக முகவரி:"
 
 #: translator/plugins/libretranslate/libretranslateengineplugin.cpp:36
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:32
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:40
 #, kde-format
 msgid "Server url is not defined."
 msgstr "சேவையக முகவரி குறிப்பிட‍ப்படவில்லை."
 
-#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:76
+#: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:85
 #, kde-format
 msgid "Server returned an invalid languages list."
 msgstr ""
