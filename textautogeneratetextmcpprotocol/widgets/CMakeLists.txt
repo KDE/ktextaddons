@@ -81,6 +81,10 @@ target_sources(
         client/mcpregistryserverinfowidget.cpp
         client/addmcpregistryserverdialog.h
         client/addmcpregistryserverdialog.cpp
+        client/addmcpinstalledserverswidget.h
+        client/addmcpinstalledserverswidget.cpp
+        client/addmcpinstalledserversdialog.h
+        client/addmcpinstalledserversdialog.cpp
         common/selecttypecombobox.h
         common/selecttypecombobox.cpp
         configure/mcpserverconfigurationmodulewidget.h

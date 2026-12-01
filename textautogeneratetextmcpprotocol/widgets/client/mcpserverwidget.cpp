@@ -4,6 +4,7 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "mcpserverwidget.h"
+#include "addmcpinstalledserversdialog.h"
 #include "addmcpregistryserverdialog.h"
 #include "addmcpserverdialog.h"
 #include "importexport/mcpexportclaudecode.h"
@@ -60,18 +61,21 @@ McpServerWidget::McpServerWidget(TextAutoGenerateTextMcpProtocolCore::McpServerM
     auto addServerMenu = new QMenu(addMcpServerButton);
 
     auto addServerAction = addServerMenu->addAction(QIcon::fromTheme(u"document-new"_s), i18nc("@action", "Add Server…"));
+    connect(addServerAction, &QAction::triggered, this, &McpServerWidget::slotAddServer);
 
     addServerMenu->addSeparator();
     auto addFromRegistryAction = addServerMenu->addAction(QIcon::fromTheme(u"network-server"_s), i18nc("@action", "From MCP Registry…"));
+    connect(addFromRegistryAction, &QAction::triggered, this, &McpServerWidget::slotAddServerFromRegistry);
+
+    addServerMenu->addSeparator();
+    auto addFromInstalledServersAction = addServerMenu->addAction(QIcon::fromTheme(u"network-server"_s), i18nc("@action", "From Installed Servers…"));
+    connect(addFromInstalledServersAction, &QAction::triggered, this, &McpServerWidget::slotAddServerFromInstalledServers);
 
     addServerMenu->addSeparator();
     auto importAction = addServerMenu->addAction(QIcon::fromTheme(u"document-import"_s), i18nc("@action", "Import…"));
     connect(importAction, &QAction::triggered, this, &McpServerWidget::slotImport);
 
     addMcpServerButton->setMenu(addServerMenu);
-
-    connect(addServerAction, &QAction::triggered, this, &McpServerWidget::slotAddServer);
-    connect(addFromRegistryAction, &QAction::triggered, this, &McpServerWidget::slotAddServerFromRegistry);
 
     mMcpServerListView->setObjectName(u"mMcpServerListView"_s);
     mainLayout->addWidget(mMcpServerListView);
@@ -168,6 +172,22 @@ McpServerWidget::convertMcpRegistryServerInfoToMcpServer(const TextAutoGenerateT
     }
     qCWarning(TEXTAUTOGENERATEMCPPROTOCOLWIDGETS_LOG) << "No supported remote or package found for" << serverInfo.name();
     return server;
+}
+
+void McpServerWidget::slotAddServerFromInstalledServers()
+{
+    if (!mModel) {
+        return;
+    }
+    QPointer<AddMcpInstalledServersDialog> dlg = new AddMcpInstalledServersDialog(this);
+    if (dlg->exec()) {
+        const TextAutoGenerateTextMcpProtocolCore::McpServer server = dlg->server();
+        if (server.isValid()) {
+            mModel->addMcpServer(server);
+            Q_EMIT settingsChanged();
+        }
+    }
+    delete dlg;
 }
 
 void McpServerWidget::slotAddServerFromRegistry()

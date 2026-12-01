@@ -351,6 +351,8 @@ target_sources(
         importexport/mcpexportclaudecode.cpp
         importexport/mcpimportclaudecode.h
         importexport/mcpimportclaudecode.cpp
+        importexport/mcpinstalledservers.h
+        importexport/mcpinstalledservers.cpp
 )
 generate_export_header(KF6TextAutoGenerateTextMcpProtocolCore BASE_NAME textautogeneratetextmcpprotocolcore)
 
