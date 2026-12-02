@@ -4230,7 +4230,7 @@ msgstr "命令补全："
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search prompt…"
-msgstr ""
+msgstr "搜索提示词…"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:27
 #, kde-format
@@ -4259,7 +4259,7 @@ msgstr "移除智能体"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search agent…"
-msgstr ""
+msgstr "搜索智能体…"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:29
 #, kde-format
@@ -4308,12 +4308,10 @@ msgid "Remove Skill"
 msgstr "移除技能"
 
 #: widgets/promptswidget/textautogenerateselectskillwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search skill…"
-msgstr "搜索…"
+msgstr "搜索技能…"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:24
 #, kde-format

@@ -123,7 +123,7 @@ msgstr "服务器已停止"
 #: core/server/mcpprotocolserverutils.cpp:142
 #, kde-format
 msgid "List of Tools:"
-msgstr ""
+msgstr "工具列表："
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format

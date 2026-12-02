@@ -585,7 +585,7 @@ msgstr "服务器 URL 未定义。"
 #: translator/plugins/libretranslate/libretranslatelanguagesjob.cpp:85
 #, kde-format
 msgid "Server returned an invalid languages list."
-msgstr ""
+msgstr "服务器返回无效的语言列表。"
 
 #: translator/plugins/lingva/lingvaengineclient.cpp:32
 #, kde-format
