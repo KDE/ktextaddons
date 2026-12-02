@@ -226,7 +226,8 @@ public:
      */
     static constexpr int internalErrorCode = -32603;
     /*!
-     * MCP error code: resources/read with an unknown uri
+     * MCP error code: resources/read with an unknown uri (protocol <= 2025-11-25).
+     * Use McpProtocolUtils::resourceNotFoundErrorCode() to get the code for the negotiated version.
      */
     static constexpr int resourceNotFoundCode = -32002;
     /*!
@@ -344,6 +345,7 @@ private:
     int mToolsPageSize = 50;
     qint64 mNextClientRequestId = 1;
     McpProtocolUtils::LoggingLevel mLoggingLevel = McpProtocolUtils::LoggingLevel::Info;
+    McpProtocolUtils::ProtocolVersion mProtocolVersion = McpProtocolUtils::ProtocolVersion::Unknown;
     bool mRunning = false;
 };
 }

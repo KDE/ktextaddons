@@ -800,6 +800,12 @@ bool TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::isInitializeProtocol
     return false;
 }
 
+int TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::resourceNotFoundErrorCode(
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion version)
+{
+    return version >= TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2026_07_28 ? -32602 : -32002;
+}
+
 TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion
 TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertProtocolVersionFromString(const QString &str)
 {

@@ -31,4 +31,5 @@ private Q_SLOTS:
     void shouldNotConvertFractionalRequestIdToZero();
     void shouldKeepDecimalElicitResultContent();
     void shouldParseElicitRequestWithoutModeAsForm();
+    void shouldReturnResourceNotFoundErrorCodeForVersion();
 };

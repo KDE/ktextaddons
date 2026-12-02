@@ -326,6 +326,13 @@ embeddedResourceResourceFromJson(const QJsonValue &val);
 [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT bool isInitializeProtocolVersion(McpProtocolUtils::ProtocolVersion version);
 
 /*!
+ * Returns the "resource not found" error code to send for \a version.
+ * Protocol 2026-07-28 moved it from -32002 to -32602 (Invalid Params).
+ * Unknown versions keep the legacy code.
+ */
+[[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT int resourceNotFoundErrorCode(McpProtocolUtils::ProtocolVersion version);
+
+/*!
  */
 [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT QString convertLoggingLevelToString(McpProtocolUtils::LoggingLevel level);
 /*!

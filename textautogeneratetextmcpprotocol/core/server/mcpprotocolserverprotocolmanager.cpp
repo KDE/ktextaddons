@@ -607,6 +607,7 @@ void McpProtocolServerProtocolManager::initialize(const QJsonValue &id, const QJ
     // New client: previous one will never answer
     failAllClientRequests(u"Client reinitialized"_s);
     mClientCapabilities = initializeParams.capabilities();
+    mProtocolVersion = McpProtocolUtils::convertProtocolVersionFromString(version);
     McpProtocolInitializeResult result;
     result.setProtocolVersion(version);
     result.setCapabilities(capabilities());
@@ -710,7 +711,7 @@ void McpProtocolServerProtocolManager::readResource(const QJsonValue &id, const 
     const QString uri = McpProtocolReadResourceRequestParams::fromJson(params).uri();
     const McpProtocolServerResource *resource = findResource(uri);
     if (!resource) {
-        sendError(id, resourceNotFoundCode, u"Resource not found: %1"_s.arg(uri));
+        sendError(id, McpProtocolUtils::resourceNotFoundErrorCode(mProtocolVersion), u"Resource not found: %1"_s.arg(uri));
         return;
     }
     const McpProtocolReadResourceResult result = resource->read();
@@ -875,6 +876,7 @@ void McpProtocolServerProtocolManager::slotFinished()
     // Next client starts with default level
     mLoggingLevel = McpProtocolUtils::LoggingLevel::Info;
     mClientCapabilities = {};
+    mProtocolVersion = McpProtocolUtils::ProtocolVersion::Unknown;
     cancelAllCalls();
     failAllClientRequests(u"Server stopped"_s);
     Q_EMIT logMessage(i18n("Server stopped"));

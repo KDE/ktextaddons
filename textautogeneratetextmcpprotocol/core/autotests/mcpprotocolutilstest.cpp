@@ -288,4 +288,15 @@ void McpProtocolUtilsTest::shouldNotConvertFractionalRequestIdToZero()
     QVERIFY(McpProtocolRequestParams::Meta::fromJson(QJsonObject{{"progressToken"_L1, 0.5}}).progressToken() != ProgressToken(qint64(0)));
 }
 
+void McpProtocolUtilsTest::shouldReturnResourceNotFoundErrorCodeForVersion()
+{
+    using TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion;
+    using TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::resourceNotFoundErrorCode;
+    QCOMPARE(resourceNotFoundErrorCode(ProtocolVersion::Unknown), -32002);
+    QCOMPARE(resourceNotFoundErrorCode(ProtocolVersion::V2024_11_05), -32002);
+    QCOMPARE(resourceNotFoundErrorCode(ProtocolVersion::V2025_11_25), -32002);
+    // 2026-07-28 uses Invalid Params
+    QCOMPARE(resourceNotFoundErrorCode(ProtocolVersion::V2026_07_28), -32602);
+}
+
 #include "moc_mcpprotocolutilstest.cpp"
