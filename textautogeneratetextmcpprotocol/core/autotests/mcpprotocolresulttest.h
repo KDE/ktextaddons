@@ -17,4 +17,8 @@ public:
 private Q_SLOTS:
     void shouldHaveDefaultValues();
     void shouldLoadAndSaveMetaAndAdditionalProperties();
+    void shouldLoadAndSaveResultType_data();
+    void shouldLoadAndSaveResultType();
+    void shouldTreatMissingResultTypeAsComplete();
+    void shouldKeepUnknownResultType();
 };

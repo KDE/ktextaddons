@@ -175,6 +175,31 @@ TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertLoggingLevelFromSt
     return McpProtocolUtils::LoggingLevel::Unknown;
 }
 
+QString TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertResultTypeToString(McpProtocolUtils::ResultType type)
+{
+    switch (type) {
+    case McpProtocolUtils::ResultType::Complete:
+        return u"complete"_s;
+    case McpProtocolUtils::ResultType::InputRequired:
+        return u"input_required"_s;
+    case McpProtocolUtils::ResultType::Unknown:
+        return {};
+    }
+    return {};
+}
+
+TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ResultType
+TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertResultTypeFromString(const QString &str)
+{
+    if (str == "complete"_L1) {
+        return McpProtocolUtils::ResultType::Complete;
+    } else if (str == "input_required"_L1) {
+        return McpProtocolUtils::ResultType::InputRequired;
+    }
+    qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid ResultType: " << str;
+    return McpProtocolUtils::ResultType::Unknown;
+}
+
 QString TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertTaskStatusToString(McpProtocolUtils::TaskStatus status)
 {
     switch (status) {

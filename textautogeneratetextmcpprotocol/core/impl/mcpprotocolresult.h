@@ -7,6 +7,7 @@
 #include "textautogeneratetextmcpprotocolcore_export.h"
 #include <QJsonObject>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolMeta>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <optional>
 
 class QDebug;
@@ -43,6 +44,21 @@ public:
     void setMeta(std::optional<McpProtocolMeta> newMeta);
 
     /*!
+     * Raw "resultType" field (protocol 2026-07-28). Empty when the field is absent
+     * or has an unrecognized value (which is then kept in additionalProperties()).
+     */
+    [[nodiscard]] std::optional<McpProtocolUtils::ResultType> resultType() const;
+    /*!
+     */
+    void setResultType(std::optional<McpProtocolUtils::ResultType> newResultType);
+
+    /*!
+     * Result type to act on: results from servers older than 2026-07-28 have no
+     * "resultType" field and must be treated as complete.
+     */
+    [[nodiscard]] McpProtocolUtils::ResultType effectiveResultType() const;
+
+    /*!
      */
     [[nodiscard]] QJsonObject additionalProperties() const;
     /*!
@@ -51,6 +67,7 @@ public:
 
 private:
     std::optional<McpProtocolMeta> mMeta;
+    std::optional<McpProtocolUtils::ResultType> mResultType;
     QJsonObject mAdditionalProperties;
 };
 }

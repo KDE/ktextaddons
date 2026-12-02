@@ -17,6 +17,9 @@ bool McpProtocolResult::operator==(const McpProtocolResult &other) const = defau
 QDebug operator<<(QDebug d, const TextAutoGenerateTextMcpProtocolCore::McpProtocolResult &t)
 {
     d.space() << "meta:" << t.meta();
+    if (const auto type = t.resultType(); type.has_value()) {
+        d.space() << "resultType:" << TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertResultTypeToString(*type);
+    }
     d.space() << "additionalProperties:" << t.additionalProperties();
     return d;
 }
@@ -27,8 +30,16 @@ McpProtocolResult McpProtocolResult::fromJson(const QJsonObject &obj)
     if (const QJsonValue metaValue = obj.value("_meta"_L1); metaValue.isObject()) {
         prompt.setMeta(McpProtocolMeta::fromJson(metaValue.toObject()));
     }
+    QSet<QString> knownKeys{"_meta"_L1};
+    if (const QJsonValue resultTypeValue = obj.value("resultType"_L1); resultTypeValue.isString()) {
+        const McpProtocolUtils::ResultType type = McpProtocolUtils::convertResultTypeFromString(resultTypeValue.toString());
+        // Keep unrecognized values in additionalProperties so they survive a round trip
+        if (type != McpProtocolUtils::ResultType::Unknown) {
+            prompt.setResultType(type);
+            knownKeys.insert(u"resultType"_s);
+        }
+    }
     {
-        const QSet<QString> knownKeys{"_meta"_L1};
         QJsonObject additionalObjs;
         for (auto it = obj.constBegin(); it != obj.constEnd(); ++it) {
             if (!knownKeys.contains(it.key())) {
@@ -46,6 +57,9 @@ QJsonObject McpProtocolResult::toJson(const McpProtocolResult &result)
     if (result.meta().has_value()) {
         obj["_meta"_L1] = McpProtocolMeta::toJson(*result.meta());
     }
+    if (const auto type = result.resultType(); type.has_value() && *type != McpProtocolUtils::ResultType::Unknown) {
+        obj["resultType"_L1] = McpProtocolUtils::convertResultTypeToString(*type);
+    }
     const QJsonObject additionalProperties = result.additionalProperties();
     for (auto it = additionalProperties.constBegin(); it != additionalProperties.constEnd(); ++it) {
         obj.insert(it.key(), it.value());
@@ -61,6 +75,21 @@ std::optional<McpProtocolMeta> McpProtocolResult::meta() const
 void McpProtocolResult::setMeta(std::optional<McpProtocolMeta> newMeta)
 {
     mMeta = std::move(newMeta);
+}
+
+std::optional<McpProtocolUtils::ResultType> McpProtocolResult::resultType() const
+{
+    return mResultType;
+}
+
+void McpProtocolResult::setResultType(std::optional<McpProtocolUtils::ResultType> newResultType)
+{
+    mResultType = newResultType;
+}
+
+McpProtocolUtils::ResultType McpProtocolResult::effectiveResultType() const
+{
+    return mResultType.value_or(McpProtocolUtils::ResultType::Complete);
 }
 
 QJsonObject McpProtocolResult::additionalProperties() const

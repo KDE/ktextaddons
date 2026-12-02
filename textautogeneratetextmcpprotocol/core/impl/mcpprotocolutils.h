@@ -178,6 +178,15 @@ enum class LoggingLevel : uint8_t {
 };
 
 /*!
+ * Value of the "resultType" field of a result (protocol 2026-07-28).
+ */
+enum class ResultType : uint8_t {
+    Complete,
+    InputRequired,
+    Unknown,
+};
+
+/*!
  */
 enum class TaskStatus : uint8_t {
     Cancelled,
@@ -345,6 +354,14 @@ embeddedResourceResourceFromJson(const QJsonValue &val);
 /*!
  */
 [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT McpProtocolUtils::TaskStatus convertTaskStatusFromString(const QString &str);
+
+/*!
+ */
+[[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT QString convertResultTypeToString(McpProtocolUtils::ResultType type);
+/*!
+ * Returns ResultType::Unknown for an unrecognized value.
+ */
+[[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT McpProtocolUtils::ResultType convertResultTypeFromString(const QString &str);
 
 /*!
  */
