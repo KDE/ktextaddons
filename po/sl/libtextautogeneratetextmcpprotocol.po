@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-14 15:12+0000\n"
-"PO-Revision-Date: 2026-10-02 07:18+0200\n"
+"PO-Revision-Date: 2026-12-01 13:07+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -16,28 +16,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:436
 #, kde-format
 msgid "Initialize request timed out."
-msgstr ""
+msgstr "Zahtevi za inicializacijo je potekla časovna omejitev."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:611
 #, kde-format
 msgid "Invalid server settings."
-msgstr ""
+msgstr "Neveljavne nastavitve strežnika."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:631
-#, fuzzy, kde-format
-#| msgid "Impossible to start client. Url is invalid."
+#, kde-format
 msgid "Impossible to start client."
-msgstr "Odjemalca ni mogoče zagnati. URL je neveljaven."
+msgstr "Odjemalca ni mogoče zagnati."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:884
 #, kde-format
 msgid "Unsupported protocol version: %1"
-msgstr ""
+msgstr "Nepodprta različica protokola: %1"
 
 #: core/client/mcpserver.cpp:115
 #, kde-format
@@ -55,42 +54,41 @@ msgstr "Standard VI"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Streamable HTTP"
-msgstr "Streamble HTTP"
+msgstr "Streamable HTTP"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:128
 #, kde-format
 msgid "Starting server"
-msgstr ""
+msgstr "Zaganjanje strežnika"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:130
 #, kde-format
 msgid "Starting server on %1"
-msgstr ""
+msgstr "Zaganjanje strežnika na %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:845
 #, kde-format
 msgid "Request %1 cancelled by client"
-msgstr ""
+msgstr "Zahtevo %1 preklical odjemalec"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:862
 #, kde-format
 msgid "Error: %1"
-msgstr ""
+msgstr "Napaka: %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:868
 #, kde-format
 msgid "Server started"
-msgstr ""
+msgstr "Strežnik je zagnan"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:880
 #, kde-format
 msgid "Server stopped"
-msgstr ""
+msgstr "Strežnik se je ustavil"
 
 #: plugins/client/sse/mcpclientsse.cpp:43
 #: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:64
-#, fuzzy, kde-format
-#| msgid "Impossible to start client. Url is invalid."
+#, kde-format
 msgid "Impossible to start client. URL is invalid."
 msgstr "Odjemalca ni mogoče zagnati. URL je neveljaven."
 
@@ -98,7 +96,7 @@ msgstr "Odjemalca ni mogoče zagnati. URL je neveljaven."
 #: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:95
 #, kde-format
 msgid "Server is not ready."
-msgstr ""
+msgstr "Strežnik ni pripravljen."
 
 #: plugins/client/stdio/mcpclientstdio.cpp:79
 #, kde-format
@@ -106,10 +104,9 @@ msgid "Impossible to start client. Command is empty."
 msgstr "Odjemalca ni mogoče zagnati. Ukaz je prazen."
 
 #: plugins/client/stdio/mcpclientstdio.cpp:87
-#, fuzzy, kde-format
-#| msgid "Impossible to start client. Url is invalid."
+#, kde-format
 msgid "Impossible to start client. Arguments are invalid."
-msgstr "Odjemalca ni mogoče zagnati. URL je neveljaven."
+msgstr "Odjemalca ni mogoče zagnati. Argumenti so neveljavni."
 
 #: plugins/client/stdio/mcpclientstdio.cpp:114
 #, kde-format
@@ -119,25 +116,24 @@ msgstr "Sporočila ni mogoče poslati. Odjemalec ne teče."
 #: plugins/client/stdio/mcpclientstdio.cpp:133
 #, kde-format
 msgid "Message received from server is too big."
-msgstr ""
+msgstr "Sporočilo prejeto s strežnika je preveliko."
 
 #: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:173
 #: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:178
 #: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:224
 #, kde-format
 msgid "Connection lost before receiving answer."
-msgstr ""
+msgstr "Povezava je bila izgubljena pred prejemom odgovora."
 
 #: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:400
 #, kde-format
 msgid "Session expired. Client must be restarted."
-msgstr ""
+msgstr "Seja je potekla. Odjemalca je treba znova zagnati."
 
 #: plugins/server/sse/mcpserversse.cpp:40
 #: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:112
 #: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:122
-#, fuzzy, kde-format
-#| msgid "Impossible to start server. Url is invalid."
+#, kde-format
 msgid "Impossible to start server. URL is invalid."
 msgstr "Strežnika ni mogoče zagnati. URL je neveljaven."
 
@@ -148,71 +144,67 @@ msgstr "Pošiljanje sporočila še ni implementirano."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:54
 #: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:128
-#, fuzzy, kde-format
-#| msgid "Impossible to start server. Url is invalid."
+#, kde-format
 msgid "Impossible to start server: %1"
-msgstr "Strežnika ni mogoče zagnati. URL je neveljaven."
+msgstr "Strežnika ni mogoče zagnati: %1"
 
 #: plugins/server/stdio/mcpserverstdio.cpp:70
 #, kde-format
 msgid "Stdio server is not supported on this platform."
-msgstr ""
+msgstr "Strežnik stdio ni podprt na tej platformi."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:90
 #: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:462
 #, kde-format
 msgid "Server is not started."
-msgstr ""
+msgstr "Strežnik ni zagnan."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:154
 #, kde-format
 msgid "Message received from client is too big."
-msgstr ""
+msgstr "Sporočilo prejeto z odjemalca je preveliko."
 
 #: widgets/client/addmcpregistryserverdialog.cpp:25
 #, kde-format
 msgctxt "@title:window"
 msgid "Add Server from MCP Registry"
-msgstr ""
+msgstr "Add Server from MCP Registry"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:39
 #, kde-format
 msgctxt "@action:button"
 msgid "Load More"
-msgstr ""
+msgstr "Naloži več"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:49
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search in MCP registry…"
-msgstr ""
+msgstr "Poišči v registru MCP…"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:137
 #, kde-format
 msgid "Loading…"
-msgstr ""
+msgstr "Nalaganje…"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:154
-#, fuzzy, kde-format
-#| msgid "Impossible to start server. Url is invalid."
+#, kde-format
 msgid "Impossible to load servers: %1"
-msgstr "Strežnika ni mogoče zagnati. URL je neveljaven."
+msgstr "Ni mogoče naložiti strežnikov: %1"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:162
 #, kde-format
 msgid "Invalid answer from MCP registry."
-msgstr ""
+msgstr "Neveljaven odgovor iz registra MCP."
 
 #: widgets/client/addmcpregistryserverwidget.cpp:172
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Add server…"
+#, kde-format
 msgid "1 server"
 msgid_plural "%1 servers"
-msgstr[0] "Dodaj sztrežnik…"
-msgstr[1] "Dodaj sztrežnik…"
-msgstr[2] "Dodaj sztrežnik…"
-msgstr[3] "Dodaj sztrežnik…"
+msgstr[0] "%1 strežnikov"
+msgstr[1] "%1 strežnik"
+msgstr[2] "%1 strežnika"
+msgstr[3] "%1 strežniki"
 
 #: widgets/client/addmcpserverdialog.cpp:26
 #, kde-format
@@ -221,36 +213,34 @@ msgid "Add Server"
 msgstr "Dodaj strežnik"
 
 #: widgets/client/addmcpserverdialog.cpp:50
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server"
+#, kde-format
 msgctxt "@title:window"
 msgid "Modify Server"
-msgstr "Dodaj strežnik"
+msgstr "Spremeni strežnik"
 
 #: widgets/client/addmcpserverrootswidget.cpp:35
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Folder…"
-msgstr ""
+msgstr "Mapa…"
 
 #: widgets/client/addmcpserverrootswidget.cpp:41
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Select Folder"
-msgstr ""
+msgstr "Izberite mapo"
 
 #: widgets/client/addmcpserverrootswidget.cpp:48
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Folders that server is allowed to access"
-msgstr ""
+msgstr "Mape, do katerih ima strežnik dovoljenje za dostop"
 
 #: widgets/client/addmcpserverrootswidget.cpp:57
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Folder"
-msgstr ""
+msgstr "Izberite mapo"
 
 #: widgets/client/addmcpserverwidget.cpp:38
 #, kde-format
@@ -262,12 +252,10 @@ msgstr "Ime:"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Icon:"
-msgstr ""
+msgstr "Ikona:"
 
 #: widgets/client/addmcpserverwidget.cpp:45
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Type:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Type:"
 msgstr "Zvrst:"
@@ -276,7 +264,7 @@ msgstr "Zvrst:"
 #, kde-format
 msgctxt "@label"
 msgid "Allowed folders:"
-msgstr ""
+msgstr "Dovoljene mape:"
 
 #: widgets/client/addmcpsseserverwidget.cpp:28
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:28
@@ -284,7 +272,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:textbox"
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: widgets/client/addmcpsseserverwidget.cpp:31
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:32
@@ -299,13 +287,14 @@ msgstr "Glave:"
 msgctxt "@info:tooltip"
 msgid "Sent as \"Authorization: Bearer\" header. Stored in the system wallet."
 msgstr ""
+"Poslano kot glava \"Authorization: Bearer\". Shranjeno v sistemski listnici."
 
 #: widgets/client/addmcpsseserverwidget.cpp:34
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:35
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Authentication token:"
-msgstr ""
+msgstr "Žeton avtentikacije:"
 
 #: widgets/client/addmcpstdioserverenvironmentwidget.cpp:19
 #: widgets/client/addmcpstreamablehttpserverheaderwidget.cpp:43
@@ -315,24 +304,22 @@ msgid "Remove"
 msgstr "Odstrani"
 
 #: widgets/client/addmcpstdioserverenvironmentwidget.cpp:26
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Name:"
+#, kde-format
 msgctxt "@title:column"
 msgid "Name"
-msgstr "Ime:"
+msgstr "Ime"
 
 #: widgets/client/addmcpstdioserverenvironmentwidget.cpp:26
 #, kde-format
 msgctxt "@title:column"
 msgid "Value"
-msgstr ""
+msgstr "Vrednost"
 
 #: widgets/client/addmcpstdioserverenvironmentwidget.cpp:31
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "An empty value keeps the variable from the user environment."
-msgstr ""
+msgstr "Prazna vrednost ohranja spremenljivko zunaj uporabniškega okolja."
 
 #: widgets/client/addmcpstdioserverenvironmentwidget.cpp:38
 #: widgets/client/addmcpstreamablehttpserverheaderwidget.cpp:33
@@ -357,7 +344,7 @@ msgstr "Argumenti:"
 #, kde-format
 msgctxt "@label"
 msgid "Environment:"
-msgstr ""
+msgstr "Okolje:"
 
 #: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:25
 #, kde-format
@@ -366,12 +353,10 @@ msgid "Add Custom Header"
 msgstr "Dodaj glavo po meri"
 
 #: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:51
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Custom Header"
+#, kde-format
 msgctxt "@title:window"
 msgid "Modify Custom Header"
-msgstr "Dodaj glavo po meri"
+msgstr "Spremeni glavo po meri"
 
 #: widgets/client/addmcpstreamablehttpserverheaderconfigurewidget.cpp:23
 #, kde-format
@@ -380,12 +365,10 @@ msgid "Header:"
 msgstr "Glava:"
 
 #: widgets/client/addmcpstreamablehttpserverheaderconfigurewidget.cpp:28
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Name:"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Name: Value"
-msgstr "Ime:"
+msgstr "Ime: Vrednost"
 
 #: widgets/client/addmcpstreamablehttpserverheaderwidget.cpp:38
 #, kde-format
@@ -394,8 +377,7 @@ msgid "Modify"
 msgstr "Spremeni"
 
 #: widgets/client/addmcpstreamablehttpserverheaderwidget.cpp:71
-#, fuzzy, kde-format
-#| msgid "Are you sure that you want to delete this header?"
+#, kde-format
 msgctxt "@info"
 msgid "Are you sure that you want to delete this header?"
 msgstr "Ali ste prepričani, da želite izbrisati to glavo?"
@@ -410,81 +392,75 @@ msgstr "Odstrani glavo"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Select a server to see its information."
-msgstr ""
+msgstr "Izberite strežnik, da si ogledate informacije o njemu."
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:58
 #, kde-format
 msgid "<b>Version:</b> %1"
-msgstr ""
+msgstr "<b>Različica:</b> %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:61
 #, kde-format
 msgid "<b>Repository:</b> %1"
-msgstr ""
+msgstr "<b>Skladišče:</b> %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:64
 #, kde-format
 msgid "<b>Website:</b> %1"
-msgstr ""
+msgstr "<b>Spletišče:</b> %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:70
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Remove"
+#, kde-format
 msgid "Remotes"
-msgstr "Odstrani"
+msgstr "Oddaljeni"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:79
 #, kde-format
 msgid "Packages"
-msgstr ""
+msgstr "Paketi"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:85
 #, kde-format
 msgid "Registry: %1"
-msgstr ""
+msgstr "Register: %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:87
 #, kde-format
 msgid "Transport: %1"
-msgstr ""
+msgstr "Transport: %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:90
 #, kde-format
 msgid "Runtime: %1"
-msgstr ""
+msgstr "Trajanje obdelave: %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:94
 #, kde-format
 msgid "Environment variables:"
-msgstr ""
+msgstr "Spremenljivke okolja:"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
 #, kde-format
 msgid "(required)"
-msgstr ""
+msgstr "(obvezno)"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:101
 #, kde-format
 msgid "(secret)"
-msgstr ""
+msgstr "(tajno)"
 
 #: widgets/client/mcpserverlistview.cpp:66
 #: widgets/client/mcpserverwidget.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Add Server…"
+#, kde-format
 msgctxt "@action"
 msgid "Add Server…"
 msgstr "Dodaj strežnik…"
 
 #: widgets/client/mcpserverlistview.cpp:71
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Add Server…"
+#, kde-format
 msgctxt "@action"
 msgid "Import Server…"
-msgstr "Dodaj strežnik…"
+msgstr "Uvozi strežnik…"
 
 #: widgets/client/mcpserverlistview.cpp:77
 #, kde-format
@@ -496,13 +472,13 @@ msgstr "Uredi…"
 #, kde-format
 msgctxt "@action"
 msgid "Configure Tools…"
-msgstr ""
+msgstr "Konfiguriraj orodja…"
 
 #: widgets/client/mcpserverlistview.cpp:96
 #, kde-format
 msgctxt "@action"
 msgid "Export…"
-msgstr ""
+msgstr "Izvozi…"
 
 #: widgets/client/mcpserverlistview.cpp:103
 #, kde-format
@@ -511,16 +487,13 @@ msgid "Remove Server"
 msgstr "Oddaljeni strežnik"
 
 #: widgets/client/mcpserverlistview.cpp:110
-#, fuzzy, kde-format
-#| msgid "Do you want to remove this server (%1)?"
+#, kde-format
 msgctxt "@info"
 msgid "Do you want to remove this server (%1)?"
 msgstr "Ali želite odstraniti ta strežnik (%1)?"
 
 #: widgets/client/mcpserverlistview.cpp:111
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Remove Server"
+#, kde-format
 msgctxt "@title:window"
 msgid "Remove Server"
 msgstr "Oddaljeni strežnik"
@@ -541,90 +514,83 @@ msgstr "Dodaj strežnik…"
 #, kde-format
 msgctxt "@action"
 msgid "From MCP Registry…"
-msgstr ""
+msgstr "Iz registra MCP…"
 
 #: widgets/client/mcpserverwidget.cpp:68
 #, kde-format
 msgctxt "@action"
 msgid "Import…"
-msgstr ""
+msgstr "Uvozi…"
 
 #: widgets/client/mcpserverwidget.cpp:185
 #, kde-format
 msgid "This server does not provide a supported transport (remote or package)."
 msgstr ""
+"Ta strežnik ne zagotavlja podprtega prenosa (oddaljenega ali paketnega)."
 
 #: widgets/client/mcpserverwidget.cpp:185
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server"
+#, kde-format
 msgctxt "@title:window"
 msgid "Add MCP Server"
-msgstr "Dodaj strežnik"
+msgstr "Dodaj strežnik MCP"
 
 #: widgets/client/mcpserverwidget.cpp:238
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Remove Server"
+#, kde-format
 msgctxt "@title:window"
 msgid "Import Servers"
-msgstr "Oddaljeni strežnik"
+msgstr "Uvozi strežnike"
 
 #: widgets/client/mcpserverwidget.cpp:238
 #: widgets/client/mcpserverwidget.cpp:269
 #, kde-format
 msgid "JSON Files (*.json)"
-msgstr ""
+msgstr "Datoteke JSON (*.json)"
 
 #: widgets/client/mcpserverwidget.cpp:245
 #, kde-format
 msgid "An error occurred when importing server."
-msgstr ""
+msgstr "Pri uvozu strežnika je prišlo do napake."
 
 #: widgets/client/mcpserverwidget.cpp:245
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Remove Server"
+#, kde-format
 msgctxt "@title:window"
 msgid "Import Server"
-msgstr "Oddaljeni strežnik"
+msgstr "Uvozi strežnik"
 
 #: widgets/client/mcpserverwidget.cpp:267
 #: widgets/client/mcpserverwidget.cpp:279
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Remove Server"
+#, kde-format
 msgctxt "@title:window"
 msgid "Export Server"
-msgstr "Oddaljeni strežnik"
+msgstr "Uvozi strežnik"
 
 #: widgets/client/mcpserverwidget.cpp:279
 #, kde-format
 msgid "An error occurred when exporting server."
-msgstr ""
+msgstr "Pri izvozu strežnika je prišlo do napake."
 
 #: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
 #, kde-format
 msgctxt "@title:window"
 msgid "Server Configuration"
-msgstr ""
+msgstr "Konfiguracija strežnika"
 
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:23
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy"
-msgstr ""
+msgstr "Kopiraj"
 
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:29
 #, kde-format
 msgid "Token:"
-msgstr ""
+msgstr "Žeton:"
 
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:42
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Copy token to clipboard"
-msgstr ""
+msgstr "Kopiraj žeton na odložišče"
 
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:72
 #, kde-format
@@ -632,31 +598,33 @@ msgid ""
 "Clients which use the current token will not be able to connect until they "
 "are updated with the new one."
 msgstr ""
+"Odjemalci, ki uporabljajo trenutni žeton, se ne bodo mogli povezati, dokler "
+"ne bodo posodobljeni z novim."
 
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:73
 #, kde-format
 msgctxt "@title:window"
 msgid "Regenerate Token"
-msgstr ""
+msgstr "Regeneriraj žeton"
 
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:74
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:84
 #, kde-format
 msgctxt "@action:button"
 msgid "Regenerate"
-msgstr ""
+msgstr "Regeneriraj"
 
 #: widgets/server/mcpprotocolserverconfiguretokenwidget.cpp:84
 #, kde-format
 msgctxt "@action:button"
 msgid "Generate"
-msgstr ""
+msgstr "Generiraj"
 
 #: widgets/server/mcpprotocolserverconfigurewidget.cpp:19
 #, kde-format
 msgctxt "@option:check"
 msgid "Require authentication token"
-msgstr ""
+msgstr "Zahteva žeton avtentikacije"
 
 #: widgets/server/mcpprotocolserverconfigurewidget.cpp:29
 #, kde-format
@@ -664,6 +632,7 @@ msgctxt "@info:tooltip"
 msgid ""
 "Server listens only on a local IP address, e.g. http://127.0.0.1:8765/mcp"
 msgstr ""
+"Strežnik posluša samo na lokalnem IP naslovu, npr. http://127.0.0.1:8765/mcp"
 
 #: widgets/server/mcpprotocolserverconfigurewidget.cpp:35
 #, kde-format
@@ -672,6 +641,8 @@ msgid ""
 "Clients must send this token as \"Authorization: Bearer\" header. Token is "
 "stored in the system wallet."
 msgstr ""
+"Odjemalci morajo ta žeton poslati kot glavo \"Authorization: Bearer\". Žeton "
+"je shranjen v sistemski listnici."
 
 #~ msgid "Impossible to start server. Command is empty."
 #~ msgstr "Strežnika ni mogoče zagnati. Ukaz je prazen."
