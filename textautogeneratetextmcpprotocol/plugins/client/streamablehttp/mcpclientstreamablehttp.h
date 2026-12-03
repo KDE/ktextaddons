@@ -37,12 +37,15 @@ private:
         // Undefined when we post a notification or a response
         QJsonValue requestId;
         bool isInitializeRequest = false;
+        // Stateless request (protocol 2026-07-28): no session, stream can't be resumed
+        bool stateless = false;
         bool responseReceived = false;
         int resumeAttempts = 0;
     };
     using RequestStreamPtr = std::shared_ptr<RequestStream>;
 
     [[nodiscard]] QNetworkRequest createRequest() const;
+    [[nodiscard]] QNetworkRequest createStatelessRequest(const QJsonObject &obj, const QString &protocolVersion) const;
     void processEvents(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolSseParser::Event> &events, RequestStream *stream = nullptr);
     void processMessage(const QJsonObject &obj, RequestStream *stream = nullptr);
     void processJsonBody(const QByteArray &body, RequestStream *stream = nullptr);

@@ -12,6 +12,7 @@
 #include <QList>
 #include <QPointer>
 #include <memory>
+class QJsonDocument;
 class QTcpServer;
 class QTcpSocket;
 class McpServerStreamHttpPluginInterface;
@@ -54,6 +55,11 @@ private:
     void socketDisconnected(QTcpSocket *socket);
     void handleRequest(QTcpSocket *socket, const HttpRequest &request);
     void handlePost(QTcpSocket *socket, const HttpRequest &request);
+    // Protocol 2026-07-28: no session, Mcp-* headers must match body
+    void handleStatelessPost(QTcpSocket *socket, const HttpRequest &request, const QJsonDocument &doc);
+    // Returns error message when a header is missing or doesn't match body
+    [[nodiscard]] static QString headerMismatch(const HttpRequest &request, const QJsonObject &obj);
+    [[nodiscard]] static bool isStatelessRequest(const HttpRequest &request);
     void handleGet(QTcpSocket *socket, const HttpRequest &request);
     void handleDelete(QTcpSocket *socket, const HttpRequest &request);
     [[nodiscard]] bool checkSession(QTcpSocket *socket, const HttpRequest &request);
@@ -69,7 +75,8 @@ private:
                               const QByteArray &contentType = {},
                               const QByteArray &body = {},
                               const QList<std::pair<QByteArray, QByteArray>> &headers = {});
-    static void writeJsonRpcError(QTcpSocket *socket, int status, int code, const QString &message);
+    static void
+    writeJsonRpcError(QTcpSocket *socket, int status, int code, const QString &message, const QJsonValue &id = QJsonValue::Null, const QJsonValue &data = {});
     QTcpServer *const mTcpServer;
     McpServerStreamHttpPluginInterface *const mInterface;
     QString mPath;

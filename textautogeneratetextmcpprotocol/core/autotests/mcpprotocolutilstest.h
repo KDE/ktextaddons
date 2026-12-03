@@ -32,4 +32,5 @@ private Q_SLOTS:
     void shouldKeepDecimalElicitResultContent();
     void shouldParseElicitRequestWithoutModeAsForm();
     void shouldReturnResourceNotFoundErrorCodeForVersion();
+    void shouldReturnInitializeProtocolVersions();
 };

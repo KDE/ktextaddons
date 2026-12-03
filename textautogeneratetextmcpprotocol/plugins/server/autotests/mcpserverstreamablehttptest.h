@@ -18,7 +18,13 @@ private Q_SLOTS:
     void shouldNotStartWithInvalidUrl();
     void shouldExchangeMessagesWithClient();
     void shouldRejectRequestWithoutSession();
-    void shouldAcceptDiscoverWithoutSession();
+    void shouldAcceptStatelessDiscover();
+    void shouldRequireSessionForDiscoverWithoutStatelessHeaders();
+    void shouldRejectStatelessHeaderMismatch_data();
+    void shouldRejectStatelessHeaderMismatch();
+    void shouldRejectUnsupportedStatelessRequest();
+    void shouldRejectStatelessBatch();
+    void shouldRejectStatelessGetAndDelete();
     void shouldRejectRequestWithUnknownSession();
     void shouldRejectInvalidRequests();
     void shouldAnswerBatch();

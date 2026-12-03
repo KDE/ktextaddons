@@ -5,6 +5,7 @@
 */
 #include "mcpclientstreamablehttp.h"
 #include "autogeneratetext_mcpprotocolclientplugin_lib_debug.h"
+#include "common/mcpprotocolhttputils.h"
 #include "mcpclientutils.h"
 #include "streamablehttp/mcpclientstreamablehttpplugininterface.h"
 #include <KLocalizedString>
@@ -23,6 +24,7 @@
 
 using namespace Qt::Literals::StringLiterals;
 using TextAutoGenerateTextMcpProtocolCore::McpProtocolSseParser;
+namespace McpProtocolHttpUtils = TextAutoGenerateTextMcpProtocolCore::McpProtocolHttpUtils;
 
 namespace
 {
@@ -88,6 +90,20 @@ QNetworkRequest McpClientStreamableHttp::createRequest() const
     return request;
 }
 
+QNetworkRequest McpClientStreamableHttp::createStatelessRequest(const QJsonObject &obj, const QString &protocolVersion) const
+{
+    // Protocol 2026-07-28: no session, version comes from message, server routes request with Mcp-Method and Mcp-Name.
+    QNetworkRequest request(mUrl);
+    McpClientUtils::addHeaders(request, mInterface->protocolSettings().headers());
+    request.setRawHeader(QByteArray(McpProtocolHttpUtils::protocolVersionHeader), protocolVersion.toLatin1());
+    request.setRawHeader(QByteArray(McpProtocolHttpUtils::methodHeader), McpProtocolHttpUtils::encodeHeaderValue(obj.value("method"_L1).toString()));
+    if (McpProtocolHttpUtils::requiresNameHeader(obj.value("method"_L1).toString())) {
+        request.setRawHeader(QByteArray(McpProtocolHttpUtils::nameHeader), McpProtocolHttpUtils::encodeHeaderValue(McpProtocolHttpUtils::nameHeaderValue(obj)));
+    }
+    McpClientUtils::addBearer(request, mInterface->protocolSettings().authToken());
+    return request;
+}
+
 void McpClientStreamableHttp::send(const QJsonObject &obj)
 {
     if (!mStarted) {
@@ -95,12 +111,16 @@ void McpClientStreamableHttp::send(const QJsonObject &obj)
         Q_EMIT error(i18n("Server is not ready."));
         return;
     }
-    QNetworkRequest request = createRequest();
+    // Stateless requests carry their protocol version in "_meta": transport depends on version of each message.
+    const QString messageProtocolVersion = McpProtocolHttpUtils::messageProtocolVersion(obj);
+    const bool stateless = McpProtocolHttpUtils::isStatelessProtocolVersion(messageProtocolVersion);
+    QNetworkRequest request = stateless ? createStatelessRequest(obj, messageProtocolVersion) : createRequest();
     request.setRawHeader("Accept"_ba, "application/json, text/event-stream"_ba);
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json"_ba);
     // Server can answer with a SSE stream, each POST has its own stream.
     const auto stream = std::make_shared<RequestStream>();
     stream->isInitializeRequest = obj.value("method"_L1).toString() == "initialize"_L1;
+    stream->stateless = stateless;
     if (obj.contains("method"_L1)) {
         stream->requestId = obj.value("id"_L1);
     }
@@ -131,7 +151,8 @@ void McpClientStreamableHttp::postFinished(QNetworkReply *reply, const RequestSt
     reply->deleteLater();
     const int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     if (reply->error() != QNetworkReply::NoError) {
-        if (statusCode == 404 && !mSessionId.isEmpty()) {
+        // Stateless request: 404 means "method not found", body contains error response
+        if (statusCode == 404 && !stream->stateless && !mSessionId.isEmpty()) {
             sessionExpired();
             return;
         }
@@ -173,7 +194,8 @@ void McpClientStreamableHttp::requestStreamFinished(const RequestStreamPtr &stre
     if (!mStarted || stream->requestId.isUndefined() || stream->responseReceived) {
         return;
     }
-    if (stream->parser.lastEventId().isEmpty()) {
+    // Protocol 2026-07-28 doesn't support stream resumption
+    if (stream->stateless || stream->parser.lastEventId().isEmpty()) {
         qCWarning(AUTOGENERATETEXT_MCPPROTOCOLCLIENT_PLUGIN_LIB_LOG) << "Stream closed before response, it can't be resumed. Request:" << stream->requestId;
         requestFailed(stream.get(), i18n("Connection lost before receiving answer."));
         return;
@@ -314,7 +336,7 @@ void McpClientStreamableHttp::processMessage(const QJsonObject &obj, RequestStre
     }
     // Store negotiated version, it must be sent in each request after initialize.
     bool initializeResult = false;
-    if (mProtocolVersion.isEmpty()) {
+    if (mProtocolVersion.isEmpty() && !(stream && stream->stateless)) {
         const QJsonObject result = obj.value("result"_L1).toObject();
         if (result.contains("protocolVersion"_L1) && result.contains("serverInfo"_L1)) {
             mProtocolVersion = result.value("protocolVersion"_L1).toString().toLatin1();

@@ -342,6 +342,10 @@ embeddedResourceResourceFromJson(const QJsonValue &val);
  * Protocol 2026-07-28 removed initialize: it uses server/discover instead.
  */
 [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT bool isInitializeProtocolVersion(McpProtocolUtils::ProtocolVersion version);
+/*!
+ * Returns versions negotiated with the initialize handshake, newest first.
+ */
+[[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT QStringList initializeProtocolVersions();
 
 /*!
  * Returns the "resource not found" error code to send for \a version.

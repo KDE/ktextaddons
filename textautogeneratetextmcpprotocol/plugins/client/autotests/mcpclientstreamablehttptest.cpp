@@ -10,6 +10,7 @@
 #include <QSignalSpy>
 #include <QTcpSocket>
 #include <QTest>
+#include <algorithm>
 using namespace Qt::Literals::StringLiterals;
 QTEST_GUILESS_MAIN(McpClientStreamableHttpTest)
 
@@ -77,6 +78,14 @@ void initialize(McpClientStreamableHttpPluginInterface &client, FakeMcpHttpServe
     // Event stream can send messages just after initialize
     QTRY_VERIFY(receivedSpy.count() >= 1);
     QCOMPARE(receivedSpy.at(0).at(0).toJsonObject().value("id"_L1).toInt(), 1);
+}
+
+// Request using stateless protocol (2026-07-28): version is sent in "_meta"
+QJsonObject statelessRequest(const QString &method, int id, const QJsonObject &params = {})
+{
+    QJsonObject p = params;
+    p.insert("_meta"_L1, QJsonObject{{"io.modelcontextprotocol/protocolVersion"_L1, u"2026-07-28"_s}});
+    return QJsonObject{{"jsonrpc"_L1, u"2.0"_s}, {"id"_L1, id}, {"method"_L1, method}, {"params"_L1, p}};
 }
 
 QList<QJsonObject> receivedMessages(const QSignalSpy &spy)
@@ -380,6 +389,110 @@ void McpClientStreamableHttpTest::shouldReconnectEventStream()
     // 405: no more reconnection
     QTest::qWait(100);
     QCOMPARE(server.requests("GET").count(), 2);
+}
+
+void McpClientStreamableHttpTest::shouldSendStatelessHeaders()
+{
+    FakeMcpHttpServer server;
+    server.setHandler([](const FakeMcpHttpServer::Request &request, QTcpSocket *socket) {
+        if (handleDefault(request, socket)) {
+            return;
+        }
+        FakeMcpHttpServer::sendResponse(socket, 200, "application/json", QJsonDocument(result(request.json().value("id"_L1))).toJson(QJsonDocument::Compact));
+    });
+    McpClientStreamableHttpPluginInterface client;
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolSettings settings;
+    settings.setServerUrl(server.url(u"/mcp"_s));
+    client.setSettings(settings);
+    QSignalSpy receivedSpy(&client, &McpClientStreamableHttpPluginInterface::received);
+    client.start();
+    client.send(statelessRequest(u"server/discover"_s, 1));
+    QTRY_COMPARE(receivedSpy.count(), 1);
+    // Legacy session, then stateless requests must not use it
+    client.send(jsonRequest(u"initialize"_s, 2));
+    QTRY_COMPARE(receivedSpy.count(), 2);
+    client.send(statelessRequest(u"tools/call"_s, 3, QJsonObject{{"name"_L1, u"météo"_s}}));
+    client.send(statelessRequest(u"resources/read"_s, 4, QJsonObject{{"uri"_L1, u"file:///a.txt"_s}}));
+    client.send(jsonRequest(u"tools/list"_s, 5));
+    QTRY_COMPARE(receivedSpy.count(), 5);
+
+    const auto posts = server.requests("POST");
+    QCOMPARE(posts.count(), 5);
+    const auto postFor = [&posts](const QString &method) {
+        return *std::find_if(posts.cbegin(), posts.cend(), [&method](const FakeMcpHttpServer::Request &request) {
+            return request.json().value("method"_L1).toString() == method;
+        });
+    };
+    const auto discover = postFor(u"server/discover"_s);
+    QCOMPARE(discover.header("MCP-Protocol-Version"), "2026-07-28"_ba);
+    QCOMPARE(discover.header("Mcp-Method"), "server/discover"_ba);
+    QVERIFY(!discover.headers.contains("mcp-name"));
+    QVERIFY(!discover.headers.contains("mcp-session-id"));
+
+    const auto callTool = postFor(u"tools/call"_s);
+    QCOMPARE(callTool.header("MCP-Protocol-Version"), "2026-07-28"_ba);
+    QCOMPARE(callTool.header("Mcp-Method"), "tools/call"_ba);
+    QCOMPARE(callTool.header("Mcp-Name"), "=?base64?bcOpdMOpbw==?="_ba);
+    QVERIFY(!callTool.headers.contains("mcp-session-id"));
+
+    const auto readResource = postFor(u"resources/read"_s);
+    QCOMPARE(readResource.header("Mcp-Name"), "file:///a.txt"_ba);
+    QVERIFY(!readResource.headers.contains("mcp-session-id"));
+
+    // Legacy request keeps session and negotiated version, without Mcp-* routing headers
+    const auto listTools = postFor(u"tools/list"_s);
+    QCOMPARE(listTools.header("Mcp-Session-Id"), sessionId);
+    QCOMPARE(listTools.header("MCP-Protocol-Version"), "2025-11-25"_ba);
+    QVERIFY(!listTools.headers.contains("mcp-method"));
+}
+
+void McpClientStreamableHttpTest::shouldNotResumeStatelessStream()
+{
+    FakeMcpHttpServer server;
+    server.setHandler([](const FakeMcpHttpServer::Request &request, QTcpSocket *socket) {
+        if (handleDefault(request, socket)) {
+            return;
+        }
+        // Stream closed before response, with an event id
+        const QJsonObject progress{{"jsonrpc"_L1, u"2.0"_s}, {"method"_L1, u"notifications/progress"_s}};
+        FakeMcpHttpServer::sendEventStream(socket, FakeMcpHttpServer::jsonEvent(progress, "event-1"));
+    });
+    McpClientStreamableHttpPluginInterface client;
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolSettings settings;
+    settings.setServerUrl(server.url(u"/mcp"_s));
+    client.setSettings(settings);
+    QSignalSpy receivedSpy(&client, &McpClientStreamableHttpPluginInterface::received);
+    client.start();
+    client.send(statelessRequest(u"tools/list"_s, 1));
+    QTRY_COMPARE(receivedSpy.count(), 2);
+    QCOMPARE(receivedSpy.at(0).at(0).toJsonObject().value("method"_L1).toString(), u"notifications/progress"_s);
+    QCOMPARE(receivedSpy.at(1).at(0).toJsonObject().value("error"_L1).toObject().value("code"_L1).toInt(), -32000);
+    // Protocol 2026-07-28 doesn't support resumption with Last-Event-ID
+    QVERIFY(server.requests("GET").isEmpty());
+}
+
+void McpClientStreamableHttpTest::shouldNotExpireSessionWhenStatelessMethodIsNotFound()
+{
+    FakeMcpHttpServer server;
+    server.setHandler([](const FakeMcpHttpServer::Request &request, QTcpSocket *socket) {
+        if (handleDefault(request, socket)) {
+            return;
+        }
+        const QJsonObject error{{"jsonrpc"_L1, u"2.0"_s},
+                                {"id"_L1, request.json().value("id"_L1)},
+                                {"error"_L1, QJsonObject{{"code"_L1, -32601}, {"message"_L1, u"Method not found"_s}}}};
+        FakeMcpHttpServer::sendResponse(socket, 404, "application/json", QJsonDocument(error).toJson(QJsonDocument::Compact));
+    });
+    McpClientStreamableHttpPluginInterface client;
+    initialize(client, server);
+    QSignalSpy receivedSpy(&client, &McpClientStreamableHttpPluginInterface::received);
+    QSignalSpy finishedSpy(&client, &McpClientStreamableHttpPluginInterface::finished);
+    client.send(statelessRequest(u"server/discover"_s, 2));
+    QTRY_VERIFY(receivedSpy.count() >= 1);
+    const QJsonObject response = receivedSpy.at(0).at(0).toJsonObject();
+    QCOMPARE(response.value("id"_L1).toInt(), 2);
+    QCOMPARE(response.value("error"_L1).toObject().value("code"_L1).toInt(), -32601);
+    QCOMPARE(finishedSpy.count(), 0);
 }
 
 #include "moc_mcpclientstreamablehttptest.cpp"

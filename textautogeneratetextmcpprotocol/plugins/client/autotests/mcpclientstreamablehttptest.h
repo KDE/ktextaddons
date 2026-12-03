@@ -27,4 +27,7 @@ private Q_SLOTS:
     void shouldSendAuthToken();
     void shouldDeleteSessionWhenStopped();
     void shouldReconnectEventStream();
+    void shouldSendStatelessHeaders();
+    void shouldNotResumeStatelessStream();
+    void shouldNotExpireSessionWhenStatelessMethodIsNotFound();
 };

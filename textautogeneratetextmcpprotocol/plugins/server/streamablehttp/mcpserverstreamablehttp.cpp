@@ -5,6 +5,7 @@
 */
 #include "mcpserverstreamablehttp.h"
 #include "autogeneratetext_mcpprotocolserverplugin_lib_debug.h"
+#include "common/mcpprotocolhttputils.h"
 #include "streamablehttp/mcpserverstreamhttpplugininterface.h"
 #include <KLocalizedString>
 #include <QHostAddress>
@@ -15,10 +16,13 @@
 #include <QTcpSocket>
 #include <QUrl>
 #include <QUuid>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUnsupportedProtocolVersionError>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <algorithm>
 #include <utility>
 
 using namespace Qt::Literals::StringLiterals;
+using namespace TextAutoGenerateTextMcpProtocolCore;
 
 namespace
 {
@@ -302,6 +306,9 @@ void McpServerStreamableHttp::handleRequest(QTcpSocket *socket, const HttpReques
     }
     if (request.method == "POST") {
         handlePost(socket, request);
+    } else if (isStatelessRequest(request)) {
+        // Protocol 2026-07-28 removed GET stream and DELETE of session
+        writeResponse(socket, 405, {}, {}, {{"Allow"_ba, "POST"_ba}});
     } else if (request.method == "GET") {
         handleGet(socket, request);
     } else if (request.method == "DELETE") {
@@ -339,6 +346,10 @@ void McpServerStreamableHttp::handlePost(QTcpSocket *socket, const HttpRequest &
         writeJsonRpcError(socket, 400, parseErrorCode, u"Parse error"_s);
         return;
     }
+    if (isStatelessRequest(request)) {
+        handleStatelessPost(socket, request, doc);
+        return;
+    }
     QList<QJsonObject> messages;
     if (doc.isObject()) {
         messages.append(doc.object());
@@ -364,9 +375,7 @@ void McpServerStreamableHttp::handlePost(QTcpSocket *socket, const HttpRequest &
         writeJsonRpcError(socket, 400, invalidRequestCode, u"Initialize request must not be part of a batch"_s);
         return;
     }
-    // server/discover (protocol 2026-07-28) is stateless: it doesn't need a session
-    const bool discover = messages.count() == 1 && messages.constFirst().value("method"_L1).toString() == "server/discover"_L1;
-    if (!initialize && !discover && !checkSession(socket, request)) {
+    if (!initialize && !checkSession(socket, request)) {
         return;
     }
 
@@ -407,6 +416,78 @@ void McpServerStreamableHttp::handlePost(QTcpSocket *socket, const HttpRequest &
             return;
         }
     }
+}
+
+bool McpServerStreamableHttp::isStatelessRequest(const HttpRequest &request)
+{
+    return McpProtocolHttpUtils::isStatelessProtocolVersion(QString::fromLatin1(request.headers.value("mcp-protocol-version")));
+}
+
+QString McpServerStreamableHttp::headerMismatch(const HttpRequest &request, const QJsonObject &obj)
+{
+    const auto check = [&request](QLatin1StringView name, const QString &bodyValue) -> QString {
+        const QByteArray key = QByteArray(name).toLower();
+        if (!request.headers.contains(key)) {
+            return u"Header mismatch: missing %1 header"_s.arg(name);
+        }
+        const std::optional<QString> value = McpProtocolHttpUtils::decodeHeaderValue(request.headers.value(key));
+        if (!value) {
+            return u"Header mismatch: invalid %1 header value"_s.arg(name);
+        }
+        if (*value != bodyValue) {
+            return u"Header mismatch: %1 header value '%2' does not match body value '%3'"_s.arg(name, *value, bodyValue);
+        }
+        return {};
+    };
+    if (QString error = check(McpProtocolHttpUtils::protocolVersionHeader, McpProtocolHttpUtils::messageProtocolVersion(obj)); !error.isEmpty()) {
+        return error;
+    }
+    const QString method = obj.value("method"_L1).toString();
+    if (QString error = check(McpProtocolHttpUtils::methodHeader, method); !error.isEmpty()) {
+        return error;
+    }
+    if (McpProtocolHttpUtils::requiresNameHeader(method)) {
+        return check(McpProtocolHttpUtils::nameHeader, McpProtocolHttpUtils::nameHeaderValue(obj));
+    }
+    return {};
+}
+
+void McpServerStreamableHttp::handleStatelessPost(QTcpSocket *socket, const HttpRequest &request, const QJsonDocument &doc)
+{
+    // One request by POST: no batch, client doesn't send responses
+    const QJsonObject obj = doc.object();
+    if (!doc.isObject() || !isRequest(obj)) {
+        writeJsonRpcError(socket, 400, invalidRequestCode, u"Invalid request"_s);
+        return;
+    }
+    const QJsonValue id = obj.value("id"_L1);
+    if (const QString error = headerMismatch(request, obj); !error.isEmpty()) {
+        qCWarning(AUTOGENERATETEXT_MCPPROTOCOLSERVER_PLUGIN_LIB_LOG) << error;
+        writeJsonRpcError(socket, 400, McpProtocolHttpUtils::headerMismatchErrorCode, error, id);
+        return;
+    }
+    // TODO: accept all requests when protocol manager implements stateless protocol.
+    // For the moment only server/discover is stateless, it tells client to use initialize.
+    if (obj.value("method"_L1).toString() != "server/discover"_L1) {
+        const QString version = McpProtocolHttpUtils::messageProtocolVersion(obj);
+        const QJsonObject data{
+            {"supported"_L1, QJsonArray::fromStringList(McpProtocolUtils::initializeProtocolVersions())},
+            {"requested"_L1, version},
+        };
+        writeJsonRpcError(socket, 400, McpProtocolUnsupportedProtocolVersionError::errorCode, u"Unsupported protocol version: %1"_s.arg(version), id, data);
+        return;
+    }
+    const QByteArray key = idKey(id);
+    if (key.isEmpty() || mPendingRequests.contains(key)) {
+        writeJsonRpcError(socket, 400, invalidRequestCode, u"Invalid request id"_s, id);
+        return;
+    }
+    auto pending = std::make_shared<PendingPost>();
+    pending->socket = socket;
+    pending->ids.append(key);
+    mPendingRequests.insert(key, pending);
+    qCDebug(AUTOGENERATETEXT_MCPPROTOCOLSERVER_PLUGIN_LIB_LOG) << " received " << obj;
+    Q_EMIT received(obj);
 }
 
 void McpServerStreamableHttp::handleGet(QTcpSocket *socket, const HttpRequest &request)
@@ -537,12 +618,16 @@ void McpServerStreamableHttp::writeResponse(QTcpSocket *socket,
     socket->disconnectFromHost();
 }
 
-void McpServerStreamableHttp::writeJsonRpcError(QTcpSocket *socket, int status, int code, const QString &message)
+void McpServerStreamableHttp::writeJsonRpcError(QTcpSocket *socket, int status, int code, const QString &message, const QJsonValue &id, const QJsonValue &data)
 {
+    QJsonObject error{{"code"_L1, code}, {"message"_L1, message}};
+    if (!data.isUndefined()) {
+        error.insert("data"_L1, data);
+    }
     const QJsonObject obj{
         {"jsonrpc"_L1, u"2.0"_s},
-        {"id"_L1, QJsonValue::Null},
-        {"error"_L1, QJsonObject{{"code"_L1, code}, {"message"_L1, message}}},
+        {"id"_L1, id},
+        {"error"_L1, error},
     };
     writeResponse(socket, status, "application/json"_ba, QJsonDocument(obj).toJson(QJsonDocument::Compact));
 }

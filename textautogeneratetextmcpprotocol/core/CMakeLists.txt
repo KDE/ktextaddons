@@ -341,6 +341,8 @@ target_sources(
         common/mcpprotocolkeychainutils.cpp
         common/mcpprotocolsseparser.h
         common/mcpprotocolsseparser.cpp
+        common/mcpprotocolhttputils.h
+        common/mcpprotocolhttputils.cpp
         models/mcpservermodel.cpp
         models/mcpservermodel.h
         models/mcpregistryserverinfo.h

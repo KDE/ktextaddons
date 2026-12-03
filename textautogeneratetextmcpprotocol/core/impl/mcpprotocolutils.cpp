@@ -825,6 +825,16 @@ bool TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::isInitializeProtocol
     return false;
 }
 
+QStringList TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::initializeProtocolVersions()
+{
+    return {
+        convertProtocolVersionToString(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_11_25),
+        convertProtocolVersionToString(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_06_18),
+        convertProtocolVersionToString(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_03_26),
+        convertProtocolVersionToString(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2024_11_05),
+    };
+}
+
 int TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::resourceNotFoundErrorCode(
     TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion version)
 {

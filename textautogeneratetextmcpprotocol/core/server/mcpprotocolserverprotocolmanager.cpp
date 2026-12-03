@@ -642,12 +642,7 @@ void McpProtocolServerProtocolManager::discover(const QJsonValue &id)
     // Only versions using initialize are announced until the stateless protocol (2026-07-28) is fully implemented:
     // 2026-07-28 clients fall back to initialize.
     McpProtocolDiscoverResult result;
-    result.setSupportedVersions({
-        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2025_11_25),
-        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2025_06_18),
-        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2025_03_26),
-        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2024_11_05),
-    });
+    result.setSupportedVersions(McpProtocolUtils::initializeProtocolVersions());
     result.setCapabilities(capabilities());
     if (!mInstructions.isEmpty()) {
         result.setInstructions(mInstructions);

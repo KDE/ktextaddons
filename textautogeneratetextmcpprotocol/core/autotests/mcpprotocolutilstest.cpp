@@ -299,4 +299,10 @@ void McpProtocolUtilsTest::shouldReturnResourceNotFoundErrorCodeForVersion()
     QCOMPARE(resourceNotFoundErrorCode(ProtocolVersion::V2026_07_28), -32602);
 }
 
+void McpProtocolUtilsTest::shouldReturnInitializeProtocolVersions()
+{
+    const QStringList versions = TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::initializeProtocolVersions();
+    QCOMPARE(versions, QStringList({u"2025-11-25"_s, u"2025-06-18"_s, u"2025-03-26"_s, u"2024-11-05"_s}));
+}
+
 #include "moc_mcpprotocolutilstest.cpp"

@@ -102,6 +102,39 @@ int statusCode(QNetworkReply *reply)
     return reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 }
 
+// Request using stateless protocol (2026-07-28): version is sent in "_meta"
+QJsonObject statelessRequest(const QString &method, const QJsonValue &id, const QJsonObject &params = {})
+{
+    QJsonObject p = params;
+    p.insert("_meta"_L1, QJsonObject{{"io.modelcontextprotocol/protocolVersion"_L1, u"2026-07-28"_s}});
+    QJsonObject obj = jsonRequest(method, id);
+    obj.insert("params"_L1, p);
+    return obj;
+}
+
+// POST with headers given as name/value pairs
+QNetworkReply *rawPost(QNetworkAccessManager &manager, const QUrl &url, const QByteArray &body, const QByteArrayList &headers)
+{
+    QNetworkRequest request(url);
+    request.setRawHeader("Accept"_ba, "application/json, text/event-stream"_ba);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json"_ba);
+    for (qsizetype i = 0; i + 1 < headers.count(); i += 2) {
+        request.setRawHeader(headers.at(i), headers.at(i + 1));
+    }
+    return manager.post(request, body);
+}
+
+// POST a stateless request with valid Mcp-* headers
+QNetworkReply *statelessPost(QNetworkAccessManager &manager, const QUrl &url, const QJsonObject &obj)
+{
+    QByteArrayList headers{"MCP-Protocol-Version", "2026-07-28", "Mcp-Method", obj.value("method"_L1).toString().toUtf8()};
+    const QString method = obj.value("method"_L1).toString();
+    if (method == "tools/call"_L1) {
+        headers << "Mcp-Name" << "=?base64?" + obj.value("params"_L1).toObject().value("name"_L1).toString().toUtf8().toBase64() + "?=";
+    }
+    return rawPost(manager, url, toJson(obj), headers);
+}
+
 // Initialize a session and return its id
 QByteArray initializeSession(QNetworkAccessManager &manager, const QUrl &url, const QByteArray &authorization = {})
 {
@@ -197,18 +230,19 @@ void McpServerStreamableHttpTest::shouldRejectRequestWithoutSession()
     QCOMPARE(serverReceivedSpy.count(), 1);
 }
 
-void McpServerStreamableHttpTest::shouldAcceptDiscoverWithoutSession()
+void McpServerStreamableHttpTest::shouldAcceptStatelessDiscover()
 {
     const QUrl url = freeUrl();
     auto server = createServer(url);
     QVERIFY(server);
     QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
     QNetworkAccessManager manager;
-    // server/discover is stateless (protocol 2026-07-28): no session needed
-    std::unique_ptr<QNetworkReply> reply(post(manager, url, toJson(jsonRequest(u"server/discover"_s, 1))));
+    // Protocol 2026-07-28 is stateless: no session needed
+    std::unique_ptr<QNetworkReply> reply(statelessPost(manager, url, statelessRequest(u"server/discover"_s, 1)));
     QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
     QVERIFY(finishedSpy.wait());
     QCOMPARE(statusCode(reply.get()), 200);
+    QVERIFY(reply->rawHeader("Mcp-Session-Id"_ba).isEmpty());
     QCOMPARE(QJsonDocument::fromJson(reply->readAll()).object(), result(1));
     QCOMPARE(serverReceivedSpy.count(), 1);
     QCOMPARE(serverReceivedSpy.at(0).at(0).toJsonObject().value("method"_L1).toString(), u"server/discover"_s);
@@ -218,6 +252,107 @@ void McpServerStreamableHttpTest::shouldAcceptDiscoverWithoutSession()
     QSignalSpy finishedSpy2(reply.get(), &QNetworkReply::finished);
     QVERIFY(finishedSpy2.wait());
     QCOMPARE(statusCode(reply.get()), 400);
+}
+
+void McpServerStreamableHttpTest::shouldRequireSessionForDiscoverWithoutStatelessHeaders()
+{
+    const QUrl url = freeUrl();
+    auto server = createServer(url);
+    QVERIFY(server);
+    QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
+    QNetworkAccessManager manager;
+    std::unique_ptr<QNetworkReply> reply(post(manager, url, toJson(jsonRequest(u"server/discover"_s, 1))));
+    QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy.wait());
+    QCOMPARE(statusCode(reply.get()), 400);
+    QCOMPARE(serverReceivedSpy.count(), 0);
+}
+
+void McpServerStreamableHttpTest::shouldRejectStatelessHeaderMismatch_data()
+{
+    QTest::addColumn<QJsonObject>("request");
+    QTest::addColumn<QByteArrayList>("headers");
+    const QJsonObject discover = statelessRequest(u"server/discover"_s, 1);
+    QTest::newRow("missing-method") << discover << QByteArrayList{"MCP-Protocol-Version", "2026-07-28"};
+    QTest::newRow("wrong-method") << discover << QByteArrayList{"MCP-Protocol-Version", "2026-07-28", "Mcp-Method", "tools/list"};
+    QTest::newRow("invalid-method") << discover << QByteArrayList{"MCP-Protocol-Version", "2026-07-28", "Mcp-Method", "=?base64?!!?="};
+    QJsonObject withoutMeta = jsonRequest(u"server/discover"_s, 1);
+    QTest::newRow("missing-meta") << withoutMeta << QByteArrayList{"MCP-Protocol-Version", "2026-07-28", "Mcp-Method", "server/discover"};
+    const QJsonObject callTool = statelessRequest(u"tools/call"_s, 1, QJsonObject{{"name"_L1, u"foo"_s}});
+    QTest::newRow("missing-name") << callTool << QByteArrayList{"MCP-Protocol-Version", "2026-07-28", "Mcp-Method", "tools/call"};
+    QTest::newRow("wrong-name") << callTool << QByteArrayList{"MCP-Protocol-Version", "2026-07-28", "Mcp-Method", "tools/call", "Mcp-Name", "bar"};
+}
+
+void McpServerStreamableHttpTest::shouldRejectStatelessHeaderMismatch()
+{
+    QFETCH(QJsonObject, request);
+    QFETCH(QByteArrayList, headers);
+    const QUrl url = freeUrl();
+    auto server = createServer(url);
+    QVERIFY(server);
+    QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
+    QNetworkAccessManager manager;
+    std::unique_ptr<QNetworkReply> reply(rawPost(manager, url, toJson(request), headers));
+    QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy.wait());
+    QCOMPARE(statusCode(reply.get()), 400);
+    const QJsonObject response = QJsonDocument::fromJson(reply->readAll()).object();
+    QCOMPARE(response.value("id"_L1).toInt(), 1);
+    QCOMPARE(response.value("error"_L1).toObject().value("code"_L1).toInt(), -32020);
+    QCOMPARE(serverReceivedSpy.count(), 0);
+}
+
+void McpServerStreamableHttpTest::shouldRejectUnsupportedStatelessRequest()
+{
+    const QUrl url = freeUrl();
+    auto server = createServer(url);
+    QVERIFY(server);
+    QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
+    QNetworkAccessManager manager;
+    // Server doesn't implement stateless protocol yet: client must use initialize
+    std::unique_ptr<QNetworkReply> reply(statelessPost(manager, url, statelessRequest(u"tools/call"_s, 1, QJsonObject{{"name"_L1, u"météo"_s}})));
+    QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy.wait());
+    QCOMPARE(statusCode(reply.get()), 400);
+    const QJsonObject error = QJsonDocument::fromJson(reply->readAll()).object().value("error"_L1).toObject();
+    QCOMPARE(error.value("code"_L1).toInt(), -32022);
+    QCOMPARE(error.value("data"_L1).toObject().value("requested"_L1).toString(), u"2026-07-28"_s);
+    QCOMPARE(error.value("data"_L1).toObject().value("supported"_L1).toArray().first().toString(), u"2025-11-25"_s);
+    QCOMPARE(serverReceivedSpy.count(), 0);
+}
+
+void McpServerStreamableHttpTest::shouldRejectStatelessBatch()
+{
+    const QUrl url = freeUrl();
+    auto server = createServer(url);
+    QVERIFY(server);
+    QNetworkAccessManager manager;
+    const QByteArray body = QJsonDocument(QJsonArray{statelessRequest(u"server/discover"_s, 1)}).toJson(QJsonDocument::Compact);
+    std::unique_ptr<QNetworkReply> reply(rawPost(manager, url, body, {"MCP-Protocol-Version", "2026-07-28", "Mcp-Method", "server/discover"}));
+    QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy.wait());
+    QCOMPARE(statusCode(reply.get()), 400);
+    QCOMPARE(QJsonDocument::fromJson(reply->readAll()).object().value("error"_L1).toObject().value("code"_L1).toInt(), -32600);
+}
+
+void McpServerStreamableHttpTest::shouldRejectStatelessGetAndDelete()
+{
+    const QUrl url = freeUrl();
+    auto server = createServer(url);
+    QVERIFY(server);
+    QNetworkAccessManager manager;
+    QNetworkRequest request(url);
+    request.setRawHeader("Accept"_ba, "text/event-stream"_ba);
+    request.setRawHeader("MCP-Protocol-Version"_ba, "2026-07-28"_ba);
+    std::unique_ptr<QNetworkReply> reply(manager.get(request));
+    QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy.wait());
+    QCOMPARE(statusCode(reply.get()), 405);
+
+    reply.reset(manager.deleteResource(request));
+    QSignalSpy finishedSpy2(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy2.wait());
+    QCOMPARE(statusCode(reply.get()), 405);
 }
 
 void McpServerStreamableHttpTest::shouldRejectRequestWithUnknownSession()
