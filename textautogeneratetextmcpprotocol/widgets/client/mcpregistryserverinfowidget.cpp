@@ -34,7 +34,7 @@ void McpRegistryServerInfoWidget::setServerInfo(const TextAutoGenerateTextMcpPro
 
 namespace
 {
-QString link(const QString &url)
+[[nodiscard]] QString link(const QString &url)
 {
     const QString escaped = url.toHtmlEscaped();
     return u"<a href=\"%1\">%1</a>"_s.arg(escaped);
