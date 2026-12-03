@@ -18,4 +18,6 @@ private Q_SLOTS:
     void shouldHaveDefaultValues();
     void shouldLoadAndSaveMeta();
     void shouldKeepInvalidProgressToken();
+    void shouldLoadAndSaveStatelessMeta();
+    void shouldKeepInvalidStatelessMeta();
 };

@@ -77,6 +77,38 @@ void McpProtocolResult::setMeta(std::optional<McpProtocolMeta> newMeta)
     mMeta = std::move(newMeta);
 }
 
+std::optional<McpProtocolImplementation> McpProtocolResult::serverInfo() const
+{
+    if (!mMeta.has_value() || !mMeta->meta().has_value()) {
+        return std::nullopt;
+    }
+    const QJsonValue value = mMeta->meta()->value(McpProtocolUtils::metaServerInfoKey);
+    if (!value.isObject()) {
+        return std::nullopt;
+    }
+    return McpProtocolImplementation::fromJson(value.toObject());
+}
+
+void McpProtocolResult::setServerInfo(const std::optional<McpProtocolImplementation> &newServerInfo)
+{
+    QMap<QString, QJsonValue> map;
+    if (mMeta.has_value() && mMeta->meta().has_value()) {
+        map = *mMeta->meta();
+    }
+    if (newServerInfo.has_value()) {
+        map.insert(McpProtocolUtils::metaServerInfoKey, McpProtocolImplementation::toJson(*newServerInfo));
+    } else {
+        map.remove(McpProtocolUtils::metaServerInfoKey);
+    }
+    if (map.isEmpty()) {
+        mMeta.reset();
+        return;
+    }
+    McpProtocolMeta meta;
+    meta.setMeta(std::move(map));
+    mMeta = std::move(meta);
+}
+
 std::optional<McpProtocolUtils::ResultType> McpProtocolResult::resultType() const
 {
     return mResultType;

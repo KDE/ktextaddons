@@ -110,6 +110,15 @@ using RequestId = std::variant<QString, qint64>;
 
 using ProgressToken = std::variant<QString, qint64>;
 
+/*!
+ * "_meta" keys used by the stateless protocol (2026-07-28).
+ */
+inline constexpr QLatin1StringView metaProtocolVersionKey{"io.modelcontextprotocol/protocolVersion"};
+inline constexpr QLatin1StringView metaClientCapabilitiesKey{"io.modelcontextprotocol/clientCapabilities"};
+inline constexpr QLatin1StringView metaClientInfoKey{"io.modelcontextprotocol/clientInfo"};
+inline constexpr QLatin1StringView metaServerInfoKey{"io.modelcontextprotocol/serverInfo"};
+inline constexpr QLatin1StringView metaLogLevelKey{"io.modelcontextprotocol/logLevel"};
+
 using EmbeddedResourceResource = std::variant<McpProtocolTextResourceContents, McpProtocolBlobResourceContents>;
 
 using CompleteRequestParamsRef = std::variant<McpProtocolPromptReference, McpProtocolResourceTemplateReference>;

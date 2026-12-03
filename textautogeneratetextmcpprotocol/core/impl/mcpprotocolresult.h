@@ -6,6 +6,7 @@
 #pragma once
 #include "textautogeneratetextmcpprotocolcore_export.h"
 #include <QJsonObject>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolImplementation>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolMeta>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <optional>
@@ -42,6 +43,16 @@ public:
     /*!
      */
     void setMeta(std::optional<McpProtocolMeta> newMeta);
+
+    /*!
+     * "io.modelcontextprotocol/serverInfo" key of "_meta" (2026-07-28, recommended).
+     * Empty when absent or invalid.
+     */
+    [[nodiscard]] std::optional<McpProtocolImplementation> serverInfo() const;
+    /*!
+     * Stores \a newServerInfo in "_meta" (removes the key when empty). Other "_meta" keys are kept.
+     */
+    void setServerInfo(const std::optional<McpProtocolImplementation> &newServerInfo);
 
     /*!
      * Raw "resultType" field (protocol 2026-07-28). Empty when the field is absent

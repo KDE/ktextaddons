@@ -21,4 +21,6 @@ private Q_SLOTS:
     void shouldLoadAndSaveResultType();
     void shouldTreatMissingResultTypeAsComplete();
     void shouldKeepUnknownResultType();
+    void shouldLoadAndSaveServerInfo();
+    void shouldSetServerInfo();
 };

@@ -21,6 +21,7 @@ void McpProtocolResultTest::shouldHaveDefaultValues()
     QVERIFY(!w.meta().has_value());
     QVERIFY(w.additionalProperties().isEmpty());
     QVERIFY(!w.resultType().has_value());
+    QVERIFY(!w.serverInfo().has_value());
     QCOMPARE(w.effectiveResultType(), TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ResultType::Complete);
 }
 
@@ -92,6 +93,39 @@ void McpProtocolResultTest::shouldKeepUnknownResultType()
     QVERIFY(!result.resultType().has_value());
     QCOMPARE(result.additionalProperties().value("resultType"_L1), QJsonValue(u"future_value"_s));
     QCOMPARE(TextAutoGenerateTextMcpProtocolCore::McpProtocolResult::toJson(result), obj);
+}
+
+void McpProtocolResultTest::shouldLoadAndSaveServerInfo()
+{
+    const QJsonObject serverInfo{{"name"_L1, u"server"_s}, {"version"_L1, u"1.0"_s}};
+    QJsonObject obj;
+    obj["_meta"_L1] = QJsonObject{{"io.modelcontextprotocol/serverInfo"_L1, serverInfo}, {"foo"_L1, 1}};
+    auto result = TextAutoGenerateTextMcpProtocolCore::McpProtocolResult::fromJson(obj);
+    QVERIFY(result.serverInfo().has_value());
+    QCOMPARE(result.serverInfo()->name(), u"server"_s);
+    QCOMPARE(TextAutoGenerateTextMcpProtocolCore::McpProtocolResult::toJson(result), obj);
+
+    // Removing serverInfo keeps the other _meta keys
+    result.setServerInfo(std::nullopt);
+    QVERIFY(!result.serverInfo().has_value());
+    QCOMPARE(TextAutoGenerateTextMcpProtocolCore::McpProtocolResult::toJson(result).value("_meta"_L1).toObject(), QJsonObject({{"foo"_L1, 1}}));
+}
+
+void McpProtocolResultTest::shouldSetServerInfo()
+{
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolResult result;
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation info;
+    info.setName(u"server"_s);
+    info.setVersion(u"2.0"_s);
+    result.setServerInfo(info);
+    QCOMPARE(result.serverInfo(), info);
+    const QJsonObject saved = TextAutoGenerateTextMcpProtocolCore::McpProtocolResult::toJson(result);
+    QCOMPARE(saved.value("_meta"_L1).toObject().value("io.modelcontextprotocol/serverInfo"_L1).toObject().value("name"_L1), QJsonValue(u"server"_s));
+
+    // Removing the only _meta key removes _meta
+    result.setServerInfo(std::nullopt);
+    QVERIFY(!result.meta().has_value());
+    QVERIFY(!TextAutoGenerateTextMcpProtocolCore::McpProtocolResult::toJson(result).contains("_meta"_L1));
 }
 
 #include "moc_mcpprotocolresulttest.cpp"

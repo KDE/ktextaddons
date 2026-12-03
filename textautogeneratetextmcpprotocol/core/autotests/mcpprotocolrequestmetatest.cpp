@@ -20,6 +20,10 @@ void McpProtocolRequestMetaTest::shouldHaveDefaultValues()
 {
     const McpProtocolRequestMeta w;
     QVERIFY(!w.progressToken().has_value());
+    QVERIFY(!w.protocolVersion().has_value());
+    QVERIFY(!w.clientCapabilities().has_value());
+    QVERIFY(!w.clientInfo().has_value());
+    QVERIFY(!w.logLevel().has_value());
     QVERIFY(w.additionalProperties().isEmpty());
     QVERIFY(McpProtocolRequestMeta::toJson(w).isEmpty());
 }
@@ -44,6 +48,45 @@ void McpProtocolRequestMetaTest::shouldKeepInvalidProgressToken()
     const QJsonObject obj{{"progressToken"_L1, QJsonValue::Null}};
     const McpProtocolRequestMeta meta = McpProtocolRequestMeta::fromJson(obj);
     QVERIFY(!meta.progressToken().has_value());
+    QCOMPARE(McpProtocolRequestMeta::toJson(meta), obj);
+}
+
+void McpProtocolRequestMetaTest::shouldLoadAndSaveStatelessMeta()
+{
+    const QJsonObject capabilities{{"elicitation"_L1, QJsonObject{{"form"_L1, QJsonObject{}}}}};
+    const QJsonObject clientInfo{{"name"_L1, u"kmail"_s}, {"version"_L1, u"6.0"_s}};
+    const QJsonObject obj{{"io.modelcontextprotocol/protocolVersion"_L1, u"2026-07-28"_s},
+                          {"io.modelcontextprotocol/clientCapabilities"_L1, capabilities},
+                          {"io.modelcontextprotocol/clientInfo"_L1, clientInfo},
+                          {"io.modelcontextprotocol/logLevel"_L1, u"warning"_s},
+                          {"traceparent"_L1, u"00-abc-def-01"_s}};
+    const McpProtocolRequestMeta meta = McpProtocolRequestMeta::fromJson(obj);
+    QCOMPARE(meta.protocolVersion(), u"2026-07-28"_s);
+    QVERIFY(meta.clientCapabilities().has_value());
+    QVERIFY(meta.clientCapabilities()->elicitation().has_value());
+    QVERIFY(meta.clientInfo().has_value());
+    QCOMPARE(meta.clientInfo()->name(), u"kmail"_s);
+    QCOMPARE(meta.clientInfo()->version(), u"6.0"_s);
+    QCOMPARE(meta.logLevel(), McpProtocolUtils::LoggingLevel::Warning);
+    // Only unknown keys stay in additionalProperties
+    QCOMPARE(meta.additionalProperties().keys(), QStringList{u"traceparent"_s});
+    QCOMPARE(McpProtocolRequestMeta::toJson(meta), obj);
+    QCOMPARE(McpProtocolRequestMeta::fromJson(McpProtocolRequestMeta::toJson(meta)), meta);
+}
+
+void McpProtocolRequestMetaTest::shouldKeepInvalidStatelessMeta()
+{
+    // Invalid values are not converted: they're saved again as is
+    const QJsonObject obj{{"io.modelcontextprotocol/protocolVersion"_L1, 12},
+                          {"io.modelcontextprotocol/clientCapabilities"_L1, u"foo"_s},
+                          {"io.modelcontextprotocol/clientInfo"_L1, true},
+                          {"io.modelcontextprotocol/logLevel"_L1, u"verbose"_s}};
+    const McpProtocolRequestMeta meta = McpProtocolRequestMeta::fromJson(obj);
+    QVERIFY(!meta.protocolVersion().has_value());
+    QVERIFY(!meta.clientCapabilities().has_value());
+    QVERIFY(!meta.clientInfo().has_value());
+    QVERIFY(!meta.logLevel().has_value());
+    QCOMPARE(meta.additionalProperties().count(), 4);
     QCOMPARE(McpProtocolRequestMeta::toJson(meta), obj);
 }
 

@@ -6,6 +6,8 @@
 #pragma once
 #include "textautogeneratetextmcpprotocolcore_export.h"
 #include <QJsonObject>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolImplementation>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <optional>
 class QDebug;
@@ -46,6 +48,39 @@ public:
     void setProgressToken(std::optional<McpProtocolUtils::ProgressToken> newProgressToken);
 
     /*!
+     * "io.modelcontextprotocol/protocolVersion": protocol version of this request (2026-07-28, required).
+     */
+    [[nodiscard]] std::optional<QString> protocolVersion() const;
+    /*!
+     */
+    void setProtocolVersion(std::optional<QString> newProtocolVersion);
+
+    /*!
+     * "io.modelcontextprotocol/clientCapabilities": client capabilities for this request (2026-07-28, required).
+     */
+    [[nodiscard]] std::optional<McpProtocolClientCapabilities> clientCapabilities() const;
+    /*!
+     */
+    void setClientCapabilities(std::optional<McpProtocolClientCapabilities> newClientCapabilities);
+
+    /*!
+     * "io.modelcontextprotocol/clientInfo": client identity (2026-07-28, recommended).
+     */
+    [[nodiscard]] std::optional<McpProtocolImplementation> clientInfo() const;
+    /*!
+     */
+    void setClientInfo(std::optional<McpProtocolImplementation> newClientInfo);
+
+    /*!
+     * "io.modelcontextprotocol/logLevel": replaces logging/setLevel (2026-07-28).
+     * When absent the server must not send notifications/message for this request.
+     */
+    [[nodiscard]] std::optional<McpProtocolUtils::LoggingLevel> logLevel() const;
+    /*!
+     */
+    void setLogLevel(std::optional<McpProtocolUtils::LoggingLevel> newLogLevel);
+
+    /*!
      * Other "_meta" keys (e.g. "io.modelcontextprotocol/related-task")
      */
     [[nodiscard]] QJsonObject additionalProperties() const;
@@ -55,6 +90,10 @@ public:
 
 private:
     std::optional<McpProtocolUtils::ProgressToken> mProgressToken;
+    std::optional<QString> mProtocolVersion;
+    std::optional<McpProtocolClientCapabilities> mClientCapabilities;
+    std::optional<McpProtocolImplementation> mClientInfo;
+    std::optional<McpProtocolUtils::LoggingLevel> mLogLevel;
     QJsonObject mAdditionalProperties;
 };
 }
