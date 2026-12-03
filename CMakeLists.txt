@@ -139,6 +139,12 @@ find_package(
         Sql
 )
 
+option(BUILD_TEXTAUTOGENERATE_QUICK "Build textautogenerate quick support (experimental)" OFF)
+
+if(BUILD_TEXTAUTOGENERATE_QUICK)
+    find_package(Qt6Quick ${QT_REQUIRED_VERSION} REQUIRED)
+endif()
+
 if(NOT WIN32 AND NOT APPLE)
     find_package(Qt6DBus ${QT_REQUIRED_VERSION} CONFIG REQUIRED)
 endif()

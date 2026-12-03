@@ -27,3 +27,6 @@ endif()
 
 add_subdirectory(plugins)
 add_subdirectory(tools)
+if(BUILD_TEXTAUTOGENERATE_QUICK)
+    add_subdirectory(quick)
+endif()
