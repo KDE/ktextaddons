@@ -36,34 +36,35 @@ void TextAutoGenerateTextInstancesManagerListViewDelegate::paint(QPainter *paint
     }
 
     QStyleOptionViewItem opt(option);
+    initStyleOption(&opt, index);
     opt.showDecorationSelected = true;
-    QApplication::style()->drawPrimitive(QStyle::PE_PanelItemViewItem, &opt, painter);
+    const QWidget *widget = opt.widget;
+    QStyle *style = widget ? widget->style() : QApplication::style();
+    style->drawPrimitive(QStyle::PE_PanelItemViewItem, &opt, painter, widget);
 
     painter->save();
 
-    // Check if the item has a CheckStateRole
-    if (const QVariant checkStateData = index.data(Qt::CheckStateRole); checkStateData.isValid()) {
-        // Get the checkbox state
-        const Qt::CheckState checkState = static_cast<Qt::CheckState>(checkStateData.toInt());
-
-        // Get the checkbox style options
-        QStyleOptionButton checkboxOption;
-        checkboxOption.state = QStyle::State_Enabled;
-        if (checkState == Qt::Checked) {
-            checkboxOption.state |= QStyle::State_On;
-        } else if (checkState == Qt::Unchecked) {
-            checkboxOption.state |= QStyle::State_Off;
-        } else {
-            checkboxOption.state |= QStyle::State_NoChange;
+    // Use the same geometry as the default delegate for checkbox and text
+    if (opt.features & QStyleOptionViewItem::HasCheckIndicator) {
+        QStyleOptionViewItem checkOpt(opt);
+        checkOpt.rect = style->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &opt, widget);
+        checkOpt.state &= ~QStyle::State_HasFocus;
+        switch (opt.checkState) {
+        case Qt::Unchecked:
+            checkOpt.state |= QStyle::State_Off;
+            break;
+        case Qt::PartiallyChecked:
+            checkOpt.state |= QStyle::State_NoChange;
+            break;
+        case Qt::Checked:
+            checkOpt.state |= QStyle::State_On;
+            break;
         }
-
-        // Center the checkbox in the item's rect
-        checkboxOption.rect = QApplication::style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &option);
-        checkboxOption.rect.moveCenter(QPoint(option.rect.left(), option.rect.center().y()));
-
-        // Draw the checkbox
-        QApplication::style()->drawControl(QStyle::CE_CheckBox, &checkboxOption, painter);
+        style->drawPrimitive(QStyle::PE_IndicatorItemViewItemCheck, &checkOpt, painter, widget);
     }
+
+    const int textMargin = style->pixelMetric(QStyle::PM_FocusFrameHMargin, nullptr, widget) + 1;
+    const QRect textRect = style->subElementRect(QStyle::SE_ItemViewItemText, &opt, widget).adjusted(textMargin, 0, -textMargin, 0);
 
     const bool isDefault = index.data(TextAutoGenerateTextInstanceModel::IsDefault).toBool();
     QFont f = option.font;
@@ -77,15 +78,14 @@ void TextAutoGenerateTextInstancesManagerListViewDelegate::paint(QPainter *paint
     const QFontMetrics fontMetrics(f);
     const QRect rect = option.rect;
 
-    const QSize checkboxSize = QApplication::style()->sizeFromContents(QStyle::CT_CheckBox, nullptr, QSize(), nullptr);
     // Draw the two lines
     painter->setPen((option.state & QStyle::State_Selected) ? option.palette.highlightedText().color() : option.palette.text().color());
-    const QRect line1Rect(rect.left() + 5 + checkboxSize.width(), rect.top(), rect.width(), fontMetrics.height());
+    const QRect line1Rect(textRect.left(), rect.top(), textRect.width(), fontMetrics.height());
     painter->drawText(line1Rect, Qt::AlignLeft | Qt::AlignVCenter, text);
     f.setItalic(true);
     f.setPointSize(f.pointSize() - 2);
     painter->setFont(f);
-    const QRect line2Rect(rect.left() + 5 + checkboxSize.width(), rect.top() + fontMetrics.height(), rect.width(), fontMetrics.height());
+    const QRect line2Rect(textRect.left(), rect.top() + fontMetrics.height(), textRect.width(), fontMetrics.height());
     painter->drawText(line2Rect, Qt::AlignLeft | Qt::AlignVCenter, translatedPluginName);
     painter->restore();
 }
