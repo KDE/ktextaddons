@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 19:21+0000\n"
+"POT-Creation-Date: 2026-12-02 19:23+0000\n"
 "PO-Revision-Date: 2026-05-04 12:00+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -94,22 +94,22 @@ msgstr "Spúšťa sa server"
 msgid "Starting server on %1"
 msgstr "Spúšťa sa server na %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:845
+#: core/server/mcpprotocolserverprotocolmanager.cpp:846
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Požiadavku %1 zrušil klient"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:862
+#: core/server/mcpprotocolserverprotocolmanager.cpp:863
 #, kde-format
 msgid "Error: %1"
 msgstr "Chyba: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:868
+#: core/server/mcpprotocolserverprotocolmanager.cpp:869
 #, kde-format
 msgid "Server started"
 msgstr "Server sa spustil"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:880
+#: core/server/mcpprotocolserverprotocolmanager.cpp:882
 #, kde-format
 msgid "Server stopped"
 msgstr "Server sa zastavil"
@@ -240,6 +240,21 @@ msgstr "Server nie je spustený."
 msgid "Message received from client is too big."
 msgstr "Správa prijatá od klienta je príliš veľká."
 
+#: widgets/client/addmcpinstalledserversdialog.cpp:25
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Add Server from MCP Registry"
+msgctxt "@title:window"
+msgid "Add Server from Installed Servers"
+msgstr "Pridať server z registra MCP"
+
+#: widgets/client/addmcpinstalledserverswidget.cpp:39
+#: widgets/client/addmcpserverwidget.cpp:38
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "Názov:"
+
 #: widgets/client/addmcpregistryserverdialog.cpp:25
 #, kde-format
 msgctxt "@title:window"
@@ -316,12 +331,6 @@ msgstr "Priečinky, ku ktorým má server povolený prístup"
 msgctxt "@title:window"
 msgid "Select Folder"
 msgstr "Vybrať priečinok"
-
-#: widgets/client/addmcpserverwidget.cpp:38
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Name:"
-msgstr "Názov:"
 
 #: widgets/client/addmcpserverwidget.cpp:42
 #, kde-format
@@ -537,7 +546,7 @@ msgid "(secret)"
 msgstr "(tajné)"
 
 #: widgets/client/mcpserverlistview.cpp:66
-#: widgets/client/mcpserverwidget.cpp:62
+#: widgets/client/mcpserverwidget.cpp:63
 #, kde-format
 msgctxt "@action"
 msgid "Add Server…"
@@ -585,73 +594,79 @@ msgctxt "@title:window"
 msgid "Remove Server"
 msgstr "Odstrániť server"
 
-#: widgets/client/mcpserverwidget.cpp:49
+#: widgets/client/mcpserverwidget.cpp:50
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
 msgstr "Hľadať…"
 
-#: widgets/client/mcpserverwidget.cpp:56
+#: widgets/client/mcpserverwidget.cpp:57
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add Server…"
 msgstr "Pridať server…"
 
-#: widgets/client/mcpserverwidget.cpp:65
+#: widgets/client/mcpserverwidget.cpp:67
 #, kde-format
 msgctxt "@action"
 msgid "From MCP Registry…"
 msgstr "Z registra MCP…"
 
-#: widgets/client/mcpserverwidget.cpp:68
+#: widgets/client/mcpserverwidget.cpp:71
+#, kde-format
+msgctxt "@action"
+msgid "From Installed Servers…"
+msgstr ""
+
+#: widgets/client/mcpserverwidget.cpp:75
 #, kde-format
 msgctxt "@action"
 msgid "Import…"
 msgstr "Importovať..."
 
-#: widgets/client/mcpserverwidget.cpp:185
+#: widgets/client/mcpserverwidget.cpp:205
 #, kde-format
 msgid "This server does not provide a supported transport (remote or package)."
 msgstr ""
 "Tento server neposkytuje podporovaný transport (vzdialený alebo balík)."
 
-#: widgets/client/mcpserverwidget.cpp:185
+#: widgets/client/mcpserverwidget.cpp:205
 #, kde-format
 msgctxt "@title:window"
 msgid "Add MCP Server"
 msgstr "Pridať server MCP"
 
-#: widgets/client/mcpserverwidget.cpp:238
+#: widgets/client/mcpserverwidget.cpp:258
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Servers"
 msgstr "Importovať servery"
 
-#: widgets/client/mcpserverwidget.cpp:238
-#: widgets/client/mcpserverwidget.cpp:269
+#: widgets/client/mcpserverwidget.cpp:258
+#: widgets/client/mcpserverwidget.cpp:289
 #, kde-format
 msgid "JSON Files (*.json)"
 msgstr "Súbory JSON (*.json)"
 
-#: widgets/client/mcpserverwidget.cpp:245
+#: widgets/client/mcpserverwidget.cpp:265
 #, kde-format
 msgid "An error occurred when importing server."
 msgstr "Pri importe servera nastala chyba."
 
-#: widgets/client/mcpserverwidget.cpp:245
+#: widgets/client/mcpserverwidget.cpp:265
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Server"
 msgstr "Importovať server"
 
-#: widgets/client/mcpserverwidget.cpp:267
-#: widgets/client/mcpserverwidget.cpp:279
+#: widgets/client/mcpserverwidget.cpp:287
+#: widgets/client/mcpserverwidget.cpp:299
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Server"
 msgstr "Exportovať server"
 
-#: widgets/client/mcpserverwidget.cpp:279
+#: widgets/client/mcpserverwidget.cpp:299
 #, kde-format
 msgid "An error occurred when exporting server."
 msgstr "Pri exporte servera nastala chyba."

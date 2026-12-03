@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-28 12:19+0000\n"
-"PO-Revision-Date: 2026-11-27 00:38+0100\n"
+"PO-Revision-Date: 2026-12-02 12:31+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -3144,6 +3144,9 @@ msgid ""
 "Z.ai's first natively multimodal model, approaching Claude Opus 4.8 on "
 "coding and agentic benchmarks with just 18B active parameters."
 msgstr ""
+"El primer modelo nativamente multimodal de Z.ai, que se acerca a Claude Opus "
+"4.8 en pruebas de referencia de programación y capacidades agénticas, con "
+"tan solo 18 mil millones de parámetros activos."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:373
 #, kde-format
@@ -3162,6 +3165,11 @@ msgid ""
 "generation (RAG), tool use, and structured JSON output. Released under "
 "Apache 2.0 license."
 msgstr ""
+"Los modelos IBM Granite constituyen una familia de modelos base abiertos, "
+"preparados para el entorno empresarial, que admiten capacidades "
+"multilingües, programación, generación aumentada por recuperación (RAG), uso "
+"de herramientas y generación de resultados en formato JSON estructurado. Se "
+"distribuyen bajo la licencia Apache 2.0."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:378
 #, kde-format
@@ -3170,6 +3178,10 @@ msgid ""
 "Research that evaluates whether LLM prompts and responses meet specified "
 "harm criteria."
 msgstr ""
+"Granite Guardian 4.1 es un modelo especializado en seguridad y evaluación, "
+"desarrollado por IBM Research, que analiza si las indicaciones y las "
+"respuestas de los modelos LLM cumplen con criterios específicos relacionados "
+"con posibles daños."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:381
 #, kde-format
@@ -3179,6 +3191,11 @@ msgid ""
 "generation (RAG), tool use, thinking and structured JSON output. Released "
 "under Apache 2.0 license."
 msgstr ""
+"Los modelos IBM Granite constituyen una familia de modelos base abiertos, "
+"preparados para el entorno empresarial, que admiten capacidades "
+"multilingües, programación, generación aumentada por recuperación (RAG), uso "
+"de herramientas, razonamiento y generación de resultados en formato JSON "
+"estructurado. Se distribuyen bajo la licencia Apache 2.0."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:384
 #, kde-format
@@ -3186,6 +3203,9 @@ msgid ""
 "594B Mixture-of-Experts model (17B active) with image input and up to 1M "
 "tokens of context, built for agentic coding and knowledge work."
 msgstr ""
+"Modelo de mezcla de expertos de 594B de parámetros (17B activos), con "
+"capacidad de entrada de imágenes y hasta 1 millón de tókenes de contexto, "
+"diseñado para tareas agénticas de programación y trabajo de conocimiento."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:385
 #, kde-format
@@ -3193,6 +3213,8 @@ msgid ""
 "Kev scores answers to structured questions about a supplied text state in a "
 "single forward pass."
 msgstr ""
+"Kev genera respuestas a preguntas estructuradas sobre un texto proporcionado "
+"en una única pasada hacia adelante."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:387
 #, kde-format
@@ -3201,6 +3223,10 @@ msgid ""
 "practical capabilities in long-horizon coding, coding-driven design, "
 "proactive autonomous execution, and swarm-based task orchestration."
 msgstr ""
+"Kimi K2.6 es un modelo agéntico multimodal nativo de código abierto que "
+"impulsa capacidades prácticas en la programación de largo alcance, el diseño "
+"basado en código, la ejecución autónoma proactiva y la orquestación de "
+"tareas mediante enjambres."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:390
 #, kde-format
@@ -3209,6 +3235,10 @@ msgid ""
 "K2.6, with substantial improvements on real-world long-horizon coding tasks "
 "and roughly 30% lower thinking-token usage."
 msgstr ""
+"Kimi K2.7 Code es un modelo agéntico de Moonshot AI especializado en "
+"programación, desarrollado a partir de Kimi K2.6; presenta mejoras "
+"sustanciales en tareas de programación de largo alcance en entornos reales y "
+"reduce el uso de tókenes de razonamiento en aproximadamente un 30 %."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:392
 #, kde-format
@@ -3216,6 +3246,8 @@ msgid ""
 "Kimi K3 is an open-weight, native multimodal agentic model and Moonshot AI's "
 "most capable model to date."
 msgstr ""
+"Kimi K3 es un modelo agéntico multimodal nativo de peso abierto y, hasta la "
+"fecha, el modelo más capaz de Moonshot AI."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:394
 #, kde-format
@@ -3225,6 +3257,10 @@ msgid ""
 "window and major gains in coding, 3D creation, financial research, and "
 "factual accuracy."
 msgstr ""
+"Kimi K3.1 Pro es un modelo agéntico multimodal nativo, de peso abierto y el "
+"modelo de clase 3T más capaz de Moonshot AI hasta la fecha; cuenta con una "
+"ventana de contexto de 1 millón de tókenes y ofrece mejoras significativas "
+"en programación, creación 3D, investigación financiera y precisión fáctica."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:397
 #, kde-format
@@ -4507,12 +4543,10 @@ msgid "Remove Skill"
 msgstr "Eliminar habilidad"
 
 #: widgets/promptswidget/textautogenerateselectskillwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search skill…"
-msgstr "Buscar…"
+msgstr "Buscar habilidad…"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:24
 #, kde-format

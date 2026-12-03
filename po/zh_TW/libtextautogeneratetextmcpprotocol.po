@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 19:21+0000\n"
+"POT-Creation-Date: 2026-12-02 19:23+0000\n"
 "PO-Revision-Date: 2026-11-05 23:22+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -97,22 +97,22 @@ msgstr "正在啟動伺服器"
 msgid "Starting server on %1"
 msgstr "正在於 %1 啟動伺服器"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:845
+#: core/server/mcpprotocolserverprotocolmanager.cpp:846
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "請求 %1 由用戶端取消"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:862
+#: core/server/mcpprotocolserverprotocolmanager.cpp:863
 #, kde-format
 msgid "Error: %1"
 msgstr "錯誤：%1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:868
+#: core/server/mcpprotocolserverprotocolmanager.cpp:869
 #, kde-format
 msgid "Server started"
 msgstr "伺服器已啟動"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:880
+#: core/server/mcpprotocolserverprotocolmanager.cpp:882
 #, kde-format
 msgid "Server stopped"
 msgstr "伺服器已終止"
@@ -240,6 +240,21 @@ msgstr "伺服器尚未啟動。"
 msgid "Message received from client is too big."
 msgstr "從用戶端收到的訊息太大了。"
 
+#: widgets/client/addmcpinstalledserversdialog.cpp:25
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Add Server from MCP Registry"
+msgctxt "@title:window"
+msgid "Add Server from Installed Servers"
+msgstr "從 MCP Registry 新增伺服器"
+
+#: widgets/client/addmcpinstalledserverswidget.cpp:39
+#: widgets/client/addmcpserverwidget.cpp:38
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "名稱："
+
 #: widgets/client/addmcpregistryserverdialog.cpp:25
 #, kde-format
 msgctxt "@title:window"
@@ -314,12 +329,6 @@ msgstr "伺服器允許存取的資料夾"
 msgctxt "@title:window"
 msgid "Select Folder"
 msgstr "選取資料夾"
-
-#: widgets/client/addmcpserverwidget.cpp:38
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Name:"
-msgstr "名稱："
 
 #: widgets/client/addmcpserverwidget.cpp:42
 #, kde-format
@@ -542,7 +551,7 @@ msgid "(secret)"
 msgstr "（祕密）"
 
 #: widgets/client/mcpserverlistview.cpp:66
-#: widgets/client/mcpserverwidget.cpp:62
+#: widgets/client/mcpserverwidget.cpp:63
 #, kde-format
 msgctxt "@action"
 msgid "Add Server…"
@@ -592,42 +601,48 @@ msgctxt "@title:window"
 msgid "Remove Server"
 msgstr "移除伺服器"
 
-#: widgets/client/mcpserverwidget.cpp:49
+#: widgets/client/mcpserverwidget.cpp:50
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
 msgstr "搜尋…"
 
-#: widgets/client/mcpserverwidget.cpp:56
+#: widgets/client/mcpserverwidget.cpp:57
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add Server…"
 msgstr "新增伺服器…"
 
-#: widgets/client/mcpserverwidget.cpp:65
+#: widgets/client/mcpserverwidget.cpp:67
 #, kde-format
 msgctxt "@action"
 msgid "From MCP Registry…"
 msgstr "從 MCP Registry…"
 
-#: widgets/client/mcpserverwidget.cpp:68
+#: widgets/client/mcpserverwidget.cpp:71
+#, kde-format
+msgctxt "@action"
+msgid "From Installed Servers…"
+msgstr ""
+
+#: widgets/client/mcpserverwidget.cpp:75
 #, kde-format
 msgctxt "@action"
 msgid "Import…"
 msgstr ""
 
-#: widgets/client/mcpserverwidget.cpp:185
+#: widgets/client/mcpserverwidget.cpp:205
 #, kde-format
 msgid "This server does not provide a supported transport (remote or package)."
 msgstr "這個伺服器沒有提供支援的傳輸（遠端或套件）。"
 
-#: widgets/client/mcpserverwidget.cpp:185
+#: widgets/client/mcpserverwidget.cpp:205
 #, kde-format
 msgctxt "@title:window"
 msgid "Add MCP Server"
 msgstr "新增 MCP 伺服器"
 
-#: widgets/client/mcpserverwidget.cpp:238
+#: widgets/client/mcpserverwidget.cpp:258
 #, fuzzy, kde-format
 #| msgctxt "@action"
 #| msgid "Add Server…"
@@ -635,18 +650,18 @@ msgctxt "@title:window"
 msgid "Import Servers"
 msgstr "新增伺服器…"
 
-#: widgets/client/mcpserverwidget.cpp:238
-#: widgets/client/mcpserverwidget.cpp:269
+#: widgets/client/mcpserverwidget.cpp:258
+#: widgets/client/mcpserverwidget.cpp:289
 #, kde-format
 msgid "JSON Files (*.json)"
 msgstr ""
 
-#: widgets/client/mcpserverwidget.cpp:245
+#: widgets/client/mcpserverwidget.cpp:265
 #, kde-format
 msgid "An error occurred when importing server."
 msgstr ""
 
-#: widgets/client/mcpserverwidget.cpp:245
+#: widgets/client/mcpserverwidget.cpp:265
 #, fuzzy, kde-format
 #| msgctxt "@action"
 #| msgid "Add Server…"
@@ -654,8 +669,8 @@ msgctxt "@title:window"
 msgid "Import Server"
 msgstr "新增伺服器…"
 
-#: widgets/client/mcpserverwidget.cpp:267
-#: widgets/client/mcpserverwidget.cpp:279
+#: widgets/client/mcpserverwidget.cpp:287
+#: widgets/client/mcpserverwidget.cpp:299
 #, fuzzy, kde-format
 #| msgctxt "@action"
 #| msgid "Add Server…"
@@ -663,7 +678,7 @@ msgctxt "@title:window"
 msgid "Export Server"
 msgstr "新增伺服器…"
 
-#: widgets/client/mcpserverwidget.cpp:279
+#: widgets/client/mcpserverwidget.cpp:299
 #, kde-format
 msgid "An error occurred when exporting server."
 msgstr ""
