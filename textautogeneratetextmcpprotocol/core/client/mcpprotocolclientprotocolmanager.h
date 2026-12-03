@@ -16,6 +16,9 @@
 #include <QList>
 #include <QMap>
 #include <QObject>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverResult>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolImplementation>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolInitializeResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRoot>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
@@ -60,6 +63,7 @@ public:
         UnsubscribeResource,
         Complete,
         SetLoggingLevel,
+        Discover,
     };
     Q_ENUM(MethodType)
 
@@ -167,6 +171,17 @@ public:
      * \return
      */
     [[nodiscard]] TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeResult initializeResult() const;
+
+    /*!
+     * Result of the "server/discover" request sent when client starts (protocol 2026-07-28).
+     * Empty when the server doesn't support it (older server).
+     */
+    [[nodiscard]] std::optional<TextAutoGenerateTextMcpProtocolCore::McpProtocolDiscoverResult> discoverResult() const;
+
+    /*!
+     * Maximum time to wait for the "server/discover" answer before falling back to initialize.
+     */
+    static constexpr std::chrono::milliseconds discoverTimeout = std::chrono::seconds(5);
 
     /*!
      * Read resource \a uri. Server must support resources.
@@ -380,6 +395,11 @@ private:
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool processPaginatedResponse(QJsonObject &obj, PendingRequest &pending);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT static QString listKey(MethodType type);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void initialize();
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discover();
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discoverResponseReceived(const QJsonObject &obj);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discoverFailed();
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolClientCapabilities clientCapabilities() const;
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation clientInfo() const;
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendInitializedNotification();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendResult(const McpProtocolUtils::RequestId &id, const QJsonObject &result);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendError(const McpProtocolUtils::RequestId &id, int code, const QString &message);
@@ -404,6 +424,9 @@ private:
     bool mClientStarted = false;
     bool mInitialized = false;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeResult mInitializeResult;
+    std::optional<TextAutoGenerateTextMcpProtocolCore::McpProtocolDiscoverResult> mDiscoverResult;
+    // "server/discover" probe in progress
+    bool mDiscovering = false;
     TextAutoGenerateTextMcpProtocolCore::McpServer mServer;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolClient *mClient = nullptr;
     QHash<qint64, PendingRequest> mPendingRequests;

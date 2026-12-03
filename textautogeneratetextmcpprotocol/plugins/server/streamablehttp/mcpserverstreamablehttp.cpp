@@ -364,7 +364,9 @@ void McpServerStreamableHttp::handlePost(QTcpSocket *socket, const HttpRequest &
         writeJsonRpcError(socket, 400, invalidRequestCode, u"Initialize request must not be part of a batch"_s);
         return;
     }
-    if (!initialize && !checkSession(socket, request)) {
+    // server/discover (protocol 2026-07-28) is stateless: it doesn't need a session
+    const bool discover = messages.count() == 1 && messages.constFirst().value("method"_L1).toString() == "server/discover"_L1;
+    if (!initialize && !discover && !checkSession(socket, request)) {
         return;
     }
 

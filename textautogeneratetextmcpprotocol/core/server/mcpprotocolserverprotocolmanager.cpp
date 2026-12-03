@@ -23,6 +23,8 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageRequestParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageResult>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestFormParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestURLParams>
@@ -538,6 +540,8 @@ void McpProtocolServerProtocolManager::handleRequest(const QJsonObject &obj)
     const QJsonObject params = obj.value("params"_L1).toObject();
     if (method == McpProtocolInitializeRequest::type()) {
         initialize(id, params);
+    } else if (method == McpProtocolDiscoverRequest::type()) {
+        discover(id);
     } else if (method == McpProtocolPingRequest::type()) {
         sendResult(id, {});
     } else if (method == McpProtocolListToolsRequest::type()) {
@@ -611,6 +615,15 @@ void McpProtocolServerProtocolManager::initialize(const QJsonValue &id, const QJ
     McpProtocolInitializeResult result;
     result.setProtocolVersion(version);
     result.setCapabilities(capabilities());
+    result.setServerInfo(effectiveServerInfo());
+    if (!mInstructions.isEmpty()) {
+        result.setInstructions(mInstructions);
+    }
+    sendResult(id, McpProtocolInitializeResult::toJson(result));
+}
+
+McpProtocolImplementation McpProtocolServerProtocolManager::effectiveServerInfo() const
+{
     // name and version are required: client rejects initialize result without them
     McpProtocolImplementation serverInfo = mServerInfo;
     if (serverInfo.name().isEmpty()) {
@@ -620,11 +633,34 @@ void McpProtocolServerProtocolManager::initialize(const QJsonValue &id, const QJ
         const QString applicationVersion = QCoreApplication::applicationVersion();
         serverInfo.setVersion(applicationVersion.isEmpty() ? QStringLiteral(TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_VERSION_STRING) : applicationVersion);
     }
-    result.setServerInfo(serverInfo);
+    return serverInfo;
+}
+
+void McpProtocolServerProtocolManager::discover(const QJsonValue &id)
+{
+    // Stateless request: it doesn't change the negotiated version.
+    // Only versions using initialize are announced until the stateless protocol (2026-07-28) is fully implemented:
+    // 2026-07-28 clients fall back to initialize.
+    McpProtocolDiscoverResult result;
+    result.setSupportedVersions({
+        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2025_11_25),
+        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2025_06_18),
+        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2025_03_26),
+        McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2024_11_05),
+    });
+    result.setCapabilities(capabilities());
     if (!mInstructions.isEmpty()) {
         result.setInstructions(mInstructions);
     }
-    sendResult(id, McpProtocolInitializeResult::toJson(result));
+    result.setTtlMs(discoverTtlMs);
+    // Same answer for all clients
+    result.setCacheScope(McpProtocolUtils::CacheScope::Public);
+    McpProtocolMeta meta;
+    meta.setMeta(QMap<QString, QJsonValue>{{McpProtocolUtils::metaServerInfoKey, McpProtocolImplementation::toJson(effectiveServerInfo())}});
+    result.setMeta(std::move(meta));
+    QJsonObject obj = McpProtocolDiscoverResult::toJson(result);
+    obj["resultType"_L1] = McpProtocolUtils::convertResultTypeToString(McpProtocolUtils::ResultType::Complete);
+    sendResult(id, obj);
 }
 
 std::optional<qsizetype> McpProtocolServerProtocolManager::pageStart(const QJsonValue &id, const QJsonObject &params, qsizetype count)

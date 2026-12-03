@@ -676,4 +676,34 @@ void McpProtocolServerProtocolManagerTest::shouldRequestRoots()
     QTRY_COMPARE(changedSpy.count(), 1);
 }
 
+void McpProtocolServerProtocolManagerTest::shouldAnswerDiscover()
+{
+    const QUrl url = freeUrl();
+    McpProtocolServerProtocolManager server(McpProtocolPlugin::TransportType::StreamableHttp);
+    McpProtocolImplementation serverInfo;
+    serverInfo.setName(u"testserver"_s);
+    serverInfo.setVersion(u"1.2"_s);
+    server.setServerInfo(serverInfo);
+    server.setInstructions(u"Use it"_s);
+    startServer(server, url);
+
+    McpProtocolClientProtocolManager client(serverSettings(url));
+    initialize(client);
+    // server/discover is answered without session, then client uses initialize
+    const auto discover = client.discoverResult();
+    QVERIFY(discover.has_value());
+    QVERIFY(discover->supportedVersions().contains(u"2025-11-25"_s));
+    // Stateless protocol is not announced until it's fully implemented
+    QVERIFY(!discover->supportedVersions().contains(u"2026-07-28"_s));
+    QVERIFY(discover->capabilities().tools().has_value());
+    QCOMPARE(discover->instructions(), u"Use it"_s);
+    QCOMPARE(discover->ttlMs(), McpProtocolServerProtocolManager::discoverTtlMs);
+    QCOMPARE(discover->cacheScope(), McpProtocolUtils::CacheScope::Public);
+    QVERIFY(discover->meta().has_value());
+    const QJsonObject info = discover->meta()->meta()->value(McpProtocolUtils::metaServerInfoKey).toObject();
+    QCOMPARE(info.value("name"_L1).toString(), u"testserver"_s);
+    QCOMPARE(info.value("version"_L1).toString(), u"1.2"_s);
+    QCOMPARE(client.initializeResult().protocolVersion(), u"2025-11-25"_s);
+}
+
 #include "moc_mcpprotocolserverprotocolmanagertest.cpp"

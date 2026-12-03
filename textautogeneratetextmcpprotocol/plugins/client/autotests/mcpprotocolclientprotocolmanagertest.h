@@ -53,4 +53,9 @@ private Q_SLOTS:
     void shouldComplete();
     void shouldSetLoggingLevel();
     void shouldNotCompleteOrSetLevelWhenServerDoesNotSupportIt();
+    void shouldProbeServerWithDiscover();
+    void shouldKeepDiscoverResult();
+    void shouldInitializeWhenDiscoverIsIgnored();
+    void shouldIgnoreHttpErrorOfDiscover();
+    void shouldStopWhenServerOnlySupportsStatelessProtocol();
 };

@@ -197,6 +197,29 @@ void McpServerStreamableHttpTest::shouldRejectRequestWithoutSession()
     QCOMPARE(serverReceivedSpy.count(), 1);
 }
 
+void McpServerStreamableHttpTest::shouldAcceptDiscoverWithoutSession()
+{
+    const QUrl url = freeUrl();
+    auto server = createServer(url);
+    QVERIFY(server);
+    QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
+    QNetworkAccessManager manager;
+    // server/discover is stateless (protocol 2026-07-28): no session needed
+    std::unique_ptr<QNetworkReply> reply(post(manager, url, toJson(jsonRequest(u"server/discover"_s, 1))));
+    QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy.wait());
+    QCOMPARE(statusCode(reply.get()), 200);
+    QCOMPARE(QJsonDocument::fromJson(reply->readAll()).object(), result(1));
+    QCOMPARE(serverReceivedSpy.count(), 1);
+    QCOMPARE(serverReceivedSpy.at(0).at(0).toJsonObject().value("method"_L1).toString(), u"server/discover"_s);
+
+    // Other requests still need a session
+    reply.reset(post(manager, url, toJson(jsonRequest(u"tools/list"_s, 2))));
+    QSignalSpy finishedSpy2(reply.get(), &QNetworkReply::finished);
+    QVERIFY(finishedSpy2.wait());
+    QCOMPARE(statusCode(reply.get()), 400);
+}
+
 void McpServerStreamableHttpTest::shouldRejectRequestWithUnknownSession()
 {
     const QUrl url = freeUrl();

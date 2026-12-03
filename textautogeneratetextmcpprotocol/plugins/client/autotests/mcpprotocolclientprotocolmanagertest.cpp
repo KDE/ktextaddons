@@ -57,7 +57,13 @@ FakeMcpHttpServer::Handler createHandler(
         }
         const QJsonObject obj = request.json();
         const QString method = obj.value("method"_L1).toString();
-        if (method == "initialize"_L1) {
+        if (method == "server/discover"_L1) {
+            // Server using protocol 2025-11-25: method not supported
+            sendJson(socket,
+                     QJsonObject{{"jsonrpc"_L1, u"2.0"_s},
+                                 {"id"_L1, obj.value("id"_L1)},
+                                 {"error"_L1, QJsonObject{{"code"_L1, -32601}, {"message"_L1, u"Method not found"_s}}}});
+        } else if (method == "initialize"_L1) {
             sendJson(socket,
                      result(obj.value("id"_L1),
                             QJsonObject{{"protocolVersion"_L1, protocolVersion},
@@ -70,6 +76,28 @@ FakeMcpHttpServer::Handler createHandler(
             handler(obj, socket);
         }
     };
+}
+
+// Server using protocol 2025-11-25, "server/discover" is handled by \a discover
+FakeMcpHttpServer::Handler createDiscoverHandler(const std::function<void(const QJsonObject &, QTcpSocket *)> &discover)
+{
+    const FakeMcpHttpServer::Handler handler = createHandler();
+    return [handler, discover](const FakeMcpHttpServer::Request &request, QTcpSocket *socket) {
+        if (request.method == "POST" && request.json().value("method"_L1).toString() == "server/discover"_L1) {
+            discover(request.json(), socket);
+            return;
+        }
+        handler(request, socket);
+    };
+}
+
+QJsonObject discoverResult(const QStringList &versions)
+{
+    return QJsonObject{{"supportedVersions"_L1, QJsonArray::fromStringList(versions)},
+                       {"capabilities"_L1, QJsonObject{{"tools"_L1, QJsonObject{}}}},
+                       {"ttlMs"_L1, 1000},
+                       {"cacheScope"_L1, u"public"_s},
+                       {"resultType"_L1, u"complete"_s}};
 }
 
 TextAutoGenerateTextMcpProtocolCore::McpServer createServer(const FakeMcpHttpServer &fakeServer)
@@ -1031,16 +1059,22 @@ void McpProtocolClientProtocolManagerTest::shouldLogMessages()
         infos.append(info);
     });
     initialize(manager);
-    QCOMPARE(infos.count(), 2);
+    // server/discover probe (refused by server), then initialize
+    QCOMPARE(infos.count(), 4);
     QCOMPARE(infos.at(0).direction, MessageDirection::Sent);
-    QCOMPARE(infos.at(0).type, MethodType::Initialize);
-    QCOMPARE(infos.at(0).message.value("method"_L1).toString(), u"initialize"_s);
-    QVERIFY(infos.at(0).dateTime.isValid());
-    QCOMPARE(infos.at(0).elapsedMs, -1);
+    QCOMPARE(infos.at(0).type, MethodType::Discover);
+    QCOMPARE(infos.at(0).message.value("method"_L1).toString(), u"server/discover"_s);
     QCOMPARE(infos.at(1).direction, MessageDirection::Received);
-    QCOMPARE(infos.at(1).type, MethodType::Initialize);
-    QCOMPARE(infos.at(1).identifier, infos.at(0).identifier);
-    QVERIFY(infos.at(1).elapsedMs >= 0);
+    QCOMPARE(infos.at(1).type, MethodType::Discover);
+    QCOMPARE(infos.at(2).direction, MessageDirection::Sent);
+    QCOMPARE(infos.at(2).type, MethodType::Initialize);
+    QCOMPARE(infos.at(2).message.value("method"_L1).toString(), u"initialize"_s);
+    QVERIFY(infos.at(2).dateTime.isValid());
+    QCOMPARE(infos.at(2).elapsedMs, -1);
+    QCOMPARE(infos.at(3).direction, MessageDirection::Received);
+    QCOMPARE(infos.at(3).type, MethodType::Initialize);
+    QCOMPARE(infos.at(3).identifier, infos.at(2).identifier);
+    QVERIFY(infos.at(3).elapsedMs >= 0);
 
     infos.clear();
     const qint64 identifier = manager.executeAction(MethodType::ListTools);
@@ -1256,6 +1290,90 @@ void McpProtocolClientProtocolManagerTest::shouldNotCompleteOrSetLevelWhenServer
     QTest::qWait(100);
     QVERIFY(postedMessages(fakeServer, u"completion/complete"_s).isEmpty());
     QVERIFY(postedMessages(fakeServer, u"logging/setLevel"_s).isEmpty());
+}
+
+void McpProtocolClientProtocolManagerTest::shouldProbeServerWithDiscover()
+{
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createHandler());
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    manager.setElicitationSupported(true);
+    const QSignalSpy errorSpy(&manager, &McpProtocolClientProtocolManager::error);
+    initialize(manager);
+    // Server refused server/discover (-32601): initialize is used
+    QVERIFY(!manager.discoverResult().has_value());
+    QCOMPARE(postedMessages(fakeServer, u"server/discover"_s).count(), 1);
+    QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 1);
+    QCOMPARE(errorSpy.count(), 0);
+    // Stateless request: version, capabilities and client info are in _meta
+    const QJsonObject meta = postedMessages(fakeServer, u"server/discover"_s).constFirst().value("params"_L1).toObject().value("_meta"_L1).toObject();
+    QCOMPARE(meta.value("io.modelcontextprotocol/protocolVersion"_L1).toString(), u"2026-07-28"_s);
+    QVERIFY(meta.value("io.modelcontextprotocol/clientCapabilities"_L1).toObject().contains("elicitation"_L1));
+    QVERIFY(!meta.value("io.modelcontextprotocol/clientInfo"_L1).toObject().value("name"_L1).toString().isEmpty());
+}
+
+void McpProtocolClientProtocolManagerTest::shouldKeepDiscoverResult()
+{
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createDiscoverHandler([](const QJsonObject &obj, QTcpSocket *socket) {
+        sendJson(socket, result(obj.value("id"_L1), discoverResult({u"2026-07-28"_s, u"2025-11-25"_s})));
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    initialize(manager);
+    QVERIFY(manager.discoverResult().has_value());
+    QCOMPARE(manager.discoverResult()->supportedVersions(), QStringList({u"2026-07-28"_s, u"2025-11-25"_s}));
+    // Stateless protocol is not implemented yet: initialize is used
+    QCOMPARE(manager.initializeResult().protocolVersion(), u"2025-11-25"_s);
+}
+
+void McpProtocolClientProtocolManagerTest::shouldInitializeWhenDiscoverIsIgnored()
+{
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createDiscoverHandler([](const QJsonObject &, QTcpSocket *) {
+        // Never answer
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    manager.setRequestTimeout(std::chrono::milliseconds(300));
+    const QSignalSpy errorSpy(&manager, &McpProtocolClientProtocolManager::error);
+    initialize(manager);
+    QVERIFY(!manager.discoverResult().has_value());
+    QCOMPARE(errorSpy.count(), 0);
+    // Request sent before initialize is not cancelled
+    QCOMPARE(postedMessages(fakeServer, u"notifications/cancelled"_s).count(), 0);
+}
+
+void McpProtocolClientProtocolManagerTest::shouldIgnoreHttpErrorOfDiscover()
+{
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createDiscoverHandler([](const QJsonObject &obj, QTcpSocket *socket) {
+        // Server using protocol 2025-11-25 needs a session
+        const QJsonObject error{{"jsonrpc"_L1, u"2.0"_s},
+                                {"id"_L1, obj.value("id"_L1)},
+                                {"error"_L1, QJsonObject{{"code"_L1, -32600}, {"message"_L1, u"Server not initialized"_s}}}};
+        FakeMcpHttpServer::sendResponse(socket, 400, "application/json", QJsonDocument(error).toJson(QJsonDocument::Compact));
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    const QSignalSpy errorSpy(&manager, &McpProtocolClientProtocolManager::error);
+    initialize(manager);
+    QVERIFY(!manager.discoverResult().has_value());
+    // HTTP error of the probe is not reported to user
+    QCOMPARE(errorSpy.count(), 0);
+}
+
+void McpProtocolClientProtocolManagerTest::shouldStopWhenServerOnlySupportsStatelessProtocol()
+{
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createDiscoverHandler([](const QJsonObject &obj, QTcpSocket *socket) {
+        sendJson(socket, result(obj.value("id"_L1), discoverResult({u"2026-07-28"_s})));
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    const QSignalSpy errorSpy(&manager, &McpProtocolClientProtocolManager::error);
+    const QSignalSpy finishedSpy(&manager, &McpProtocolClientProtocolManager::finished);
+    manager.initializeClient();
+    QTRY_COMPARE(errorSpy.count(), 1);
+    QTRY_COMPARE(finishedSpy.count(), 1);
+    QVERIFY(!manager.isInitialized());
+    QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 0);
 }
 
 #include "moc_mcpprotocolclientprotocolmanagertest.cpp"

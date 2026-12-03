@@ -234,6 +234,10 @@ public:
      * Maximum number of values in a completion/complete result
      */
     static constexpr int maxCompletionValues = 100;
+    /*!
+     * Freshness hint (ttlMs) of the server/discover result
+     */
+    static constexpr qint64 discoverTtlMs = 3600 * 1000;
 
 Q_SIGNALS:
     /*!
@@ -308,6 +312,8 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void slotFinished();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void handleRequest(const QJsonObject &obj);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void initialize(const QJsonValue &id, const QJsonObject &params);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discover(const QJsonValue &id);
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation effectiveServerInfo() const;
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listTools(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void callTool(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listPrompts(const QJsonValue &id, const QJsonObject &params);

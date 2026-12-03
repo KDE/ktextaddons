@@ -26,6 +26,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClient>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCompleteRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolGetPromptRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolInitializeRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolInitializeRequestParams>
@@ -116,6 +117,7 @@ qint64 McpProtocolClientProtocolManager::executeAction(MethodType type)
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Use callTool() to call a tool.";
         break;
     case MethodType::Initialize:
+    case MethodType::Discover:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "IT's a bug. MethodType" << type << "can't be executed by client.";
@@ -431,6 +433,11 @@ void McpProtocolClientProtocolManager::checkTimeouts()
         mPendingRequests.erase(it);
         const MethodType type = pending.type;
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Request timed out:" << identifier << type;
+        if (type == MethodType::Discover) {
+            // Older server can ignore unknown requests before initialize: no cancel notification
+            discoverFailed();
+            continue;
+        }
         if (type == MethodType::Initialize) {
             // Initialize request must not be cancelled: stop client
             Q_EMIT error(i18n("Initialize request timed out."));
@@ -477,6 +484,7 @@ bool McpProtocolClientProtocolManager::serverSupports(MethodType type) const
     case MethodType::Unknown:
     case MethodType::Ping:
     case MethodType::Initialize:
+    case MethodType::Discover:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
         break;
@@ -538,7 +546,7 @@ void McpProtocolClientProtocolManager::cancelRequest(qint64 requestId, const QSt
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Request not found:" << requestId;
         return;
     }
-    if (it->type == MethodType::Initialize) {
+    if (it->type == MethodType::Initialize || it->type == MethodType::Discover) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Initialize request can't be cancelled";
         return;
     }
@@ -599,6 +607,11 @@ McpProtocolInitializeResult McpProtocolClientProtocolManager::initializeResult()
     return mInitializeResult;
 }
 
+std::optional<McpProtocolDiscoverResult> McpProtocolClientProtocolManager::discoverResult() const
+{
+    return mDiscoverResult;
+}
+
 void McpProtocolClientProtocolManager::initializeClient()
 {
     if (mClientStarted) {
@@ -615,13 +628,18 @@ void McpProtocolClientProtocolManager::initializeClient()
         mClient = new TextAutoGenerateTextMcpProtocolCore::McpProtocolClient(mServer.transportType(), this);
         connect(mClient, &TextAutoGenerateTextMcpProtocolCore::McpProtocolClient::error, this, [this](const QString &strError) {
             qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << " ERROR " << strError;
+            if (mDiscovering) {
+                // Older server can reject "server/discover" with an HTTP error: initialize is used instead
+                qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Ignore error during server/discover:" << strError;
+                return;
+            }
             Q_EMIT error(strError);
         });
         connect(mClient, &TextAutoGenerateTextMcpProtocolCore::McpProtocolClient::received, this, &McpProtocolClientProtocolManager::slotReceived);
         connect(mClient, &TextAutoGenerateTextMcpProtocolCore::McpProtocolClient::finished, this, &McpProtocolClientProtocolManager::slotFinished);
         connect(mClient, &TextAutoGenerateTextMcpProtocolCore::McpProtocolClient::started, this, [this]() {
             qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << " Started ! ";
-            initialize();
+            discover();
             Q_EMIT started();
         });
     }
@@ -641,6 +659,8 @@ void McpProtocolClientProtocolManager::slotFinished()
     mClientStarted = false;
     mInitialized = false;
     mInitializeResult = {};
+    mDiscoverResult.reset();
+    mDiscovering = false;
     mPendingRequests.clear();
     mPendingUserRequests.clear();
     mTimeoutTimer->stop();
@@ -664,7 +684,11 @@ void McpProtocolClientProtocolManager::slotReceived(const QJsonObject &message)
         if (identifier && mPendingRequests.contains(*identifier)) {
             PendingRequest pending = mPendingRequests.take(*identifier);
             type = pending.type;
-            if (type == MethodType::Initialize) {
+            if (type == MethodType::Discover) {
+                // Internal probe: not forwarded with received()
+                discoverResponseReceived(obj);
+                return;
+            } else if (type == MethodType::Initialize) {
                 initializeResponseReceived(obj);
             } else if (!listKey(type).isEmpty() && !processPaginatedResponse(obj, pending)) {
                 // Next page requested
@@ -772,6 +796,7 @@ QString McpProtocolClientProtocolManager::listKey(MethodType type)
     case MethodType::Unknown:
     case MethodType::Ping:
     case MethodType::Initialize:
+    case MethodType::Discover:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
     case MethodType::CallTool:
@@ -905,17 +930,8 @@ void McpProtocolClientProtocolManager::sendInitializedNotification()
     mClient->notify(TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializedNotification::toJson(notification));
 }
 
-void McpProtocolClientProtocolManager::initialize()
+McpProtocolClientCapabilities McpProtocolClientProtocolManager::clientCapabilities() const
 {
-    TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeRequest initRequest;
-    TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeRequestParams params;
-    params.setProtocolVersion(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertProtocolVersionToString(
-        TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_11_25));
-
-    auto clientInfo = params.clientInfo();
-    clientInfo.setName(mClientName.isEmpty() ? QCoreApplication::applicationName() : mClientName);
-    clientInfo.setVersion(QStringLiteral(TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_VERSION_STRING));
-    params.setClientInfo(std::move(clientInfo));
     McpProtocolClientCapabilities capabilities;
     if (mElicitationSupported || mUrlElicitationSupported) {
         // Announce supported modes: "elicitation": { "form": {}, "url": {} }
@@ -937,7 +953,92 @@ void McpProtocolClientProtocolManager::initialize()
         // Announce "sampling": {}
         capabilities.setSampling(McpProtocolClientCapabilities::Sampling());
     }
-    params.setCapabilities(std::move(capabilities));
+    return capabilities;
+}
+
+McpProtocolImplementation McpProtocolClientProtocolManager::clientInfo() const
+{
+    McpProtocolImplementation info;
+    info.setName(mClientName.isEmpty() ? QCoreApplication::applicationName() : mClientName);
+    info.setVersion(QStringLiteral(TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_VERSION_STRING));
+    return info;
+}
+
+void McpProtocolClientProtocolManager::discover()
+{
+    // Probe server: 2026-07-28 servers answer, older servers return an error (or ignore it)
+    McpProtocolRequestMeta meta;
+    meta.setProtocolVersion(McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2026_07_28));
+    meta.setClientCapabilities(clientCapabilities());
+    meta.setClientInfo(clientInfo());
+    McpProtocolRequestParams params;
+    params.setMeta(std::move(meta));
+    McpProtocolDiscoverRequest request;
+    request.setParams(std::move(params));
+    const qint64 identifier = requestId();
+    request.setId(identifier);
+    mDiscovering = true;
+    sendRequest(McpProtocolDiscoverRequest::toJson(request), identifier, MethodType::Discover);
+    // Don't wait too long for older servers which ignore the request
+    if (const auto it = mPendingRequests.find(identifier); it != mPendingRequests.end()) {
+        it->deadline = QDeadlineTimer(std::min(mRequestTimeout, discoverTimeout));
+    }
+}
+
+void McpProtocolClientProtocolManager::discoverResponseReceived(const QJsonObject &obj)
+{
+    const QJsonValue resultValue = obj.value("result"_L1);
+    if (!resultValue.isObject()) {
+        qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "server/discover not supported, use initialize:" << obj.value("error"_L1);
+        discoverFailed();
+        return;
+    }
+    const McpProtocolDiscoverResult result = McpProtocolDiscoverResult::fromJson(resultValue.toObject());
+    if (result.supportedVersions().isEmpty()) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid server/discover result, use initialize";
+        discoverFailed();
+        return;
+    }
+    mDiscovering = false;
+    mDiscoverResult = result;
+    // TODO use stateless protocol when server supports 2026-07-28 and it's fully implemented.
+    const QStringList supportedVersions = result.supportedVersions();
+    const bool initializeSupported = std::any_of(supportedVersions.cbegin(), supportedVersions.cend(), [](const QString &version) {
+        return McpProtocolUtils::isInitializeProtocolVersion(McpProtocolUtils::convertProtocolVersionFromString(version));
+    });
+    if (!initializeSupported) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "No supported protocol version:" << supportedVersions;
+        Q_EMIT error(i18n("Unsupported protocol version: %1", supportedVersions.join(u", "_s)));
+        mClient->stop();
+        return;
+    }
+    initialize();
+}
+
+void McpProtocolClientProtocolManager::discoverFailed()
+{
+    mDiscoverResult.reset();
+    // Transport can emit error() just after the error response (HTTP 400…): keep ignoring it,
+    // initialize when control returns to the event loop.
+    QTimer::singleShot(0, this, [this]() {
+        if (!mDiscovering) {
+            // Client stopped
+            return;
+        }
+        mDiscovering = false;
+        initialize();
+    });
+}
+
+void McpProtocolClientProtocolManager::initialize()
+{
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeRequest initRequest;
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeRequestParams params;
+    params.setProtocolVersion(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertProtocolVersionToString(
+        TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_11_25));
+
+    params.setClientInfo(clientInfo());
+    params.setCapabilities(clientCapabilities());
 
     initRequest.setParams(std::move(params));
     const qint64 identifier = requestId();

@@ -365,7 +365,7 @@ void TextAutoGenerateMcpToolsManagerTest::shouldAnswerElicitationRequest()
         TextAutoGenerateMcpToolsManager manager(&serverManager);
         manager.connectServer(server.identifier());
         QTRY_COMPARE(manager.tools(server.identifier()).count(), 2);
-        const QJsonObject initialize = fakeServer.receivedRequests.constFirst();
+        const QJsonObject initialize = fakeServer.firstRequest(u"initialize"_s);
         QCOMPARE(initialize.value("method"_L1).toString(), u"initialize"_s);
         QVERIFY(!initialize.value("params"_L1).toObject().value("capabilities"_L1).toObject().contains("elicitation"_L1));
     }
@@ -384,7 +384,7 @@ void TextAutoGenerateMcpToolsManagerTest::shouldAnswerElicitationRequest()
     });
     manager.connectServer(server.identifier());
     QTRY_COMPARE(manager.tools(server.identifier()).count(), 2);
-    const QJsonObject initialize = fakeServer.receivedRequests.constFirst();
+    const QJsonObject initialize = fakeServer.firstRequest(u"initialize"_s);
     QVERIFY(initialize.value("params"_L1).toObject().value("capabilities"_L1).toObject().contains("elicitation"_L1));
     QTRY_VERIFY(fakeServer.eventStream);
     // Request is sent while a tool of server is called for chat
@@ -452,7 +452,7 @@ void TextAutoGenerateMcpToolsManagerTest::shouldAnswerSamplingRequest()
         TextAutoGenerateMcpToolsManager manager(&serverManager);
         manager.connectServer(server.identifier());
         QTRY_COMPARE(manager.tools(server.identifier()).count(), 2);
-        const QJsonObject initialize = fakeServer.receivedRequests.constFirst();
+        const QJsonObject initialize = fakeServer.firstRequest(u"initialize"_s);
         QVERIFY(!initialize.value("params"_L1).toObject().value("capabilities"_L1).toObject().contains("sampling"_L1));
     }
     FakeMcpServer fakeServer;
@@ -472,7 +472,7 @@ void TextAutoGenerateMcpToolsManagerTest::shouldAnswerSamplingRequest()
     });
     manager.connectServer(server.identifier());
     QTRY_COMPARE(manager.tools(server.identifier()).count(), 2);
-    const QJsonObject initialize = fakeServer.receivedRequests.constFirst();
+    const QJsonObject initialize = fakeServer.firstRequest(u"initialize"_s);
     QVERIFY(initialize.value("params"_L1).toObject().value("capabilities"_L1).toObject().contains("sampling"_L1));
     QTRY_VERIFY(fakeServer.eventStream);
 
@@ -534,7 +534,7 @@ void TextAutoGenerateMcpToolsManagerTest::shouldAnswerRootsList()
         TextAutoGenerateMcpToolsManager manager(&serverManager);
         manager.connectServer(server.identifier());
         QTRY_COMPARE(manager.tools(server.identifier()).count(), 2);
-        const QJsonObject initialize = fakeServer.receivedRequests.constFirst();
+        const QJsonObject initialize = fakeServer.firstRequest(u"initialize"_s);
         QVERIFY(!initialize.value("params"_L1).toObject().value("capabilities"_L1).toObject().contains("roots"_L1));
     }
     FakeMcpServer fakeServer;
@@ -547,7 +547,7 @@ void TextAutoGenerateMcpToolsManagerTest::shouldAnswerRootsList()
     TextAutoGenerateMcpToolsManager manager(&serverManager);
     manager.connectServer(server.identifier());
     QTRY_COMPARE(manager.tools(server.identifier()).count(), 2);
-    const QJsonObject initialize = fakeServer.receivedRequests.constFirst();
+    const QJsonObject initialize = fakeServer.firstRequest(u"initialize"_s);
     QVERIFY(initialize.value("params"_L1).toObject().value("capabilities"_L1).toObject().contains("roots"_L1));
     QTRY_VERIFY(fakeServer.eventStream);
 

@@ -18,6 +18,7 @@ private Q_SLOTS:
     void shouldNotStartWithInvalidUrl();
     void shouldExchangeMessagesWithClient();
     void shouldRejectRequestWithoutSession();
+    void shouldAcceptDiscoverWithoutSession();
     void shouldRejectRequestWithUnknownSession();
     void shouldRejectInvalidRequests();
     void shouldAnswerBatch();

@@ -79,6 +79,12 @@ public:
                 const QString arguments = QString::fromUtf8(QJsonDocument(params.value("arguments"_L1).toObject()).toJson(QJsonDocument::Compact));
                 const QJsonObject content{{"type"_L1, u"text"_s}, {"text"_L1, QString(name + u' ' + arguments)}};
                 result = QJsonObject{{"content"_L1, QJsonArray{content}}, {"isError"_L1, name == u"failing"_s}};
+            } else if (obj.contains("id"_L1) && obj.contains("method"_L1)) {
+                // Unsupported request (server/discover…): answer like a server using protocol 2025-11-25
+                const QJsonObject error{{"code"_L1, -32601}, {"message"_L1, u"Method not found"_s}};
+                const QJsonObject response{{"jsonrpc"_L1, u"2.0"_s}, {"id"_L1, obj.value("id"_L1)}, {"error"_L1, error}};
+                FakeMcpHttpServer::sendResponse(socket, 200, "application/json", QJsonDocument(response).toJson(QJsonDocument::Compact));
+                return;
             } else {
                 FakeMcpHttpServer::sendResponse(socket, 202);
                 return;
@@ -108,5 +114,16 @@ public:
     QJsonArray tools{tool(u"weather"_s, true), tool(u"get time"_s, false, u"clock"_s, u"Clock"_s)};
     QPointer<QTcpSocket> eventStream;
     // Requests and notifications received from client
+    // First received message of \a method (client probes server with "server/discover" before "initialize")
+    [[nodiscard]] QJsonObject firstRequest(const QString &method) const
+    {
+        for (const QJsonObject &obj : receivedRequests) {
+            if (obj.value("method"_L1).toString() == method) {
+                return obj;
+            }
+        }
+        return {};
+    }
+
     QList<QJsonObject> receivedRequests;
 };

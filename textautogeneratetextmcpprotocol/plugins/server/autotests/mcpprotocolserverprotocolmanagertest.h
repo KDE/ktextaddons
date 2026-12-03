@@ -17,6 +17,7 @@ public:
 private Q_SLOTS:
     void shouldUseDefaultServerInfo();
     void shouldKeepServerInfo();
+    void shouldAnswerDiscover();
     void shouldAnnouncePromptsAndResourcesWhenRegistered();
     void shouldNotAnnouncePromptsAndResourcesByDefault();
     void shouldListAndGetPrompt();
