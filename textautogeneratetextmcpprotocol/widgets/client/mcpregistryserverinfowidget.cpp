@@ -91,7 +91,7 @@ QString McpRegistryServerInfoWidget::generateHtml(const TextAutoGenerateTextMcpP
             }
             html += u"</p>";
             if (!package.environmentVariables.isEmpty()) {
-                html += u"<p>%1</p><ul>"_s.arg(i18n("Environment variables:"));
+                html += u"<p><b>%1</b></p><ul>"_s.arg(i18n("Environment variables:"));
                 for (const auto &env : package.environmentVariables) {
                     html += u"<li><tt>%1</tt>"_s.arg(env.name.toHtmlEscaped());
                     if (env.isRequired) {
