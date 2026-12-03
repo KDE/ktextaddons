@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 09:18+0000\n"
-"PO-Revision-Date: 2026-10-11 11:16+0200\n"
+"PO-Revision-Date: 2026-12-02 22:19+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: core/jobs/textautogenerateaskjob.cpp:40
 #, kde-format
@@ -62,22 +62,22 @@ msgstr "Soubor nelze importovat."
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:96
 #, kde-format
 msgid "No LLM available."
-msgstr ""
+msgstr "LLM není k dispozici."
 
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:101
 #, kde-format
 msgid "Sampling request contains unsupported content."
-msgstr ""
+msgstr "Žádost o vzorek obsahuje nepodporovaný obsah."
 
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:110
 #, kde-format
 msgid "LLM doesn't support sampling requests."
-msgstr ""
+msgstr "LLM nepodporuje žádosti o vzorky."
 
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:125
 #, kde-format
 msgid "LLM returned an empty answer."
-msgstr ""
+msgstr "LLM vrátilo prázdnou odpověď."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:35
 #, kde-format
@@ -90,6 +90,9 @@ msgid ""
 "Tool \"%1\" needs an authorization: user was asked to open a web page. Ask "
 "the user to tell you when it is done, then call the tool again."
 msgstr ""
+"Nástroj \"%1\" vyžaduje autorizaci: uživatel byl vyzván k otevření webové "
+"stránky. Požádejte uživatele, aby vám dal vědět, až bude hotovo, a poté "
+"nástroj znovu spusťte."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:63
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:174
@@ -131,15 +134,14 @@ msgid "Read-only"
 msgstr "Pouze čtení"
 
 #: core/mcp/textautogeneratemcptoolsutils.cpp:87
-#, fuzzy, kde-format
-#| msgid "Modified At:"
+#, kde-format
 msgid "Modifies data"
-msgstr "Upraveno v:"
+msgstr "Upravuje data"
 
 #: core/mcp/textautogeneratemcptoolsutils.cpp:89
 #, kde-format
 msgid "May delete or overwrite data"
-msgstr ""
+msgstr "Může dojít ke smazání nebo přepsání dat"
 
 #: core/models/textautogeneratechatsmodel.cpp:97
 #, kde-format
@@ -314,7 +316,7 @@ msgstr "<br><b>Token dokončení:</b> %1"
 #: core/tools/textautogeneratetexttoolpluginmanager.cpp:226
 #, kde-format
 msgid "MCP tool: %1 (%2)"
-msgstr ""
+msgstr "Nástroj MCP: %1 (%2)"
 
 #: core/tools/textautogeneratetexttoolpluginmanager.cpp:228
 #, kde-format
@@ -394,11 +396,10 @@ msgid "Failed to connect to interface at %1: %2"
 msgstr "Nepodařilo se připojit k rozhraní v %1: %2"
 
 #: plugins/genericnetworkplugin/genericnetworknetworkpluginconfigurewidget.cpp:37
-#, fuzzy, kde-format
-#| msgid "Modelfile"
+#, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Model default"
-msgstr "Soubor modelu"
+msgstr "Výchozí nastavení modelu"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:27
 #, kde-format
@@ -511,7 +512,7 @@ msgstr "OpenAI API"
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:69
 #, kde-format
 msgid "DeepSeek"
-msgstr ""
+msgstr "DeepSeek"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:255
 #, kde-format
@@ -574,38 +575,36 @@ msgid "OpenAI API (custom)"
 msgstr "OpenAI API (vlastní)"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:292
-#, fuzzy, kde-format
-#| msgid "Mistral AI large language models"
+#, kde-format
 msgid "DeepSeek large language models"
-msgstr "Velké jazykové modely Mistral AI"
+msgstr "Velké jazykové modely DeepSeek"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:640
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Disabled"
-msgstr ""
+msgstr "Povoleno"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:642
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Enabled"
-msgstr ""
+msgstr "Zakázáno"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:644
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Minimal"
-msgstr ""
+msgstr "Minimální"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:646
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Low"
-msgstr ""
+msgstr "Nízká"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:648
-#, fuzzy, kde-format
-#| msgid "Medium"
+#, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Medium"
 msgstr "Střední"
@@ -614,13 +613,13 @@ msgstr "Střední"
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "High"
-msgstr ""
+msgstr "Vysoká"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:652
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Extra High"
-msgstr ""
+msgstr "Extra vysoká"
 
 #: plugins/llamacpp/llamacppclient.cpp:27
 #: plugins/llamacpp/llamacppplugin.cpp:91
@@ -1099,11 +1098,13 @@ msgid ""
 "New state of the art 70B model. Llama 3.3 70B offers similar performance "
 "compared to the Llama 3.1 405B model."
 msgstr ""
+"Nový špičkový model 70B. Llama 3.3 70B nabízí podobný výkon jako model Llama "
+"3.1 405B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:23
 #, kde-format
 msgid "QwQ is the reasoning model of the Qwen series."
-msgstr ""
+msgstr "QwQ je model uvažování ze série Qwen."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:24
 #, kde-format
@@ -1111,11 +1112,14 @@ msgid ""
 "Llama 3.2 Vision is a collection of instruction-tuned image reasoning "
 "generative models in 11B and 90B sizes."
 msgstr ""
+"Llama 3.2 Vision je sbírka generativních modelů pro uvažování o obrázcích, "
+"vyladěných pomocí instrukcí, ve velikostech 11B a 90B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:25
 #, kde-format
 msgid "Meta's Llama 3.2 goes small with 1B and 3B models."
 msgstr ""
+"Llama 3.2 od společnosti Meta přichází v menších verzích – modelech 1B a 3B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:26
 #, kde-format
@@ -1123,22 +1127,26 @@ msgid ""
 "Llama 3.1 is a new state-of-the-art model from Meta available in 8B, 70B and "
 "405B parameter sizes."
 msgstr ""
+"Llama 3.1 je nový špičkový model od společnosti Meta, který je k dispozici "
+"ve velikostech 8B, 70B a 405B parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:27
 #, kde-format
 msgid "Meta Llama 3: The most capable openly available LLM to date"
-msgstr ""
+msgstr "Meta Llama 3: Dosud nejvýkonnější volně dostupný model LLM"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:28
 #, kde-format
 msgid "The 7B model released by Mistral AI, updated to version 0.3."
 msgstr ""
+"Model 7B, který vydala společnost Mistral AI, byl aktualizován na verzi 0.3."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:29
 #, kde-format
 msgid ""
 "A high-performing open embedding model with a large token context window."
 msgstr ""
+"Vysoce výkonný model s otevřeným vkládáním a velkým kontextovým oknem tokenů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:30
 #, kde-format
@@ -1146,6 +1154,8 @@ msgid ""
 "Gemma is a family of lightweight, state-of-the-art open models built by "
 "Google DeepMind. Updated to version 1.1"
 msgstr ""
+"Gemma je rodina lehkých, špičkových otevřených modelů vyvinutých společností "
+"Google DeepMind. Aktualizováno na verzi 1.1"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:31
 #, kde-format
@@ -1153,11 +1163,13 @@ msgid ""
 "Qwen 1.5 is a series of large language models by Alibaba Cloud spanning from "
 "0.5B to 110B parameters"
 msgstr ""
+"Qwen 1.5 je řada velkých jazykových modelů od společnosti Alibaba Cloud s "
+"počtem parametrů v rozmezí od 0,5 miliardy do 110 miliard"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:32
 #, kde-format
 msgid "Qwen2 is a new series of large language models from Alibaba group"
-msgstr ""
+msgstr "Qwen2 je nová řada velkých jazykových modelů od skupiny Alibaba"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:33
 #, kde-format
@@ -1165,6 +1177,8 @@ msgid ""
 "Phi-3 is a family of lightweight 3B (Mini) and 14B (Medium) state-of-the-art "
 "open models by Microsoft."
 msgstr ""
+"Phi-3 je řada lehkých, špičkových otevřených modelů 3B (Mini) a 14B (Medium) "
+"od společnosti Microsoft."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:34
 #, kde-format
@@ -1172,6 +1186,8 @@ msgid ""
 "Llama 2 is a collection of foundation language models ranging from 7B to 70B "
 "parameters."
 msgstr ""
+"Llama 2 je sbírka základních jazykových modelů s počtem parametrů v rozmezí "
+"od 7B do 70B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:36
 #, kde-format
@@ -1180,6 +1196,9 @@ msgid ""
 "encompassing up to 18 trillion tokens. The model supports up to 128K tokens "
 "and has multilingual support."
 msgstr ""
+"Modely Qwen2.5 jsou předtrénovány na nejnovějším rozsáhlém datovém souboru "
+"společnosti Alibaba, který obsahuje až 18 bilionů tokenů. Model podporuje až "
+"128 000 tokenů a nabízí vícejazyčnou podporu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:38
 #, kde-format
@@ -1187,6 +1206,8 @@ msgid ""
 "Google Gemma 2 is a high-performing and efficient model available in three "
 "sizes: 2B, 9B, and 27B."
 msgstr ""
+"Google Gemma 2 je vysoce výkonný a efektivní model, který je k dispozici ve "
+"třech velikostech: 2B, 9B a 27B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:40
 #, kde-format
@@ -1195,6 +1216,9 @@ msgid ""
 "vision encoder and Vicuna for general-purpose visual and language "
 "understanding. Updated to version 1.6."
 msgstr ""
+"LLaVA je nový, komplexně trénovaný velký multimodální model, který kombinuje "
+"vizuální kodér a model Vicuna pro univerzální porozumění vizuálním a "
+"jazykovým datům. Aktualizováno na verzi 1.6."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:42
 #, kde-format
@@ -1202,6 +1226,8 @@ msgid ""
 "A large language model that can use text prompts to generate and discuss "
 "code."
 msgstr ""
+"Rozsáhlý jazykový model, který dokáže na základě textových zadání generovat "
+"kód a diskutovat o něm."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:44
 #, kde-format
@@ -1209,6 +1235,8 @@ msgid ""
 "The latest series of Code-Specific Qwen models, with significant "
 "improvements in code generation, code reasoning, and code fixing."
 msgstr ""
+"Nejnovější řada modelů Code-Specific Qwen, která přináší významná vylepšení "
+"v oblastech generování kódu, analýzy kódu a oprav kódu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:45
 #, kde-format
@@ -1216,6 +1244,8 @@ msgid ""
 "A state-of-the-art 12B model with 128k context length, built by Mistral AI "
 "in collaboration with NVIDIA."
 msgstr ""
+"Špičkový model 12B s délkou kontextu 128k, vyvinutý společností Mistral AI "
+"ve spolupráci s NVIDIA."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:46
 #, kde-format
@@ -1223,11 +1253,13 @@ msgid ""
 "The TinyLlama project is an open endeavor to train a compact 1.1B Llama "
 "model on 3 trillion tokens."
 msgstr ""
+"Projekt TinyLlama je otevřená iniciativa zaměřená na trénování kompaktního "
+"modelu Llama o velikosti 1,1 miliardy na 3 bilionech tokenů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:47
 #, kde-format
 msgid "State-of-the-art large embedding model from mixedbread.ai"
-msgstr ""
+msgstr "Špičkový model pro rozsáhlé vkládání od společnosti mixedbread.ai"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:49
 #, kde-format
@@ -1235,6 +1267,9 @@ msgid ""
 "StarCoder2 is the next generation of transparently trained open code LLMs "
 "that comes in three sizes: 3B, 7B and 15B parameters."
 msgstr ""
+"StarCoder2 představuje novou generaci modelů LLM s otevřeným kódem a "
+"transparentním tréninkem, které jsou k dispozici ve třech velikostech: s 3 "
+"miliardami, 7 miliardami a 15 miliardami parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:50
 #, kde-format
@@ -1242,6 +1277,8 @@ msgid ""
 "A set of Mixture of Experts (MoE) model with open weights by Mistral AI in "
 "8x7b and 8x22b parameter sizes."
 msgstr ""
+"Sada modelů typu \"směs expertů\" (MoE) s otevřenými váhami od společnosti "
+"Mistral AI v parametrických velikostech 8x7b a 8x22b."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:52
 #, kde-format
@@ -1249,6 +1286,9 @@ msgid ""
 "Uncensored, 8x7b and 8x22b fine-tuned models based on the Mixtral mixture of "
 "experts models that excels at coding tasks. Created by Eric Hartford."
 msgstr ""
+"Necenzurované, jemně vyladěné modely 8x7b a 8x22b založené na modelu Mixtral "
+"(směs expertních modelů), který vyniká v úlohách kódování. Autor: Eric "
+"Hartford."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:55
 #, kde-format
@@ -1258,6 +1298,10 @@ msgid ""
 "generation, natural language understanding, mathematical reasoning, and "
 "instruction following."
 msgstr ""
+"CodeGemma je sbírka výkonných a nenáročných modelů, které dokážou provádět "
+"celou řadu úkolů souvisejících s programováním, jako je doplňování kódu typu "
+"fill-in-the-middle, generování kódu, porozumění přirozenému jazyku, "
+"matematické uvažování a provádění pokynů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:58
 #, kde-format
@@ -1265,6 +1309,9 @@ msgid ""
 "An open-source Mixture-of-Experts code language model that achieves "
 "performance comparable to GPT4-Turbo in code-specific tasks."
 msgstr ""
+"Jazykový model typu \"směs expertů\" s otevřeným zdrojovým kódem, který v "
+"úkolech zaměřených na kód dosahuje výkonu srovnatelného s modelem GPT-4-"
+"Turbo."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:59
 #, kde-format
@@ -1272,11 +1319,13 @@ msgid ""
 "Phi-2: a 2.7B language model by Microsoft Research that demonstrates "
 "outstanding reasoning and language understanding capabilities."
 msgstr ""
+"Phi-2: jazykový model s 2,7 miliardami slov vyvinutý společností Microsoft "
+"Research, který vykazuje vynikající schopnosti uvažování a porozumění jazyku."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:60
 #, kde-format
 msgid "Uncensored Llama 2 model by George Sung and Jarrad Hope."
-msgstr ""
+msgstr "Necenzurovaný model Llama 2 od George Sunga a Jarrada Hopea."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:61
 #, kde-format
@@ -1284,12 +1333,16 @@ msgid ""
 "DeepSeek Coder is a capable coding model trained on two trillion code and "
 "natural language tokens."
 msgstr ""
+"DeepSeek Coder je výkonný model pro generování kódu, který byl vycvičen na "
+"dvou bilionech tokenů kódu a přirozeného jazyka."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:62
 #, kde-format
 msgid ""
 "A suite of text embedding models by Snowflake, optimized for performance."
 msgstr ""
+"Sada modelů pro vkládání textu od společnosti Snowflake, optimalizovaná z "
+"hlediska výkonu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:64
 #, kde-format
@@ -1297,6 +1350,9 @@ msgid ""
 "State of the art large language model from Microsoft AI with improved "
 "performance on complex chat, multilingual, reasoning and agent use cases."
 msgstr ""
+"Špičkový velký jazykový model od Microsoft AI s vylepšeným výkonem v "
+"komplexních scénářích, jako jsou chat, vícejazyčná komunikace, logické "
+"uvažování a využití v rolích agentů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:66
 #, kde-format
@@ -1304,6 +1360,8 @@ msgid ""
 "The uncensored Dolphin model based on Mistral that excels at coding tasks. "
 "Updated to version 2.8."
 msgstr ""
+"Necenzurovaný model Dolphin založený na modelu Mistral, který vyniká v "
+"úlohách souvisejících s kódováním. Aktualizováno na verzi 2.8."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:68
 #, kde-format
@@ -1311,11 +1369,14 @@ msgid ""
 "Dolphin 2.9 is a new model with 8B and 70B sizes by Eric Hartford based on "
 "Llama 3 that has a variety of instruction, conversational, and coding skills."
 msgstr ""
+"Dolphin 2.9 je nový model od Erica Hartforda ve velikostech 8B a 70B, "
+"založený na modelu Llama 3, který disponuje širokou škálou dovedností v "
+"oblasti výuky, konverzace a programování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:70
 #, kde-format
 msgid "Yi 1.5 is a high-performing, bilingual language model."
-msgstr ""
+msgstr "Yi 1.5 je vysoce výkonný dvojjazyčný jazykový model."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:71
 #, kde-format
@@ -1323,6 +1384,8 @@ msgid ""
 "Command R is a Large Language Model optimized for conversational interaction "
 "and long context tasks."
 msgstr ""
+"Command R je rozsáhlý jazykový model optimalizovaný pro konverzační "
+"interakci a úkoly vyžadující dlouhý kontext."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:72
 #, kde-format
@@ -1330,6 +1393,8 @@ msgid ""
 "A general-purpose model ranging from 3 billion parameters to 70 billion, "
 "suitable for entry-level hardware."
 msgstr ""
+"Univerzální model s počtem parametrů v rozmezí od 3 miliard do 70 miliard, "
+"vhodný pro základní hardwarové konfigurace."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:73
 #, kde-format
@@ -1337,6 +1402,8 @@ msgid ""
 "A LLaVA model fine-tuned from Llama 3 Instruct with better scores in several "
 "benchmarks."
 msgstr ""
+"Model LLaVA, který byl vyladěn na základě modelu Llama 3 Instruct a dosahuje "
+"lepších výsledků v několika benchmarkových testech."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:74
 #, kde-format
@@ -1344,6 +1411,8 @@ msgid ""
 "Zephyr is a series of fine-tuned versions of the Mistral and Mixtral models "
 "that are trained to act as helpful assistants."
 msgstr ""
+"Zephyr je řada vylepšených verzí modelů Mistral a Mixtral, které jsou "
+"vycvičeny tak, aby fungovaly jako užiteční pomocníci."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:75
 #, kde-format
@@ -1351,11 +1420,13 @@ msgid ""
 "A lightweight AI model with 3.8 billion parameters with performance "
 "overtaking similarly and larger sized models."
 msgstr ""
+"Lehký model umělé inteligence s 3,8 miliardami parametrů, jehož výkon "
+"převyšuje výkon podobných i větších modelů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:76
 #, kde-format
 msgid "Embedding models on very large sentence level datasets."
-msgstr ""
+msgstr "Využívání modelů na velmi rozsáhlých datových souborech na úrovni vět."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:77
 #, kde-format
@@ -1363,12 +1434,16 @@ msgid ""
 "Codestral is Mistral AI’s first-ever code model designed for code generation "
 "tasks."
 msgstr ""
+"Codestral je vůbec první model společnosti Mistral AI určený pro generování "
+"kódu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:78
 #, kde-format
 msgid ""
 "StarCoder is a code generation model trained on 80+ programming languages."
 msgstr ""
+"StarCoder je model pro generování kódu, který byl vycvičen na více než 80 "
+"programovacích jazycích."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:79
 #, kde-format
@@ -1376,11 +1451,14 @@ msgid ""
 "General use chat model based on Llama and Llama 2 with 2K to 16K context "
 "sizes."
 msgstr ""
+"Model pro obecnou konverzaci založený na Llama a Llama 2 s velikostí "
+"kontextu od 2K do 16K."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:80
 #, kde-format
 msgid "A family of open foundation models by IBM for Code Intelligence"
 msgstr ""
+"Rodina modelů s otevřenou základnou od společnosti IBM pro Code Intelligence"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:81
 #, kde-format
@@ -1388,6 +1466,8 @@ msgid ""
 "Mistral OpenOrca is a 7 billion parameter model, fine-tuned on top of the "
 "Mistral 7B model using the OpenOrca dataset."
 msgstr ""
+"Mistral OpenOrca je model s 7 miliardami parametrů, který byl doladěn na "
+"základě modelu Mistral 7B s využitím datového souboru OpenOrca."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:82
 #, kde-format
@@ -1395,6 +1475,8 @@ msgid ""
 "A family of small models with 135M, 360M, and 1.7B parameters, trained on a "
 "new high-quality dataset."
 msgstr ""
+"Řada malých modelů s 135 miliony, 360 miliony a 1,7 miliardami parametrů, "
+"trénovaných na novém vysoce kvalitním datovém souboru."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:83
 #, kde-format
@@ -1402,11 +1484,15 @@ msgid ""
 "Wizard Vicuna Uncensored is a 7B, 13B, and 30B parameter model based on "
 "Llama 2 uncensored by Eric Hartford."
 msgstr ""
+"Wizard Vicuna Uncensored je model s parametry 7B, 13B a 30B, který vychází z "
+"modelu Llama 2 bez cenzury od Erica Hartforda."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:84
 #, kde-format
 msgid "Llama 2 based model fine tuned to improve Chinese dialogue ability."
 msgstr ""
+"Model založený na Llama 2, který byl doladěn s cílem zlepšit schopnost vést "
+"dialog v čínštině."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:86
 #, kde-format
@@ -1414,6 +1500,8 @@ msgid ""
 "BGE-M3 is a new model from BAAI distinguished for its versatility in Multi-"
 "Functionality, Multi-Linguality, and Multi-Granularity."
 msgstr ""
+"BGE-M3 je nový model od společnosti BAAI, který vyniká svou všestranností v "
+"oblasti multifunkčnosti, vícejazyčnosti a víceúrovňové granularity."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:87
 #, kde-format
@@ -1421,6 +1509,8 @@ msgid ""
 "A versatile model for AI software development scenarios, including code "
 "completion."
 msgstr ""
+"Univerzální model pro scénáře vývoje softwaru v oblasti umělé inteligence, "
+"včetně doplňování kódu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:89
 #, kde-format
@@ -1428,6 +1518,8 @@ msgid ""
 "A family of open-source models trained on a wide variety of data, surpassing "
 "ChatGPT on various benchmarks. Updated to version 3.5-0106."
 msgstr ""
+"Rodina open-source modelů trénovaných na široké škále dat, která v různých "
+"testech překonává ChatGPT. Aktualizováno na verzi 3.5-0106."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:90
 #, kde-format
@@ -1435,6 +1527,8 @@ msgid ""
 "Aya 23, released by Cohere, is a new family of state-of-the-art, "
 "multilingual models that support 23 languages."
 msgstr ""
+"Aya 23, kterou uvedla společnost Cohere, je nová řada špičkových "
+"vícejazyčných modelů podporujících 23 jazyků."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:91
 #, kde-format
@@ -1442,6 +1536,8 @@ msgid ""
 "CodeQwen1.5 is a large language model pretrained on a large amount of code "
 "data."
 msgstr ""
+"CodeQwen 1.5 je rozsáhlý jazykový model, který byl předtrénován na velkém "
+"množství dat v podobě kódu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:92
 #, kde-format
@@ -1449,6 +1545,8 @@ msgid ""
 "The powerful family of models by Nous Research that excels at scientific "
 "discussion and coding tasks."
 msgstr ""
+"Výkonná řada modelů od společnosti Nous Research, která vyniká při vědeckých "
+"diskusích a úkolech souvisejících s programováním."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:93
 #, kde-format
@@ -1456,11 +1554,13 @@ msgid ""
 "Command R+ is a powerful, scalable large language model purpose-built to "
 "excel at real-world enterprise use cases."
 msgstr ""
+"Command R+ je výkonný a škálovatelný velký jazykový model, který byl "
+"speciálně vyvinut tak, aby vynikal v reálných podnikových aplikacích."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:94
 #, kde-format
 msgid "State-of-the-art code generation model"
-msgstr ""
+msgstr "Špičkový model generování kódu"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:96
 #, kde-format
@@ -1468,6 +1568,9 @@ msgid ""
 "Stable Code 3B is a coding model with instruct and code completion variants "
 "on par with models such as Code Llama 7B that are 2.5x larger."
 msgstr ""
+"Stable Code 3B je model pro generování kódu, jehož varianty pro zadávání "
+"pokynů a automatické doplňování kódu jsou srovnatelné s modely, jako je "
+"například Code Llama 7B, které jsou 2,5krát větší."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:97
 #, kde-format
@@ -1475,6 +1578,8 @@ msgid ""
 "An experimental 1.1B parameter model trained on the new Dolphin 2.8 dataset "
 "by Eric Hartford and based on TinyLlama."
 msgstr ""
+"Experimentální model s 1,1 miliardou parametrů, vycvičený na novém datovém "
+"souboru Dolphin 2.8 od Erica Hartforda a založený na modelu TinyLlama."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:98
 #, kde-format
@@ -1482,6 +1587,8 @@ msgid ""
 "OpenHermes 2.5 is a 7B model fine-tuned by Teknium on Mistral with fully "
 "open datasets."
 msgstr ""
+"OpenHermes 2.5 je model 7B, který společnost Teknium vyladila na platformě "
+"Mistral s plně otevřenými datovými sadami."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:100
 #, kde-format
@@ -1490,6 +1597,9 @@ msgid ""
 "capable in code generation, mathematics, and reasoning with 128k context "
 "window and support for dozens of languages."
 msgstr ""
+"Mistral Large 2 je nový vlajkový model od Mistral, který nabízí výrazně "
+"vyšší výkon v oblasti generování kódu, matematiky a logického uvažování díky "
+"kontextovému oknu o velikosti 128k a podpoře desítek jazyků."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:103
 #, kde-format
@@ -1498,6 +1608,10 @@ msgid ""
 "Qwen2 LLMs, which significantly outperforms the mathematical capabilities of "
 "open-source models and even closed-source models (e.g., GPT4o)."
 msgstr ""
+"Qwen2 Math je série specializovaných matematických jazykových modelů "
+"založených na velkokapacitních jazykových modelech (LLM) Qwen2, které "
+"výrazně převyšují matematické schopnosti modelů s otevřeným zdrojovým kódem "
+"i modelů s uzavřeným zdrojovým kódem (např. GPT4o)."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:105
 #, kde-format
@@ -1505,6 +1619,8 @@ msgid ""
 "A strong multi-lingual general language model with competitive performance "
 "to Llama 3."
 msgstr ""
+"Výkonný vícejazyčný obecný jazykový model, jehož výkon je srovnatelný s "
+"modelem Llama 3."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:107
 #, kde-format
@@ -1513,6 +1629,9 @@ msgid ""
 "trained on multilingual data in English, Spanish, German, Italian, French, "
 "Portuguese, and Dutch."
 msgstr ""
+"Stable LM 2 je špičkový jazykový model s 1,6 miliardami a 12 miliardami "
+"parametrů, který byl vycvičen na vícejazyčných datech v angličtině, "
+"španělštině, němčině, italštině, francouzštině, portugalštině a nizozemštině."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:109
 #, kde-format
@@ -1520,6 +1639,8 @@ msgid ""
 "BakLLaVA is a multimodal model consisting of the Mistral 7B base model "
 "augmented with the LLaVA architecture."
 msgstr ""
+"BakLLaVA je multimodální model sestávající ze základního modelu Mistral 7B "
+"rozšířeného o architekturu LLaVA."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:111
 #, kde-format
@@ -1528,22 +1649,28 @@ msgid ""
 "tuning that teaches a LLM to detect mistakes in its reasoning and correct "
 "course."
 msgstr ""
+"Vysoce výkonný model vycvičený pomocí nové techniky zvané Reflection-tuning, "
+"která učí velký jazykový model (LLM) rozpoznávat chyby ve svém uvažování a "
+"napravovat je."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:113
 #, kde-format
 msgid "An advanced language model crafted with 2 trillion bilingual tokens."
 msgstr ""
+"Pokročilý jazykový model vytvořený na základě 2 bilionů dvojjazyčných tokenů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:114
 #, kde-format
 msgid ""
 "This model extends LLama-3 8B's context length from 8k to over 1m tokens."
 msgstr ""
+"Tento model rozšiřuje délku kontextu modelu LLama-3 8B z 8k na více než 1m "
+"tokenů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:115
 #, kde-format
 msgid "Model focused on math and logic problems"
-msgstr ""
+msgstr "Model zaměřený na matematické a logické úlohy"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:116
 #, kde-format
@@ -1551,6 +1678,8 @@ msgid ""
 "moondream2 is a small vision language model designed to run efficiently on "
 "edge devices."
 msgstr ""
+"moondream2 je malý jazykový model pro zpracování obrazu, který je navržen "
+"tak, aby efektivně běžel na periferních zařízeních."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:117
 #, kde-format
@@ -1558,6 +1687,8 @@ msgid ""
 "A fine-tuned model based on Mistral with good coverage of domain and "
 "language."
 msgstr ""
+"Důkladně vyladěný model založený na Mistralu s dobrým pokrytím dané oblasti "
+"a jazyka."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:119
 #, kde-format
@@ -1565,6 +1696,9 @@ msgid ""
 "A model from NVIDIA based on Llama 3 that excels at conversational question "
 "answering (QA) and retrieval-augmented generation (RAG)."
 msgstr ""
+"Model společnosti NVIDIA založený na modelu Llama 3, který vyniká v "
+"konverzačním zodpovídání otázek (QA) a generování doplněném vyhledáváním "
+"(RAG)."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:120
 #, kde-format
@@ -1572,6 +1706,8 @@ msgid ""
 "Conversational model based on Llama 2 that performs competitively on various "
 "benchmarks."
 msgstr ""
+"Konverzační model založený na Llama 2, který dosahuje konkurenceschopných "
+"výsledků v různých benchmarkových testech."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:121
 #, kde-format
@@ -1579,21 +1715,26 @@ msgid ""
 "SQLCoder is a code completion model fined-tuned on StarCoder for SQL "
 "generation tasks"
 msgstr ""
+"SQLCoder je model pro automatické doplňování kódu, který byl vyladěn na "
+"platformě StarCoder pro úkoly generování kódu v jazyce SQL"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:122
 #, kde-format
 msgid "General use models based on Llama and Llama 2 from Nous Research."
 msgstr ""
+"Modely pro všeobecné použití založené na Llama a Llama 2 od společnosti Nous "
+"Research."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:123
 #, kde-format
 msgid "Code generation model based on Code Llama."
-msgstr ""
+msgstr "Model generování kódu založený na Code Llama."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:124
 #, kde-format
 msgid "An extension of Llama 2 that supports a context of up to 128k tokens."
 msgstr ""
+"Rozšíření Llama 2, které podporuje kontext o velikosti až 128 tisíc tokenů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:125
 #, kde-format
@@ -1601,16 +1742,18 @@ msgid ""
 "A 7B and 15B uncensored variant of the Dolphin model family that excels at "
 "coding, based on StarCoder2."
 msgstr ""
+"Necenzurovaná varianta modelové řady Dolphin 7B a 15B, která vyniká v "
+"oblasti kódování a je založena na StarCoder2."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:126
 #, kde-format
 msgid "General use model based on Llama 2."
-msgstr ""
+msgstr "Model pro všeobecné použití založený na Llama 2."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:127
 #, kde-format
 msgid "A strong, economical, and efficient Mixture-of-Experts language model."
-msgstr ""
+msgstr "Silný, úsporný a efektivní jazykový model typu \"směs expertů\"."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:129
 #, kde-format
@@ -1618,6 +1761,9 @@ msgid ""
 "Starling is a large language model trained by reinforcement learning from AI "
 "feedback focused on improving chatbot helpfulness."
 msgstr ""
+"Starling je rozsáhlý jazykový model, který byl vycvičen pomocí posilovacího "
+"učení na základě zpětné vazby od umělé inteligence s cílem zlepšit "
+"užitečnost chatbotu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:130
 #, kde-format
@@ -1625,6 +1771,8 @@ msgid ""
 "A companion assistant trained in philosophy, psychology, and personal "
 "relationships. Based on Mistral."
 msgstr ""
+"Doprovodný asistent s vzděláním v oborech filozofie, psychologie a "
+"mezilidských vztahů. Vychází z projektu Mistral."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:131
 #, kde-format
@@ -1632,6 +1780,8 @@ msgid ""
 "Hermes 3 is the latest version of the flagship Hermes series of LLMs by Nous "
 "Research"
 msgstr ""
+"Hermes 3 je nejnovější verzí vlajkové lodi řady LLM Hermes od společnosti "
+"Nous Research"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:133
 #, kde-format
@@ -1639,6 +1789,8 @@ msgid ""
 "Yi-Coder is a series of open-source code language models that delivers state-"
 "of-the-art coding performance with fewer than 10 billion parameters."
 msgstr ""
+"Yi-Coder je série open-source modelů pro programovací jazyky, které nabízejí "
+"špičkový výkon v oblasti programování s méně než 10 miliardami parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:136
 #, kde-format
@@ -1646,6 +1798,8 @@ msgid ""
 "A large language model built by the Technology Innovation Institute (TII) "
 "for use in summarization, text generation, and chat bots."
 msgstr ""
+"Rozsáhlý jazykový model vyvinutý Institutem technologických inovací (TII) "
+"pro použití při tvorbě shrnutí, generování textu a v chatbotech."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:137
 #, kde-format
@@ -1653,6 +1807,8 @@ msgid ""
 "InternLM2.5 is a 7B parameter model tailored for practical scenarios with "
 "outstanding reasoning capability."
 msgstr ""
+"InternLM2.5 je model s 7 miliardami parametrů, který je přizpůsoben pro "
+"praktické scénáře a vyznačuje se vynikající schopností uvažování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:138
 #, kde-format
@@ -1660,6 +1816,8 @@ msgid ""
 "A compact, yet powerful 10.7B large language model designed for single-turn "
 "conversation."
 msgstr ""
+"Kompaktní, ale výkonný velký jazykový model o velikosti 10,7B, určený pro "
+"konverzaci v rámci jednoho kola."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:139
 #, kde-format
@@ -1667,11 +1825,14 @@ msgid ""
 "Athene-V2 is a 72B parameter model which excels at code completion, "
 "mathematics, and log extraction tasks."
 msgstr ""
+"Athene-V2 je model s 72 miliardami parametrů, který vyniká v oblasti "
+"automatického doplňování kódu, matematiky a extrakce protokolů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:140
 #, kde-format
 msgid "A new small LLaVA model fine-tuned from Phi 3 Mini."
 msgstr ""
+"Nový malý model LLaVA, který vychází z modelu Phi 3 Mini a byl dále vylepšen."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:142
 #, kde-format
@@ -1680,6 +1841,9 @@ msgid ""
 "Meta's Llama 2 models. The model is designed to excel particularly in "
 "reasoning."
 msgstr ""
+"Orca 2 byl vyvinut výzkumným týmem společnosti Microsoft a představuje "
+"vylepšenou verzi modelů Llama 2 od společnosti Meta. Tento model je navržen "
+"tak, aby vynikal zejména v oblasti logického uvažování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:144
 #, kde-format
@@ -1687,6 +1851,8 @@ msgid ""
 "A series of multimodal LLMs (MLLMs) designed for vision-language "
 "understanding."
 msgstr ""
+"Série multimodálních velkých jazykových modelů (MLLM) určených pro "
+"porozumění vizuálním a jazykovým datům."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:145
 #, kde-format
@@ -1694,6 +1860,8 @@ msgid ""
 "Llama 2 based model fine tuned on an Orca-style dataset. Originally called "
 "Free Willy."
 msgstr ""
+"Model založený na Llama 2, doladěný na datovém souboru typu Orca. Původně se "
+"jmenoval Free Willy."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:146
 #, kde-format
@@ -1701,6 +1869,8 @@ msgid ""
 "Mistral Small 3 sets a new benchmark in the “small” Large Language Models "
 "category below 70B."
 msgstr ""
+"Mistral Small 3 nastavuje novou laťku v kategorii \"malých\" velkých "
+"jazykových modelů s rozsahem pod 70B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:147
 #, kde-format
@@ -1708,6 +1878,8 @@ msgid ""
 "2.7B uncensored Dolphin model by Eric Hartford, based on the Phi language "
 "model by Microsoft Research."
 msgstr ""
+"2,7B necenzurovaný model Dolphin od Erica Hartforda, založený na jazykovém "
+"modelu Phi od Microsoft Research."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:148
 #, kde-format
@@ -1715,11 +1887,13 @@ msgid ""
 "SmolLM2 is a family of compact language models available in three size: "
 "135M, 360M, and 1.7B parameters."
 msgstr ""
+"SmolLM2 je rodina kompaktních jazykových modelů, které jsou k dispozici ve "
+"třech velikostech: 135 milionů, 360 milionů a 1,7 miliardy parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:149
 #, kde-format
 msgid "Uncensored version of Wizard LM model"
-msgstr ""
+msgstr "Necenzurovaná verze modelu Wizard LM"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:150
 #, kde-format
@@ -1727,11 +1901,15 @@ msgid ""
 "A commercial-friendly small language model by NVIDIA optimized for roleplay, "
 "RAG QA, and function calling."
 msgstr ""
+"Malý jazykový model od společnosti NVIDIA vhodný pro komerční využití, "
+"optimalizovaný pro hraní rolí, RAG QA a volání funkcí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:151
 #, kde-format
 msgid "An extension of Mistral to support context windows of 64K or 128K."
 msgstr ""
+"Rozšíření programu Mistral umožňující práci s kontextovými okny o velikosti "
+"64K nebo 128K."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:153
 #, kde-format
@@ -1740,6 +1918,9 @@ msgid ""
 "language understanding and domain-specific knowledge, particularly in "
 "programming and mathematics."
 msgstr ""
+"Rozšíření Llama 2, které se specializuje na integraci jak obecného "
+"porozumění jazyku, tak oborově specifických znalostí, zejména v oblasti "
+"programování a matematiky."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:155
 #, kde-format
@@ -1747,6 +1928,8 @@ msgid ""
 "Fine-tuned Llama 2 model to answer medical questions based on an open source "
 "medical dataset."
 msgstr ""
+"Vylepšený model Llama 2 určený k zodpovídání lékařských dotazů na základě "
+"otevřeného lékařského datového souboru."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:156
 #, kde-format
@@ -1754,6 +1937,8 @@ msgid ""
 "Open-source medical large language model adapted from Llama 2 to the medical "
 "domain."
 msgstr ""
+"Open-source velký jazykový model pro medicínu, který vychází z modelu Llama "
+"2 a je přizpůsoben pro lékařskou oblast."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:158
 #, kde-format
@@ -1761,6 +1946,9 @@ msgid ""
 "A series of models from Groq that represent a significant advancement in "
 "open-source AI capabilities for tool use/function calling."
 msgstr ""
+"Série modelů od společnosti Groq, které představují významný pokrok v "
+"oblasti open-source schopností umělé inteligence pro používání nástrojů a "
+"volání funkcí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:160
 #, kde-format
@@ -1768,27 +1956,36 @@ msgid ""
 "Llama-3.1-Nemotron-70B-Instruct is a large language model customized by "
 "NVIDIA to improve the helpfulness of LLM generated responses to user queries."
 msgstr ""
+"Llama-3.1-Nemotron-70B-Instruct je rozsáhlý jazykový model, který společnost "
+"NVIDIA přizpůsobila s cílem zvýšit užitečnost odpovědí generovaných tímto "
+"modelem na dotazy uživatelů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:162
 #, kde-format
 msgid ""
 "Nexus Raven is a 13B instruction tuned model for function calling tasks."
 msgstr ""
+"Nexus Raven je model optimalizovaný pro instrukci 13B, určený pro úkoly "
+"související s voláním funkcí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:163
 #, kde-format
 msgid "The Nous Hermes 2 model from Nous Research, now trained over Mixtral."
 msgstr ""
+"Model Nous Hermes 2 od společnosti Nous Research, který je nyní trénován na "
+"platformě Mixtral."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:164
 #, kde-format
 msgid "Great code generation model based on Llama2."
-msgstr ""
+msgstr "Skvělý model pro generování kódu založený na Llama2."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:165
 #, kde-format
 msgid "Uncensored Llama2 based model with support for a 16K context window."
 msgstr ""
+"Necenzurovaný model založený na Llama2 s podporou kontextového okna o "
+"velikosti 16K."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:167
 #, kde-format
@@ -1797,6 +1994,9 @@ msgid ""
 "cases and support for retrieval augmented generation (RAG), streamlining "
 "code generation, translation and bug fixing."
 msgstr ""
+"Modely IBM Granite 2B a 8B jsou navrženy tak, aby podporovaly scénáře "
+"využití založené na nástrojích a technologii RAG (Retrieval Augmented "
+"Generation), čímž zefektivňují generování kódu, překlad a opravu chyb."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:170
 #, kde-format
@@ -1805,6 +2005,10 @@ msgid ""
 "instruction data using OSS-Instruct, a novel approach to enlightening LLMs "
 "with open-source code snippets."
 msgstr ""
+"Magicoder je rodina modelů s 7 miliardami parametrů, které byly vycvičeny na "
+"75 000 syntetických datových záznamech instrukcí pomocí OSS-Instruct, což je "
+"nový přístup k obohacování velkých jazykových modelů (LLM) pomocí úryvků "
+"kódu z otevřených zdrojů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:172
 #, kde-format
@@ -1812,6 +2016,8 @@ msgid ""
 "A lightweight chat model allowing accurate, and responsive output without "
 "requiring high-end hardware."
 msgstr ""
+"Lehký chatovací model, který umožňuje přesné a pohotové výstupy, aniž by "
+"vyžadoval špičkový hardware."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:173
 #, kde-format
@@ -1819,6 +2025,8 @@ msgid ""
 "A high-performing code instruct model created by merging two existing code "
 "models."
 msgstr ""
+"Vysoce výkonný model pro generování kódu, který vznikl sloučením dvou "
+"stávajících modelů pro generování kódu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:174
 #, kde-format
@@ -1826,6 +2034,9 @@ msgid ""
 "Falcon2 is an 11B parameters causal decoder-only model built by TII and "
 "trained over 5T tokens."
 msgstr ""
+"Falcon2 je model s 11 miliardami parametrů založený výhradně na kauzálním "
+"dekodéru, který vyvinula společnost TII a který byl trénován na 5 terabajtů "
+"tokenů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:175
 #, kde-format
@@ -1833,6 +2044,8 @@ msgid ""
 "Wizard Vicuna is a 13B parameter model based on Llama 2 trained by "
 "MelodysDreamj."
 msgstr ""
+"Wizard Vicuna je model s parametry 13B založený na modelu Llama 2, který "
+"vycvičila MelodysDreamj."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:176
 #, kde-format
@@ -1840,6 +2053,8 @@ msgid ""
 "MistralLite is a fine-tuned model based on Mistral with enhanced "
 "capabilities of processing long contexts."
 msgstr ""
+"MistralLite je vylepšený model založený na modelu Mistral, který disponuje "
+"lepšími schopnostmi zpracování dlouhých kontextů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:177
 #, kde-format
@@ -1847,11 +2062,15 @@ msgid ""
 "MathΣtral: a 7B model designed for math reasoning and scientific discovery "
 "by Mistral AI."
 msgstr ""
+"MathΣtral: model 7B vyvinutý společností Mistral AI pro matematické "
+"uvažování a vědecké objevy."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:178
 #, kde-format
 msgid "7B parameter text-to-SQL model made by MotherDuck and Numbers Station."
 msgstr ""
+"Model převodu textu na SQL s parametrem 7B, vytvořený MotherDuck a Numbers "
+"Station."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:179
 #, kde-format
@@ -1859,6 +2078,8 @@ msgid ""
 "MegaDolphin-2.2-120b is a transformation of Dolphin-2.2-70b created by "
 "interleaving the model with itself."
 msgstr ""
+"MegaDolphin-2.2-120b je modifikací modelu Dolphin-2.2-70b, která vznikla "
+"proložením modelu sám se sebou."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:180
 #, kde-format
@@ -1866,6 +2087,8 @@ msgid ""
 "Solar Pro Preview: an advanced large language model (LLM) with 22 billion "
 "parameters designed to fit into a single GPU"
 msgstr ""
+"Solar Pro Preview: pokročilý velký jazykový model (LLM) s 22 miliardami "
+"parametrů, navržený tak, aby se vešel na jeden grafický procesor (GPU)"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:181
 #, kde-format
@@ -1873,17 +2096,23 @@ msgid ""
 "A series of models that convert HTML content to Markdown content, which is "
 "useful for content conversion tasks."
 msgstr ""
+"Série modelů, které převádějí obsah ve formátu HTML na obsah ve formátu "
+"Markdown, což je užitečné při úkolech souvisejících s převodem obsahu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:182
 #, kde-format
 msgid ""
 "A top-performing mixture of experts model, fine-tuned with high-quality data."
 msgstr ""
+"Vysoce výkonný model založený na kombinaci odborníků, doladěný pomocí vysoce "
+"kvalitních dat."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:183
 #, kde-format
 msgid "A 7B chat model fine-tuned with high-quality data and based on Zephyr."
 msgstr ""
+"Chatovací model 7B, který byl doladěn pomocí vysoce kvalitních dat a vychází "
+"z modelu Zephyr."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:184
 #, kde-format
@@ -1891,6 +2120,8 @@ msgid ""
 "Merge of the Open Orca OpenChat model and the Garage-bAInd Platypus 2 model. "
 "Designed for chat and code generation."
 msgstr ""
+"Sloučení modelu Open Orca OpenChat a modelu Garage-bAInd Platypus 2. Určeno "
+"pro chat a generování kódu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:185
 #, kde-format
@@ -1898,6 +2129,8 @@ msgid ""
 "A language model created by combining two fine-tuned Llama 2 70B models into "
 "one."
 msgstr ""
+"Jazykový model vytvořený spojením dvou jemně vyladěných modelů Llama 2 70B "
+"do jednoho."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:187
 #, kde-format
@@ -1905,6 +2138,8 @@ msgid ""
 "The IBM Granite 1B and 3B models are the first mixture of experts (MoE) "
 "Granite models from IBM designed for low latency usage."
 msgstr ""
+"Modely IBM Granite 1B a 3B jsou prvními modely Granite typu \"směs expertů"
+"\" (MoE) od společnosti IBM, které jsou určeny pro použití s nízkou latencí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:188
 #, kde-format
@@ -1912,6 +2147,8 @@ msgid ""
 "A 3.8B model fine-tuned on a private high-quality synthetic dataset for "
 "information extraction, based on Phi-3."
 msgstr ""
+"Model 3.8B, který byl vyladěn na soukromém vysoce kvalitním syntetickém "
+"datovém souboru pro extrakci informací a vychází z modelu Phi-3."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:189
 #, kde-format
@@ -1919,11 +2156,15 @@ msgid ""
 "Cohere For AI's language models trained to perform well across 23 different "
 "languages."
 msgstr ""
+"Jazykové modely společnosti Cohere For AI jsou vycvičeny tak, aby podávaly "
+"dobré výkony ve 23 různých jazycích."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:190
 #, kde-format
 msgid "DBRX is an open, general-purpose LLM created by Databricks."
 msgstr ""
+"DBRX je otevřený univerzální model velkého jazyka (LLM) vyvinutý společností "
+"Databricks."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:191
 #, kde-format
@@ -1931,11 +2172,14 @@ msgid ""
 "An open large reasoning model for real-world solutions by the Alibaba "
 "International Digital Commerce Group (AIDC-AI)."
 msgstr ""
+"Otevřený rozsáhlý model pro odvozování závěrů, určený k řešení reálných "
+"problémů, vyvinutý společností Alibaba International Digital Commerce Group "
+"(AIDC-AI)."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:192
 #, kde-format
 msgid "Embedding model from BAAI mapping texts to vectors."
-msgstr ""
+msgstr "Vnořený model z BAAI mapující texty na vektory."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:193
 #, kde-format
@@ -1943,6 +2187,8 @@ msgid ""
 "An open weights function calling model based on Llama 3, competitive with "
 "GPT-4o function calling capabilities."
 msgstr ""
+"Otevřený model pro volání funkcí s váhami založený na modelu Llama 3, který "
+"se může měřit s funkcemi volání funkcí modelu GPT-4o."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:194
 #, kde-format
@@ -1950,6 +2196,8 @@ msgid ""
 "A robust conversational model designed to be used for both chat and instruct "
 "use cases."
 msgstr ""
+"Robustní konverzační model určený k použití jak v chatu, tak v rámci "
+"pokynových scénářů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:196
 #, kde-format
@@ -1957,6 +2205,8 @@ msgid ""
 "An upgraded version of DeekSeek-V2 that integrates the general and coding "
 "abilities of both DeepSeek-V2-Chat and DeepSeek-Coder-V2-Instruct."
 msgstr ""
+"Vylepšená verze DeekSeek-V2, která v sobě spojuje obecné a programátorské "
+"schopnosti modelů DeepSeek-V2-Chat a DeepSeek-Coder-V2-Instruct."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:198
 #, kde-format
@@ -1965,11 +2215,14 @@ msgid ""
 "text prompt input and text output responses against a set of defined safety "
 "policies."
 msgstr ""
+"ShieldGemma je sada modelů vyladěných na základě instrukcí, které slouží k "
+"hodnocení bezpečnosti textových vstupních podnětů a textových výstupních "
+"odpovědí z hlediska souboru definovaných bezpečnostních zásad."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:200
 #, kde-format
 msgid "A state-of-the-art fact-checking model developed by Bespoke Labs."
-msgstr ""
+msgstr "Špičkový model pro ověřování faktů vyvinutý společností Bespoke Labs."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:201
 #, kde-format
@@ -1977,6 +2230,8 @@ msgid ""
 "Llama Guard 3 is a series of models fine-tuned for content safety "
 "classification of LLM inputs and responses."
 msgstr ""
+"Llama Guard 3 je řada modelů vyladěných pro klasifikaci bezpečnosti obsahu "
+"vstupů a odpovědí velkých jazykových modelů (LLM)."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:202
 #, kde-format
@@ -1984,6 +2239,8 @@ msgid ""
 "Sentence-transformers model that can be used for tasks like clustering or "
 "semantic search."
 msgstr ""
+"Model Sentence-transformers, který lze využít pro úkoly, jako je shlukování "
+"dat nebo sémantické vyhledávání."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:204
 #, kde-format
@@ -1991,6 +2248,9 @@ msgid ""
 "OpenCoder is an open and reproducible code LLM family which includes 1.5B "
 "and 8B models, supporting chat in English and Chinese languages."
 msgstr ""
+"OpenCoder je rodina otevřených a reprodukovatelných modelů LLM, která "
+"zahrnuje modely o velikosti 1,5 miliardy a 8 miliard, podporující chat v "
+"angličtině a čínštině."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:206
 #, kde-format
@@ -1998,6 +2258,9 @@ msgid ""
 "Tülu 3 is a leading instruction following model family, offering fully open-"
 "source data, code, and recipes by the The Allen Institute for AI."
 msgstr ""
+"Tülu 3 je přední rodina modelů pro provádění pokynů, jejíž data, kód a "
+"recepty jsou plně dostupné jako open source a poskytuje je Allenův institut "
+"pro umělou inteligenci."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:208
 #, kde-format
@@ -2005,6 +2268,9 @@ msgid ""
 "Snowflake's frontier embedding model. Arctic Embed 2.0 adds multilingual "
 "support without sacrificing English performance or scalability."
 msgstr ""
+"Model vkládání dat od společnosti Snowflake. Arctic Embed 2.0 přináší "
+"podporu více jazyků, aniž by došlo ke snížení výkonu v angličtině či "
+"škálovatelnosti."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:209
 #, kde-format
@@ -2012,6 +2278,8 @@ msgid ""
 "The IBM Granite Guardian 3.0 2B and 8B models are designed to detect risks "
 "in prompts and/or responses."
 msgstr ""
+"Modely IBM Granite Guardian 3.0 2B a 8B jsou určeny k detekci rizik v "
+"zadávacích výzvách a/nebo odpovědích."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:211
 #, kde-format
@@ -2020,6 +2288,10 @@ msgid ""
 "Korean) generative models ranging from 2.4B to 32B parameters, developed and "
 "released by LG AI Research."
 msgstr ""
+"EXAONE 3.5 je soubor generativních modelů s přizpůsobenými pokyny v "
+"dvoujazyčné verzi (angličtina a korejština), jejichž počet parametrů se "
+"pohybuje v rozmezí od 2,4 miliardy do 32 miliard. Tyto modely vyvinula a "
+"zveřejnila společnost LG AI Research."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:213
 #, kde-format
@@ -2027,6 +2299,8 @@ msgid ""
 "Sailor2 are multilingual language models made for South-East Asia. Available "
 "in 1B, 8B, and 20B parameter sizes."
 msgstr ""
+"Sailor2 jsou vícejazyčné jazykové modely určené pro jihovýchodní Asii. Jsou "
+"k dispozici ve velikostech 1B, 8B a 20B parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:215
 #, kde-format
@@ -2034,6 +2308,9 @@ msgid ""
 "A family of efficient AI models under 10B parameters performant in science, "
 "math, and coding through innovative training techniques."
 msgstr ""
+"Rodina efektivních modelů umělé inteligence s méně než 10 miliardami "
+"parametrů, které díky inovativním technikám trénování dosahují vynikajících "
+"výsledků v oblasti přírodních věd, matematiky a programování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:217
 #, kde-format
@@ -2042,6 +2319,10 @@ msgid ""
 "trillion tokens of data, demonstrated significant improvements over their "
 "predecessors in performance and speed in IBM’s initial testing."
 msgstr ""
+"Modely IBM Granite 2B a 8B jsou textově orientované LLM s vysokou hustotou, "
+"které byly vycvičeny na více než 12 bilionech tokenů dat a v počátečních "
+"testech společnosti IBM prokázaly oproti svým předchůdcům výrazné zlepšení "
+"výkonu i rychlosti."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:220
 #, kde-format
@@ -2049,6 +2330,8 @@ msgid ""
 "The IBM Granite 1B and 3B models are long-context mixture of experts (MoE) "
 "Granite models from IBM designed for low latency usage."
 msgstr ""
+"Modely IBM Granite 1B a 3B jsou modely Granite typu \"směs expertů\" (MoE) s "
+"dlouhým kontextem od společnosti IBM, určené pro použití s nízkou latencí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:222
 #, kde-format
@@ -2057,17 +2340,24 @@ msgid ""
 "biencoder embedding models, with 30M available in English only and 278M "
 "serving multilingual use cases."
 msgstr ""
+"Modely IBM Granite Embedding 30M a 278M jsou husté biencoderové modely pro "
+"vkládání textu; model 30M je k dispozici pouze v angličtině, zatímco model "
+"278M je určen pro vícejazyčné použití."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:224
 #, kde-format
 msgid "Phi-4 is a 14B parameter, state-of-the-art open model from Microsoft."
 msgstr ""
+"Phi-4 je špičkový otevřený model od společnosti Microsoft s 14 miliardami "
+"parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:225
 #, kde-format
 msgid ""
 "A new small reasoning model fine-tuned from the Qwen 2.5 3B Instruct model."
 msgstr ""
+"Nový malý model pro logické uvažování, jemně vyladěný na základě modelu Qwen "
+"2.5 3B Instruct."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:227
 #, kde-format
@@ -2077,6 +2367,10 @@ msgid ""
 "model, enabling coding, math, agentic, function calling, and general use "
 "cases."
 msgstr ""
+"Dolphin 3.0 Llama 3.1 8B 🐬 představuje novou generaci modelů řady Dolphin "
+"vyladěných společností Instruct, které jsou navrženy jako špičkové "
+"univerzální lokální modely umožňující programování, matematiku, agentní "
+"modely, volání funkcí a další běžné použití."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:230
 #, kde-format
@@ -2085,6 +2379,9 @@ msgid ""
 "to OpenAI-o1, including six dense models distilled from DeepSeek-R1 based on "
 "Llama and Qwen."
 msgstr ""
+"První generace modelů pro logické uvažování od DeepSeek s výkonem "
+"srovnatelným s OpenAI-o1, zahrnující šest hustých modelů destilovaných z "
+"DeepSeek-R1 na základě modelů Llama a Qwen."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:232
 #, kde-format
@@ -2092,6 +2389,8 @@ msgid ""
 "A strong Mixture-of-Experts (MoE) language model with 671B total parameters "
 "with 37B activated for each token."
 msgstr ""
+"Výkonný jazykový model typu \"směs expertů\" (MoE) s celkovým počtem 671 "
+"miliard parametrů, z nichž je pro každý token aktivováno 37 miliard."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:234
 #, kde-format
@@ -2101,6 +2400,11 @@ msgid ""
 "models, and competitive with open-weight models such as Llama 3.1 on English "
 "academic benchmarks."
 msgstr ""
+"OLMo 2 je nová řada modelů 7B a 13B, které byly vycvičeny na až 5 bilionů "
+"tokenů. Tyto modely dosahují stejných nebo lepších výsledků než plně "
+"otevřené modely srovnatelné velikosti a v akademických testech v angličtině "
+"jsou konkurenceschopné i vůči modelům s otevřenou velikostí, jako je "
+"například Llama 3.1."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:237
 #, kde-format
@@ -2109,6 +2413,9 @@ msgid ""
 "and quality to build powerful AI applications on commodity GPUs and edge "
 "devices."
 msgstr ""
+"Nejmenší model řady R společnosti Cohere nabízí špičkovou rychlost, účinnost "
+"a kvalitu pro vývoj výkonných aplikací umělé inteligence na běžných "
+"grafických procesorech a okrajových zařízeních."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:239
 #, kde-format
@@ -2116,6 +2423,9 @@ msgid ""
 "A fully open-source family of reasoning models built using a dataset derived "
 "by distilling DeepSeek-R1."
 msgstr ""
+"Rodina modelů pro logické uvažování, která je zcela založena na otevřeném "
+"zdrojovém kódu a byla vytvořena s využitím datového souboru získaného "
+"destilací modelu DeepSeek-R1."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:241
 #, kde-format
@@ -2124,6 +2434,9 @@ msgid ""
 "performance of OpenAI’s o1-preview with just 1.5B parameters on popular math "
 "evaluations."
 msgstr ""
+"Vylepšená verze modelu Deepseek-R1-Distilled-Qwen-1.5B, která v oblíbených "
+"matematických testech překonává výkon modelu o1-preview od OpenAI, a to i "
+"při pouhých 1,5 miliardách parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:244
 #, kde-format
@@ -2131,11 +2444,14 @@ msgid ""
 "A version of the DeepSeek-R1 model that has been post trained to provide "
 "unbiased, accurate, and factual information by Perplexity."
 msgstr ""
+"Verze modelu DeepSeek-R1, která prošla dodatečným tréninkem společností "
+"Perplexity s cílem poskytovat nestranné, přesné a věcné informace."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:245
 #, kde-format
 msgid "The current, most capable model that runs on a single GPU."
 msgstr ""
+"Současný nejvýkonnější model, který běží na jediném grafickém procesoru."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:247
 #, kde-format
@@ -2144,6 +2460,9 @@ msgid ""
 "reasoning, and mathematics, and now, the long-awaited function calling "
 "feature is finally supported."
 msgstr ""
+"Phi-4-mini přináší významná vylepšení v oblasti podpory více jazyků, "
+"logického uvažování a matematiky a nyní je konečně k dispozici i dlouho "
+"očekávaná funkce volání funkcí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:250
 #, kde-format
@@ -2152,6 +2471,9 @@ msgid ""
 "visual document understanding, enabling automated content extraction from "
 "tables, charts, infographics, plots, diagrams, and more."
 msgstr ""
+"Kompaktní a efektivní model pro zpracování obrazu a jazyka, speciálně "
+"navržený pro vizuální porozumění dokumentům, který umožňuje automatizované "
+"extrahování obsahu z tabulek, grafů, infografik, diagramů a dalších prvků."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:252
 #, kde-format
@@ -2159,6 +2481,8 @@ msgid ""
 "Granite-3.2 is a family of long-context AI models from IBM Granite fine-"
 "tuned for thinking capabilities."
 msgstr ""
+"Granite-3.2 je řada modelů umělé inteligence s dlouhým kontextem z rodiny "
+"IBM Granite, které byly vyladěny s ohledem na schopnosti uvažování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:254
 #, kde-format
@@ -2167,6 +2491,9 @@ msgid ""
 "excels in advanced Arabic language capabilities for enterprises in the "
 "Middle East and Northern Africa."
 msgstr ""
+"Nová, nejmodernější verze lehkého modelu Command R7B, která vyniká "
+"pokročilými funkcemi pro práci s arabským jazykem a je určena pro podniky na "
+"Blízkém východě a v severní Africe."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:256
 #, kde-format
@@ -2174,6 +2501,8 @@ msgid ""
 "111 billion parameter model optimized for demanding enterprises that require "
 "fast, secure, and high-quality AI"
 msgstr ""
+"Model s 111 miliardami parametrů optimalizovaný pro náročné podniky, které "
+"vyžadují rychlou, bezpečnou a vysoce kvalitní umělou inteligenci"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:258
 #, kde-format
@@ -2182,6 +2511,10 @@ msgid ""
 "including math and coding benchmarks, ranging from 2.4B to 32B parameters "
 "developed and released by LG AI Research."
 msgstr ""
+"Model EXAONE Deep vykazuje vynikající schopnosti v různých úkolech "
+"vyžadujících logické uvažování, včetně matematických a programovacích testů, "
+"a to v rozmezí od 2,4 miliardy do 32 miliard parametrů. Tento model byl "
+"vyvinut a uveden na trh společností LG AI Research."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:261
 #, kde-format
@@ -2190,6 +2523,10 @@ msgid ""
 "art vision understanding and enhances long context capabilities up to 128k "
 "tokens without compromising text performance."
 msgstr ""
+"Model Mistral Small 3.1 (2503), vycházející z modelu Mistral Small 3, "
+"přináší nejmodernější schopnosti porozumění obrazu a rozšiřuje možnosti "
+"zpracování dlouhých kontextů až na 128 tisíc tokenů, aniž by došlo ke "
+"snížení výkonu při zpracování textu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:264
 #, kde-format
@@ -2198,6 +2535,10 @@ msgid ""
 "outperform the best available open models of the same size, including "
 "counterparts from LLaMA, DeepSeek, and Qwen across most standard benchmarks."
 msgstr ""
+"Cogito v1 Preview je řada hybridních modelů pro logické uvažování od "
+"společnosti Deep Cogito, které ve většině standardních testů překonávají "
+"nejlepší dostupné otevřené modely stejné velikosti, včetně modelů LLaMA, "
+"DeepSeek a Qwen."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:266
 #, kde-format
@@ -2205,6 +2546,8 @@ msgid ""
 "DeepCoder is a fully open-Source 14B coder model at O3-mini level, with a "
 "1.5B version also available."
 msgstr ""
+"DeepCoder je plně open-source model kódovače o velikosti 14 miliard, který "
+"dosahuje úrovně O3-mini; k dispozici je také verze o velikosti 1,5 miliardy."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:268
 #, kde-format
@@ -2212,11 +2555,13 @@ msgid ""
 "Qwen3 is the latest generation of large language models in Qwen series, "
 "offering a comprehensive suite of dense and mixture-of-experts (MoE) models."
 msgstr ""
+"Qwen3 představuje nejnovější generaci velkých jazykových modelů řady Qwen a "
+"nabízí ucelenou sadu hustých modelů a modelů typu \"směs expertů\" (MoE)."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:270
 #, kde-format
 msgid "Meta's latest collection of multimodal models."
-msgstr ""
+msgstr "Nejnovější kolekce multimodálních modelů společnosti Meta."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:272
 #, kde-format
@@ -2225,6 +2570,8 @@ msgid ""
 "have been fine-tuned for improved reasoning and instruction-following "
 "capabilities."
 msgstr ""
+"Modely IBM Granite 2B a 8B jsou jazykové modely s délkou kontextu 128K, "
+"které byly vyladěny s cílem zlepšit schopnosti uvažování a plnění pokynů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:275
 #, kde-format
@@ -2232,6 +2579,9 @@ msgid ""
 "Phi 4 reasoning and reasoning plus are 14-billion parameter open-weight "
 "reasoning models that rival much larger models on complex reasoning tasks."
 msgstr ""
+"Modely Phi 4 Reasoning a Reasoning Plus jsou modely pro uvažování s "
+"otevřenou váhou a 14 miliardami parametrů, které v komplexních úlohách "
+"uvažování konkurují mnohem větším modelům."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:277
 #, kde-format
@@ -2239,6 +2589,8 @@ msgid ""
 "Phi 4 mini reasoning is a lightweight open model that balances efficiency "
 "with advanced reasoning ability."
 msgstr ""
+"Phi 4 mini reasoning je odlehčený otevřený model, který nabízí rovnováhu "
+"mezi efektivitou a pokročilými schopnostmi uvažování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:278
 #, kde-format
@@ -2246,11 +2598,15 @@ msgid ""
 "Gemma 3n models are designed for efficient execution on everyday devices "
 "such as laptops, tablets or phones."
 msgstr ""
+"Modely Gemma 3n jsou navrženy pro efektivní provoz na běžných zařízeních, "
+"jako jsou notebooky, tablety nebo telefony."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:279
 #, kde-format
 msgid "Magistral is a small, efficient reasoning model with 24B parameters."
 msgstr ""
+"Magistral je malý, výkonný model pro logické uvažování s 24 miliardami "
+"parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:280
 #, kde-format
@@ -2258,6 +2614,8 @@ msgid ""
 "An update to Mistral Small that improves on function calling, instruction "
 "following, and less repetition errors."
 msgstr ""
+"Aktualizace Mistral Small, která vylepšuje volání funkcí, sledování pokynů a "
+"snižuje počet chyb způsobených opakováním."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:281
 #, kde-format
@@ -2265,11 +2623,13 @@ msgid ""
 "Flagship vision-language model of Qwen and also a significant leap from the "
 "previous Qwen2-VL."
 msgstr ""
+"Vlajkový model pro zpracování obrazu a jazyka od společnosti Qwen, který "
+"zároveň představuje významný pokrok oproti předchozímu modelu Qwen2-VL."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:282
 #, kde-format
 msgid "Devstral: the best open source model for coding agents."
-msgstr ""
+msgstr "Devstral: nejlepší open-source model pro programování agentů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:283
 #, kde-format
@@ -2277,11 +2637,15 @@ msgid ""
 "OpenAI’s open-weight models designed for powerful reasoning, agentic tasks, "
 "and versatile developer use cases."
 msgstr ""
+"Modely OpenAI s otevřenými váhami, určené pro výkonné uvažování, agentní "
+"úkoly a všestranné využití vývojáři."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:284
 #, kde-format
 msgid "Alibaba's performant long context models for agentic and coding tasks."
 msgstr ""
+"Výkonné modely společnosti Alibaba s dlouhým kontextem pro agentní a "
+"kódovací úkoly."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:285
 #, kde-format
@@ -2289,11 +2653,15 @@ msgid ""
 "DeepSeek-V3.1 is a hybrid model that supports both thinking mode and non-"
 "thinking mode."
 msgstr ""
+"DeepSeek-V3.1 je hybridní model, který podporuje jak režim s uvažováním, tak "
+"režim bez uvažování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:286
 #, kde-format
 msgid "EmbeddingGemma is a 300M parameter embedding model from Google."
 msgstr ""
+"EmbeddingGemma je model pro vkládání dat od společnosti Google s 300 miliony "
+"parametrů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:288
 #, kde-format
@@ -2301,6 +2669,8 @@ msgid ""
 "EmBuilding upon the foundational models of the Qwen3 series, Qwen3 Embedding "
 "provides a comprehensive range of text embeddings models in various sizes."
 msgstr ""
+"Qwen3 Embedding, vycházející ze základních modelů řady Qwen3, nabízí "
+"ucelenou škálu modelů pro vkládání textu v různých velikostech."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:291
 #, kde-format
@@ -2308,17 +2678,21 @@ msgid ""
 "Granite 4 features improved instruction following (IF) and tool-calling "
 "capabilities, making them more effective in enterprise applications."
 msgstr ""
+"Granite 4 nabízí vylepšené funkce sledování instrukcí (IF) a volání "
+"nástrojů, díky čemuž jsou tyto funkce v podnikových aplikacích efektivnější."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:292
 #, kde-format
 msgid ""
 "The most powerful vision-language model in the Qwen model family to date."
 msgstr ""
+"Dosud nejvýkonnější model pro zpracování obrazu a jazyka v rámci rodiny "
+"modelů Qwen."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:293
 #, kde-format
 msgid "Advanced agentic, reasoning and coding capabilities.."
-msgstr ""
+msgstr "Pokročilé schopnosti v oblasti agentiky, uvažování a programování..."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:295
 #, kde-format
@@ -2327,6 +2701,9 @@ msgid ""
 "Instruct-0905 demonstrates significant improvements in performance on public "
 "benchmarks and real-world coding agent tasks."
 msgstr ""
+"Špičkový jazykový model typu \"směs expertů\" (MoE). Model Kimi K2-"
+"Instruct-0905 vykazuje výrazné zlepšení výkonu v veřejných benchmarkových "
+"testech i při reálných úkolech programovacích agentů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:297
 #, kde-format
@@ -2334,12 +2711,16 @@ msgid ""
 "MiniMax M2 is a high-efficiency large language model built for coding and "
 "agentic workflows."
 msgstr ""
+"MiniMax M2 je vysoce výkonný velký jazykový model vyvinutý pro programování "
+"a agentní pracovní postupy."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:298
 #, kde-format
 msgid ""
 "DeepSeek-OCR is a vision-language model that can perform token-efficient OCR."
 msgstr ""
+"DeepSeek-OCR je model kombinující zpracování obrazu a jazyka, který dokáže "
+"provádět OCR s efektivním využíváním tokenů."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:299
 #, kde-format
@@ -2347,6 +2728,8 @@ msgid ""
 "gpt-oss-safeguard-20b and gpt-oss-safeguard-120b are safety reasoning models "
 "built-upon gpt-oss."
 msgstr ""
+"gpt-oss-safeguard-20b a gpt-oss-safeguard-120b jsou modely pro bezpečnostní "
+"uvažování založené na modelu gpt-oss."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:301
 #, kde-format
@@ -2354,11 +2737,16 @@ msgid ""
 "Google's most intelligent model with SOTA reasoning and multimodal "
 "understanding, and powerful agentic and vibe coding capabilities."
 msgstr ""
+"Nejinteligentnější model společnosti Google s nejmodernějšími schopnostmi "
+"uvažování a multimodálního porozumění, který disponuje výkonnými schopnostmi "
+"agentického chování a kódování prostředí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:302
 #, kde-format
 msgid "Kimi K2 Thinking, Moonshot AI's best open-source thinking model."
 msgstr ""
+"Kimi K2 Thinking, nejlepší open-source model pro generativní uvažování od "
+"společnosti Moonshot AI."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:303
 #, kde-format
@@ -2366,6 +2754,8 @@ msgid ""
 "The Cogito v2.1 LLMs are instruction tuned generative models. All models are "
 "released under MIT license for commercial use."
 msgstr ""
+"Modely LLM Cogito v2.1 jsou generativní modely vyladěné na základě pokynů. "
+"Všechny modely jsou uvolněny pod licencí MIT pro komerční použití."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:304
 #, kde-format
@@ -2373,6 +2763,8 @@ msgid ""
 "The Ministral 3 family is designed for edge deployment, capable of running "
 "on a wide range of hardware."
 msgstr ""
+"Řada Ministral 3 je určena pro nasazení na okraji sítě a lze ji provozovat "
+"na široké škále hardwaru."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:306
 #, kde-format
@@ -2381,6 +2773,10 @@ msgid ""
 "scratch by Essential AI, optimized for code and STEM with capabilities on "
 "par with SOTA open-weight models."
 msgstr ""
+"Rnj-1 je rodina hustých modelů s otevřenou váhou a parametrem 8B, které "
+"společnost Essential AI vycvičila zcela od základu a které jsou "
+"optimalizovány pro kódování a STEM; jejich schopnosti jsou srovnatelné s "
+"nejlepšími současnými modely s otevřenou váhou (SOTA)."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:309
 #, kde-format
@@ -2388,6 +2784,8 @@ msgid ""
 "The first installment in the Qwen3-Next series with strong performance in "
 "terms of both parameter efficiency and inference speed."
 msgstr ""
+"První verze řady Qwen3-Next, která vykazuje vynikající výkon jak z hlediska "
+"efektivity parametrů, tak z hlediska rychlosti inferenčního výpočtu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:310
 #, kde-format
@@ -2395,6 +2793,8 @@ msgid ""
 "Nemotron 3 Nano - A new Standard for Efficient, Open, and Intelligent "
 "Agentic Models."
 msgstr ""
+"Nemotron 3 Nano – nový standard pro efektivní, otevřené a inteligentní "
+"agentní modely."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:312
 #, kde-format
@@ -2402,6 +2802,8 @@ msgid ""
 "24B model that excels at using tools to explore codebases, editing multiple "
 "files and power software engineering agents."
 msgstr ""
+"Model 24B, který vyniká v používání nástrojů k prozkoumávání kódových bází, "
+"úpravám více souborů a v podpoře agentů pro softwarové inženýrství."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:314
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:321
@@ -2411,6 +2813,10 @@ msgid ""
 "language models. These models are pre-trained on the Dolma 3 dataset and "
 "post-trained on the Dolci datasets."
 msgstr ""
+"Olmo je série otevřených jazykových modelů, jejichž cílem je podpořit "
+"vědecký výzkum v oblasti jazykových modelů. Tyto modely jsou předem "
+"trénovány na datovém souboru Dolma 3 a následně trénovány na datových "
+"souborech Dolci."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:316
 #, kde-format
@@ -2418,6 +2824,8 @@ msgid ""
 "A new collection of open translation models built on Gemma 3, helping people "
 "communicate across 55 languages."
 msgstr ""
+"Nová kolekce otevřených překladatelských modelů založených na platformě "
+"Gemma 3, která lidem pomáhá komunikovat v 55 jazycích."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:318
 #, kde-format
@@ -2425,6 +2833,8 @@ msgid ""
 "As the strongest model in the 30B class, GLM-4.7-Flash offers a new option "
 "for lightweight deployment that balances performance and efficiency."
 msgstr ""
+"Jako nejvýkonnější model třídy 30B nabízí GLM-4.7-Flash novou možnost lehké "
+"instalace, která představuje vyvážený poměr mezi výkonem a účinností."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:323
 #, kde-format
@@ -2432,6 +2842,8 @@ msgid ""
 "123B model that excels at using tools to explore codebases, editing multiple "
 "files and power software engineering agents."
 msgstr ""
+"Model 123B, který vyniká v používání nástrojů k prozkoumávání kódových bází, "
+"úpravám více souborů a k pohánění agentů pro softwarové inženýrství."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:324
 #, kde-format
@@ -2439,6 +2851,8 @@ msgid ""
 "FunctionGemma is a specialized version of Google's Gemma 3 270M model fine-"
 "tuned explicitly for function calling."
 msgstr ""
+"FunctionGemma je specializovaná verze modelu Gemma 3 270M od společnosti "
+"Google, která byla výslovně vyladěna pro volání funkcí."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:325
 #, kde-format
@@ -2446,6 +2860,8 @@ msgid ""
 "Gemini 3 Flash offers frontier intelligence built for speed at a fraction of "
 "the cost."
 msgstr ""
+"Gemini 3 Flash nabízí špičkovou inteligenci zaměřenou na rychlost za zlomek "
+"ceny."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:326
 #, kde-format
@@ -2453,11 +2869,13 @@ msgid ""
 "nomic-embed-text-v2-moe is a multilingual MoE text embedding model that "
 "excels at multilingual retrieval."
 msgstr ""
+"nomic-embed-text-v2-moe je vícejazyčný model pro vkládání textu založený na "
+"metodě MoE, který vyniká při vícejazyčném vyhledávání."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:327
 #, kde-format
 msgid "Advancing the Coding Capability"
-msgstr ""
+msgstr "Rozvoj programátorských dovedností"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:328
 #, kde-format
@@ -2465,6 +2883,8 @@ msgid ""
 "DeepSeek-V3.2, a model that harmonizes high computational efficiency with "
 "superior reasoning and agent performance."
 msgstr ""
+"DeepSeek-V3.2, model, který spojuje vysokou výpočetní účinnost s "
+"vynikajícími schopnostmi uvažování a výkonem agenta."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:329
 #, kde-format
@@ -2472,17 +2892,21 @@ msgid ""
 "A general-purpose multimodal mixture-of-experts model for production-grade "
 "tasks and enterprise workloads."
 msgstr ""
+"Univerzální multimodální model typu \"směs expertů\" určený pro úkoly na "
+"produkční úrovni a podnikové pracovní zátěže."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:330
 #, kde-format
 msgid "Exceptional multilingual capabilities to elevate code engineering"
-msgstr ""
+msgstr "Výjimečné vícejazyčné funkce pro zdokonalení vývoje kódu"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:331
 #, kde-format
 msgid ""
 "LFM2.5 is a new family of hybrid models designed for on-device deployment."
 msgstr ""
+"LFM2.5 je nová řada hybridních modelů určených pro nasazení přímo na "
+"zařízení."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:333
 #, kde-format
@@ -2492,6 +2916,10 @@ msgid ""
 "capabilities, instant and thinking modes, as well as conversational and "
 "agentic paradigms."
 msgstr ""
+"Kimi K2.5 je open-source, nativní multimodální agentický model, který "
+"plynule integruje zpracování obrazu a porozumění jazyku s pokročilými "
+"agentickými schopnostmi, režimy okamžité reakce a uvažování, jakož i "
+"konverzačními a agentickými paradigmaty."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:336
 #, kde-format
@@ -2499,6 +2927,10 @@ msgid ""
 "A strong reasoning and agentic model from Z.ai with 744B total parameters "
 "(40B active), built for complex systems engineering and long-horizon tasks."
 msgstr ""
+"Výkonný model založený na logickém uvažování a agentním přístupu od "
+"společnosti Z.ai s celkovým počtem 744 miliard parametrů (z toho 40 miliard "
+"aktivních), vyvinutý pro komplexní systémové inženýrství a úkoly s "
+"dlouhodobým horizontem."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:338
 #, kde-format
@@ -2506,6 +2938,8 @@ msgid ""
 "MiniMax-M2.5 is a state-of-the-art large language model designed for real-"
 "world productivity and coding tasks."
 msgstr ""
+"MiniMax-M2.5 je špičkový velký jazykový model určený pro reálné úkoly v "
+"oblasti produktivity a programování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:340
 #, kde-format
@@ -2514,6 +2948,9 @@ msgid ""
 "size. They are well-suited for reasoning, agentic workflows, coding, and "
 "multimodal understanding."
 msgstr ""
+"Modely Gemma 4 jsou navrženy tak, aby v každé velikosti poskytovaly špičkový "
+"výkon. Jsou vhodné pro uvažování, agentní pracovní postupy, programování a "
+"multimodální porozumění."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:342
 #, kde-format
@@ -2521,6 +2958,8 @@ msgid ""
 "Qwen 3.5 is a family of open-source multimodal models that delivers "
 "exceptional utility and performance."
 msgstr ""
+"Qwen 3.5 je rodina multimodálních modelů s otevřeným zdrojovým kódem, která "
+"nabízí výjimečnou užitečnost a výkon."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:344
 #, kde-format
@@ -2529,6 +2968,9 @@ msgid ""
 "LFM2-24B-A2B is the largest model in the family, scaling the architecture to "
 "24 billion parameters while keeping inference efficient."
 msgstr ""
+"LFM2 je řada hybridních modelů určených k nasazení přímo na zařízení. "
+"LFM2-24B-A2B je největší model v této řadě, jehož architektura je škálována "
+"na 24 miliard parametrů, přičemž si zachovává efektivní inferenci."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:347
 #, kde-format
@@ -2537,6 +2979,9 @@ msgid ""
 "parameters to deliver maximum compute efficiency and accuracy for complex "
 "multi-agent applications."
 msgstr ""
+"NVIDIA Nemotron 3 Super je otevřený model MoE o velikosti 120B, který "
+"aktivuje pouze 12B parametrů, čímž zajišťuje maximální výpočetní účinnost a "
+"přesnost pro složité aplikace s více agenty."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:350
 #, kde-format
@@ -2544,6 +2989,9 @@ msgid ""
 "An open 30B MoE model from NVIDIA with 3B activated parameters that delivers "
 "strong reasoning and agentic capabilities."
 msgstr ""
+"Otevřený model 30B MoE od společnosti NVIDIA s 3 miliardami aktivovaných "
+"parametrů, který nabízí výkonné schopnosti v oblasti uvažování a agentního "
+"chování."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:351
 #, kde-format
@@ -2551,6 +2999,8 @@ msgid ""
 "MiniMax's M2-series model for coding, agentic workflows, and professional "
 "productivity."
 msgstr ""
+"Model řady M2 od společnosti MiniMax určený pro programování, agentní "
+"pracovní postupy a profesionální produktivitu."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:352
 #, kde-format
@@ -2558,6 +3008,8 @@ msgid ""
 "Qwen3.6 delivers substantial upgrades in agentic coding and thinking "
 "preservation than previous Qwen models."
 msgstr ""
+"Qwen 3.6 přináší oproti předchozím modelům Qwen podstatná vylepšení v "
+"oblasti agentického kódování a zachování myšlení."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:398
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:402
@@ -2847,7 +3299,7 @@ msgstr "Informace o metadatech"
 #, kde-format
 msgctxt "@label"
 msgid "Run tools without confirmation:"
-msgstr ""
+msgstr "Spouštět nástroje bez potvrzení:"
 
 #: widgets/configure/textautogeneratetextconfigurepluginswidget.cpp:52
 #, kde-format
@@ -3003,37 +3455,31 @@ msgstr "URL:"
 #, kde-format
 msgctxt "Label of required field"
 msgid "%1 (required):"
-msgstr ""
+msgstr "%1 (vyžadováno)"
 
 #: widgets/mcp/textautogenerateelicitationwidget.cpp:248
 #, kde-format
 msgctxt "Label of field"
 msgid "%1:"
-msgstr ""
+msgstr "%1:"
 
 #: widgets/mcp/textautogeneratemcpservertoolsdialog.cpp:24
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Configure %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure Tools"
-msgstr "Nastavit %1"
+msgstr "Nastavení nástrojů"
 
 #: widgets/mcp/textautogeneratemcpservertoolsdialog.cpp:43
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Configure %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure Tools of %1"
-msgstr "Nastavit %1"
+msgstr "Nastavení nástrojů %1"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:34
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Allow to select tools"
+#, kde-format
 msgctxt "@option:check"
 msgid "Only allow selected tools"
-msgstr "Umožnit výběr nástrojů"
+msgstr "Povolit pouze vybrané nástroje"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:45
 #, kde-format
@@ -3042,13 +3488,14 @@ msgid ""
 "Tools which are not selected are not sent to LLM. New tools of server are "
 "not allowed."
 msgstr ""
+"Nástroje, které nejsou vybrány, se do LLM neodesílají. Nové nástroje serveru "
+"nejsou povoleny."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:60
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "All Tools"
-msgstr "Nástroje"
+msgstr "Všechny nástroje"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:70
 #, kde-format
@@ -3065,12 +3512,12 @@ msgstr "Zrušit výběr všeho"
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:169
 #, kde-format
 msgid "Apply changes to load the list of tools of this server."
-msgstr ""
+msgstr "Použít změny a načíst seznam nástrojů tohoto serveru."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:170
 #, kde-format
 msgid "Enable this server to load the list of its tools."
-msgstr ""
+msgstr "Povolit tomuto serveru načíst seznam jeho nástrojů."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:183
@@ -3086,11 +3533,9 @@ msgstr "Navazuji spojení…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Show internal tools…"
+#, kde-format
 msgid "Loading tools…"
-msgstr "Zobrazit interní nástroje…"
+msgstr "Načítání nástrojů…"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:23
 #, kde-format
@@ -3133,34 +3578,34 @@ msgstr "Zakázat"
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:29
 #, kde-format
 msgid "[Image]"
-msgstr ""
+msgstr "[Obrázek]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:32
 #, kde-format
 msgid "[Audio]"
-msgstr ""
+msgstr "[Zvuk]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:35
 #, kde-format
 msgid "[Tool call]"
-msgstr ""
+msgstr "[Volání nástroje]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:38
 #, kde-format
 msgid "[Tool result]"
-msgstr ""
+msgstr "[Výsledek nástroje]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:61
 #, kde-format
 msgctxt "@title:window"
 msgid "Sampling Request from MCP Server"
-msgstr ""
+msgstr "Žádost o vzorek ze serveru MCP"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:75
 #, kde-format
 msgctxt "@action:button"
 msgid "Send to LLM"
-msgstr ""
+msgstr "Odeslat do LLM"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:76
 #, kde-format
@@ -3174,6 +3619,8 @@ msgid ""
 "The MCP server \"%1\" wants to send the following messages to the LLM. The "
 "generated answer will be returned to the server."
 msgstr ""
+"Server MCP \"%1\" chce odeslat následující zprávy do LLM. Vygenerovaná "
+"odpověď bude odeslána zpět na server."
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:102
 #, kde-format
@@ -3181,6 +3628,8 @@ msgid ""
 "System prompt:\n"
 "%1"
 msgstr ""
+"Systémový prompt:\n"
+"%1"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:107
 #, kde-format
@@ -3188,6 +3637,8 @@ msgid ""
 "Assistant:\n"
 "%1"
 msgstr ""
+"Asistent:\n"
+"%1"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:107
 #, kde-format
@@ -3195,6 +3646,8 @@ msgid ""
 "User:\n"
 "%1"
 msgstr ""
+"Uživatel:\n"
+"%1"
 
 #: widgets/menu/textautogeneratemenuconfiguredialog.cpp:24
 #, kde-format
@@ -3256,12 +3709,16 @@ msgid ""
 "How much the model reasons before answering. A higher level gives better "
 "answers to complex questions, but is slower and uses more tokens."
 msgstr ""
+"Jak dlouho model uvažuje, než odpoví. Čím vyšší úroveň, tím lepší odpovědi "
+"na složité otázky, ale proces je pomalejší a spotřebovává více tokenů."
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:57
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Comma-separated, used when the server doesn't list its models"
 msgstr ""
+"Odděleno čárkami; používá se v případě, že server nezobrazuje seznam svých "
+"modelů"
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:62
 #, kde-format
@@ -3269,10 +3726,9 @@ msgid "Custom URL:"
 msgstr "Vlastní URL:"
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:63
-#, fuzzy, kde-format
-#| msgid "Models"
+#, kde-format
 msgid "Models:"
-msgstr "Modely"
+msgstr "Modely:"
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:66
 #, kde-format
@@ -3280,10 +3736,9 @@ msgid "Max Tokens:"
 msgstr "Maximum tokenů:"
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:69
-#, fuzzy, kde-format
-#| msgid "Thinking"
+#, kde-format
 msgid "Thinking:"
-msgstr "Přemýšlení"
+msgstr "Přemýšlení:"
 
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:120
 #, kde-format
@@ -3379,7 +3834,7 @@ msgstr "Ikona:"
 #, kde-format
 msgctxt "@title:window"
 msgid "Agent"
-msgstr ""
+msgstr "Agent"
 
 #: widgets/promptswidget/textautogenerateagentwidget.cpp:30
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:41
@@ -3417,37 +3872,30 @@ msgstr "Kategorie:"
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:43
 #, kde-format
 msgid "Command Completion:"
-msgstr ""
+msgstr "Dokončování příkazů:"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:27
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Add Tag…"
+#, kde-format
 msgctxt "@action"
 msgid "Add Agent…"
-msgstr "Přidat značku…"
+msgstr "Přidat úagenta…"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:41
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Remove Tag"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Agent"
-msgstr "Odstranit značku"
+msgstr "Odstranit agenta"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:44
-#, fuzzy, kde-format
-#| msgid "Do you want to remove this tag (%1)?"
+#, kde-format
 msgid "Do you want to remove this agent (%1)?"
-msgstr "Chcete tuto značku (%1) odstranit?"
+msgstr "Chcete tohoto agenta (%1) odstranit?"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:45
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Remove Tag"
+#, kde-format
 msgctxt "@title"
 msgid "Remove Agent"
-msgstr "Odstranit značku"
+msgstr "Odstranit agenta"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:29
 #, kde-format
@@ -3473,34 +3921,27 @@ msgid "Remove Prompt"
 msgstr "Odstranit prompt"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:27
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Add Tag…"
+#, kde-format
 msgctxt "@action"
 msgid "Add Skill…"
-msgstr "Přidat značku…"
+msgstr "Přidat dovednost…"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:41
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Skill"
-msgstr "Odstranit model"
+msgstr "Odstranit dovednost"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:44
-#, fuzzy, kde-format
-#| msgid "Do you want to remove this model (%1)?"
+#, kde-format
 msgid "Do you want to remove this skill (%1)?"
-msgstr "Chcete tento model (%1) odstranit?"
+msgstr "Chcete tuto dovednost odstranit (%1)?"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:45
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@title"
 msgid "Remove Skill"
-msgstr "Odstranit model"
+msgstr "Odstranit dovednost"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:23
 #, kde-format
@@ -3590,7 +4031,7 @@ msgstr "Odstranit značku"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No tag selected"
-msgstr "Nebyly vybrány žádné značky."
+msgstr "Nebyly vybrány žádné značky"
 
 #: widgets/tags/textautogeneratetagdialog.cpp:23
 #, kde-format
@@ -3664,12 +4105,10 @@ msgid "Only show the chats which have one of the selected tags"
 msgstr "Zobrazit pouze konverzace, které obsahují některou z vybraných značek"
 
 #: widgets/textautogeneratehistorywidget.cpp:54
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Clear"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Clear tags"
-msgstr "Vyprázdnit"
+msgstr "Vymazat značky"
 
 #: widgets/textautogeneratehistorywidget.cpp:80
 #, kde-format
@@ -3718,15 +4157,14 @@ msgid "Tools:"
 msgstr "Nástroje:"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
-#, fuzzy, kde-format
-#| msgid "No plugin found."
+#, kde-format
 msgid "No tools found"
-msgstr "Nenalezen žádný modul."
+msgstr "Nebyly nalezeny žádné nástroje"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
 #, kde-format
 msgid "No allowed tools"
-msgstr ""
+msgstr "Žádné povolené nástroje"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:194
 #, kde-format
