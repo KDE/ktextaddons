@@ -2,20 +2,21 @@
 # Copyright (C) 2023 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
 # SPDX-FileCopyrightText: 2023 Frederik Schwarzer <schwarzer@kde.org>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: libtexttranslator\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-13 12:20+0000\n"
-"PO-Revision-Date: 2023-08-14 21:57+0200\n"
-"Last-Translator: Frederik Schwarzer <schwarzer@kde.org>\n"
+"PO-Revision-Date: 2026-12-02 22:08+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 23.11.70\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: translator/misc/translatorutil.cpp:33
 #, kde-format
@@ -326,21 +327,20 @@ msgstr "Jiddish"
 #, kde-format
 msgctxt "@title:window"
 msgid "Bergamot Plugin Settings"
-msgstr ""
+msgstr "Moduleinstellungen für Bergamot"
 
 #: translator/plugins/bergamot/bergamotengineclient.cpp:32
 #: translator/plugins/bergamot/bergamotenginelanguagewidget.cpp:178
 #, kde-format
 msgid "Bergamot"
-msgstr ""
+msgstr "Bergamot"
 
 #: translator/plugins/bergamot/bergamotenginelanguagewidget.cpp:50
 #: translator/widgets/translatorconfigurelanguagelistwidget.cpp:38
-#, fuzzy, kde-format
-#| msgid "Search..."
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search…"
-msgstr "Suchen ..."
+msgstr "Suchen …"
 
 #: translator/plugins/bergamot/bergamotenginelanguagewidget.cpp:81
 #, kde-format
@@ -353,11 +353,10 @@ msgid "Delete"
 msgstr "Löschen"
 
 #: translator/plugins/bergamot/bergamotenginelanguagewidget.cpp:99
-#, fuzzy, kde-format
-#| msgid "Update"
+#, kde-format
 msgctxt "@action:button"
 msgid "Update List"
-msgstr "Aktualisieren"
+msgstr "Liste aktualisieren"
 
 #: translator/plugins/bergamot/bergamotenginelanguagewidget.cpp:100
 #, kde-format
@@ -379,7 +378,7 @@ msgstr ""
 #: translator/plugins/bergamot/bergamotenginesettingswidget.cpp:28
 #, kde-format
 msgid "Resource Usage"
-msgstr ""
+msgstr "Ressourcennutzung"
 
 #: translator/plugins/bergamot/bergamotenginesettingswidget.cpp:40
 #, kde-format
@@ -402,28 +401,24 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: translator/plugins/bergamot/bergamotmarianinterface.cpp:102
-#, fuzzy, kde-format
-#| msgid "Translate..."
+#, kde-format
 msgid "Translation failed."
-msgstr "Übersetzen ..."
+msgstr "Übersetzung fehlgeschlagen."
 
 #: translator/plugins/bergamot/bergamotmarianinterface.cpp:107
-#, fuzzy, kde-format
-#| msgid "Server url is not defined."
+#, kde-format
 msgid "Language model is not loaded."
-msgstr "Server-Adresse ist nicht angegeben."
+msgstr "Sprachmodell ist nicht geladen."
 
 #: translator/plugins/bergamot/bergamotmarianinterface.cpp:143
-#, fuzzy, kde-format
-#| msgid "Server url is not defined."
+#, kde-format
 msgid "Language model is not defined."
-msgstr "Server-Adresse ist nicht angegeben."
+msgstr "Sprachmodell ist nicht definiert."
 
 #: translator/plugins/bergamot/bergamotmarianinterface.cpp:176
-#, fuzzy, kde-format
-#| msgid "Server url is not defined."
+#, kde-format
 msgid "Language model files are missing in %1."
-msgstr "Server-Adresse ist nicht angegeben."
+msgstr "Sprachmodelldateien fehlen in %1."
 
 #: translator/plugins/bergamot/downloadlanguagejob.cpp:35
 #, kde-format
@@ -461,10 +456,9 @@ msgstr ""
 
 #: translator/plugins/bergamot/extractlanguagejob.cpp:31
 #: translator/plugins/bergamot/extractlanguagejob.cpp:39
-#, fuzzy, kde-format
-#| msgid "Detect language"
+#, kde-format
 msgid "Impossible to extract language"
-msgstr "Sprache erkennen"
+msgstr "Extraktion der Sprache nicht möglich"
 
 #: translator/plugins/bergamot/translatormodel.cpp:43
 #, kde-format
@@ -487,16 +481,14 @@ msgid "Repository"
 msgstr ""
 
 #: translator/plugins/bergamot/translatormodel.cpp:51
-#, fuzzy, kde-format
-#| msgid "Installed"
+#, kde-format
 msgid "Installed Version"
-msgstr "Installiert"
+msgstr "Installierte Version"
 
 #: translator/plugins/bergamot/translatormodel.cpp:53
-#, fuzzy, kde-format
-#| msgid "Available"
+#, kde-format
 msgid "Available Version"
-msgstr "Verfügbar"
+msgstr "Verfügbare Version"
 
 #: translator/plugins/bergamot/translatormodel.cpp:55
 #: translator/plugins/bergamot/translatormodel.cpp:125
@@ -581,8 +573,7 @@ msgid "Libre Translate"
 msgstr "Libre Translate"
 
 #: translator/plugins/libretranslate/libretranslateengineconfigurewidget.cpp:21
-#, fuzzy, kde-format
-#| msgid "Server required Api Key"
+#, kde-format
 msgctxt "@option:check"
 msgid "Server required Api Key"
 msgstr "Der Server verlangt einen API-Schlüssel"
@@ -621,13 +612,12 @@ msgstr ""
 #: translator/translatorengineclient.cpp:63
 #, kde-format
 msgid "Local"
-msgstr ""
+msgstr "Lokal"
 
 #: translator/translatorengineclient.cpp:65
-#, fuzzy, kde-format
-#| msgid "No network"
+#, kde-format
 msgid "Network"
-msgstr "Keine Netzwerkverbindung"
+msgstr "Netzwerk"
 
 #: translator/translatorengineplugin.cpp:114
 #, kde-format
@@ -652,11 +642,10 @@ msgstr "An:"
 
 #: translator/widgets/translatorconfigurelistswidget.cpp:51
 #: translator/widgets/translatorconfigurewidget.cpp:40
-#, fuzzy, kde-format
-#| msgid "Engine:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Engine:"
-msgstr "Basisprogramm:"
+msgstr "Modul:"
 
 #: translator/widgets/translatordebugdialog.cpp:32
 #, kde-format
@@ -665,10 +654,9 @@ msgid "Translator Debug"
 msgstr ""
 
 #: translator/widgets/translatordebugdialog.cpp:39
-#, fuzzy, kde-format
-#| msgid "Save As..."
+#, kde-format
 msgid "Save As…"
-msgstr "Speichern unter ..."
+msgstr "Speichern unter …"
 
 #: translator/widgets/translatordebugdialog.cpp:68
 #, kde-format
@@ -680,8 +668,7 @@ msgstr ""
 "Die ausführliche Fehlerbeschreibung lautet: „%2“."
 
 #: translator/widgets/translatordebugdialog.cpp:72
-#, fuzzy, kde-format
-#| msgid "Save File Error"
+#, kde-format
 msgctxt "@title:window"
 msgid "Save File Error"
 msgstr "Fehler beim Speichern der Datei"
@@ -692,14 +679,12 @@ msgid "All Files (*)"
 msgstr "Alle Dateien (*)"
 
 #: translator/widgets/translatormenu.cpp:25
-#, fuzzy, kde-format
-#| msgid "Translate"
+#, kde-format
 msgid "Translate…"
-msgstr "Übersetzen"
+msgstr "Übersetzen …"
 
 #: translator/widgets/translatorwidget.cpp:207
-#, fuzzy, kde-format
-#| msgid "Close"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Close"
 msgstr "Schließen"
@@ -728,8 +713,7 @@ msgid "Invert"
 msgstr "Invertieren"
 
 #: translator/widgets/translatorwidget.cpp:242
-#, fuzzy, kde-format
-#| msgid "Clear"
+#, kde-format
 msgctxt "@action:button"
 msgid "Clear"
 msgstr "Leeren"
@@ -740,8 +724,7 @@ msgid "Clear"
 msgstr "Leeren"
 
 #: translator/widgets/translatorwidget.cpp:250
-#, fuzzy, kde-format
-#| msgid "Translate"
+#, kde-format
 msgctxt "@action:button"
 msgid "Translate"
 msgstr "Übersetzen"
@@ -752,35 +735,29 @@ msgid "Translate"
 msgstr "Übersetzen"
 
 #: translator/widgets/translatorwidget.cpp:260
-#, fuzzy, kde-format
-#| msgid "Debug"
+#, kde-format
 msgctxt "@action:button"
 msgid "Debug"
 msgstr "Fehlersuche"
 
 #: translator/widgets/translatorwidget.cpp:279
-#, fuzzy, kde-format
-#| msgid "Configure"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Configure"
 msgstr "Einrichten"
 
 #: translator/widgets/translatorwidget.cpp:357
-#, fuzzy, kde-format
-#| msgid ""
-#| "Drag text that you want to translate. (Be careful text will be send to "
-#| "external Server)."
+#, kde-format
 msgctxt "@info:placeholder"
 msgid ""
 "Drag text that you want to translate. (Be careful text will be send to "
 "external Server)."
 msgstr ""
 "Ziehen Sie Text hierher, den Sie übersetzen möchten. Beachten Sie, dass "
-"dieser Text an externe-Server gesendet wird."
+"dieser Text an einen externen Server gesendet wird."
 
 #: translator/widgets/translatorwidget.cpp:359
-#, fuzzy, kde-format
-#| msgid "Drag text that you want to translate."
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Drag text that you want to translate."
 msgstr "Ziehen Sie Text hierher, den Sie übersetzen möchten."
@@ -793,15 +770,13 @@ msgstr ""
 "werden."
 
 #: translator/widgets/translatorwidget.cpp:410
-#, fuzzy, kde-format
-#| msgid "No network"
+#, kde-format
 msgctxt "@title:window"
 msgid "No network"
 msgstr "Keine Netzwerkverbindung"
 
 #: translator/widgets/translatorwidget.cpp:447
-#, fuzzy, kde-format
-#| msgid "Translate error"
+#, kde-format
 msgctxt "@title:window"
 msgid "Translate error"
 msgstr "Übersetzungsfehler"

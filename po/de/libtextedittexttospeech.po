@@ -2,201 +2,203 @@
 # Copyright (C) 2023 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
 # SPDX-FileCopyrightText: 2023 Frederik Schwarzer <schwarzer@kde.org>
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: libtextedittexttospeech\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-13 06:36+0000\n"
-"PO-Revision-Date: 2023-04-03 16:37+0200\n"
-"Last-Translator: Frederik Schwarzer <schwarzer@kde.org>\n"
+"PO-Revision-Date: 2026-12-02 22:02+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 22.12.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: kokoro/texttospeechkokoro.cpp:125
 #, kde-format
 msgid "Kokoro is not installed. Please install it first."
 msgstr ""
+"Kokoro ist nicht installiert. Bitte installieren Sie es, bevor Sie "
+"fortfahren."
 
 #: kokoro/texttospeechkokoro.cpp:147
 #, kde-format
 msgid "The Kokoro backend stopped unexpectedly."
-msgstr ""
+msgstr "Das Kokoro-Dienstprogramm wurde unerwartet beendet."
 
 #: kokoro/texttospeechkokoro.cpp:157
 #, kde-format
 msgid "Unable to start the Kokoro backend."
-msgstr ""
+msgstr "Das Kokoro-Dienstprogramm kann nicht gestartet werden."
 
 #: kokoro/texttospeechkokoro.cpp:258
 #, kde-format
 msgid "Kokoro was unable to synthesize the text: %1"
-msgstr ""
+msgstr "Kokoro konnte den Text nicht synthetisieren: %1"
 
 #: kokoro/texttospeechkokoro.cpp:273
 #, kde-format
 msgid "Kokoro reported an unusable audio format."
-msgstr ""
+msgstr "Kokoro hat ein unbrauchbares Audioformat gemeldet."
 
 #: kokoro/texttospeechkokoro.cpp:330
 #, kde-format
 msgid "Unable to open the audio device."
-msgstr ""
+msgstr "Öffnen des Audiogeräts nicht möglich."
 
 #: kokoro/texttospeechkokoro.cpp:345
 #, kde-format
 msgid "The audio device stopped working."
-msgstr ""
+msgstr "Das Audiogerät funktioniert nicht mehr."
 
 #: kokoroinstall/texttospeechkokorocheckjob.cpp:51
 #, kde-format
 msgid "Kokoro is not usable. Please reinstall it."
-msgstr ""
+msgstr "Kokoro kann nicht verwendet werden. Bitte installieren Sie es erneut."
 
 #: kokoroinstall/texttospeechkokorocheckjob.cpp:54
 #: texttospeechconfigwidget.cpp:319
 #, kde-format
 msgid "Kokoro is not installed. Missing: %1"
-msgstr ""
+msgstr "Kokoro ist nicht installiert. Fehlend: %1"
 
 #: kokoroinstall/texttospeechkokorodownloadvoicejob.cpp:96
 #, kde-format
 msgid "Downloading %1…"
-msgstr ""
+msgstr "%1 wird herungergeladen …"
 
 #: kokoroinstall/texttospeechkokorodownloadvoicejob.cpp:103
 #, kde-format
 msgid "Unable to download %1: %2"
-msgstr ""
+msgstr "%1 kann nicht heruntergeladen werden: %2"
 
 #: kokoroinstall/texttospeechkokoroinstallmessagewidget.cpp:18
 #, kde-format
 msgctxt "@action"
 msgid "Install"
-msgstr ""
+msgstr "Installieren"
 
 #: kokoroinstall/texttospeechkokoroinstallpythondialog.cpp:27
 #, kde-format
 msgctxt "@title:window"
 msgid "Install Kokoro Package"
-msgstr ""
+msgstr "Kokoro-Paket installieren"
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:48
 #, kde-format
 msgid "Select Voice(s):"
-msgstr ""
+msgstr "Stimme(n) auswählen:"
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:50
 #, kde-format
 msgid "Download Voice(s)"
-msgstr ""
+msgstr "Stimme(n) herunterladen"
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:58
 #, kde-format
 msgid "Download Voices done."
-msgstr ""
+msgstr "Herunterladen der Stimmen abgeschlossen."
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:64
 #, kde-format
 msgid "Unable to download voice."
-msgstr ""
+msgstr "Stimme kann nicht heruntergeladen werden."
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:91
 #, kde-format
 msgid "espeak-ng is missing. Please install it with your package manager."
 msgstr ""
+"„espeak-ng“ fehlt. Bitte installieren Sie es über Ihre Paketverwaltung."
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:95
 #, kde-format
 msgid "Nothing to install."
-msgstr ""
+msgstr "Nichts zu installieren."
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:101
 #, kde-format
 msgid "Creating the python virtual environment…"
-msgstr ""
+msgstr "Erstellen der virtuellen Python-Umgebung …"
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:104
 #, kde-format
 msgid "Python virtual environment created."
-msgstr ""
+msgstr "Virtuelle Python-Umgebung erstellt."
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:108
 #, kde-format
 msgid "Unable to create the python virtual environment."
-msgstr ""
+msgstr "Die virtuelle Python-Umgebung kann nicht erstellt werden."
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:125
 #, kde-format
 msgid "Installing modules: %1"
-msgstr ""
+msgstr "Module werden installiert: %1"
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:130
 #, kde-format
 msgid "Installation done."
-msgstr ""
+msgstr "Installation abgeschlossen."
 
 #: kokoroinstall/texttospeechkokoroinstallpythonwidget.cpp:134
 #, kde-format
 msgid "Installation failed."
-msgstr ""
+msgstr "Installation fehlgeschlagen."
 
 #: kokoroinstall/texttospeechkokorovoicecombobox.cpp:25
 #, kde-format
 msgctxt "@item:intext gender of a voice"
 msgid "Female"
-msgstr ""
+msgstr "Weiblich"
 
 #: kokoroinstall/texttospeechkokorovoicecombobox.cpp:27
 #, kde-format
 msgctxt "@item:intext gender of a voice"
 msgid "Male"
-msgstr ""
+msgstr "Männlich"
 
 #: kokoroinstall/texttospeechkokorovoicecombobox.cpp:31
 #, kde-format
 msgctxt "@item:intext gender of a voice"
 msgid "Unknown"
-msgstr ""
+msgstr "Unbekannt"
 
 #: kokoroinstall/texttospeechkokorovoicecombobox.cpp:39
 #, kde-format
 msgctxt "@item:intext <language> (<country>)"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: kokoroinstall/texttospeechkokorovoicecombobox.cpp:79
 #, kde-format
 msgctxt "@item:inlistbox <voice name> (<gender>)"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: kokoroinstall/texttospeechkokorovoicecombobox.cpp:81
 #, kde-format
 msgctxt "@info:tooltip <voice name> (<language>, <gender>)"
 msgid "%1 (%2, %3)"
-msgstr ""
+msgstr "%1 (%2, %3)"
 
 #: kokoroinstall/texttospeechkokorovoicecombobox.cpp:130
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No voice selected"
-msgstr ""
+msgstr "Keine Sprache ausgewählt"
 
 #: texttospeechactions.cpp:30
-#, fuzzy, kde-format
-#| msgid "Stop"
+#, kde-format
 msgctxt "@action"
 msgid "Stop"
 msgstr "Anhalten"
 
 #: texttospeechactions.cpp:33
-#, fuzzy, kde-format
-#| msgid "Stop"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop"
 msgstr "Anhalten"
@@ -221,6 +223,7 @@ msgstr "Sprachausgabe einrichten"
 #, kde-format
 msgid "Morning, this is the test for testing settings."
 msgstr ""
+"Guten Morgen, das ist der Test mit dem die Einstellungen überprüft werden."
 
 #: texttospeechconfigwidget.cpp:43
 #, kde-format
@@ -228,10 +231,9 @@ msgid "Test"
 msgstr "Test"
 
 #: texttospeechconfigwidget.cpp:46
-#, fuzzy, kde-format
-#| msgid "Configure..."
+#, kde-format
 msgid "Configure…"
-msgstr "Einrichten ..."
+msgstr "Einrichten …"
 
 #: texttospeechconfigwidget.cpp:63
 #, kde-format
@@ -241,17 +243,17 @@ msgstr "Lautstärke:"
 #: texttospeechconfigwidget.cpp:67
 #, kde-format
 msgid "Rate:"
-msgstr ""
+msgstr "Rate:"
 
 #: texttospeechconfigwidget.cpp:73
 #, kde-format
 msgid "Pitch:"
-msgstr ""
+msgstr "Tonhöhe:"
 
 #: texttospeechconfigwidget.cpp:91
 #, kde-format
 msgid "Engine:"
-msgstr ""
+msgstr "Modul:"
 
 #: texttospeechconfigwidget.cpp:95
 #, kde-format
@@ -266,42 +268,40 @@ msgstr "Stimme:"
 #: texttospeechconfigwidget.cpp:119
 #, kde-format
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: texttospeechconfigwidget.cpp:324
 #, kde-format
 msgid "Kokoro installation is broken. Please verify with your sysadmin."
 msgstr ""
+"Die Kokoro-Installation ist fehlerhaft. Bitte sprechen Sie mit Ihrem "
+"Systemadministrator."
 
 #: texttospeechwidget.cpp:56
-#, fuzzy, kde-format
-#| msgid "Close"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Close"
 msgstr "Schließen"
 
 #: texttospeechwidget.cpp:61
-#, fuzzy, kde-format
-#| msgid "Volume:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Volume:"
 msgstr "Lautstärke:"
 
 #: texttospeechwidget.cpp:83
-#, fuzzy, kde-format
-#| msgid "Configure..."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Configure…"
-msgstr "Einrichten ..."
+msgstr "Einrichten …"
 
 #: texttospeechwidget.cpp:155 texttospeechwidget.cpp:170
 #, kde-format
 msgid "Engine has a problem."
-msgstr ""
+msgstr "Das Modul hat ein Problem."
 
 #: texttospeechwidget.cpp:155 texttospeechwidget.cpp:170
-#, fuzzy, kde-format
-#| msgid "Text To Speech"
+#, kde-format
 msgctxt "@title:window"
 msgid "Text To Speech"
 msgstr "Sprachausgabe"
