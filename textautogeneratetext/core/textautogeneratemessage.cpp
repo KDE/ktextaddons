@@ -370,7 +370,7 @@ TextAutoGenerateMessage TextAutoGenerateMessage::deserialize(const QJsonObject &
     return msg;
 }
 
-QJsonObject TextAutoGenerateMessage::convertToOllamaChatJson(bool hasSystemMessageSupport, bool hasTextOnlySupport) const
+QJsonObject TextAutoGenerateMessage::convertToOllamaChatJson(bool hasSystemMessageSupport, [[maybe_unused]] bool hasTextOnlySupport) const
 {
     QJsonObject obj;
     if (mContent.isEmpty() && (!mMessageAttachments || mMessageAttachments->isEmpty())) {
@@ -412,7 +412,6 @@ QJsonObject TextAutoGenerateMessage::convertToOllamaChatJson(bool hasSystemMessa
     }
     obj["content"_L1] = contentStr;
     // Images are added in convertToChatJson(), as their format depends on the backend
-    Q_UNUSED(hasTextOnlySupport)
     return obj;
 }
 

@@ -284,9 +284,8 @@ void McpTestServer::pingClient()
     send(McpProtocolPingRequest::toJson(request));
 }
 
-bool McpTestServer::handleCustomRequest(const QJsonValue &id, const QByteArray &method, const QJsonObject &params)
+bool McpTestServer::handleCustomRequest(const QJsonValue &id, const QByteArray &method, [[maybe_unused]] const QJsonObject &params)
 {
-    Q_UNUSED(params)
     if (method != McpProtocolListResourceTemplatesRequest::type()) {
         return false;
     }

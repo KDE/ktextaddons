@@ -305,8 +305,7 @@ void McpProtocolClientProtocolManagerTest::shouldAnswerElicitationRequest()
                 &McpProtocolClientProtocolManager::elicitationRequested,
                 this,
                 [&manager, &requested](const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::RequestId &id,
-                                       const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequest &request) {
-                    Q_UNUSED(request)
+                                       [[maybe_unused]] const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequest &request) {
                     ++requested;
                     QCOMPARE(std::get<QString>(id), u"srv-1"_s);
                     TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult result;
@@ -550,8 +549,7 @@ void McpProtocolClientProtocolManagerTest::shouldAnswerSamplingRequest()
                 &McpProtocolClientProtocolManager::samplingRequested,
                 this,
                 [&manager](const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::RequestId &id,
-                           const TextAutoGenerateTextMcpProtocolCore::McpProtocolCreateMessageRequest &request) {
-                    Q_UNUSED(request)
+                           [[maybe_unused]] const TextAutoGenerateTextMcpProtocolCore::McpProtocolCreateMessageRequest &request) {
                     manager.rejectSampling(id, u"No"_s);
                 });
         initialize(manager);
@@ -683,8 +681,7 @@ void McpProtocolClientProtocolManagerTest::shouldNotTimeoutWhileElicitationIsPen
             &McpProtocolClientProtocolManager::elicitationRequested,
             this,
             [&elicitationId](const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::RequestId &id,
-                             const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequest &request) {
-                Q_UNUSED(request)
+                             [[maybe_unused]] const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequest &request) {
                 elicitationId = id;
             });
     initialize(manager);

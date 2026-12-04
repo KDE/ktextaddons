@@ -163,9 +163,8 @@ TextAutoGenerateMessage::ToolCallFormat TextAutoGenerateTextPlugin::toolCallForm
     return TextAutoGenerateMessage::ToolCallFormat::OpenAI;
 }
 
-TextAutoGenerateReply *TextAutoGenerateTextPlugin::chatCompletion(const TextAutoGenerateTextRequest &request)
+TextAutoGenerateReply *TextAutoGenerateTextPlugin::chatCompletion([[maybe_unused]] const TextAutoGenerateTextRequest &request)
 {
-    Q_UNUSED(request)
     return nullptr;
 }
 

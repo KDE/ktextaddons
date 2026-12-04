@@ -12,11 +12,10 @@ McpProtocolServerPrompt::McpProtocolServerPrompt() = default;
 
 McpProtocolServerPrompt::~McpProtocolServerPrompt() = default;
 
-QStringList McpProtocolServerPrompt::complete(const QString &argumentName, const QString &value, const QMap<QString, QString> &arguments) const
+QStringList McpProtocolServerPrompt::complete([[maybe_unused]] const QString &argumentName,
+                                              [[maybe_unused]] const QString &value,
+                                              [[maybe_unused]] const QMap<QString, QString> &arguments) const
 {
-    Q_UNUSED(argumentName)
-    Q_UNUSED(value)
-    Q_UNUSED(arguments)
     return {};
 }
 

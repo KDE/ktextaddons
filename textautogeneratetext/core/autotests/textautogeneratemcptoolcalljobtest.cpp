@@ -127,11 +127,11 @@ void TextAutoGenerateMcpToolCallJobTest::shouldShowUrlElicitationWhenAuthorizati
         serverManager.mcpServerModel()->addMcpServer(server);
         TextAutoGenerateMcpToolsManager manager(&serverManager);
         QList<TextAutoGenerateMcpToolsManager::ElicitationInfo> infos;
-        manager.setElicitationHandler([&infos](const TextAutoGenerateMcpToolsManager::ElicitationInfo &info,
-                                               const std::function<void(const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult &)> &answer) {
-            Q_UNUSED(answer)
-            infos.append(info);
-        });
+        manager.setElicitationHandler(
+            [&infos](const TextAutoGenerateMcpToolsManager::ElicitationInfo &info,
+                     [[maybe_unused]] const std::function<void(const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult &)> &answer) {
+                infos.append(info);
+            });
         manager.connectServer(server.identifier());
         QTRY_VERIFY(manager.tool("foo__authorize"_ba).has_value());
         const auto info = callTool(&manager, "foo__authorize"_ba, {});

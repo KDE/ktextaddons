@@ -580,23 +580,18 @@ McpProtocolServerCapabilities McpProtocolServerProtocolManager::capabilities() c
     return capabilities;
 }
 
-bool McpProtocolServerProtocolManager::handleCustomRequest(const QJsonValue &id, const QByteArray &method, const QJsonObject &params)
+bool McpProtocolServerProtocolManager::handleCustomRequest([[maybe_unused]] const QJsonValue &id,
+                                                           [[maybe_unused]] const QByteArray &method,
+                                                           [[maybe_unused]] const QJsonObject &params)
 {
-    Q_UNUSED(id)
-    Q_UNUSED(method)
-    Q_UNUSED(params)
     return false;
 }
 
-std::optional<QStringList> McpProtocolServerProtocolManager::completeResourceTemplate(const QString &uri,
-                                                                                      const QString &argumentName,
-                                                                                      const QString &value,
-                                                                                      const QMap<QString, QString> &arguments) const
+std::optional<QStringList> McpProtocolServerProtocolManager::completeResourceTemplate([[maybe_unused]] const QString &uri,
+                                                                                      [[maybe_unused]] const QString &argumentName,
+                                                                                      [[maybe_unused]] const QString &value,
+                                                                                      [[maybe_unused]] const QMap<QString, QString> &arguments) const
 {
-    Q_UNUSED(uri)
-    Q_UNUSED(argumentName)
-    Q_UNUSED(value)
-    Q_UNUSED(arguments)
     return std::nullopt;
 }
 

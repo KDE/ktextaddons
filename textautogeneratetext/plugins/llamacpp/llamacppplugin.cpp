@@ -106,9 +106,8 @@ QString LLamaCppPlugin::engineName() const
     return "llamacpp"_L1;
 }
 
-void LLamaCppPlugin::askToAssistant(const QString &msg)
+void LLamaCppPlugin::askToAssistant([[maybe_unused]] const QString &msg)
 {
-    Q_UNUSED(msg)
 }
 
 bool LLamaCppPlugin::isLocalServer() const

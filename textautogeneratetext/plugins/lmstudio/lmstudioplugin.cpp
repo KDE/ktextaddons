@@ -101,9 +101,8 @@ QString LMStudioPlugin::engineName() const
     return "lmstudio"_L1;
 }
 
-void LMStudioPlugin::askToAssistant(const QString &msg)
+void LMStudioPlugin::askToAssistant([[maybe_unused]] const QString &msg)
 {
-    Q_UNUSED(msg)
 }
 
 TextAutoGenerateText::TextAutoGenerateReply *LMStudioPlugin::chatCompletion(const TextAutoGenerateText::TextAutoGenerateTextRequest &request)

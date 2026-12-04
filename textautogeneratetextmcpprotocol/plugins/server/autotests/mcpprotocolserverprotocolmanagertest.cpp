@@ -58,9 +58,9 @@ public:
         return createUserTextResult(u"Say hello to %1"_s.arg(arguments.value(u"name"_s)), u"Greeting"_s);
     }
 
-    [[nodiscard]] QStringList complete(const QString &argumentName, const QString &value, const QMap<QString, QString> &arguments) const override
+    [[nodiscard]] QStringList
+    complete(const QString &argumentName, const QString &value, [[maybe_unused]] const QMap<QString, QString> &arguments) const override
     {
-        Q_UNUSED(arguments)
         if (argumentName == "style"_L1) {
             return QStringList{u"formal"_s, u"friendly"_s, u"funny"_s}.filter(QRegularExpression(u"^"_s + QRegularExpression::escape(value)));
         }
