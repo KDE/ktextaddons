@@ -234,6 +234,15 @@ QString TextAutoGenerateTextPlugin::thinkingLevel() const
     return {};
 }
 
+void TextAutoGenerateTextPlugin::setThinkingLevel([[maybe_unused]] const QString &level)
+{
+}
+
+QList<std::pair<QString, QString>> TextAutoGenerateTextPlugin::thinkingLevels() const
+{
+    return {};
+}
+
 void TextAutoGenerateTextPlugin::sendMessage(const EditSendInfo &editSendInfo)
 {
     if (ready()) {

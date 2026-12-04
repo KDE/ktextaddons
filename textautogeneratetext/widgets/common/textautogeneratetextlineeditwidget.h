@@ -19,6 +19,7 @@ class TextAutoGenerateTextLineEdit;
 class TextAutoGenerateManager;
 class TextAutoGenerateToolsWidget;
 class TextAutoGenerateTextLineEditAttachmentWidget;
+class TextAutoGenerateTextThinkingLevelComboBox;
 /**
  * @brief The TextAutoGenerateTextLineEditWidget class
  * \author Laurent Montel <montel@kde.org>
@@ -58,12 +59,14 @@ private:
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateEnableState();
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotCurrentModelChanged();
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateAttachmentButton(bool state);
+    TEXTAUTOGENERATETEXT_NO_EXPORT void updateThinkingLevels();
     TextAutoGenerateTextLineEdit *const mTextAutoGenerateTextLineEdit;
     TextAutoGenerateToolsWidget *const mTextAutoGenerateToolsWidget;
     TextAutoGenerateTextLineEditAttachmentWidget *const mTextLineEditAttachmentWidget;
     QToolButton *const mSendMessage;
     QToolButton *const mAttachFile;
     QToolButton *const mConfigureTools;
+    TextAutoGenerateTextThinkingLevelComboBox *const mThinkingLevel;
     TextSpeechToText::SpeechToTextToolButtonWidget *const mSpeechToTextButton;
     TextAutoGenerateText::TextAutoGenerateManager *const mManager;
     QByteArray mUuid;

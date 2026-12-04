@@ -733,6 +733,8 @@ void TextAutoGenerateManager::loadEngine()
             this,
             &TextAutoGenerateManager::currentModelChanged);
 
+    connect(textAutoGeneratePlugin(), &TextAutoGenerateText::TextAutoGenerateTextPlugin::configChanged, this, &TextAutoGenerateManager::pluginConfigChanged);
+
     connect(textAutoGeneratePlugin(),
             &TextAutoGenerateText::TextAutoGenerateTextPlugin::downloadModelFinished,
             this,

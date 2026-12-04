@@ -9,6 +9,7 @@
 #include "widgets/common/textautogeneratetextlineedit.h"
 #include "widgets/common/textautogeneratetextlineeditattachmentwidget.h"
 #include "widgets/common/textautogeneratetextlineeditwidget.h"
+#include "widgets/common/textautogeneratetextthinkinglevelcombobox.h"
 #include "widgets/toolswidget/textautogeneratetoolswidget.h"
 
 #include <QHBoxLayout>
@@ -61,6 +62,12 @@ void TextAutoGenerateTextLineEditWidgetTest::shouldHaveDefaultValues()
     QVERIFY(mConfigureTools->text().isEmpty());
     QVERIFY(!mConfigureTools->toolTip().isEmpty());
     QVERIFY(mConfigureTools->isCheckable());
+
+    auto mThinkingLevel = w.findChild<TextAutoGenerateText::TextAutoGenerateTextThinkingLevelComboBox *>(u"mThinkingLevel"_s);
+    QVERIFY(mThinkingLevel);
+    QCOMPARE(mThinkingLevel->count(), 0);
+    QVERIFY(mThinkingLevel->isHidden());
+    QVERIFY(!mThinkingLevel->toolTip().isEmpty());
 
     auto mSpeechToTextButton = w.findChild<QWidget *>(u"mSpeechToTextButton"_s);
     QVERIFY(mSpeechToTextButton);

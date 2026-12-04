@@ -247,6 +247,20 @@ public:
     [[nodiscard]] virtual QString thinkingLevel() const;
 
     /*!
+     * Sets the thinking level sent to the server.
+     * Does nothing by default.
+     * \param level The value sent to the server, or an empty string to use the server default
+     */
+    virtual void setThinkingLevel(const QString &level);
+
+    /*!
+     * Returns the thinking levels supported by the current model.
+     * Empty by default: no level can be selected.
+     * \return List of pairs (value sent to the server, translated label)
+     */
+    [[nodiscard]] virtual QList<std::pair<QString, QString>> thinkingLevels() const;
+
+    /*!
      * \brief shareNamePrompt
      * \return
      */

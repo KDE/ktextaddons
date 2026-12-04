@@ -674,6 +674,10 @@ Q_SIGNALS:
      */
     void currentModelChanged();
     /*!
+     * Emitted when the configuration of the current plugin changes.
+     */
+    void pluginConfigChanged();
+    /*!
      * Emitted when Ollama startup is requested.
      */
     void startOllamaRequested();

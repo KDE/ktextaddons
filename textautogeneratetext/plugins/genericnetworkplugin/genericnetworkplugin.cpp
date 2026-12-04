@@ -243,6 +243,19 @@ QString GenericNetworkPlugin::thinkingLevel() const
     return mGenericManager->genericNetworkSettings()->thinkingLevel();
 }
 
+void GenericNetworkPlugin::setThinkingLevel(const QString &level)
+{
+    if (mSettings->thinkingLevel() != level) {
+        mSettings->setThinkingLevel(level);
+        Q_EMIT configChanged();
+    }
+}
+
+QList<std::pair<QString, QString>> GenericNetworkPlugin::thinkingLevels() const
+{
+    return GenericNetworkServerInfo::thinkingLevelItems(mGenericManager->pluginNetworkType(), currentModel());
+}
+
 bool GenericNetworkPlugin::hasSystemMessageSupport() const
 {
     return mGenericManager->hasSystemMessageSupport();

@@ -49,6 +49,7 @@ public:
     [[nodiscard]] static QString thinkingLevel(ThinkingLevel level);
 
     [[nodiscard]] static QList<ThinkingLevel> thinkingLevelList(GenericNetworkManager::PluginNetworkType type, const QString &identifier);
+    [[nodiscard]] static QList<std::pair<QString, QString>> thinkingLevelItems(GenericNetworkManager::PluginNetworkType type, const QString &identifier);
     [[nodiscard]] static bool isThinkingLevelSupported(GenericNetworkManager::PluginNetworkType type, const QString &identifier, const QString &level);
     static void thinkingJson(QJsonObject &data,
                              const QString &level,

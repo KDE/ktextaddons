@@ -45,6 +45,8 @@ public:
     [[nodiscard]] bool hasAudioSupport() const override;
     [[nodiscard]] bool hasThinkSupport() const override;
     [[nodiscard]] QString thinkingLevel() const override;
+    void setThinkingLevel(const QString &level) override;
+    [[nodiscard]] QList<std::pair<QString, QString>> thinkingLevels() const override;
     [[nodiscard]] bool hasSystemMessageSupport() const override;
     [[nodiscard]] bool hasTextOnlySupport() const override;
 

@@ -679,6 +679,23 @@ QString GenericNetworkServerInfo::thinkingLevel(GenericNetworkServerInfo::Thinki
     return {};
 }
 
+QList<std::pair<QString, QString>> GenericNetworkServerInfo::thinkingLevelItems(GenericNetworkManager::PluginNetworkType type, const QString &identifier)
+{
+    const QList<ThinkingLevel> levels = thinkingLevelList(type, identifier);
+    QList<std::pair<QString, QString>> items;
+    if (!levels.isEmpty()) {
+        items.reserve(levels.count() + 1);
+        if (!levels.contains(ThinkingLevel::Enabled)) {
+            // Empty value: don't send any level, the model uses its own default
+            items.append({QString(), i18nc("@item:inlistbox thinking level", "Model default")});
+        }
+        for (const auto level : levels) {
+            items.append({thinkingLevel(level), thinkingLevelI18n(level)});
+        }
+    }
+    return items;
+}
+
 bool GenericNetworkServerInfo::isThinkingLevelSupported(GenericNetworkManager::PluginNetworkType type, const QString &identifier, const QString &level)
 {
     const QList<ThinkingLevel> levels = thinkingLevelList(type, identifier);

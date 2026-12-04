@@ -11,6 +11,7 @@
 #include "textautogeneratetextglobalconfig.h"
 #include "widgets/common/textautogeneratetextlineedit.h"
 #include "widgets/common/textautogeneratetextlineeditattachmentwidget.h"
+#include "widgets/common/textautogeneratetextthinkinglevelcombobox.h"
 #include "widgets/toolswidget/textautogeneratetoolswidget.h"
 #include <KLocalizedString>
 #include <QFileDialog>
@@ -28,6 +29,7 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
     , mSendMessage(new QToolButton(this))
     , mAttachFile(new QToolButton(this))
     , mConfigureTools(new QToolButton(this))
+    , mThinkingLevel(new TextAutoGenerateTextThinkingLevelComboBox(this))
     , mSpeechToTextButton(new TextSpeechToText::SpeechToTextToolButtonWidget(this))
     , mManager(manager)
 {
@@ -86,6 +88,13 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
         mTextAutoGenerateTextLineEdit->insertPlainText(text);
     });
 
+    mThinkingLevel->setObjectName(u"mThinkingLevel"_s);
+    mainLayout->addWidget(mThinkingLevel, 0, Qt::AlignTop);
+    mThinkingLevel->setThinkingLevels({});
+    connect(mThinkingLevel, &TextAutoGenerateTextThinkingLevelComboBox::activated, this, [this]() {
+        mManager->textAutoGeneratePlugin()->setThinkingLevel(mThinkingLevel->thinkingLevel());
+    });
+
     mSendMessage->setObjectName(u"mSendMessage"_s);
     mainLayout->addWidget(mSendMessage, 0, Qt::AlignTop);
     mSendMessage->setToolTip(i18nc("@info:tooltip", "Send"));
@@ -131,6 +140,12 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
         connect(mManager, &TextAutoGenerateText::TextAutoGenerateManager::currentChatIdChanged, this, &TextAutoGenerateTextLineEditWidget::updateEnableState);
         connect(mManager,
                 &TextAutoGenerateText::TextAutoGenerateManager::currentModelChanged,
+                this,
+                &TextAutoGenerateTextLineEditWidget::slotCurrentModelChanged);
+        connect(mManager, &TextAutoGenerateText::TextAutoGenerateManager::pluginConfigChanged, this, &TextAutoGenerateTextLineEditWidget::updateThinkingLevels);
+        // Models are loaded asynchronously: currentModelChanged isn't emitted at startup
+        connect(mManager,
+                &TextAutoGenerateText::TextAutoGenerateManager::pluginsInitializedDone,
                 this,
                 &TextAutoGenerateTextLineEditWidget::slotCurrentModelChanged);
 
@@ -237,6 +252,10 @@ void TextAutoGenerateTextLineEditWidget::prepareMessage(const QString &str, cons
 
 void TextAutoGenerateTextLineEditWidget::slotCurrentModelChanged()
 {
+    // pluginsInitializedDone() is also emitted when no instance is configured yet
+    if (!mManager->textAutoGeneratePlugin()) {
+        return;
+    }
     const bool hasToolsSupport = mManager->textAutoGeneratePlugin()->hasToolsSupport();
     mConfigureTools->setEnabled(hasToolsSupport);
     if (!hasToolsSupport) {
@@ -245,6 +264,18 @@ void TextAutoGenerateTextLineEditWidget::slotCurrentModelChanged()
     }
     updateAttachmentButton(mManager->textAutoGeneratePlugin()->hasVisionSupport() || mManager->textAutoGeneratePlugin()->hasOcrSupport()
                            || mManager->textAutoGeneratePlugin()->hasAudioSupport());
+    updateThinkingLevels();
+}
+
+void TextAutoGenerateTextLineEditWidget::updateThinkingLevels()
+{
+    const auto plugin = mManager->textAutoGeneratePlugin();
+    if (!plugin) {
+        mThinkingLevel->setThinkingLevels({});
+        return;
+    }
+    mThinkingLevel->setThinkingLevels(plugin->thinkingLevels());
+    mThinkingLevel->setThinkingLevel(plugin->thinkingLevel());
 }
 
 #include "moc_textautogeneratetextlineeditwidget.cpp"
