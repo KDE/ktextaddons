@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-28 12:19+0000\n"
-"PO-Revision-Date: 2026-11-19 17:26+0400\n"
+"PO-Revision-Date: 2026-12-03 14:39+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -3756,27 +3756,22 @@ msgid "Tool Plugins"
 msgstr "ملحقات الأدوات"
 
 #: widgets/configure/textautogeneratetextconfigurepromptsagentswidget.cpp:35
-#, fuzzy, kde-format
-#| msgid "Prompt"
+#, kde-format
 msgctxt "@title:tab"
 msgid "Prompts"
-msgstr "الموجه"
+msgstr "المطالبات"
 
 #: widgets/configure/textautogeneratetextconfigurepromptsagentswidget.cpp:37
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Skill"
+#, kde-format
 msgctxt "@title:tab"
 msgid "Skills"
-msgstr "المهارة"
+msgstr "المهارات"
 
 #: widgets/configure/textautogeneratetextconfigurepromptsagentswidget.cpp:39
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Agent"
+#, kde-format
 msgctxt "@title:tab"
 msgid "Agents"
-msgstr "الوكيل"
+msgstr "الوكلاء"
 
 #: widgets/configure/textautogeneratetextconfigurepromptwidget.cpp:24
 #, kde-format
@@ -4341,12 +4336,10 @@ msgid "Command Completion:"
 msgstr "إكمال الأوامر:"
 
 #: widgets/promptswidget/textautogeneratesearchpromptwidget.cpp:28
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search prompt…"
-msgstr "ابحث…"
+msgstr "ابحث في المطالبات…"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:27
 #, kde-format
@@ -4372,12 +4365,10 @@ msgid "Remove Agent"
 msgstr "أزِل الوكيل"
 
 #: widgets/promptswidget/textautogenerateselectagentwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search agent…"
-msgstr "ابحث…"
+msgstr "ابحث في الوكلاء…"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:29
 #, kde-format
@@ -4426,12 +4417,10 @@ msgid "Remove Skill"
 msgstr "أزل المهارة"
 
 #: widgets/promptswidget/textautogenerateselectskillwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search skill…"
-msgstr "ابحث…"
+msgstr "ابحث في المهارات…"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:24
 #, kde-format

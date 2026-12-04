@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 19:23+0000\n"
+"POT-Creation-Date: 2026-12-03 19:03+0000\n"
 "PO-Revision-Date: 2026-10-05 22:32+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -17,23 +17,24 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 25.12.3\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:436
+#: core/client/mcpprotocolclientprotocolmanager.cpp:443
 #, kde-format
 msgid "Initialize request timed out."
 msgstr ""
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:611
+#: core/client/mcpprotocolclientprotocolmanager.cpp:624
 #, kde-format
 msgid "Invalid server settings."
 msgstr ""
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:631
+#: core/client/mcpprotocolclientprotocolmanager.cpp:649
 #, fuzzy, kde-format
 #| msgid "Impossible to start client. URL is invalid."
 msgid "Impossible to start client."
 msgstr "클라이언트를 시작할 수 없습니다. URL이 잘못되었습니다."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:884
+#: core/client/mcpprotocolclientprotocolmanager.cpp:909
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1011
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr ""
@@ -88,33 +89,33 @@ msgstr ""
 msgid "Reject"
 msgstr ""
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:128
+#: core/server/mcpprotocolserverprotocolmanager.cpp:130
 #, kde-format
 msgid "Starting server"
 msgstr ""
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:130
+#: core/server/mcpprotocolserverprotocolmanager.cpp:132
 #, kde-format
 msgid "Starting server on %1"
 msgstr ""
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:846
+#: core/server/mcpprotocolserverprotocolmanager.cpp:877
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr ""
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:863
+#: core/server/mcpprotocolserverprotocolmanager.cpp:894
 #, kde-format
 msgid "Error: %1"
 msgstr ""
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:869
+#: core/server/mcpprotocolserverprotocolmanager.cpp:900
 #, fuzzy, kde-format
 #| msgid "Server is not ready."
 msgid "Server started"
 msgstr "서버가 준비되지 않았습니다."
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:882
+#: core/server/mcpprotocolserverprotocolmanager.cpp:913
 #, fuzzy, kde-format
 #| msgid "Server is not ready."
 msgid "Server stopped"
@@ -166,13 +167,13 @@ msgid "Server message: %1"
 msgstr "서버가 준비되지 않았습니다."
 
 #: plugins/client/sse/mcpclientsse.cpp:43
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:64
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:66
 #, kde-format
 msgid "Impossible to start client. URL is invalid."
 msgstr "클라이언트를 시작할 수 없습니다. URL이 잘못되었습니다."
 
 #: plugins/client/sse/mcpclientsse.cpp:91
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:95
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:111
 #, kde-format
 msgid "Server is not ready."
 msgstr "서버가 준비되지 않았습니다."
@@ -197,21 +198,21 @@ msgstr "메시지를 전송할 수 없습니다. 클라이언트가 실행 중�
 msgid "Message received from server is too big."
 msgstr "서버에서 수신한 메시지가 너무 큽니다."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:178
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:183
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:235
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:200
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:205
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:257
 #, kde-format
 msgid "Connection lost before receiving answer."
 msgstr "응답을 받기 전에 연결이 중단되었습니다."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:416
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:438
 #, kde-format
 msgid "Session expired. Client must be restarted."
 msgstr "세션이 만료되었습니다. 클라이언트를 다시 시작해야 합니다."
 
 #: plugins/server/sse/mcpserversse.cpp:40
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:112
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:122
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:116
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:126
 #, kde-format
 msgid "Impossible to start server. URL is invalid."
 msgstr "서버를 시작할 수 없습니다. URL이 잘못되었습니다."
@@ -222,7 +223,7 @@ msgid "Sending message is not implemented yet."
 msgstr "메시지 전송은 구현되지 않았습니다."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:54
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:128
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:132
 #, fuzzy, kde-format
 #| msgid "Impossible to start server. URL is invalid."
 msgid "Impossible to start server: %1"
@@ -234,7 +235,7 @@ msgid "Stdio server is not supported on this platform."
 msgstr ""
 
 #: plugins/server/stdio/mcpserverstdio.cpp:90
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:462
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:545
 #, fuzzy, kde-format
 #| msgid "Server is not ready."
 msgid "Server is not started."

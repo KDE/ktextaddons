@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 19:23+0000\n"
-"PO-Revision-Date: 2026-11-19 17:26+0400\n"
+"POT-Creation-Date: 2026-12-03 19:03+0000\n"
+"PO-Revision-Date: 2026-12-03 14:39+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -18,22 +18,23 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Lokalize 26.08.1\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:436
+#: core/client/mcpprotocolclientprotocolmanager.cpp:443
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "انتهت مهلة طلب التهيئة."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:611
+#: core/client/mcpprotocolclientprotocolmanager.cpp:624
 #, kde-format
 msgid "Invalid server settings."
 msgstr "إعدادات الخادم غير صالحة."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:631
+#: core/client/mcpprotocolclientprotocolmanager.cpp:649
 #, kde-format
 msgid "Impossible to start client."
 msgstr "تعذّر بدء العميل."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:884
+#: core/client/mcpprotocolclientprotocolmanager.cpp:909
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1011
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "إصدار ميفاق غير مدعوم: %1"
@@ -59,12 +60,12 @@ msgstr "دفق HTTP قابل للبث"
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
 msgid "Too many confirmations are pending"
-msgstr ""
+msgstr "هناك تأكيدات معلّقة كثيرة جدًا"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:117
 #, kde-format
 msgid "MCP tool asks confirmation"
-msgstr ""
+msgstr "أداة MCP تطلب تأكيدًا"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:118
 #, kde-format
@@ -72,48 +73,50 @@ msgid ""
 "Run \"%1\"?\n"
 "%2"
 msgstr ""
+"هل أشغّل \"%1\"؟\n"
+"%2"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:131
 #, kde-format
 msgid "Action refused by user"
-msgstr ""
+msgstr "رفض المستخدم الإجراء"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:135
 #, kde-format
 msgid "Accept"
-msgstr ""
+msgstr "اقبل"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:146
 #, kde-format
 msgid "Reject"
-msgstr ""
+msgstr "ارفض"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:128
+#: core/server/mcpprotocolserverprotocolmanager.cpp:130
 #, kde-format
 msgid "Starting server"
 msgstr "اِبدأ الخادم"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:130
+#: core/server/mcpprotocolserverprotocolmanager.cpp:132
 #, kde-format
 msgid "Starting server on %1"
 msgstr "بدء الخادم على %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:846
+#: core/server/mcpprotocolserverprotocolmanager.cpp:877
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "ألغى العميل الطلب %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:863
+#: core/server/mcpprotocolserverprotocolmanager.cpp:894
 #, kde-format
 msgid "Error: %1"
 msgstr "الخطأ: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:869
+#: core/server/mcpprotocolserverprotocolmanager.cpp:900
 #, kde-format
 msgid "Server started"
 msgstr "بدأ الخادم"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:882
+#: core/server/mcpprotocolserverprotocolmanager.cpp:913
 #, kde-format
 msgid "Server stopped"
 msgstr "توقف الخادم"
@@ -121,7 +124,7 @@ msgstr "توقف الخادم"
 #: core/server/mcpprotocolserverutils.cpp:142
 #, kde-format
 msgid "List of Tools:"
-msgstr ""
+msgstr "قائمة الأدوات:"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
@@ -165,13 +168,13 @@ msgid "Server message: %1"
 msgstr "رسالة الخادم: %1"
 
 #: plugins/client/sse/mcpclientsse.cpp:43
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:64
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:66
 #, kde-format
 msgid "Impossible to start client. URL is invalid."
 msgstr "تعذّر بدء العميل. عنوان URL غير صالح."
 
 #: plugins/client/sse/mcpclientsse.cpp:91
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:95
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:111
 #, kde-format
 msgid "Server is not ready."
 msgstr "الخادم غير جاهز."
@@ -196,21 +199,21 @@ msgstr "تعذّر إرسال الرسالة. العميل لا يعمل."
 msgid "Message received from server is too big."
 msgstr "الرسالة المستلمة من الخادم كبيرة جدًا."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:178
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:183
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:235
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:200
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:205
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:257
 #, kde-format
 msgid "Connection lost before receiving answer."
 msgstr "انقطع الاتصال قبل تلقي الرد."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:416
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:438
 #, kde-format
 msgid "Session expired. Client must be restarted."
 msgstr "انتهت الجلسة. يجب إعادة تشغيل العميل."
 
 #: plugins/server/sse/mcpserversse.cpp:40
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:112
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:122
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:116
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:126
 #, kde-format
 msgid "Impossible to start server. URL is invalid."
 msgstr "تعذّر بدء الخادم. المسار غير صالح."
@@ -221,7 +224,7 @@ msgid "Sending message is not implemented yet."
 msgstr "إرسال الرسالة لم يُنفَّذ بعد."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:54
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:128
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:132
 #, kde-format
 msgid "Impossible to start server: %1"
 msgstr "تعذّر بدء الخادم: %1"
@@ -232,7 +235,7 @@ msgid "Stdio server is not supported on this platform."
 msgstr "خادم Stdio غير مدعوم على هذه المنصة."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:90
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:462
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:545
 #, kde-format
 msgid "Server is not started."
 msgstr "الخادم لم يبدأ."
@@ -676,13 +679,13 @@ msgstr "حدث خطأ أثناء تصدير الخادم."
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:27
 #, kde-format
 msgid "Enabled"
-msgstr ""
+msgstr "مُمكّن"
 
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
-msgstr ""
+msgstr "اطلب تأكيدًا قبل تشغيل الأدوات التي تعدّل البيانات"
 
 #: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
 #, kde-format

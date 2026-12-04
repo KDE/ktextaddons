@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 19:23+0000\n"
-"PO-Revision-Date: 2026-11-26 08:50+0200\n"
+"POT-Creation-Date: 2026-12-03 19:03+0000\n"
+"PO-Revision-Date: 2026-12-03 09:32+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -18,22 +18,23 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 25.12.1\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:436
+#: core/client/mcpprotocolclientprotocolmanager.cpp:443
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "Перевищено час очікування на відповідь щодо запиту ініціалізації"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:611
+#: core/client/mcpprotocolclientprotocolmanager.cpp:624
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Некоректні параметри сервера."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:631
+#: core/client/mcpprotocolclientprotocolmanager.cpp:649
 #, kde-format
 msgid "Impossible to start client."
 msgstr "Неможливо запустити клієнт."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:884
+#: core/client/mcpprotocolclientprotocolmanager.cpp:909
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1011
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "Непідтримувана версія протоколу: %1"
@@ -90,32 +91,32 @@ msgstr "Прийняти"
 msgid "Reject"
 msgstr "Відмовити"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:128
+#: core/server/mcpprotocolserverprotocolmanager.cpp:130
 #, kde-format
 msgid "Starting server"
 msgstr "Запускаємо сервер"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:130
+#: core/server/mcpprotocolserverprotocolmanager.cpp:132
 #, kde-format
 msgid "Starting server on %1"
 msgstr "Запускаємо сервер на %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:846
+#: core/server/mcpprotocolserverprotocolmanager.cpp:877
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Запит %1 скасовано клієнтом"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:863
+#: core/server/mcpprotocolserverprotocolmanager.cpp:894
 #, kde-format
 msgid "Error: %1"
 msgstr "Помилка: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:869
+#: core/server/mcpprotocolserverprotocolmanager.cpp:900
 #, kde-format
 msgid "Server started"
 msgstr "Сервер запущено"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:882
+#: core/server/mcpprotocolserverprotocolmanager.cpp:913
 #, kde-format
 msgid "Server stopped"
 msgstr "Роботу сервера зупинено"
@@ -171,13 +172,13 @@ msgid "Server message: %1"
 msgstr "Повідомлення сервера: %1"
 
 #: plugins/client/sse/mcpclientsse.cpp:43
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:64
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:66
 #, kde-format
 msgid "Impossible to start client. URL is invalid."
 msgstr "Неможливо запустити клієнт. Адреса є некоректною."
 
 #: plugins/client/sse/mcpclientsse.cpp:91
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:95
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:111
 #, kde-format
 msgid "Server is not ready."
 msgstr "Сервер неготовий."
@@ -202,21 +203,21 @@ msgstr "Неможливо надіслати повідомлення. Кліє
 msgid "Message received from server is too big."
 msgstr "Отримане з сервера повідомлення є надто великим."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:178
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:183
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:235
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:200
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:205
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:257
 #, kde-format
 msgid "Connection lost before receiving answer."
 msgstr "З'єднання розірвано до отримання відповіді."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:416
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:438
 #, kde-format
 msgid "Session expired. Client must be restarted."
 msgstr "Строк роботи у сеансі вичерпано. Слід перезапустити клієнт."
 
 #: plugins/server/sse/mcpserversse.cpp:40
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:112
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:122
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:116
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:126
 #, kde-format
 msgid "Impossible to start server. URL is invalid."
 msgstr "Неможливо запустити сервер. Адреса є некоректною."
@@ -227,7 +228,7 @@ msgid "Sending message is not implemented yet."
 msgstr "Надсилання повідомлень ще не реалізовано."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:54
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:128
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:132
 #, kde-format
 msgid "Impossible to start server: %1"
 msgstr "Неможливо запустити сервер: %1"
@@ -238,7 +239,7 @@ msgid "Stdio server is not supported on this platform."
 msgstr "Підтримку сервера stdio на цій платформі не передбачено."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:90
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:462
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:545
 #, kde-format
 msgid "Server is not started."
 msgstr "Сервер не запущено."
@@ -249,12 +250,10 @@ msgid "Message received from client is too big."
 msgstr "Отримане від клієнта повідомлення є надто великим."
 
 #: widgets/client/addmcpinstalledserversdialog.cpp:25
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server from MCP Registry"
+#, kde-format
 msgctxt "@title:window"
 msgid "Add Server from Installed Servers"
-msgstr "Додавання сервера з реєстру MCP"
+msgstr "Додавання сервера зі списку встановлених серверів"
 
 #: widgets/client/addmcpinstalledserverswidget.cpp:39
 #: widgets/client/addmcpserverwidget.cpp:38
@@ -626,7 +625,7 @@ msgstr "З реєстру MCP…"
 #, kde-format
 msgctxt "@action"
 msgid "From Installed Servers…"
-msgstr ""
+msgstr "Зі встановлених серверів…"
 
 #: widgets/client/mcpserverwidget.cpp:75
 #, kde-format
