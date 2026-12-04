@@ -5,12 +5,12 @@
 */
 
 #include "textautogeneratenetworkpluginconfigurewidget.h"
+#include "common/textautogeneratetextthinkinglevelcombobox.h"
 
 #include <KAuthorized>
 #include <KLineEditEventHandler>
 #include <KLocalizedString>
 #include <KPasswordLineEdit>
-#include <QComboBox>
 #include <QDoubleSpinBox>
 #include <QFormLayout>
 #include <QLabel>
@@ -31,7 +31,7 @@ TextAutoGenerateNetworkPluginConfigureWidget::TextAutoGenerateNetworkPluginConfi
     , mWebSite(new QLabel(this))
     , mDescription(new QLabel(this))
     , mMainLayout(new QFormLayout(this))
-    , mThinkingLevel(new QComboBox(this))
+    , mThinkingLevel(new TextAutoGenerateTextThinkingLevelComboBox(this))
 {
     mMainLayout->setObjectName(u"mainLayout"_s);
     mMainLayout->setContentsMargins({});
@@ -47,9 +47,6 @@ TextAutoGenerateNetworkPluginConfigureWidget::TextAutoGenerateNetworkPluginConfi
     mSeed->setMaximum(9999);
     mSeed->setObjectName(u"mSeed"_s);
     mThinkingLevel->setObjectName(u"mThinkingLevel"_s);
-    mThinkingLevel->setToolTip(
-        i18nc("@info:tooltip",
-              "How much the model reasons before answering. A higher level gives better answers to complex questions, but is slower and uses more tokens."));
 
     mCustomUrl->setObjectName(u"mCustomUrl"_s);
     mCustomModels->setObjectName(u"mCustomModels"_s);
@@ -92,23 +89,18 @@ TextAutoGenerateNetworkPluginConfigureWidget::~TextAutoGenerateNetworkPluginConf
 
 void TextAutoGenerateNetworkPluginConfigureWidget::setThinkingLevels(const QList<std::pair<QString, QString>> &levels)
 {
-    mThinkingLevel->clear();
-    for (const auto &[value, label] : levels) {
-        mThinkingLevel->addItem(label, value);
-    }
-    const bool visible = !levels.isEmpty();
-    mMainLayout->labelForField(mThinkingLevel)->setVisible(visible);
-    mThinkingLevel->setVisible(visible);
+    mThinkingLevel->setThinkingLevels(levels);
+    mMainLayout->labelForField(mThinkingLevel)->setVisible(!levels.isEmpty());
 }
 
 void TextAutoGenerateNetworkPluginConfigureWidget::setThinkingLevel(const QString &level)
 {
-    mThinkingLevel->setCurrentIndex(std::max(0, mThinkingLevel->findData(level)));
+    mThinkingLevel->setThinkingLevel(level);
 }
 
 QString TextAutoGenerateNetworkPluginConfigureWidget::thinkingLevel() const
 {
-    return mThinkingLevel->currentData().toString();
+    return mThinkingLevel->thinkingLevel();
 }
 
 void TextAutoGenerateNetworkPluginConfigureWidget::setHasCustomUrl(bool b)

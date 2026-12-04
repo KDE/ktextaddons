@@ -7,7 +7,6 @@
 #include "genericnetworkmanager.h"
 #include "genericnetworkserverinfo.h"
 #include "genericnetworksettings.h"
-#include <KLocalizedString>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -27,20 +26,7 @@ GenericNetworkNetworkPluginConfigureWidget::~GenericNetworkNetworkPluginConfigur
 
 void GenericNetworkNetworkPluginConfigureWidget::updateThinkingLevels()
 {
-    const QList<GenericNetworkServerInfo::ThinkingLevel> levels =
-        GenericNetworkServerInfo::thinkingLevelList(mManager->pluginNetworkType(), mManager->genericNetworkSettings()->currentModel());
-    QList<std::pair<QString, QString>> items;
-    if (!levels.isEmpty()) {
-        items.reserve(levels.count() + 1);
-        if (!levels.contains(GenericNetworkServerInfo::ThinkingLevel::Enabled)) {
-            // Empty value: don't send any level, the model uses its own default
-            items.append({QString(), i18nc("@item:inlistbox thinking level", "Model default")});
-        }
-        for (const auto level : levels) {
-            items.append({GenericNetworkServerInfo::thinkingLevel(level), GenericNetworkServerInfo::thinkingLevelI18n(level)});
-        }
-    }
-    setThinkingLevels(items);
+    setThinkingLevels(GenericNetworkServerInfo::thinkingLevelItems(mManager->pluginNetworkType(), mManager->genericNetworkSettings()->currentModel()));
 }
 
 void GenericNetworkNetworkPluginConfigureWidget::loadSettings()

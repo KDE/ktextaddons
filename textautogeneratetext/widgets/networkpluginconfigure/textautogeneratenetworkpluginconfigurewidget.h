@@ -14,9 +14,9 @@ class QSpinBox;
 class QDoubleSpinBox;
 class QLabel;
 class QFormLayout;
-class QComboBox;
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTextThinkingLevelComboBox;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateNetworkPluginConfigureWidget
  * \brief The TextAutoGenerateNetworkPluginConfigureWidget class
@@ -168,6 +168,6 @@ private:
     QLabel *const mWebSite;
     QLabel *const mDescription;
     QFormLayout *const mMainLayout;
-    QComboBox *const mThinkingLevel;
+    TextAutoGenerateTextThinkingLevelComboBox *const mThinkingLevel;
 };
 }
