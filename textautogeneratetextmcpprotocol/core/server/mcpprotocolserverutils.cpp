@@ -10,6 +10,9 @@
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QTextStream>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolTool>
 #include <TextUtils/TextUtilsColorShell>
@@ -112,11 +115,41 @@ void McpProtocolServerUtils::saveSettings(const McpProtocolSettings &settings)
 
 void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments)
 {
+    struct ArgumentInfo {
+        QString name;
+        QString type;
+        QString description;
+        QString enumValues;
+        QString defaultValue;
+        bool required = false;
+    };
+
     struct ToolInfo {
         QString groupName;
         QString groupTitle;
         QString toolName;
         QString description;
+        QList<ArgumentInfo> arguments;
+    };
+
+    const auto jsonValueToString = [](const QJsonValue &value) -> QString {
+        switch (value.type()) {
+        case QJsonValue::String:
+            return value.toString();
+        case QJsonValue::Bool:
+            return value.toBool() ? u"true"_s : u"false"_s;
+        case QJsonValue::Double:
+            return QString::number(value.toDouble());
+        case QJsonValue::Array:
+            return QString::fromUtf8(QJsonDocument(value.toArray()).toJson(QJsonDocument::Compact));
+        case QJsonValue::Object:
+            return QString::fromUtf8(QJsonDocument(value.toObject()).toJson(QJsonDocument::Compact));
+        case QJsonValue::Null:
+            return u"null"_s;
+        case QJsonValue::Undefined:
+            break;
+        }
+        return {};
     };
 
     QList<ToolInfo> toolInfoLst;
@@ -129,6 +162,54 @@ void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateT
         i.description = tool.description().value_or(tool.title().value_or(QString()));
 
         nameWidth = std::max(nameWidth, i.toolName.size());
+
+        if (withArguments) {
+            const auto inputSchema = tool.inputSchema();
+            const QStringList required = inputSchema.required().value_or(QStringList());
+            if (const auto &properties = inputSchema.properties(); properties.has_value()) {
+                for (const auto &[argName, argObj] : properties->asKeyValueRange()) {
+                    ArgumentInfo arg;
+                    arg.name = argName;
+                    arg.required = required.contains(argName);
+                    const QJsonValue typeValue = argObj.value("type"_L1);
+                    if (typeValue.isArray()) {
+                        QStringList types;
+                        const QJsonArray typeArray = typeValue.toArray();
+                        for (const auto &t : typeArray) {
+                            types.append(t.toString());
+                        }
+                        arg.type = types.join(u'|');
+                    } else {
+                        arg.type = typeValue.toString();
+                    }
+                    if (arg.type == "array"_L1) {
+                        if (const QString itemsType = argObj.value("items"_L1).toObject().value("type"_L1).toString(); !itemsType.isEmpty()) {
+                            arg.type = u"array<%1>"_s.arg(itemsType);
+                        }
+                    }
+                    arg.description = argObj.value("description"_L1).toString();
+                    if (arg.description.isEmpty()) {
+                        arg.description = argObj.value("title"_L1).toString();
+                    }
+                    if (const QJsonValue enumValue = argObj.value("enum"_L1); enumValue.isArray()) {
+                        QStringList values;
+                        const QJsonArray enumArray = enumValue.toArray();
+                        for (const auto &v : enumArray) {
+                            values.append(jsonValueToString(v));
+                        }
+                        arg.enumValues = values.join(", "_L1);
+                    }
+                    if (argObj.contains("default"_L1)) {
+                        arg.defaultValue = jsonValueToString(argObj.value("default"_L1));
+                    }
+                    i.arguments.append(std::move(arg));
+                }
+            }
+            // Required arguments first
+            std::stable_sort(i.arguments.begin(), i.arguments.end(), [](const ArgumentInfo &left, const ArgumentInfo &right) {
+                return left.required && !right.required;
+            });
+        }
 
         if (const auto meta = tool.meta(); meta.has_value() && meta->meta().has_value()) {
             const auto values = *meta->meta();
@@ -154,7 +235,31 @@ void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateT
         }
         out << "      " << TextUtils::TextUtilsColorShell::bold(tool.toolName.leftJustified(nameWidth)) << "   " << tool.description << '\n';
         if (withArguments) {
-            // TODO
+            if (tool.arguments.isEmpty()) {
+                out << "         " << TextUtils::TextUtilsColorShell::dim(i18n("No arguments")) << '\n';
+                continue;
+            }
+            qsizetype argNameWidth = 0;
+            for (const auto &arg : tool.arguments) {
+                argNameWidth = std::max(argNameWidth, arg.name.size());
+            }
+            for (const auto &arg : tool.arguments) {
+                out << "         " << TextUtils::TextUtilsColorShell::underline(arg.name) << QString(argNameWidth - arg.name.size(), u' ');
+                if (!arg.type.isEmpty()) {
+                    out << "  " << TextUtils::TextUtilsColorShell::cyan(arg.type);
+                }
+                out << "  " << (arg.required ? i18n("(required)") : TextUtils::TextUtilsColorShell::dim(i18n("(optional)")));
+                if (!arg.description.isEmpty()) {
+                    out << "  " << arg.description;
+                }
+                if (!arg.enumValues.isEmpty()) {
+                    out << "  " << TextUtils::TextUtilsColorShell::dim(i18n("[values: %1]", arg.enumValues));
+                }
+                if (!arg.defaultValue.isEmpty()) {
+                    out << "  " << TextUtils::TextUtilsColorShell::dim(i18n("[default: %1]", arg.defaultValue));
+                }
+                out << '\n';
+            }
         }
     }
 }
