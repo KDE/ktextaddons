@@ -15,6 +15,7 @@
 #include <QJsonObject>
 #include <QStandardPaths>
 #include <algorithm>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 QString VoskEngineUtils::defaultVoskRepository()
@@ -129,7 +130,11 @@ void VoskEngineUtils::saveActiveLanguage(const QString &name)
     } else {
         myGroup.writeEntry(VoskEngineUtils::activeLanguageKey(), name);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    myGroup.syncNow();
+#else
     myGroup.sync();
+#endif
 }
 
 QString VoskEngineUtils::activeLanguageModelPath()

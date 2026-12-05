@@ -6,6 +6,7 @@
 
 #include "textautocorrectionsettings.h"
 #include <QTimer>
+#include <kconfig_version.h>
 
 using namespace TextAutoCorrectionCore;
 
@@ -39,7 +40,11 @@ void TextAutoCorrectionSettings::requestSync()
 
 void TextAutoCorrectionSettings::slotSyncNow()
 {
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config()->syncNow();
+#else
     config()->sync();
+#endif
 }
 
 #include "moc_textautocorrectionsettings.cpp"

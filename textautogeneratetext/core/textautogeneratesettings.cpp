@@ -8,6 +8,7 @@
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
@@ -32,7 +33,11 @@ void TextAutoGenerateSettings::save()
 {
     KConfigGroup myGroupUi(KSharedConfig::openStateConfig(), u"General"_s);
     myGroupUi.writeEntry("systemPrompt", mSystemPrompt);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    myGroupUi.syncNow();
+#else
     myGroupUi.sync();
+#endif
 }
 
 void TextAutoGenerateSettings::load()

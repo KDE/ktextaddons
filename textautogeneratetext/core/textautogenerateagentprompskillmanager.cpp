@@ -8,6 +8,7 @@
 #include "core/textautogeneratetextutils.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
@@ -93,7 +94,11 @@ void TextAutoGenerateAgentPrompSkillManager::saveAgents() const
         KConfigGroup group = config->group(u"Agent #%1"_s.arg(i));
         mAgents.at(i).save(group);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 void TextAutoGenerateAgentPrompSkillManager::saveSkills() const
@@ -109,7 +114,11 @@ void TextAutoGenerateAgentPrompSkillManager::saveSkills() const
         KConfigGroup group = config->group(u"Skill #%1"_s.arg(i));
         mSkills.at(i).save(group);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 void TextAutoGenerateAgentPrompSkillManager::savePrompts() const
@@ -125,7 +134,11 @@ void TextAutoGenerateAgentPrompSkillManager::savePrompts() const
         KConfigGroup group = config->group(u"Prompt #%1"_s.arg(i));
         mPrompts.at(i).save(group);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 QList<TextAutoGeneratePrompt> TextAutoGenerateAgentPrompSkillManager::prompts() const

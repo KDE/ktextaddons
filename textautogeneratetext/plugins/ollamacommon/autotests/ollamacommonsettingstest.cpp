@@ -9,6 +9,7 @@
 #include <KConfigGroup>
 #include <QStandardPaths>
 #include <QTest>
+#include <kconfig_version.h>
 QTEST_GUILESS_MAIN(OllamaCommonSettingsTest)
 using namespace Qt::Literals::StringLiterals;
 OllamaCommonSettingsTest::OllamaCommonSettingsTest(QObject *parent)
@@ -93,7 +94,11 @@ void OllamaCommonSettingsTest::testSaveLoad()
     QCOMPARE(s, s2);
 
     conf.deleteGroup(u"foo"_s);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    conf.syncNow();
+#else
     conf.sync();
+#endif
 }
 
 #include "moc_ollamacommonsettingstest.cpp"

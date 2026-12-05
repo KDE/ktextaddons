@@ -13,6 +13,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <QPointer>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 LingvaEngineClient::LingvaEngineClient(QObject *parent)
@@ -70,7 +71,11 @@ bool LingvaEngineClient::showConfigureDialog(QWidget *parentWidget)
     if (dlg->exec()) {
         const QString serverUrl = dlg->serverUrl();
         myGroup.writeEntry(LingvaEngineUtil::serverUrlKey(), serverUrl);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        myGroup.syncNow();
+#else
         myGroup.sync();
+#endif
         Q_EMIT configureChanged();
         settingsChanged = true;
     }

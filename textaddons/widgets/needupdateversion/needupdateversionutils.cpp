@@ -9,6 +9,7 @@
 #include "config-textaddonswidgets.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 #include <QRegularExpression>
 
@@ -57,7 +58,11 @@ void TextAddonsWidgets::NeedUpdateVersionUtils::disableCheckVersion()
     const KSharedConfig::Ptr config = KSharedConfig::openConfig();
     KConfigGroup group(config, u"Check Version"_s);
     group.writeEntry("checkerVersionEnabled", false);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 bool TextAddonsWidgets::NeedUpdateVersionUtils::checkVersion()

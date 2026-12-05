@@ -22,6 +22,7 @@
 #include <KMessageBox>
 #include <KSeparator>
 #include <QPushButton>
+#include <kconfig_version.h>
 
 #include <KSharedConfig>
 #include <QComboBox>
@@ -147,11 +148,19 @@ void TranslatorWidget::writeConfig()
         KConfigGroup myGroup(KSharedConfig::openConfig(), u"General"_s);
         myGroup.writeEntry(u"FromLanguage"_s, d->fromCombobox->itemData(d->fromCombobox->currentIndex()).toString());
         myGroup.writeEntry("ToLanguage", d->toCombobox->itemData(d->toCombobox->currentIndex()).toString());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        myGroup.syncNow();
+#else
         myGroup.sync();
+#endif
     }
     KConfigGroup myGroupUi(KSharedConfig::openStateConfig(), QLatin1StringView(myTranslatorWidgetConfigGroupName));
     myGroupUi.writeEntry("mainSplitter", d->splitter->sizes());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    myGroupUi.syncNow();
+#else
     myGroupUi.sync();
+#endif
 }
 
 void TranslatorWidget::readConfig()

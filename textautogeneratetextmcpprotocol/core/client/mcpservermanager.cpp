@@ -9,6 +9,7 @@
 #include "models/mcpservermodel.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolCore;
@@ -137,7 +138,11 @@ void McpServerManager::saveServers()
             authTokenIdentifiers.insert(group.readEntry("Id", QByteArray()));
         }
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 
     // Server removed or token cleared
     for (const QByteArray &identifier : std::as_const(previousAuthTokenIdentifiers)) {

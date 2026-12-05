@@ -242,7 +242,7 @@ if(ECM_VERSION VERSION_GREATER_EQUAL "6.33.0")
 endif()
 ecm_set_disabled_deprecation_versions(
     QT 6.12.0
-    KF 6.32.0
+    KF 6.33.0
 )
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # Not setting for GNU due to too many warnings related to private members of base classes or around lambdas

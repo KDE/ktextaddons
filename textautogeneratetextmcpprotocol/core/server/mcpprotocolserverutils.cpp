@@ -14,6 +14,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolTool>
 #include <TextUtils/TextUtilsColorShell>
 #include <algorithm>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolCore;
@@ -97,7 +98,11 @@ void McpProtocolServerUtils::saveSettings(const KSharedConfig::Ptr &config, cons
     } else if (hadAuthToken) {
         removeAuthToken(config->name());
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 void McpProtocolServerUtils::saveSettings(const McpProtocolSettings &settings)

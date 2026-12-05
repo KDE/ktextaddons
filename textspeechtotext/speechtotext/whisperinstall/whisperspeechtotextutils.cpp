@@ -10,6 +10,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QStandardPaths>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -31,7 +32,11 @@ void writeSetting(const QString &key, const QString &value)
     } else {
         group.writeEntry(key, value);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 }
 

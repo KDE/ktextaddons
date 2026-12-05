@@ -15,6 +15,7 @@
 #include <QTest>
 #include <QWindow>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -32,7 +33,11 @@ bool hasStoredSize(QLatin1StringView group)
 void removeStoredSize(QLatin1StringView group)
 {
     KSharedConfig::openStateConfig()->deleteGroup(group);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    KSharedConfig::openStateConfig()->syncNow();
+#else
     KSharedConfig::openStateConfig()->sync();
+#endif
 }
 
 // A resize issued right after the window appeared can be dropped by the compositor,

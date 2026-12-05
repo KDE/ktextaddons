@@ -8,6 +8,7 @@
 
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextSpeechToText;
@@ -45,5 +46,9 @@ void TextSpeechToTextUtil::saveEngineName(const QString &engineName)
     } else {
         group.writeEntry(TextSpeechToTextUtil::engineTextToSpeechName(), engineName);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }

@@ -17,6 +17,7 @@
 #include <QJsonDocument>
 #include <QLocale>
 #include <QStandardPaths>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -64,7 +65,11 @@ void BergamotEngineUtils::SettingsInfo::saveSettingsInfo()
     myGroup.writeEntry(BergamotEngineUtils::coreNumberKey(), numberOfThread);
     myGroup.writeEntry(BergamotEngineUtils::memoryByThreadKey(), memoryByThread);
     myGroup.writeEntry(BergamotEngineUtils::useLocalCacheKey(), useLocalCache);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    myGroup.syncNow();
+#else
     myGroup.sync();
+#endif
 }
 
 QVector<BergamotEngineUtils::LanguageInstalled> BergamotEngineUtils::languageLocallyStored(const QString &path)

@@ -8,6 +8,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServer>
+#include <kconfig_version.h>
 using namespace Qt::Literals::StringLiterals;
 bool TextAutoGenerateText::TextAutoGenerateMcpToolsUtils::isServerAlwaysAllowed(const QString &serverConfigFileName, const QByteArray &serverIdentifier)
 {
@@ -27,7 +28,11 @@ void TextAutoGenerateText::TextAutoGenerateMcpToolsUtils::setServerAlwaysAllowed
         servers.append(identifier);
     }
     group.writeEntry("AlwaysAllowedServers", servers);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 QList<QByteArray> TextAutoGenerateText::TextAutoGenerateMcpToolsUtils::alwaysAllowedServers(const QString &serverConfigFileName)
@@ -52,7 +57,11 @@ void TextAutoGenerateText::TextAutoGenerateMcpToolsUtils::setAlwaysAllowedServer
     }
     KConfigGroup group(KSharedConfig::openConfig(serverConfigFileName), u"ToolConfirmation"_s);
     group.writeEntry("AlwaysAllowedServers", servers);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 bool TextAutoGenerateText::TextAutoGenerateMcpToolsUtils::sameConnectionSettings(TextAutoGenerateTextMcpProtocolCore::McpServer first,

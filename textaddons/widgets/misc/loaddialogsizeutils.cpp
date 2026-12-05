@@ -12,6 +12,7 @@
 #include <QEvent>
 #include <QPointer>
 #include <QWindow>
+#include <kconfig_version.h>
 
 void TextAddonsWidgets::LoadDialogSizeUtils::loadDialogSizeScaled(QWidget *w, const QString &key, int width, int height)
 {
@@ -37,7 +38,11 @@ void TextAddonsWidgets::LoadDialogSizeUtils::saveDialogSize(QWidget *w, const QS
     }
     KConfigGroup group(KSharedConfig::openStateConfig(), key);
     KWindowConfig::saveWindowSize(w->windowHandle(), group);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 namespace

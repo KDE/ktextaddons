@@ -11,6 +11,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <QComboBox>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextTranslator;
@@ -458,5 +459,9 @@ void TranslatorUtil::saveEngineSettings(const QString &engineName)
 {
     KConfigGroup myGroup(KSharedConfig::openConfig(), groupTranslateName());
     myGroup.writeEntry(engineTranslateName(), engineName);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    myGroup.syncNow();
+#else
     myGroup.sync();
+#endif
 }

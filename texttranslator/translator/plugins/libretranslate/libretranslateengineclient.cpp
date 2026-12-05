@@ -16,6 +16,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <QPointer>
+#include <kconfig_version.h>
 #include <optional>
 #include <qt6keychain/keychain.h>
 
@@ -200,7 +201,11 @@ bool LibreTranslateEngineClient::showConfigureDialog(QWidget *parentWidget)
         writeJob->setKey(LibreTranslateEngineUtil::apiGroupName());
         writeJob->setTextData(dlg->apiKey());
         writeJob->start();
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        myGroup.syncNow();
+#else
         myGroup.sync();
+#endif
         Q_EMIT configureChanged();
         settingsChanged = true;
     }

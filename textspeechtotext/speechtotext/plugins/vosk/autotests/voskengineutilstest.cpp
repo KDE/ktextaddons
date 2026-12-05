@@ -12,6 +12,7 @@
 #include <QDir>
 #include <QStandardPaths>
 #include <QTest>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -60,7 +61,11 @@ void VoskEngineUtilsTest::shouldSaveLoadActiveLanguage()
 {
     KConfigGroup myGroup(KSharedConfig::openConfig(), VoskEngineUtils::groupName());
     myGroup.deleteEntry(VoskEngineUtils::activeLanguageKey());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    myGroup.syncNow();
+#else
     myGroup.sync();
+#endif
     QCOMPARE(VoskEngineUtils::loadActiveLanguage(), VoskEngineUtils::defaultLanguage());
 
     const QString name = u"vosk-model-small-fr-0.22"_s;

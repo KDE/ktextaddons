@@ -13,6 +13,7 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 #include <QCoreApplication>
+#include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
@@ -109,7 +110,11 @@ void TextAutoGenerateTextInstancesManager::saveInstances()
         KConfigGroup group = config->group(u"Instance #%1"_s.arg(i));
         instanceLst.at(i)->save(group);
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 TextAutoGenerateTextInstanceModel *TextAutoGenerateTextInstancesManager::textAutoGenerateTextInstanceModel() const

@@ -13,6 +13,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerUtils>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
 #include <TextAutoGenerateTextMcpProtocolWidgets/McpProtocolServerConfigureWidget>
+#include <kconfig_version.h>
 #if !defined(Q_OS_WIN) && !defined(Q_OS_MACOS)
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
@@ -79,7 +80,11 @@ void MCPServerConfigurationModuleWidget::save()
     group.writeEntry("AskModify", mConfirmModify->isChecked());
 
     TextAutoGenerateTextMcpProtocolCore::McpProtocolServerUtils::saveSettings(config, mMcpProtocolServerConfigureWidget->settings());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
     reloadServer();
 }
 

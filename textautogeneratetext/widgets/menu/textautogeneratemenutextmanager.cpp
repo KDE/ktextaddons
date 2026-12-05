@@ -7,6 +7,7 @@
 
 #include <KConfigGroup>
 #include <QRegularExpression>
+#include <kconfig_version.h>
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 TextAutoGenerateMenuTextManager::TextAutoGenerateMenuTextManager(QObject *parent)
@@ -70,7 +71,11 @@ void TextAutoGenerateMenuTextManager::save()
         group.writeEntry(u"Enabled"_s, info.enabled());
         group.writeEntry(u"Order"_s, info.order());
     }
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    config->syncNow();
+#else
     config->sync();
+#endif
 }
 
 QStringList TextAutoGenerateMenuTextManager::keyRecorderList(KSharedConfig::Ptr &config)

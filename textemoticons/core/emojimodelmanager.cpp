@@ -10,6 +10,7 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 #include <TextEmoticonsCore/EmojiModel>
+#include <kconfig_version.h>
 using namespace TextEmoticonsCore;
 using namespace Qt::Literals::StringLiterals;
 
@@ -29,7 +30,11 @@ public:
             recentIdentifier = group.readEntry("Recents", QStringList());
             // Make sure to clean up the old key, so we don't read it again
             group.deleteEntry("Recents");
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+            group.syncNow();
+#else
             group.sync();
+#endif
         } else {
             // Read the new key from state config
             group = KConfigGroup(KSharedConfig::openStateConfig(), settingsGroupName);
@@ -43,7 +48,11 @@ public:
         KConfigGroup group(KSharedConfig::openStateConfig(), settingsGroupName);
         group.writeEntry("LastUsedEmojis", recentIdentifier);
         group.writeEntry("Tone", static_cast<int>(tone));
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        group.syncNow();
+#else
         group.sync();
+#endif
     }
 
     QString settingsGroupName = u"EmoticonRecentUsed"_s;

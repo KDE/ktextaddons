@@ -18,6 +18,7 @@
 #include <TextAddonsWidgets/TextAddonsWidgetFlowLayout>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
+#include <kconfig_version.h>
 #include <tuple>
 
 using namespace Qt::Literals::StringLiterals;
@@ -95,7 +96,11 @@ void TextAutoGenerateToolsWidget::changeMcpServerActivated(const QByteArray &ser
         lst.removeAll(identifier);
     }
     group.writeEntry("tools_activated", lst);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 void TextAutoGenerateToolsWidget::createMcpServerButtons()

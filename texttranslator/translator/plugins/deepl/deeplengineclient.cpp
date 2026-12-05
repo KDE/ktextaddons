@@ -15,6 +15,7 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <QPointer>
+#include <kconfig_version.h>
 #include <qt6keychain/keychain.h>
 
 using namespace Qt::Literals::StringLiterals;
@@ -119,7 +120,11 @@ bool DeeplEngineClient::showConfigureDialog(QWidget *parentWidget)
     readJob->start();
     if (dlg->exec()) {
         myGroup.writeEntry(DeeplEngineUtil::freeLicenseKey(), dlg->useFreeLicenceKey());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        myGroup.syncNow();
+#else
         myGroup.sync();
+#endif
 
         auto writeJob = new QKeychain::WritePasswordJob(DeeplEngineUtil::translatorGroupName(), this);
         connect(writeJob, &QKeychain::Job::finished, this, &DeeplEngineClient::slotPasswordWritten);
