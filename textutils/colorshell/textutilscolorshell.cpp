@@ -61,3 +61,8 @@ QString TextUtilsColorShell::underline(const QString &text)
 {
     return ansi(text, "\x1b[4m"_L1, "\x1b[24m"_L1);
 }
+
+QString TextUtilsColorShell::red(const QString &text)
+{
+    return ansi(text, "\033[31m"_L1, "\033[0m"_L1);
+}

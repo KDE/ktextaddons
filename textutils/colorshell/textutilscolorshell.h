@@ -48,5 +48,10 @@ namespace TextUtilsColorShell
  * \brief Returns \a underlined text formatted.
  */
 [[nodiscard]] TEXTUTILS_EXPORT QString underline(const QString &text);
+
+/*!
+ * \brief Returns \a text formatted in red.
+ */
+[[nodiscard]] TEXTUTILS_EXPORT QString red(const QString &text);
 }
 }

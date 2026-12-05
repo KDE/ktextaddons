@@ -248,7 +248,8 @@ void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateT
                 if (!arg.type.isEmpty()) {
                     out << "  " << TextUtils::TextUtilsColorShell::cyan(arg.type);
                 }
-                out << "  " << (arg.required ? i18n("(required)") : TextUtils::TextUtilsColorShell::dim(i18n("(optional)")));
+                out << "  "
+                    << (arg.required ? TextUtils::TextUtilsColorShell::red(i18n("(required)")) : TextUtils::TextUtilsColorShell::dim(i18n("(optional)")));
                 if (!arg.description.isEmpty()) {
                     out << "  " << arg.description;
                 }
