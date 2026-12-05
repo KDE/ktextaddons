@@ -80,5 +80,12 @@ TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT void saveSettings(const KSharedConfig
  * Print name and description of tools \a lst on standard output (used by --list-tools command line option).
  */
 TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT void printTools(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst);
+/*!
+ * \brief printToolsWithArguments
+ * \param lst
+ */
+TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT void printToolsWithArguments(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst);
+
+void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments);
 }
 }

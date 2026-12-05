@@ -105,7 +105,7 @@ void McpProtocolServerUtils::saveSettings(const McpProtocolSettings &settings)
     saveSettings(KSharedConfig::openConfig(McpProtocolCommonUtils::serverConfigFileName()), settings);
 }
 
-void McpProtocolServerUtils::printTools(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst)
+void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments)
 {
     struct ToolInfo {
         QString groupName;
@@ -148,5 +148,18 @@ void McpProtocolServerUtils::printTools(const QList<TextAutoGenerateTextMcpProto
             out << "   " << TextUtils::TextUtilsColorShell::cyan(tool.groupTitle.isEmpty() ? tool.groupName : tool.groupTitle) << '\n';
         }
         out << "      " << TextUtils::TextUtilsColorShell::bold(tool.toolName.leftJustified(nameWidth)) << "   " << tool.description << '\n';
+        if (withArguments) {
+            // TODO
+        }
     }
+}
+
+void McpProtocolServerUtils::printToolsWithArguments(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst)
+{
+    printToolsDefinitions(lst, true);
+}
+
+void McpProtocolServerUtils::printTools(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst)
+{
+    printToolsDefinitions(lst, false);
 }
