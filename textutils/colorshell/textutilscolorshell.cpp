@@ -59,5 +59,5 @@ QString TextUtilsColorShell::cyan(const QString &text)
 
 QString TextUtilsColorShell::underline(const QString &text)
 {
-    return ansi(text, "\x1b[4m"_L1, "\x1b[4m"_L1);
+    return ansi(text, "\x1b[4m"_L1, "\x1b[24m"_L1);
 }
