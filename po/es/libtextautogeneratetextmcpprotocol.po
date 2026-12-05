@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetextmcpprotocol\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 19:03+0000\n"
-"PO-Revision-Date: 2026-11-27 00:31+0100\n"
+"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"PO-Revision-Date: 2026-12-05 00:25+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -102,22 +102,22 @@ msgstr "Iniciando el servidor"
 msgid "Starting server on %1"
 msgstr "Iniciando el servidor en %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:877
+#: core/server/mcpprotocolserverprotocolmanager.cpp:872
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Petición %1 cancelada por el cliente"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:894
+#: core/server/mcpprotocolserverprotocolmanager.cpp:889
 #, kde-format
 msgid "Error: %1"
 msgstr "Error: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:900
+#: core/server/mcpprotocolserverprotocolmanager.cpp:895
 #, kde-format
 msgid "Server started"
 msgstr "Servidor iniciado"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:913
+#: core/server/mcpprotocolserverprotocolmanager.cpp:908
 #, kde-format
 msgid "Server stopped"
 msgstr "Servidor detenido"
@@ -253,12 +253,10 @@ msgid "Message received from client is too big."
 msgstr "El mensaje recibido del cliente es demasiado grande."
 
 #: widgets/client/addmcpinstalledserversdialog.cpp:25
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server from MCP Registry"
+#, kde-format
 msgctxt "@title:window"
 msgid "Add Server from Installed Servers"
-msgstr "Añadir servidor desde el registro MCP"
+msgstr "Añadir servidor de los servidores instalados"
 
 #: widgets/client/addmcpinstalledserverswidget.cpp:39
 #: widgets/client/addmcpserverwidget.cpp:38
@@ -627,7 +625,7 @@ msgstr "Desde el registro MCP…"
 #, kde-format
 msgctxt "@action"
 msgid "From Installed Servers…"
-msgstr ""
+msgstr "De los servidores instalados…"
 
 #: widgets/client/mcpserverwidget.cpp:75
 #, kde-format

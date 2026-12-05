@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetextmcpprotocol\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 19:03+0000\n"
+"POT-Creation-Date: 2026-12-04 18:26+0000\n"
 "PO-Revision-Date: 2026-12-03 07:53+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -100,22 +100,22 @@ msgstr "Запуск сервера"
 msgid "Starting server on %1"
 msgstr "Запуск сервера на %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:877
+#: core/server/mcpprotocolserverprotocolmanager.cpp:872
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Клиент отменил запрос %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:894
+#: core/server/mcpprotocolserverprotocolmanager.cpp:889
 #, kde-format
 msgid "Error: %1"
 msgstr "Ошибка: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:900
+#: core/server/mcpprotocolserverprotocolmanager.cpp:895
 #, kde-format
 msgid "Server started"
 msgstr "Сервер запущен"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:913
+#: core/server/mcpprotocolserverprotocolmanager.cpp:908
 #, kde-format
 msgid "Server stopped"
 msgstr "Сервер остановлен"

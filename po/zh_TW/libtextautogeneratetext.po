@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 12:19+0000\n"
+"POT-Creation-Date: 2026-12-04 18:26+0000\n"
 "PO-Revision-Date: 2026-11-05 22:59+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -274,12 +274,12 @@ msgstr ""
 "give inaccurate information. Continue the conversation in Traditional "
 "Chinese."
 
-#: core/textautogeneratetextplugin.cpp:407
+#: core/textautogeneratetextplugin.cpp:415
 #, kde-format
 msgid "Local"
 msgstr "本地"
 
-#: core/textautogeneratetextplugin.cpp:409
+#: core/textautogeneratetextplugin.cpp:417
 #, kde-format
 msgid "Network"
 msgstr "網路"
@@ -395,13 +395,6 @@ msgstr "可用模型"
 #, kde-format
 msgid "Failed to connect to interface at %1: %2"
 msgstr "無法連線到在 %1 的介面：%2"
-
-#: plugins/genericnetworkplugin/genericnetworknetworkpluginconfigurewidget.cpp:37
-#, fuzzy, kde-format
-#| msgid "Modelfile"
-msgctxt "@item:inlistbox thinking level"
-msgid "Model default"
-msgstr "模型檔案"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:27
 #, kde-format
@@ -624,34 +617,41 @@ msgctxt "@item:inlistbox thinking level"
 msgid "Extra High"
 msgstr ""
 
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:690
+#, fuzzy, kde-format
+#| msgid "Modelfile"
+msgctxt "@item:inlistbox thinking level"
+msgid "Model default"
+msgstr "模型檔案"
+
 #: plugins/llamacpp/llamacppclient.cpp:27
 #: plugins/llamacpp/llamacppplugin.cpp:91
 #, kde-format
 msgid "LLamaCpp"
 msgstr "LLamaCpp"
 
-#: plugins/llamacpp/llamacppplugin.cpp:227
-#: plugins/lmstudio/lmstudioplugin.cpp:219
+#: plugins/llamacpp/llamacppplugin.cpp:226
+#: plugins/lmstudio/lmstudioplugin.cpp:218
 #, kde-format
 msgid ""
 "LMStudio not found on system. Ask to your administrator system to install it."
 msgstr "系統上沒有找到 LMStudio。請向您的管理員請求安裝它。"
 
-#: plugins/llamacpp/llamacppplugin.cpp:229
-#: plugins/lmstudio/lmstudioplugin.cpp:221
+#: plugins/llamacpp/llamacppplugin.cpp:228
+#: plugins/lmstudio/lmstudioplugin.cpp:220
 #, kde-format
 msgid "LMStudio not found on system. Please install it."
 msgstr "系統上沒有找到 LMStudio。請安裝它。"
 
-#: plugins/llamacpp/llamacppplugin.cpp:230
-#: plugins/lmstudio/lmstudioplugin.cpp:222
+#: plugins/llamacpp/llamacppplugin.cpp:229
+#: plugins/lmstudio/lmstudioplugin.cpp:221
 #, kde-format
 msgctxt "@action"
 msgid "Download LMStudio"
 msgstr "下載 LMStudio"
 
-#: plugins/llamacpp/llamacppplugin.cpp:236
-#: plugins/lmstudio/lmstudioplugin.cpp:228
+#: plugins/llamacpp/llamacppplugin.cpp:235
+#: plugins/lmstudio/lmstudioplugin.cpp:227
 #, kde-format
 msgctxt "@action"
 msgid "Start LMStudio"
@@ -681,7 +681,7 @@ msgstr "已安裝的模型"
 #: plugins/ollamacloud/ollamacloudconfigurewidget.cpp:70
 #: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:28
 #: plugins/ollamaonline/ollamaonlineconfigurewidget.cpp:68
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:61
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:58
 #: widgets/projects/textautogenerateprojectwidget.cpp:33
 #: widgets/promptswidget/textautogenerateagentwidget.cpp:34
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:44
@@ -1023,7 +1023,7 @@ msgstr "設定 Ollama Cloud"
 
 #: plugins/ollamacloud/ollamacloudconfigurewidget.cpp:75
 #: plugins/ollamaonline/ollamaonlineconfigurewidget.cpp:78
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:65
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:62
 #, kde-format
 msgid "Api Key:"
 msgstr "API 金鑰："
@@ -3282,7 +3282,7 @@ msgid ""
 msgstr "模型的「溫度」。提高溫度會讓模型回答更有創意。"
 
 #: plugins/ollamacommon/ollamacommonoverrideparameterswidget.cpp:37
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:67
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:64
 #, kde-format
 msgid "Temperature:"
 msgstr "溫度："
@@ -3299,7 +3299,7 @@ msgstr ""
 "的文字。（預設：0）"
 
 #: plugins/ollamacommon/ollamacommonoverrideparameterswidget.cpp:45
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:68
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:65
 #, kde-format
 msgid "Seed:"
 msgstr "種子："
@@ -3446,40 +3446,40 @@ msgctxt "@info:tooltip"
 msgid "Remove"
 msgstr "移除"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:53
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:55
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Attach File"
 msgstr "附加檔案"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:64
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:66
 #, kde-format
 msgid "Image file %1"
 msgstr "影像檔 %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:67
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:69
 #, kde-format
 msgid "Audio file %1"
 msgstr "音效檔 %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:69
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:71
 #, kde-format
 msgid "Text file %1"
 msgstr "文字檔案 %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:70
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:72
 #, kde-format
 msgctxt "@title:window"
 msgid "Select File"
 msgstr "選擇檔案"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:91
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:100
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Send"
 msgstr "傳送"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:143
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:158
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Allow to select tools"
@@ -3495,6 +3495,14 @@ msgstr "無法開啟 %1"
 msgctxt "@title:window"
 msgid "Error Opening File"
 msgstr "開啟檔案時發生錯誤"
+
+#: widgets/common/textautogeneratetextthinkinglevelcombobox.cpp:15
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"How much the model reasons before answering. A higher level gives better "
+"answers to complex questions, but is slower and uses more tokens."
+msgstr ""
 
 #: widgets/common/textautogeneratetoolshowmetadatadialog.cpp:23
 #, kde-format
@@ -3927,36 +3935,28 @@ msgctxt "@action"
 msgid "Configure…"
 msgstr "設定…"
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:52
-#, kde-format
-msgctxt "@info:tooltip"
-msgid ""
-"How much the model reasons before answering. A higher level gives better "
-"answers to complex questions, but is slower and uses more tokens."
-msgstr ""
-
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:57
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:54
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Comma-separated, used when the server doesn't list its models"
 msgstr "以逗號分隔，伺服器不列出它的模型的時候使用"
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:62
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:59
 #, kde-format
 msgid "Custom URL:"
 msgstr "自訂網址："
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:63
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:60
 #, kde-format
 msgid "Models:"
 msgstr "模型："
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:66
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:63
 #, kde-format
 msgid "Max Tokens:"
 msgstr "最大 token 數："
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:69
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:66
 #, fuzzy, kde-format
 #| msgid "Thinking"
 msgid "Thinking:"

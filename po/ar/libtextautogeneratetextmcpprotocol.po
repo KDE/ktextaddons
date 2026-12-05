@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 19:03+0000\n"
-"PO-Revision-Date: 2026-12-03 14:39+0400\n"
+"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"PO-Revision-Date: 2026-12-04 16:12+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -101,22 +101,22 @@ msgstr "اِبدأ الخادم"
 msgid "Starting server on %1"
 msgstr "بدء الخادم على %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:877
+#: core/server/mcpprotocolserverprotocolmanager.cpp:872
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "ألغى العميل الطلب %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:894
+#: core/server/mcpprotocolserverprotocolmanager.cpp:889
 #, kde-format
 msgid "Error: %1"
 msgstr "الخطأ: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:900
+#: core/server/mcpprotocolserverprotocolmanager.cpp:895
 #, kde-format
 msgid "Server started"
 msgstr "بدأ الخادم"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:913
+#: core/server/mcpprotocolserverprotocolmanager.cpp:908
 #, kde-format
 msgid "Server stopped"
 msgstr "توقف الخادم"
@@ -246,12 +246,10 @@ msgid "Message received from client is too big."
 msgstr "الرسالة المستلمة من العميل كبيرة جدًا."
 
 #: widgets/client/addmcpinstalledserversdialog.cpp:25
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server from MCP Registry"
+#, kde-format
 msgctxt "@title:window"
 msgid "Add Server from Installed Servers"
-msgstr "أضف خادمًا من سجل MCP"
+msgstr "أضف خادومًا من الخوادم المثبتة"
 
 #: widgets/client/addmcpinstalledserverswidget.cpp:39
 #: widgets/client/addmcpserverwidget.cpp:38
@@ -622,7 +620,7 @@ msgstr "من سجل MCP…"
 #, kde-format
 msgctxt "@action"
 msgid "From Installed Servers…"
-msgstr ""
+msgstr "من الخوادم المثبتة…"
 
 #: widgets/client/mcpserverwidget.cpp:75
 #, kde-format

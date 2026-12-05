@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 12:19+0000\n"
+"POT-Creation-Date: 2026-12-04 18:26+0000\n"
 "PO-Revision-Date: 2026-01-18 16:08+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -279,12 +279,12 @@ msgstr ""
 "Jesteś asystentem AI. Rozmawiasz z osobą o imieniu %1. Bądź pomocny, "
 "profesjonalny i uprzejmy. Nie podawaj nieprawdziwych informacji."
 
-#: core/textautogeneratetextplugin.cpp:407
+#: core/textautogeneratetextplugin.cpp:415
 #, kde-format
 msgid "Local"
 msgstr "Lokalny"
 
-#: core/textautogeneratetextplugin.cpp:409
+#: core/textautogeneratetextplugin.cpp:417
 #, kde-format
 msgid "Network"
 msgstr "Sieć"
@@ -407,13 +407,6 @@ msgstr "Dostępne modele"
 #, kde-format
 msgid "Failed to connect to interface at %1: %2"
 msgstr "Nie udało się połączyć z interfejsem %1: %2"
-
-#: plugins/genericnetworkplugin/genericnetworknetworkpluginconfigurewidget.cpp:37
-#, fuzzy, kde-format
-#| msgid "Modelfile"
-msgctxt "@item:inlistbox thinking level"
-msgid "Model default"
-msgstr "Plik modelu"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:27
 #, kde-format
@@ -646,14 +639,21 @@ msgctxt "@item:inlistbox thinking level"
 msgid "Extra High"
 msgstr ""
 
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:690
+#, fuzzy, kde-format
+#| msgid "Modelfile"
+msgctxt "@item:inlistbox thinking level"
+msgid "Model default"
+msgstr "Plik modelu"
+
 #: plugins/llamacpp/llamacppclient.cpp:27
 #: plugins/llamacpp/llamacppplugin.cpp:91
 #, kde-format
 msgid "LLamaCpp"
 msgstr ""
 
-#: plugins/llamacpp/llamacppplugin.cpp:227
-#: plugins/lmstudio/lmstudioplugin.cpp:219
+#: plugins/llamacpp/llamacppplugin.cpp:226
+#: plugins/lmstudio/lmstudioplugin.cpp:218
 #, fuzzy, kde-format
 #| msgid ""
 #| "Ollama not found on system. Ask to your administrator system to install "
@@ -664,15 +664,15 @@ msgstr ""
 "Ollama nie została znaleziona w systemie. Poproś administratora systemu o "
 "jej zainstalowanie."
 
-#: plugins/llamacpp/llamacppplugin.cpp:229
-#: plugins/lmstudio/lmstudioplugin.cpp:221
+#: plugins/llamacpp/llamacppplugin.cpp:228
+#: plugins/lmstudio/lmstudioplugin.cpp:220
 #, fuzzy, kde-format
 #| msgid "Ollama not found on system. Please install it."
 msgid "LMStudio not found on system. Please install it."
 msgstr "Ollama nie została znaleziona w systemie. Proszę ją zainstalować."
 
-#: plugins/llamacpp/llamacppplugin.cpp:230
-#: plugins/lmstudio/lmstudioplugin.cpp:222
+#: plugins/llamacpp/llamacppplugin.cpp:229
+#: plugins/lmstudio/lmstudioplugin.cpp:221
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Download Model"
@@ -680,8 +680,8 @@ msgctxt "@action"
 msgid "Download LMStudio"
 msgstr "Pobierz model"
 
-#: plugins/llamacpp/llamacppplugin.cpp:236
-#: plugins/lmstudio/lmstudioplugin.cpp:228
+#: plugins/llamacpp/llamacppplugin.cpp:235
+#: plugins/lmstudio/lmstudioplugin.cpp:227
 #, kde-format
 msgctxt "@action"
 msgid "Start LMStudio"
@@ -715,7 +715,7 @@ msgstr "Wgrane modele"
 #: plugins/ollamacloud/ollamacloudconfigurewidget.cpp:70
 #: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:28
 #: plugins/ollamaonline/ollamaonlineconfigurewidget.cpp:68
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:61
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:58
 #: widgets/projects/textautogenerateprojectwidget.cpp:33
 #: widgets/promptswidget/textautogenerateagentwidget.cpp:34
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:44
@@ -1067,7 +1067,7 @@ msgstr "Ustawienia Ollamy"
 
 #: plugins/ollamacloud/ollamacloudconfigurewidget.cpp:75
 #: plugins/ollamaonline/ollamaonlineconfigurewidget.cpp:78
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:65
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:62
 #, kde-format
 msgid "Api Key:"
 msgstr "Klucz API:"
@@ -3461,7 +3461,7 @@ msgstr ""
 "odpowiadał bardziej kreatywnie."
 
 #: plugins/ollamacommon/ollamacommonoverrideparameterswidget.cpp:37
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:67
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:64
 #, kde-format
 msgid "Temperature:"
 msgstr "Temperatura:"
@@ -3479,7 +3479,7 @@ msgstr ""
 "samego zapytania. (Domyślnie: 0)"
 
 #: plugins/ollamacommon/ollamacommonoverrideparameterswidget.cpp:45
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:68
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:65
 #, kde-format
 msgid "Seed:"
 msgstr "Ziarno:"
@@ -3628,40 +3628,40 @@ msgctxt "@info:tooltip"
 msgid "Remove"
 msgstr "Usuń"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:53
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:55
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Attach File"
 msgstr "Załącz plik"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:64
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:66
 #, kde-format
 msgid "Image file %1"
 msgstr ""
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:67
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:69
 #, kde-format
 msgid "Audio file %1"
 msgstr ""
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:69
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:71
 #, kde-format
 msgid "Text file %1"
 msgstr ""
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:70
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:72
 #, kde-format
 msgctxt "@title:window"
 msgid "Select File"
 msgstr "Wybierz plik"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:91
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:100
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Send"
 msgstr "Wyślij"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:143
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:158
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Allow to select tools"
@@ -3677,6 +3677,14 @@ msgstr "Nie można otworzyć %1"
 msgctxt "@title:window"
 msgid "Error Opening File"
 msgstr "Błąd otwierania pliku"
+
+#: widgets/common/textautogeneratetextthinkinglevelcombobox.cpp:15
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"How much the model reasons before answering. A higher level gives better "
+"answers to complex questions, but is slower and uses more tokens."
+msgstr ""
 
 #: widgets/common/textautogeneratetoolshowmetadatadialog.cpp:23
 #, kde-format
@@ -4117,39 +4125,31 @@ msgctxt "@action"
 msgid "Configure…"
 msgstr "Ustawienia…"
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:52
-#, kde-format
-msgctxt "@info:tooltip"
-msgid ""
-"How much the model reasons before answering. A higher level gives better "
-"answers to complex questions, but is slower and uses more tokens."
-msgstr ""
-
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:57
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:54
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Comma-separated, used when the server doesn't list its models"
 msgstr ""
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:62
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:59
 #, fuzzy, kde-format
 #| msgctxt "@action"
 #| msgid "Copy URL"
 msgid "Custom URL:"
 msgstr "Skopiuj adres URL"
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:63
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:60
 #, fuzzy, kde-format
 #| msgid "Models"
 msgid "Models:"
 msgstr "Modele"
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:66
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:63
 #, kde-format
 msgid "Max Tokens:"
 msgstr "Maksymalna liczba tokenów:"
 
-#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:69
+#: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:66
 #, kde-format
 msgid "Thinking:"
 msgstr ""

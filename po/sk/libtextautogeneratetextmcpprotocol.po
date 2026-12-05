@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 19:03+0000\n"
+"POT-Creation-Date: 2026-12-04 18:26+0000\n"
 "PO-Revision-Date: 2026-05-04 12:00+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -95,22 +95,22 @@ msgstr "Spúšťa sa server"
 msgid "Starting server on %1"
 msgstr "Spúšťa sa server na %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:877
+#: core/server/mcpprotocolserverprotocolmanager.cpp:872
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Požiadavku %1 zrušil klient"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:894
+#: core/server/mcpprotocolserverprotocolmanager.cpp:889
 #, kde-format
 msgid "Error: %1"
 msgstr "Chyba: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:900
+#: core/server/mcpprotocolserverprotocolmanager.cpp:895
 #, kde-format
 msgid "Server started"
 msgstr "Server sa spustil"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:913
+#: core/server/mcpprotocolserverprotocolmanager.cpp:908
 #, kde-format
 msgid "Server stopped"
 msgstr "Server sa zastavil"
