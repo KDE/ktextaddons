@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 09:18+0000\n"
-"PO-Revision-Date: 2026-11-14 18:35+0300\n"
+"PO-Revision-Date: 2026-11-30 21:28+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -20,70 +20,68 @@ msgstr ""
 #: core/jobs/textautogenerateaskjob.cpp:40
 #, kde-format
 msgid "Impossible to start job. Manager is null or text is empty."
-msgstr ""
+msgstr "İşi başlatmak olanaksız. Yönetici yok veya metin boş."
 
 #: core/jobs/textautogenerateexportchatasjsonjob.cpp:37
 #, kde-format
 msgid "Failed to open file for writing: %1"
-msgstr ""
+msgstr "Dosya, yazmak için açılamadı: %1"
 
 #: core/jobs/textautogenerateexportchatasjsonjob.cpp:42
 #, kde-format
 msgid "Failed to write to file: %1"
-msgstr ""
+msgstr "Dosyaya yazılamadı: %1"
 
 #: core/jobs/textautogenerateexportchatasjsonjob.cpp:53
 #: core/jobs/textautogenerateimportchatasjsonjob.cpp:77
 #, kde-format
 msgid "Json File"
-msgstr ""
+msgstr "JSON dosyası"
 
 #: core/jobs/textautogenerateexportchatbasejob.cpp:38
-#, fuzzy, kde-format
-#| msgid "Impossible to start Ollama."
+#, kde-format
 msgid "Impossible to export file."
-msgstr "Ollama’yı başlatmak olanaksız."
+msgstr "Dosyayı dışa aktarmak olanaksız."
 
 #: core/jobs/textautogenerateimportchatasjsonjob.cpp:41
 #, kde-format
 msgid "Failed to parse JSon file: %1"
-msgstr ""
+msgstr "JSON dosyası ayrıştırılamadı: %1"
 
 #: core/jobs/textautogenerateimportchatasjsonjob.cpp:69
 #, kde-format
 msgid "Failed to open file for reading: %1"
-msgstr ""
+msgstr "Dosya, okumak için açılamadı: %1"
 
 #: core/jobs/textautogenerateimportchatbasejob.cpp:37
-#, fuzzy, kde-format
-#| msgid "Impossible to start Ollama."
+#, kde-format
 msgid "Impossible to import file."
-msgstr "Ollama’yı başlatmak olanaksız."
+msgstr "Dosya içe aktarmak olanaksız."
 
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:96
 #, kde-format
 msgid "No LLM available."
-msgstr ""
+msgstr "Kullanılabilir büyük dil modeli yok"
 
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:101
 #, kde-format
 msgid "Sampling request contains unsupported content."
-msgstr ""
+msgstr "Örnekleme isteğinde desteklenmeyen içerik var."
 
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:110
 #, kde-format
 msgid "LLM doesn't support sampling requests."
-msgstr ""
+msgstr "Büyük dil modeli, örnekleme isteklerini desteklemiyor."
 
 #: core/mcp/textautogeneratemcpsamplingjob.cpp:125
 #, kde-format
 msgid "LLM returned an empty answer."
-msgstr ""
+msgstr "Büyük dil modeli, boş bir yanıt döndürdü."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:35
 #, kde-format
 msgid "Tool \"%1\" is not available."
-msgstr ""
+msgstr "“%1” aracı kullanılabilir değil."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:57
 #, kde-format
@@ -91,58 +89,58 @@ msgid ""
 "Tool \"%1\" needs an authorization: user was asked to open a web page. Ask "
 "the user to tell you when it is done, then call the tool again."
 msgstr ""
+"“%1” aracının yetkilendirmeye gereksinimi var: Kullanıcının, bir web "
+"sayfasını açması istendi. Kullanıcıya bunu yaptığında söylemesini ve "
+"sonrasında aracı yeniden çağırmasını isteyin."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:63
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:174
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:201
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Error"
+#, kde-format
 msgid "Error: %1"
-msgstr "Hata"
+msgstr "Hata: %1"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:68
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:80
 #, kde-format
 msgid "Error: server was stopped."
-msgstr ""
+msgstr "Hata: Sunucu durdurulmuş."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:76
 #, kde-format
 msgid "User refused to run tool \"%1\"."
-msgstr ""
+msgstr "Kullanıcı, “%1” aracını çalıştırmayı reddetti."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:83
 #, kde-format
 msgid "Calling tool \"%1\"…"
-msgstr ""
+msgstr "“%1” aracı aranıyor…"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:86
 #, kde-format
 msgid "Error: impossible to call tool \"%1\"."
-msgstr ""
+msgstr "Hata: “%1” aracını aramak olanaksız."
 
 #: core/mcp/textautogeneratemcptoolsmanager.cpp:109
 #, kde-format
 msgid "Server is invalid or disabled."
-msgstr ""
+msgstr "Sunucu geçersiz veya devre dışı bırakılmış."
 
 #: core/mcp/textautogeneratemcptoolsutils.cpp:85
 #, kde-format
 msgid "Read-only"
-msgstr ""
+msgstr "Saltokunur"
 
 #: core/mcp/textautogeneratemcptoolsutils.cpp:87
-#, fuzzy, kde-format
-#| msgid "Modified At:"
+#, kde-format
 msgid "Modifies data"
-msgstr "Değiştirilme:"
+msgstr "Veriyi değiştirir"
 
 #: core/mcp/textautogeneratemcptoolsutils.cpp:89
 #, kde-format
 msgid "May delete or overwrite data"
-msgstr ""
+msgstr "Veri silebilir veya üzerine yazabilir"
 
 #: core/models/textautogeneratechatsmodel.cpp:97
 #, kde-format
@@ -317,18 +315,17 @@ msgstr "<br><b>Tamamlama jetonu:</b> %1"
 #: core/tools/textautogeneratetexttoolpluginmanager.cpp:226
 #, kde-format
 msgid "MCP tool: %1 (%2)"
-msgstr ""
+msgstr "MCP aracı: %1 (%2)"
 
 #: core/tools/textautogeneratetexttoolpluginmanager.cpp:228
 #, kde-format
 msgid "MCP server: %1"
-msgstr ""
+msgstr "MCP sunucusu: %1"
 
 #: core/tools/textautogeneratetexttoolpluginmanager.cpp:252
-#, fuzzy, kde-format
-#| msgid "Tools Plugins"
+#, kde-format
 msgid "Tool Plugins:"
-msgstr "Araç Eklentileri"
+msgstr "Araç eklentileri:"
 
 #: core/tools/textautogeneratetexttoolpluginmanager.cpp:258
 #, kde-format
@@ -356,7 +353,7 @@ msgstr "Etkinleştir: %1"
 #: core/tools/textautogeneratetoolcalljob.cpp:49
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "“%1” aracı bulunamadı."
 
 #: plugins/genericnetworkplugin/genericnetworkclient.cpp:27
 #, kde-format
@@ -398,11 +395,10 @@ msgid "Failed to connect to interface at %1: %2"
 msgstr "%1 konumunda arayüze bağlanılamadı: %2"
 
 #: plugins/genericnetworkplugin/genericnetworknetworkpluginconfigurewidget.cpp:37
-#, fuzzy, kde-format
-#| msgid "Modelfile"
+#, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Model default"
-msgstr "Model dosyası"
+msgstr "Model varsayılanı"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:27
 #, kde-format
@@ -487,10 +483,9 @@ msgid "OpenRouter AI"
 msgstr "OpenRouter AI"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:59
-#, fuzzy, kde-format
-#| msgid "OpenRouter AI"
+#, kde-format
 msgid "OrcaRouter AI"
-msgstr "OpenRouter AI"
+msgstr "OrcaRouter AI"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:61
 #, kde-format
@@ -506,18 +501,17 @@ msgstr "AtlasCloud OpenAI uyumlu API’si"
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:65
 #, kde-format
 msgid "Google Gemini"
-msgstr ""
+msgstr "Google Gemini"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:67
-#, fuzzy, kde-format
-#| msgid "OpenAI"
+#, kde-format
 msgid "OpenAI API"
-msgstr "OpenAI"
+msgstr "OpenAI API’si"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:69
 #, kde-format
 msgid "DeepSeek"
-msgstr ""
+msgstr "DeepSeek"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:255
 #, kde-format
@@ -570,49 +564,46 @@ msgid "Sarvam AI instance"
 msgstr "Sarvam AI örneği"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:288
-#, fuzzy, kde-format
-#| msgid "AtlasCloud OpenAI-compatible API"
+#, kde-format
 msgid "OrcaRouter OpenAI-compatible API"
-msgstr "AtlasCloud OpenAI uyumlu API’si"
+msgstr "OrcaRouter OpenAI uyumlu API’si"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:290
 #, kde-format
 msgid "OpenAI API (custom)"
-msgstr ""
+msgstr "OpenAI API’si (Özel)"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:292
-#, fuzzy, kde-format
-#| msgid "Mistral AI large language models"
+#, kde-format
 msgid "DeepSeek large language models"
-msgstr "Mistral AI büyük dil modelleri"
+msgstr "DeepSeek büyük dil modelleri"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:640
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Disabled"
-msgstr ""
+msgstr "Devre dışı"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:642
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Enabled"
-msgstr ""
+msgstr "Etkin"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:644
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Minimal"
-msgstr ""
+msgstr "Minimal"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:646
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Low"
-msgstr ""
+msgstr "Düşük"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:648
-#, fuzzy, kde-format
-#| msgid "Medium"
+#, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Medium"
 msgstr "Orta"
@@ -621,13 +612,13 @@ msgstr "Orta"
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "High"
-msgstr ""
+msgstr "Yüksek"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:652
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Extra High"
-msgstr ""
+msgstr "Ekstra yüksek"
 
 #: plugins/llamacpp/llamacppclient.cpp:27
 #: plugins/llamacpp/llamacppplugin.cpp:91
@@ -917,7 +908,7 @@ msgstr "GFX sürümünü geçersiz kıl:"
 #: plugins/ollama/ollamaconfigurecustomizewidget.cpp:56
 #, kde-format
 msgid "Default Model Path:"
-msgstr "Öntanımlı model yolu:"
+msgstr "Varsayılan model yolu:"
 
 #: plugins/ollama/ollamaconfiguredialog.cpp:32
 #, kde-format
@@ -1638,7 +1629,7 @@ msgid ""
 "BakLLaVA is a multimodal model consisting of the Mistral 7B base model "
 "augmented with the LLaVA architecture."
 msgstr ""
-"BakLLaVA, Mistral 7B temel modelinin LLaVA mimarîsiyle zenginleştirilmesiyle "
+"BakLLaVA, Mistral 7B temel modelinin LLaVA mimârisiyle zenginleştirilmesiyle "
 "oluşan çok kipli bir modeldir."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:111
@@ -2350,7 +2341,7 @@ msgid ""
 "cases."
 msgstr ""
 "Dolphin 3.0 Llama 3.1 8B 🐬, kodlama, matematik, aracı, işlev çağırma ve "
-"genel kullanım durumlarını etkinleştiren, nihai genel amaçlı yerel model "
+"genel kullanım durumlarını etkinleştiren, nihâî genel amaçlı yerel model "
 "olacak şekilde tasarlanmış, Dolphin serisi yönerge ayarlı modellerin yeni "
 "neslidir."
 
@@ -2946,7 +2937,7 @@ msgid ""
 "24 billion parameters while keeping inference efficient."
 msgstr ""
 "LFM2, aygıt üzerinde kullanım için tasarlanmış hibrit modeller ailesidir. "
-"LFM2-24B-A2B, ailenin en büyük modelidir ve mimarîyi 24 milyar parametreye "
+"LFM2-24B-A2B, ailenin en büyük modelidir ve mimâriyi 24 milyar parametreye "
 "kadar ölçeklendirirken çıkarım verimliliğini korur."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:347
@@ -3068,7 +3059,7 @@ msgid ""
 msgstr ""
 "Üretme için kullanılacak rastgele tohum numarasını ayarlar. Bunu belirli bir "
 "sayıya ayarlamak modelin aynı istem için aynı metni üretmesini sağlar "
-"(Öntanımlı: 0)."
+"(Varsayılan: 0)."
 
 #: plugins/ollamacommon/ollamacommonoverrideparameterswidget.cpp:45
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:68
@@ -3229,17 +3220,17 @@ msgstr "Dosya İliştir"
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:64
 #, kde-format
 msgid "Image file %1"
-msgstr ""
+msgstr "Görsel dosyası %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:67
 #, kde-format
 msgid "Audio file %1"
-msgstr ""
+msgstr "Ses dosyası %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:69
 #, kde-format
 msgid "Text file %1"
-msgstr ""
+msgstr "Metin dosyası %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:70
 #, kde-format
@@ -3279,7 +3270,7 @@ msgstr "Üst veri bilgisi"
 #, kde-format
 msgctxt "@label"
 msgid "Run tools without confirmation:"
-msgstr ""
+msgstr "Araçları onay olmadan çalıştır:"
 
 #: widgets/configure/textautogeneratetextconfigurepluginswidget.cpp:52
 #, kde-format
@@ -3287,8 +3278,7 @@ msgid "Text Plugins"
 msgstr "Metin Eklentileri"
 
 #: widgets/configure/textautogeneratetextconfigurepluginswidget.cpp:59
-#, fuzzy, kde-format
-#| msgid "Tools Plugins"
+#, kde-format
 msgid "Tool Plugins"
 msgstr "Araç Eklentileri"
 
@@ -3361,7 +3351,7 @@ msgstr "Örnek Ekle…"
 #, kde-format
 msgctxt "@action"
 msgid "Mark As Default"
-msgstr "Öntanımlı Olarak İmle"
+msgstr "Varsayılan Olarak İmle"
 
 #: widgets/instancesmanager/textautogeneratetextinstancesmanagerlistview.cpp:78
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:33
@@ -3407,66 +3397,60 @@ msgstr "Örnek ekle…"
 #, kde-format
 msgctxt "@title:window"
 msgid "Request from MCP Server"
-msgstr ""
+msgstr "MCP Sunucusundan İstek"
 
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:30
 #, kde-format
 msgctxt "@action:button"
 msgid "Accept"
-msgstr ""
+msgstr "Kabul Et"
 
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:32
 #, kde-format
 msgctxt "@action:button"
 msgid "Decline"
-msgstr ""
+msgstr "Reddet"
 
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:55
 #, kde-format
 msgctxt "@title:window"
 msgid "Request from %1"
-msgstr ""
+msgstr "Şuradan İstek: %1"
 
 #: widgets/mcp/textautogenerateelicitationwidget.cpp:217
 #, kde-format
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: widgets/mcp/textautogenerateelicitationwidget.cpp:246
 #, kde-format
 msgctxt "Label of required field"
 msgid "%1 (required):"
-msgstr ""
+msgstr "%1 (zorunlu):"
 
 #: widgets/mcp/textautogenerateelicitationwidget.cpp:248
 #, kde-format
 msgctxt "Label of field"
 msgid "%1:"
-msgstr ""
+msgstr "%1:"
 
 #: widgets/mcp/textautogeneratemcpservertoolsdialog.cpp:24
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Configure %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure Tools"
-msgstr "Yapılandır: %1"
+msgstr "Araçları Yapılandır"
 
 #: widgets/mcp/textautogeneratemcpservertoolsdialog.cpp:43
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Configure %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure Tools of %1"
-msgstr "Yapılandır: %1"
+msgstr "%1 Araçlarını Yapılandır"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:34
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Allow to select tools"
+#, kde-format
 msgctxt "@option:check"
 msgid "Only allow selected tools"
-msgstr "Araçları seçmeye olanak tanı"
+msgstr "Yalnızca seçili araçlara izin ver"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:45
 #, kde-format
@@ -3475,140 +3459,131 @@ msgid ""
 "Tools which are not selected are not sent to LLM. New tools of server are "
 "not allowed."
 msgstr ""
+"Seçili olmayan araçlar büyük dil modeline gönderilmez. Sunucunun yeni "
+"araçlarına izin verilmez."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:60
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "All Tools"
-msgstr "Araçlar"
+msgstr "Tüm Araçlar"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:70
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Select All"
+#, kde-format
 msgctxt "@action:button"
 msgid "Select All"
 msgstr "Tümünü Seç"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:74
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Select All"
+#, kde-format
 msgctxt "@action:button"
 msgid "Unselect All"
-msgstr "Tümünü Seç"
+msgstr "Tümünün Seçimini Kaldır"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:169
 #, kde-format
 msgid "Apply changes to load the list of tools of this server."
 msgstr ""
+"Bu sunucunun araçlarının listesini yüklemek için değişiklikleri uygulayın."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:170
 #, kde-format
 msgid "Enable this server to load the list of its tools."
-msgstr ""
+msgstr "Araçlarının listesini yüklemek için bu sunucuyu etkinleştirin."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:183
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "No tag selected"
+#, kde-format
 msgid "Not connected"
-msgstr "Seçili künye yok"
+msgstr "Bağlı değil"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:186
 #, kde-format
 msgid "Connecting…"
-msgstr ""
+msgstr "Bağlanıyor…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Show internal tools…"
+#, kde-format
 msgid "Loading tools…"
-msgstr "İçsel araçları göster…"
+msgstr "Araçlar yükleniyor…"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:23
 #, kde-format
 msgid "The MCP server \"%1\" wants to run the tool \"%2\"."
-msgstr ""
+msgstr "MCP sunucusu “%1”, “%2” aracını çalıştırmak istiyor."
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:24
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgid ""
 "Arguments:\n"
 "%1"
-msgstr "Argümanlar:"
+msgstr ""
+"Argümanlar:\n"
+"%1"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
-#, fuzzy, kde-format
-#| msgid "Plugins Tool:"
+#, kde-format
 msgctxt "@title:window"
 msgid "Run Tool"
-msgstr "Eklenti aracı:"
+msgstr "Aracı Çalıştır"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
-msgstr ""
+msgstr "İzin Ver"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:29
 #, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Server"
-msgstr ""
+msgstr "Bu Sunucuya Daima İzin Ver"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:30
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
-msgstr ""
+msgstr "Reddet"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:29
 #, kde-format
 msgid "[Image]"
-msgstr ""
+msgstr "[Görsel]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:32
 #, kde-format
 msgid "[Audio]"
-msgstr ""
+msgstr "[Ses]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:35
 #, kde-format
 msgid "[Tool call]"
-msgstr ""
+msgstr "[Araç Çağrısı]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:38
 #, kde-format
 msgid "[Tool result]"
-msgstr ""
+msgstr "[Araç Sonucu]"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:61
 #, kde-format
 msgctxt "@title:window"
 msgid "Sampling Request from MCP Server"
-msgstr ""
+msgstr "MCP Sunucusundan Örnekleme İsteği"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:75
 #, kde-format
 msgctxt "@action:button"
 msgid "Send to LLM"
-msgstr ""
+msgstr "Büyük Dil Modeline Gönder"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:76
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Project"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reject"
-msgstr "Proje"
+msgstr "Reddet"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:89
 #, kde-format
@@ -3616,6 +3591,8 @@ msgid ""
 "The MCP server \"%1\" wants to send the following messages to the LLM. The "
 "generated answer will be returned to the server."
 msgstr ""
+"MCP sunucusu “%1”, aşağıdaki iletileri büyük dil modeline göndermek istiyor. "
+"Üretilen yanıt sunucuya geri döndürülecek."
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:102
 #, kde-format
@@ -3623,6 +3600,8 @@ msgid ""
 "System prompt:\n"
 "%1"
 msgstr ""
+"Sistem istemi:\n"
+"%1"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:107
 #, kde-format
@@ -3630,6 +3609,8 @@ msgid ""
 "Assistant:\n"
 "%1"
 msgstr ""
+"Yardımcı:\n"
+"%1"
 
 #: widgets/mcp/textautogeneratesamplingdialog.cpp:107
 #, kde-format
@@ -3637,6 +3618,8 @@ msgid ""
 "User:\n"
 "%1"
 msgstr ""
+"Kullanıcı:\n"
+"%1"
 
 #: widgets/menu/textautogeneratemenuconfiguredialog.cpp:24
 #, kde-format
@@ -3698,25 +3681,26 @@ msgid ""
 "How much the model reasons before answering. A higher level gives better "
 "answers to complex questions, but is slower and uses more tokens."
 msgstr ""
+"Modelin yanıt vermeden önce ne kadar akıl yürüteceği. Daha yüksek bir düzey, "
+"karmaşık sorulara daha iyi yanıtlar verirken, sonucu daha yavaş verir ve "
+"daha fazla jeton kullanır."
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:57
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Comma-separated, used when the server doesn't list its models"
 msgstr ""
+"Virgül ile ayrılmış; sunucu kendi modellerini listelemediği zaman kullanılır."
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:62
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Copy URL"
+#, kde-format
 msgid "Custom URL:"
-msgstr "URL’yi Kopyala"
+msgstr "Özel URL:"
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:63
-#, fuzzy, kde-format
-#| msgid "Models"
+#, kde-format
 msgid "Models:"
-msgstr "Modeller"
+msgstr "Modeller:"
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:66
 #, kde-format
@@ -3724,22 +3708,19 @@ msgid "Max Tokens:"
 msgstr "En çok jeton sayısı:"
 
 #: widgets/networkpluginconfigure/textautogeneratenetworkpluginconfigurewidget.cpp:69
-#, fuzzy, kde-format
-#| msgid "Thinking"
+#, kde-format
 msgid "Thinking:"
-msgstr "Düşünme"
+msgstr "Düşünme:"
 
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:120
-#, fuzzy, kde-format
-#| msgid "Text Plugins"
+#, kde-format
 msgid "Text Plugins:"
-msgstr "Metin Eklentileri"
+msgstr "Metin eklentileri:"
 
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:126
-#, fuzzy, kde-format
-#| msgid "Tool identifier: %1"
+#, kde-format
 msgid "Text identifier: %1"
-msgstr "Araç tanımlayıcısı: %1"
+msgstr "Metin tanımlayıcısı: %1"
 
 #: widgets/projects/textautogeneratemanageprojectsdialog.cpp:22
 #, kde-format
@@ -3748,12 +3729,10 @@ msgid "Manage Projects"
 msgstr "Projeleri Yönet"
 
 #: widgets/projects/textautogeneratemanageprojectswidget.cpp:46
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Add server…"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Add Project…"
-msgstr "Sunucu Ekle…"
+msgstr "Proje ekle…"
 
 #: widgets/projects/textautogeneratemanageprojectswidget.cpp:53
 #, kde-format
@@ -3762,12 +3741,10 @@ msgid "Modify Project…"
 msgstr "Projede Değişiklik Yap…"
 
 #: widgets/projects/textautogeneratemanageprojectswidget.cpp:60
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Remove Project"
-msgstr "Modeli Kaldır"
+msgstr "Projeyi Kaldır"
 
 #: widgets/projects/textautogeneratemanageprojectswidget.cpp:118
 #, kde-format
@@ -3779,12 +3756,10 @@ msgstr ""
 "olduğu gibi kalacaktır."
 
 #: widgets/projects/textautogeneratemanageprojectswidget.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@title:window"
 msgid "Remove Project"
-msgstr "Modeli Kaldır"
+msgstr "Projeyi Kaldır"
 
 #: widgets/projects/textautogenerateprojectdialog.cpp:23
 #, kde-format
@@ -3831,7 +3806,7 @@ msgstr "Simge:"
 #, kde-format
 msgctxt "@title:window"
 msgid "Agent"
-msgstr ""
+msgstr "Aracı"
 
 #: widgets/promptswidget/textautogenerateagentwidget.cpp:30
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:41
@@ -3843,131 +3818,108 @@ msgstr "Açıklama:"
 #: widgets/promptswidget/textautogeneratepromptcategorycombobox.cpp:21
 #, kde-format
 msgid "Misc"
-msgstr ""
+msgstr "Çeşitli"
 
 #: widgets/promptswidget/textautogeneratepromptcategorycombobox.cpp:22
 #, kde-format
 msgid "Travel"
-msgstr ""
+msgstr "Yolculuk"
 
 #: widgets/promptswidget/textautogeneratepromptcategorycombobox.cpp:23
 #, kde-format
 msgid "Undefined"
-msgstr ""
+msgstr "Tanımlanmamış"
 
 #: widgets/promptswidget/textautogeneratepromptdialog.cpp:23
-#, fuzzy, kde-format
-#| msgid "Prompt"
+#, kde-format
 msgctxt "@title:window"
 msgid "Prompt"
 msgstr "İstem"
 
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:40
-#, fuzzy, kde-format
-#| msgid "Categories"
+#, kde-format
 msgid "Category:"
-msgstr "Kategoriler"
+msgstr "Kategori:"
 
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:43
 #, kde-format
 msgid "Command Completion:"
-msgstr ""
+msgstr "Komut tamamlama:"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:27
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Add Instance…"
+#, kde-format
 msgctxt "@action"
 msgid "Add Agent…"
-msgstr "Örnek ekle…"
+msgstr "Aracı Ekle…"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:41
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Remove Tag"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Agent"
-msgstr "Künyeyi Kaldır"
+msgstr "Aracıyı Kaldır"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:44
-#, fuzzy, kde-format
-#| msgid "Do you want to remove this tag (%1)?"
+#, kde-format
 msgid "Do you want to remove this agent (%1)?"
-msgstr "Bu künyeyi (%1) kaldırmak istiyor musunuz?"
+msgstr "Bu aracıyı (%1) kaldırmak istiyor musunuz?"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:45
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Remove Tag"
+#, kde-format
 msgctxt "@title"
 msgid "Remove Agent"
-msgstr "Künyeyi Kaldır"
+msgstr "Aracıyı Kaldır"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:29
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Add server…"
+#, kde-format
 msgctxt "@action"
 msgid "Add prompt…"
-msgstr "Sunucu Ekle…"
+msgstr "İstem Ekle…"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:44
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Prompt"
-msgstr "Modeli Kaldır"
+msgstr "İstemi Kaldır"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:47
-#, fuzzy, kde-format
-#| msgid "Do you want to remove this model (%1)?"
+#, kde-format
 msgid "Do you want to remove this prompt (%1)?"
-msgstr "Bu modeli kaldırmak istiyor musunuz (%1)?"
+msgstr "Bu istemi (%1) kaldırmak istiyor musunuz?"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:48
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@title"
 msgid "Remove Prompt"
-msgstr "Modeli Kaldır"
+msgstr "İstemi Kaldır"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:27
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Add Instance…"
+#, kde-format
 msgctxt "@action"
 msgid "Add Skill…"
-msgstr "Örnek ekle…"
+msgstr "Yetenek Ekle…"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:41
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Skill"
-msgstr "Modeli Kaldır"
+msgstr "Yeteneği Kaldır"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:44
-#, fuzzy, kde-format
-#| msgid "Do you want to remove this model (%1)?"
+#, kde-format
 msgid "Do you want to remove this skill (%1)?"
-msgstr "Bu modeli (%1) istiyor musunuz?"
+msgstr "Bu yeteneği (%1) kaldırmak istiyor musunuz?"
 
 #: widgets/promptswidget/textautogenerateselectskilllistwidget.cpp:45
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Remove Model"
+#, kde-format
 msgctxt "@title"
 msgid "Remove Skill"
-msgstr "Modeli Kaldır"
+msgstr "Yeteneği Kaldır"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:23
 #, kde-format
 msgctxt "@title:window"
 msgid "Skill"
-msgstr ""
+msgstr "Yetenek"
 
 #: widgets/promptswidget/textautogenerateskillwidget.cpp:34
 #, kde-format
@@ -4019,20 +3971,16 @@ msgid "Manage Tags"
 msgstr "Künyeleri Yönet"
 
 #: widgets/tags/textautogeneratemanagetagswidget.cpp:46
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Add Instance…"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Add Tag…"
-msgstr "Örnek ekle…"
+msgstr "Künye ekle…"
 
 #: widgets/tags/textautogeneratemanagetagswidget.cpp:53
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Modify…"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Modify Tag…"
-msgstr "Değişiklik Yap…"
+msgstr "Künyede Değişiklik Yap…"
 
 #: widgets/tags/textautogeneratemanagetagswidget.cpp:60
 #, kde-format
@@ -4061,15 +4009,13 @@ msgstr "Seçili künye yok"
 #, kde-format
 msgctxt "@title:window"
 msgid "Add Tag"
-msgstr ""
+msgstr "Künye Ekle"
 
 #: widgets/tags/textautogeneratetagdialog.cpp:49
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Modify…"
+#, kde-format
 msgctxt "@title:window"
 msgid "Modify Tag"
-msgstr "Değişiklik Yap…"
+msgstr "Künyede Değişiklik Yap"
 
 #: widgets/tags/textautogeneratetagsmenu.cpp:35
 #, kde-format
@@ -4087,12 +4033,12 @@ msgstr "Künyeleri Yönet…"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Tag name…"
-msgstr ""
+msgstr "Künye adı…"
 
 #: widgets/tags/textautogeneratetagwidget.cpp:35
 #, kde-format
 msgid "Color:"
-msgstr ""
+msgstr "Renk:"
 
 #: widgets/textautogeneratedialog.cpp:32
 #, kde-format
@@ -4131,20 +4077,16 @@ msgid "Only show the chats which have one of the selected tags"
 msgstr "Yalnızca seçili künyelerden birine sahip sohbetleri göster"
 
 #: widgets/textautogeneratehistorywidget.cpp:54
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Clear"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Clear tags"
-msgstr "Temizle"
+msgstr "Künyeleri temizle"
 
 #: widgets/textautogeneratehistorywidget.cpp:80
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Search Channels"
+#, kde-format
 msgctxt "@action"
 msgid "Search Chat"
-msgstr "Kanallar Ara"
+msgstr "Sohbet Ara"
 
 #: widgets/textautogeneratehistorywidget.cpp:87
 #, kde-format
@@ -4187,27 +4129,26 @@ msgid "Tools:"
 msgstr "Araçlar:"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
-#, fuzzy, kde-format
-#| msgid "No plugin found."
+#, kde-format
 msgid "No tools found"
-msgstr "Bulunan eklenti yok"
+msgstr "Bulunan araç yok"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
 #, kde-format
 msgid "No allowed tools"
-msgstr ""
+msgstr "İzin verilen araç yok"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:194
 #, kde-format
 msgid "1 tool"
 msgid_plural "%1 tools"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 araç"
+msgstr[1] "%1 araç"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:204
 #, kde-format
 msgid "Tools of MCP server \"%1\" (%2)"
-msgstr ""
+msgstr "“%1” MCP sunucusunun araçları (%2)"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:500
 #, kde-format
@@ -4382,9 +4323,548 @@ msgstr "Bulunan arşiv yok"
 msgid "No Messages Found."
 msgstr "Bulunan ileti yok"
 
+#~ msgid ""
+#~ "AutoTrust's decision models return choices, yes/no probabilities, and "
+#~ "ratings for the questions you supply."
+#~ msgstr ""
+#~ "AutoTrust’ın karar modelleri; sunduğunuz sorular için seçenekler, evet/"
+#~ "hayır olasılıkları ve derecelendirmeler üretir."
+
+#~ msgid ""
+#~ "Beam is an open model by Reflection designed to deliver strong "
+#~ "performance for areas such as agentic tool use, coding and general "
+#~ "reasoning with an emphasis on token efficient usage."
+#~ msgstr ""
+#~ "Beam, Reflection tarafından geliştirilen; aracı kullanımı, kodlama ve "
+#~ "genel muhakeme gibi alanlarda güçlü bir başarım sunmayı amaçlayan, aynı "
+#~ "zamanda jeton kullanımında verimliliğe odaklanan açık bir modeldir."
+
+#~ msgid ""
+#~ "Bonsai 2 from Prism ML is a family of vision models built for ternary "
+#~ "weights - smaller models with close to full-precision quality."
+#~ msgstr ""
+#~ "Prism ML’en Bonsai 2, üçlü ağırlıklar için oluşturulmuş bir görüntüleme "
+#~ "modelleri ailesidir; tam hassasiyete yakın kalite sunan daha küçük "
+#~ "modellerden oluşur."
+
+#~ msgid ""
+#~ "Clef is a 27B multimodal model created by Cloudflare that turns a state "
+#~ "and a schema of typed questions into decisions."
+#~ msgstr ""
+#~ "Clef, Cloudflare tarafından oluşturulan ve bir durum ile tiplendirilmiş "
+#~ "sorulardan oluşan bir şemayı kararlara dönüştüren, 27 milyar parametreli "
+#~ "çok kipli bir modeldir."
+
+#~ msgid ""
+#~ "Clef-Flash is a 9B multimodal model that turns a state and a schema of "
+#~ "typed questions into decisions."
+#~ msgstr ""
+#~ "Clef-Flash; bir durumu ve tiplendirilmiş sorulardan oluşan bir şemayı "
+#~ "kararlara dönüştüren, 9 milyar parametreli, çok kipli bir modeldir."
+
+#~ msgid "d1 is a 3B decision model from Liquid AI, built on LFM2.5-VL-3B."
+#~ msgstr ""
+#~ "d1; LFM2.5-VL-3B temel alınarak oluşturulmuş, Liquid AI’a ait 3 milyar "
+#~ "parametreli bir karar modelidir."
+
+#~ msgid "d1-omni is a multimodal 600M decision model from Liquid AI."
+#~ msgstr ""
+#~ "d1-omni, Liquid AI tarafından geliştirilen, 600 milyon parametreli, çok "
+#~ "modüllü bir karar modelidir."
+
+#~ msgid ""
+#~ "Turn text, structured data, and images into scored choices, yes/no "
+#~ "answers, and ratings."
+#~ msgstr ""
+#~ "Metni, yapılandırılmış verileri ve görselleri puanlanmış seçeneklere, "
+#~ "evet/hayır yanıtlarına ve derecelendirmelere dönüştürün."
+
+#~ msgid ""
+#~ "DeepSeek-V4-Pro is a frontier Mixture-of-Experts model with a large "
+#~ "context window and three reasoning modes."
+#~ msgstr ""
+#~ "DeepSeek-V4-Pro; geniş bir bağlam penceresine ve üç farklı akıl yürütme "
+#~ "kipine sahip, ileri düzey bir “uzmanlar karışımı” modelidir."
+
+#~ msgid ""
+#~ "DeepSeek-V4.1-Flash is designed for greater capability, faster inference, "
+#~ "higher throughput, and scaling to larger models."
+#~ msgstr ""
+#~ "DeepSeek-V4.1-Flash; daha yüksek yetenek, daha hızlı çıkarım, daha yüksek "
+#~ "iş hacmi ve daha büyük modellere ölçeklenebilirlik sağlamak üzere "
+#~ "tasarlanmıştır."
+
+#~ msgid ""
+#~ "EmbeddingGemma 2 is a multimodal embedding model from Google built on the "
+#~ "Gemma 4 architecture."
+#~ msgstr ""
+#~ "EmbeddingGemma 2; Google’ın Gemma 4 mimarîsi üzerine yaptığı, çok kipli "
+#~ "bir gömme modelidir."
+
+#~ msgid ""
+#~ "Flint is a 39.8 billion-parameter mixture-of-experts model from "
+#~ "Recursive, built for coding agents."
+#~ msgstr ""
+#~ "Flint; Recursive tarafından kodlama ajanları için geliştirilmiş, 39,8 "
+#~ "milyar parametreli bir “uzmanlar karışımı” modelidir."
+
+#~ msgid "GLM-5.2 is Z.ai's flagship model for the era of long-horizon tasks."
+#~ msgstr ""
+#~ "GLM-5.2, Z.ai’nin uzun vadeli görevler çağına yönelik en çok öne çıkan "
+#~ "modelidir."
+
+#~ msgid ""
+#~ "Z.ai's flagship model and the most capable open-weights model for coding, "
+#~ "with major gains on long-horizon agentic tasks."
+#~ msgstr ""
+#~ "Z.ai’nin en çok öne çıkan modeli; uzun vadeli, aracısal görevlerde kayda "
+#~ "değer kazanımlar sunan ve kodlama konusunda en yetenekli olan, "
+#~ "ağırlıkları herkese açık bir modeldir."
+
+#~ msgid ""
+#~ "Z.ai's first natively multimodal model, approaching Claude Opus 4.8 on "
+#~ "coding and agentic benchmarks with just 18B active parameters."
+#~ msgstr ""
+#~ "Z.ai’nin ilk yerel çok kipli modeli; yalnızca 18 milyar aktif "
+#~ "parametreyle, kodlama ve aracı odaklı kıyaslama testlerinde Claude Opus "
+#~ "4.8 düzeyine yaklaşıyor."
+
+#~ msgid ""
+#~ "GLM-OCR is a multimodal OCR model for complex document understanding, "
+#~ "built on the GLM-V encoder-decoder architecture."
+#~ msgstr ""
+#~ "GLM-OCR; GLM-V kodlayıcı–kod çözücü mimarîsi üzerine yapılı, karmaşık "
+#~ "belge anlama süreçlerine yönelik çok kipli bir optik karakter tanıma "
+#~ "modelidir."
+
+#~ msgid ""
+#~ "IBM Granite Models are a family of enterprise-ready, open foundation "
+#~ "models that support multilingual capabilities, coding, retrieval-"
+#~ "augmented generation (RAG), tool use, and structured JSON output. "
+#~ "Released under Apache 2.0 license."
+#~ msgstr ""
+#~ "IBM Granite Modelleri; çok dilli yetenekleri, kodlamayı, bilgi getirme "
+#~ "destekli üretimini, araç kullanımını ve yapılandırılmış JSON çıktısını "
+#~ "destekleyen, kurumsal kullanıma hazır, açık temel modeller ailesidir. "
+#~ "Apache 2.0 lisansı altında yayımlanmıştır."
+
+#~ msgid ""
+#~ "Granite Guardian 4.1 is a specialized safety and judging model from IBM "
+#~ "Research that evaluates whether LLM prompts and responses meet specified "
+#~ "harm criteria."
+#~ msgstr ""
+#~ "Granite Guardian 4.1, IBM Research tarafından geliştirilen; büyük dil "
+#~ "modeli istemlerinin ve yanıtlarının belirli zarar kriterlerini karşılayıp "
+#~ "karşılamadığını değerlendiren, özel bir güvenlik ve değerlendirme "
+#~ "modelidir."
+
+#~ msgid ""
+#~ "IBM Granite Models are a family of enterprise-ready, open foundation "
+#~ "models that support multilingual capabilities, coding, retrieval-"
+#~ "augmented generation (RAG), tool use, thinking and structured JSON "
+#~ "output. Released under Apache 2.0 license."
+#~ msgstr ""
+#~ "IBM Granite Modelleri; çok dilli yetenekleri, kodlama, bilgi getirme "
+#~ "destekli üretimi, araç kullanımı, düşünme süreci ve yapılandırılmış JSON "
+#~ "çıktısı oluşturma özelliklerini destekleyen, kurumsal kullanıma hazır, "
+#~ "açık temel modeller ailesidir. Apache 2.0 lisansı altında yayımlanmıştır."
+
+#~ msgid ""
+#~ "594B Mixture-of-Experts model (17B active) with image input and up to 1M "
+#~ "tokens of context, built for agentic coding and knowledge work."
+#~ msgstr ""
+#~ "Görüntü girdisi ve 1 milyona kadar bağlam belirteci içeren, aracı tabanlı "
+#~ "kodlama ve bilgi işleri için tasarlanmış 594 milyar parametreli Uzman "
+#~ "Karışımı modelidir (17 milyar aktif)."
+
+#~ msgid ""
+#~ "Kev scores answers to structured questions about a supplied text state in "
+#~ "a single forward pass."
+#~ msgstr ""
+#~ "Kev, kendisine sağlanan bir metinle ilgili yapılandırılmış sorulara "
+#~ "yönelik yanıtları tek bir ileri geçişte puanlar."
+
+#~ msgid ""
+#~ "Kimi K2.6 is an open-source, native multimodal agentic model that "
+#~ "advances practical capabilities in long-horizon coding, coding-driven "
+#~ "design, proactive autonomous execution, and swarm-based task "
+#~ "orchestration."
+#~ msgstr ""
+#~ "Kimi K2.6; uzun vadeli kodlama, kodlama odaklı tasarım, proaktif otonom "
+#~ "yürütme ve sürü tabanlı görev orkestrasyonu alanlarında pratik "
+#~ "yetenekleri ileriye taşıyan, açık kaynaklı ve yerel bir çok kipli aracı "
+#~ "modelidir."
+
+#~ msgid ""
+#~ "Kimi K2.7 Code is Moonshot AI's coding-focused agentic model built upon "
+#~ "Kimi K2.6, with substantial improvements on real-world long-horizon "
+#~ "coding tasks and roughly 30% lower thinking-token usage."
+#~ msgstr ""
+#~ "Kimi K2.7 Code, Moonshot AI’ın Kimi K2.6 temel alınarak geliştirilmiş, "
+#~ "kodlamaya odaklı ve otonom yeteneklere sahip bir modelidir; gerçek "
+#~ "dünyadaki uzun soluklu kodlama görevlerinde önemli iyileştirmeler sunar "
+#~ "ve düşünme süreci için kullanılan jeton sayısını yaklaşık %​30 oranında "
+#~ "azaltır."
+
+#~ msgid ""
+#~ "Kimi K3 is an open-weight, native multimodal agentic model and Moonshot "
+#~ "AI's most capable model to date."
+#~ msgstr ""
+#~ "Kimi K3; açık ağırlıklı, yerel çok modüllü bir yapay zeka aracısı "
+#~ "modelidir ve Moonshot AI’ın bugüne kadarki en yetenekli modelidir."
+
+#~ msgid ""
+#~ "Kimi K3.1 Pro is an open-weight, natively multimodal agentic model and "
+#~ "Moonshot AI's most capable 3T-class model to date, with a 1M-token "
+#~ "context window and major gains in coding, 3D creation, financial "
+#~ "research, and factual accuracy."
+#~ msgstr ""
+#~ "Kimi K3.1 Pro; açık ağırlıklı, yerel olarak çok kipli bir yapay zeka "
+#~ "aracısı olup Moonshot AI’ın bugüne kadarki en yetenekli 3 trilyon sınıfı "
+#~ "modelidir. 1 milyon jetonluk bağlam penceresine sahip olan bu model; "
+#~ "kodlama, 3B içerik oluşturma, finansal araştırma ve olgusal doğruluk "
+#~ "konularında önemli iyileştirmeler sunmaktadır."
+
+#~ msgid ""
+#~ "Laguna S 2.1 is Poolside's most capable model to date, designed for long-"
+#~ "horizon work. 70.2% on Terminal-Bench 2.1 at 118B-A8B."
+#~ msgstr ""
+#~ "Laguna S 2.1, Poolside’ın bugüne kadarki en yetenekli modeli olup uzun "
+#~ "vadeli çalışmalar için tasarlanmıştır. Terminal-Bench 2.1 üzerinde, 118B-"
+#~ "A8B yapılandırmasıyla %​70,2’lik bir skor elde etmiştir."
+
+#~ msgid ""
+#~ "Laguna XS 2.1 is a 33B total parameter Mixture-of-Experts model with 3B "
+#~ "activated parameters per token designed for agentic coding and long-"
+#~ "horizon work on a local machine."
+#~ msgstr ""
+#~ "Laguna XS 2.1, yerel bir makinede yazılım geliştirme odaklı görevler ve "
+#~ "uzun vadeli işlemler için tasarlanmış; toplam 33 milyar parametreye "
+#~ "sahip, jeton başına ise 3 milyar parametresi aktifleşen bir “Uzmanlar "
+#~ "Karışımı” modelidir."
+
+#~ msgid ""
+#~ "Laguna XS.2 is a 33B total parameter Mixture-of-Experts model with 3B "
+#~ "activated parameters per token designed for agentic coding and long-"
+#~ "horizon work on a local machine."
+#~ msgstr ""
+#~ "Laguna XS.2, yerel bir makinede, yazılım geliştirme odaklı yapay zeka "
+#~ "aracıları ve uzun vadeli görevler için tasarlanmış; toplam 33 milyar "
+#~ "parametreye sahip, jeton başına ise 3 milyar parametresi aktifleşen bir "
+#~ "“Uzmanlar Karışımı” modelidir."
+
+#~ msgid ""
+#~ "Laya is a 421M decision model from Convai Innovations, fine-tuned from "
+#~ "ModernBERT-large."
+#~ msgstr ""
+#~ "Laya, Convai Innovations tarafından ModernBERT-large modeli temel "
+#~ "alınarak ince ayar yapılmış, 421 milyon parametreli bir karar modelidir."
+
+#~ msgid ""
+#~ "LFM2.5-8B-A1B, an edge model built for fast, reliable tool calling on "
+#~ "consumer hardware."
+#~ msgstr ""
+#~ "LFM2.5-8B-A1B, tüketici sınıfı donanımlarda hızlı ve güvenilir araç "
+#~ "çağırma işlemleri için geliştirilmiş bir uç düzey modeldir."
+
+#~ msgid ""
+#~ "LFM3-1.7B is a tri-hybrid model for local agents and specialized "
+#~ "applications."
+#~ msgstr ""
+#~ "LFM3-1.7B, yerel aracılar ve özelleşmiş uygulamalar için tasarlanmış üçlü "
+#~ "hibrit bir modeldir."
+
+#~ msgid "LFM3-Audio-2B is a compact, fully featured audio model."
+#~ msgstr "LFM3-Audio-2B, kompakt ve tüm özelliklere sahip bir ses modelidir."
+
+#~ msgid ""
+#~ "A single end-to-end model that understands text, images, video and audio, "
+#~ "and answers in text and speech."
+#~ msgstr ""
+#~ "Metni, görselleri, videoyu ve sesi anlayan ve yanıtları metin ve "
+#~ "konuşmayla veren, uçtan uca tek bir modeldir."
+
+#~ msgid ""
+#~ "LFM3-VL-2B is a vision-language model for on-device visual understanding."
+#~ msgstr ""
+#~ "LFM3-VL-2B, aygıt üzerinde görsel anlama için geliştirilmiş bir görme–dil "
+#~ "modelidir."
+
+#~ msgid ""
+#~ "MedGemma is a collection of Gemma 3 variants that are trained for "
+#~ "performance on medical text and image comprehension."
+#~ msgstr ""
+#~ "MedGemma, tıbbî metin ve görselleri anlama konusunda başarım sergilemek "
+#~ "üzere eğitilmiş Gemma 3 varyantlarından oluşan bir koleksiyondur."
+
+#~ msgid "MedGemma 1.5 4B is an updated version of the MedGemma 4B model."
+#~ msgstr "MedGemma 1.5 4B, MedGemma 4B modelinin güncellenmiş bir sürümüdür."
+
+#~ msgid ""
+#~ "MiMo-V2.6-Distill-Qwen-9B is Xiaomi MiMo's 9B model for code and agent "
+#~ "workflows."
+#~ msgstr ""
+#~ "MiMo-V2.6-Distill-Qwen-9B, Xiaomi MiMo’nun kod ve aracı iş akışlarına "
+#~ "yönelik 9 milyar parametreli modelidir."
+
+#~ msgid ""
+#~ "Xiaomi's efficiency-balanced MiMo-V2.6 checkpoint, with 309B total "
+#~ "parameters, 15B active, omnimodal input, and a 1M token context."
+#~ msgstr ""
+#~ "Xiaomi’nin verimlilik odaklı MiMo-V2.6 kontrol noktası; toplam 309 milyar "
+#~ "parametreye, 15 milyar aktif parametreye, çok kipli girdi desteğine ve 1 "
+#~ "milyon jetonluk bağlam kapasitesine sahiptir."
+
+#~ msgid ""
+#~ "Xiaomi's flagship MiMo-V2.6 checkpoint, with 1.02T total parameters, 42B "
+#~ "active, omnimodal input, and a 1M token context."
+#~ msgstr ""
+#~ "Xiaomi’nin 1,02 trilyon toplam parametreye, 42 milyar aktif parametreye, "
+#~ "çok kipli girdi yeteneğine ve 1 milyon jetonluk bağlam kapasitesine "
+#~ "sahip, en çok öne çıkan MiMo-V2.6 kontrol noktasıdır."
+
+#~ msgid ""
+#~ "A GPT-4o Level MLLM for Single Image, Multi Image and High-FPS Video "
+#~ "Understanding on Your Phone."
+#~ msgstr ""
+#~ "Telefonunuzda tek görsel, çoklu görsel ve yüksek kare hızlı video anlama "
+#~ "olanağı sunan, GPT-4o düzeyinde bir çok kipli büyük dil modelidir."
+
+#~ msgid ""
+#~ "A Pocket-Sized MLLM for Ultra-Efficient Image and Video Understanding on "
+#~ "Your Phone."
+#~ msgstr ""
+#~ "Telefonunuzda ultra verimli görsel ve video anlama olanağı sunan, cep "
+#~ "boyutunda bir MLLM’dir."
+
+#~ msgid ""
+#~ "MiniMax M3: Coding & Agentic Frontier. 1M context window. Native "
+#~ "Multimodality."
+#~ msgstr ""
+#~ "MiniMax M3: Kodlama ve Aracı Tabanlı Sistemlerin Sınırı. 1 milyon bağlam "
+#~ "penceresi. Yerleşik çok kiplilik."
+
+#~ msgid ""
+#~ "As a next-generation Flash model, M3.1 Flash delivers a generational leap "
+#~ "in agentic tasks, coding, Computer Use and cybersecurity, while making "
+#~ "online inference nearly three times faster and reducing usage costs by "
+#~ "70%."
+#~ msgstr ""
+#~ "Yeni nesil bir Flash modeli olan M3.1 Flash; aracı tabanlı görevler, "
+#~ "kodlama, bilgisayar kullanımı ve siber güvenlik alanlarında nesilsel bir "
+#~ "sıçrama sağlarken, çevrim içi çıkarım işlemlerini yaklaşık üç kat "
+#~ "hızlandırıyor ve kullanım maliyetlerini %​70 oranında düşürüyor."
+
+#~ msgid ""
+#~ "Mistral Large 4 is Mistral's open-weight, general-purpose multimodal "
+#~ "model. Its granular Mixture-of-Experts design activates 52B of 1.05T "
+#~ "total parameters, with a 1.6B vision encoder handling images."
+#~ msgstr ""
+#~ "Mistral Large 4; Mistral’in açık ağırlıklı, genel amaçlı ve çok kipli "
+#~ "modelidir. Modelin ayrıntılı “Uzmanlar Karışımı” tasarımı, toplam 1,05 "
+#~ "trilyon parametre içinden 52 milyarını etkinleştirirken; 1,6 milyar "
+#~ "parametreli bir görüntü kodlayıcı ise görselleri işler."
+
+#~ msgid ""
+#~ "Mistral Medium 3.5 is the first flagship model of Mistral AI that merged "
+#~ "instruction-following, reasoning, and coding in a single set of 128B "
+#~ "weights."
+#~ msgstr ""
+#~ "Mistral Medium 3.5; talimatları takip etme, akıl yürütme ve kodlama "
+#~ "becerilerini 128 milyar parametrelik (ağırlıklı) tek bir modelde "
+#~ "birleştiren, Mistral AI’ın ilk amiral gemisi modelidir."
+
+#~ msgid ""
+#~ "Meta's latest open model built for always-on local agents. 30B "
+#~ "parameters, licensed under Apache 2.0 and runs on a single GPU - tuned "
+#~ "for tool use, long tasks, and failure recovery."
+#~ msgstr ""
+#~ "Meta’nın, sürekli aktif yerel aracılar için geliştirdiği en yeni açık "
+#~ "modeli. 30 milyar parametreye sahip olan ve Apache 2.0 lisansıyla sunulan "
+#~ "bu model, tek bir GPU üzerinde çalışabiliyor; ayrıca araç kullanımı, uzun "
+#~ "süreli görevler ve hata sonrası toparlanma süreçleri için optimize "
+#~ "edilmiş durumdadır."
+
+#~ msgid ""
+#~ "Muse Spark Open is a natively multimodal model with 816B total parameters "
+#~ "(42B active) and a 1M-token context window. Built for coding and agentic "
+#~ "work, it excels at long-horizon tasks, complex software engineering, and "
+#~ "multi-step reasoning."
+#~ msgstr ""
+#~ "Muse Spark Open; toplam 816 milyar parametreye (42 milyar aktif "
+#~ "parametre) ve 1 milyon jetonluk bağlam penceresine sahip, yerel olarak "
+#~ "çok kipli bir modeldir. Kodlama ve aracı tabanlı çalışmalar için "
+#~ "geliştirilmiş olup uzun vadeli görevlerde, karmaşık yazılım mühendisliği "
+#~ "süreçlerinde ve çok adımlı akıl yürütme gerektiren işlerde üstün başarım "
+#~ "sergiler."
+
+#~ msgid ""
+#~ "NVIDIA Nemotron 3 Ultra is built for high-throughput reasoning and long-"
+#~ "running agent workflows."
+#~ msgstr ""
+#~ "NVIDIA Nemotron 3 Ultra; yüksek iş hacimli akıl yürütme süreçleri ve uzun "
+#~ "soluklu aracı iş akışları için tasarlanmıştır."
+
+#~ msgid ""
+#~ "Nemotron 3.5 Bolt is NVIDIA's compact vision-language model for local "
+#~ "coding, reasoning, and tool use."
+#~ msgstr ""
+#~ "Nemotron 3.5 Bolt; NVIDIA’nın yerel ortamda kodlama, akıl yürütme ve araç "
+#~ "kullanımı için geliştirdiği kompakt bir görsel–dil modelidir."
+
+#~ msgid ""
+#~ "NVIDIA Nemotron 3.5 Lightning is an open 30B mixture-of-experts (MoE) "
+#~ "model with 3B active parameters built for always-on agents."
+#~ msgstr ""
+#~ "NVIDIA Nemotron 3.5 Lightning; sürekli aktif olan aracılar için "
+#~ "geliştirilmiş, 3 milyar aktif parametreye sahip, 30 milyar parametreli "
+#~ "açık bir “uzmanlar karışımı” modelidir."
+
+#~ msgid ""
+#~ "Nemotron 3.5 Super is NVIDIA's vision-language model for coding, "
+#~ "reasoning, tool use, and document understanding."
+#~ msgstr ""
+#~ "Nemotron 3.5 Super; kodlama, akıl yürütme, araç kullanımı ve belge anlama "
+#~ "konularına yönelik, NVIDIA’nın geliştirdiği bir görsel–dil modelidir."
+
+#~ msgid ""
+#~ "NVIDIA Nemotron 3 Nano Omni is a multimodal large language model that "
+#~ "unifies video, audio, image, and text understanding to support enterprise-"
+#~ "grade Q&A, summarization, transcription, and document intelligence "
+#~ "workflows."
+#~ msgstr ""
+#~ "NVIDIA Nemotron 3 Nano Omni; video, ses, görsel ve metin anlama "
+#~ "yeteneklerini bir araya getirerek kurumsal düzeyde soru/yanıt, özetleme, "
+#~ "döküm oluşturma ve belge zekâsı iş akışlarını destekleyen, çok kipli bir "
+#~ "büyük dil modelidir."
+
+#~ msgid ""
+#~ "A 9B decision model from Bespoke Labs for fast, typed classification."
+#~ msgstr ""
+#~ "Bespoke Labs’ten, hızlı ve tür belirtilmiş sınıflandırma için 9 milyar "
+#~ "parametreli karar modeli."
+
+#~ msgid ""
+#~ "A 9B decision model from Bespoke Labs for fast classification, routing, "
+#~ "and scoring."
+#~ msgstr ""
+#~ "Hızlı sınıflandırma, yönlendirme ve puanlama için Bespoke Labs’ten 9 "
+#~ "milyar parametreli karar modeli."
+
+#~ msgid ""
+#~ "North Mini Code is Cohere's first model for developers - a 30B Mixture-of-"
+#~ "Experts model with 3B active parameters, built for agentic software "
+#~ "engineering."
+#~ msgstr ""
+#~ "North Mini Code, Cohere’nin geliştiricilere yönelik ilk modelidir; "
+#~ "yazılım mühendisliği odaklı yapay zekâ aracıları için tasarlanmış, 3 "
+#~ "milyar aktif parametreye sahip, “uzmanlar karışımı”, 30 milyar "
+#~ "parametrelik bir modeldir."
+
+#~ msgid "A self-improving family of open-source models for agentic coding."
+#~ msgstr ""
+#~ "Yazılım geliştirme odaklı, kendi kendini iyileştiren, açık kaynaklı bir "
+#~ "model ailesi."
+
+#~ msgid ""
+#~ "Ornith-1.5 is a major step toward building foundation models through end-"
+#~ "to-end self-improvement."
+#~ msgstr ""
+#~ "Ornith-1.5, uçtan uca öz gelişim yoluyla temel modeller oluşturmaya "
+#~ "yönelik önemli bir adımdır."
+
+#~ msgid ""
+#~ "Phonon is Gradium's text-to-speech family. It turns written text into "
+#~ "spoken audio as it generates, making it useful for reading assistant "
+#~ "replies, narrating passages, and adding a voice to local apps."
+#~ msgstr ""
+#~ "Phonon, Gradium’un metinden sese dönüştürme ailesidir. Yazılı metinleri "
+#~ "oluşturuldukları anda sesli ifadeye dönüştürür; bu sayede yapay zekâ "
+#~ "asistanlarının yanıtlarını seslendirmek, metin bölümlerini okumak veya "
+#~ "yerel uygulamalara ses kazandırmak için kullanılabilir."
+
+#~ msgid ""
+#~ "pplx-decider is a 27B decision model from Perplexity, fine-tuned from "
+#~ "Qwen3.8-27B."
+#~ msgstr ""
+#~ "pplx-decider, Perplexity tarafından Qwen3.8-27B modeli temel alınarak "
+#~ "ince ayar yapılmış, 27 milyar parametreli bir karar modelidir."
+
+#~ msgid ""
+#~ "pplx-decider-flash is a 4B decision model from Perplexity, built on "
+#~ "Qwen3.5-4B."
+#~ msgstr ""
+#~ "pplx-decider-flash, Perplexity tarafından Qwen3.5-4B temel alınarak "
+#~ "geliştirilmiş, 4 milyar parametreli bir karar modelidir."
+
+#~ msgid ""
+#~ "Qwen3-Coder-Next is a coding-focused language model from Alibaba's Qwen "
+#~ "team, optimized for agentic coding workflows and local development."
+#~ msgstr ""
+#~ "Qwen3-Coder-Next, Alibaba’nın Qwen ekibi tarafından geliştirilen, kodlama "
+#~ "odaklı bir dil modelidir; yapay zekâ destekli aracılı kodlama iş akışları "
+#~ "ve yerel geliştirme süreçleri için eniyilenmiştir."
+
+#~ msgid ""
+#~ "Qwen3.8 delivers substantial gains across coding, professional work, "
+#~ "research, and long-horizon agentic tasks."
+#~ msgstr ""
+#~ "Qwen3.8; kodlama, profesyonel çalışma, araştırma ve uzun vadeli otonom "
+#~ "görevler genelinde önemli kazanımlar sunuyor."
+
+#~ msgid ""
+#~ "An experimental preview of the architecture that will underpin Qwen4."
+#~ msgstr "Qwen4’ün temelini oluşturacak mimarîye dair deneysel bir ön bakış."
+
+#~ msgid ""
+#~ "65B dense model built for agentic coding, with up to 1M tokens of context."
+#~ msgstr ""
+#~ "Yazılım geliştirme odaklı yapay zekâ aracıları için oluşturulmuş, 1 "
+#~ "milyon jetona kadar bağlam kapasitesine sahip 65 milyar parametreli yoğun "
+#~ "model."
+
+#~ msgid ""
+#~ "A 2B decision model from Strands Agents for fast classification, routing, "
+#~ "and scoring."
+#~ msgstr ""
+#~ "Strands Agents’tan; hızlı sınıflandırma, yönlendirme ve puanlama için bir "
+#~ "2 milyar parametreli karar modeli."
+
+#~ msgid "A 4B decision model from Together AI for fast classification."
+#~ msgstr ""
+#~ "Together AI’dan, hızlı sınıflandırma için 4 milyar parametreli bir karar "
+#~ "modeli."
+
+#~ msgctxt "@title:tab"
+#~ msgid "Prompts"
+#~ msgstr "İstemler"
+
+#~ msgctxt "@title:tab"
+#~ msgid "Skills"
+#~ msgstr "Yetenekler"
+
+#~ msgctxt "@title:tab"
+#~ msgid "Agents"
+#~ msgstr "Aracılar"
+
+#~ msgctxt "@info:placeholder"
+#~ msgid "Search prompt…"
+#~ msgstr "İstem ara…"
+
+#~ msgctxt "@info:placeholder"
+#~ msgid "Search agent…"
+#~ msgstr "Aracı ara…"
+
+#~ msgctxt "@info:placeholder"
+#~ msgid "Search skill…"
+#~ msgstr "Yetenek ara…"
+
 #~ msgctxt "@title"
 #~ msgid "Copy Block Code"
 #~ msgstr "Kod Blokunu Kopyala"
+
+#~ msgid "API OpenAI"
+#~ msgstr "OpenAI API’si"
 
 #~ msgid "Plugins Text:"
 #~ msgstr "Eklenti metni:"
