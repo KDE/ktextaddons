@@ -43,6 +43,8 @@ class McpProtocolServerToolCall;
  *
  * Answers initialize, ping, tools/list, tools/call, prompts/list, prompts/get, resources/list, resources/read,
  * completion/complete and logging/setLevel (lists are paginated), handles notifications/cancelled.
+ * Stateless requests (protocol 2026-07-28) are answered without initialize: their version and client capabilities are read
+ * from "_meta" of each request and don't change the negotiated state.
  * Server only has to register its tools with addTool(), its prompts with addPrompt() and its resources with addResource().
  * Prompts, resources and completions capabilities are announced when at least one of them is registered before client initialization.
  * Log messages are sent to client with sendLogMessage().
@@ -311,6 +313,11 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void slotStarted();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void slotFinished();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void handleRequest(const QJsonObject &obj);
+    // Protocol version of request: version in "_meta" for stateless request (2026-07-28), negotiated version otherwise.
+    // Return nullopt when request is rejected (error is sent)
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT std::optional<McpProtocolUtils::ProtocolVersion>
+    requestProtocolVersion(const QJsonValue &id, const QByteArray &method, const QJsonObject &params);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendErrorWithData(const QJsonValue &id, int code, const QString &message, const QJsonValue &data);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void initialize(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discover(const QJsonValue &id);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation effectiveServerInfo() const;
@@ -319,7 +326,8 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listPrompts(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void getPrompt(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listResources(const QJsonValue &id, const QJsonObject &params);
-    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void readResource(const QJsonValue &id, const QJsonObject &params);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void
+    readResource(const QJsonValue &id, const QJsonObject &params, McpProtocolUtils::ProtocolVersion protocolVersion);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void complete(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void setLoggingLevel(const QJsonValue &id, const QJsonObject &params);
     // Return first item of requested page, nullopt when cursor is invalid (error is sent)

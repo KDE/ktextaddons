@@ -20,4 +20,5 @@ private Q_SLOTS:
     void shouldExitWhenStdinIsClosed();
     void shouldIgnoreInvalidJson();
     void shouldReadMessageSplitInSeveralWrites();
+    void shouldHandleStatelessRequests();
 };

@@ -12,6 +12,7 @@
 #include "textautogeneratetextmcpprotocolcore_version.h"
 #include <KLocalizedString>
 #include <QCoreApplication>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCallToolRequest>
@@ -52,6 +53,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolPromptListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolReadResourceRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolReadResourceRequestParams>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRequestMeta>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolResourceListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRootsListChangedNotification>
@@ -59,6 +61,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSetLevelRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSetLevelRequestParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolToolListChangedNotification>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUnsupportedProtocolVersionError>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <algorithm>
 #include <utility>
@@ -361,9 +364,17 @@ void McpProtocolServerProtocolManager::sendResult(const QJsonValue &id, const QJ
 
 void McpProtocolServerProtocolManager::sendError(const QJsonValue &id, int code, const QString &message)
 {
+    sendErrorWithData(id, code, message, {});
+}
+
+void McpProtocolServerProtocolManager::sendErrorWithData(const QJsonValue &id, int code, const QString &message, const QJsonValue &data)
+{
     McpProtocolError error;
     error.setCode(code);
     error.setMessage(message);
+    if (!data.isUndefined()) {
+        error.setData(data);
+    }
     McpProtocolJSONRPCErrorResponse response;
     // Null id: request id couldn't be read
     if (!id.isNull() && !id.isUndefined()) {
@@ -538,10 +549,17 @@ void McpProtocolServerProtocolManager::handleRequest(const QJsonObject &obj)
     const QJsonValue id = obj.value("id"_L1);
     const QByteArray method = obj.value("method"_L1).toString().toLatin1();
     const QJsonObject params = obj.value("params"_L1).toObject();
+    // Discovery is accepted with any version: it tells client which versions are supported
+    if (method == McpProtocolDiscoverRequest::type()) {
+        discover(id);
+        return;
+    }
+    const std::optional<McpProtocolUtils::ProtocolVersion> protocolVersion = requestProtocolVersion(id, method, params);
+    if (!protocolVersion.has_value()) {
+        return;
+    }
     if (method == McpProtocolInitializeRequest::type()) {
         initialize(id, params);
-    } else if (method == McpProtocolDiscoverRequest::type()) {
-        discover(id);
     } else if (method == McpProtocolPingRequest::type()) {
         sendResult(id, {});
     } else if (method == McpProtocolListToolsRequest::type()) {
@@ -555,7 +573,7 @@ void McpProtocolServerProtocolManager::handleRequest(const QJsonObject &obj)
     } else if (method == McpProtocolListResourcesRequest::type()) {
         listResources(id, params);
     } else if (method == McpProtocolReadResourceRequest::type()) {
-        readResource(id, params);
+        readResource(id, params, *protocolVersion);
     } else if (method == McpProtocolCompleteRequest::type()) {
         complete(id, params);
     } else if (method == McpProtocolSetLevelRequest::type()) {
@@ -563,6 +581,39 @@ void McpProtocolServerProtocolManager::handleRequest(const QJsonObject &obj)
     } else if (!handleCustomRequest(id, method, params)) {
         sendError(id, methodNotFoundCode, u"Method not found: %1"_s.arg(QString::fromLatin1(method)));
     }
+}
+
+std::optional<McpProtocolUtils::ProtocolVersion>
+McpProtocolServerProtocolManager::requestProtocolVersion(const QJsonValue &id, const QByteArray &method, const QJsonObject &params)
+{
+    const McpProtocolRequestMeta meta = McpProtocolRequestMeta::fromJson(params.value("_meta"_L1).toObject());
+    const std::optional<QString> metaVersion = meta.protocolVersion();
+    if (!metaVersion.has_value()) {
+        // Client negotiated version with initialize
+        return mProtocolVersion;
+    }
+    // Version in "_meta": stateless request, it doesn't use (nor change) negotiated state
+    const McpProtocolUtils::ProtocolVersion version = McpProtocolUtils::convertProtocolVersionFromString(*metaVersion);
+    if (version < McpProtocolUtils::ProtocolVersion::V2026_07_28) {
+        QStringList supported = McpProtocolUtils::initializeProtocolVersions();
+        supported.prepend(McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2026_07_28));
+        const QJsonObject data{
+            {"supported"_L1, QJsonArray::fromStringList(supported)},
+            {"requested"_L1, *metaVersion},
+        };
+        sendErrorWithData(id, McpProtocolUnsupportedProtocolVersionError::errorCode, u"Unsupported protocol version: %1"_s.arg(*metaVersion), data);
+        return std::nullopt;
+    }
+    // Protocol 2026-07-28 removed initialize, and logging/setLevel is replaced by log level in "_meta"
+    if (method == McpProtocolInitializeRequest::type() || method == McpProtocolSetLevelRequest::type()) {
+        sendError(id, methodNotFoundCode, u"Method not found: %1"_s.arg(QString::fromLatin1(method)));
+        return std::nullopt;
+    }
+    if (!meta.clientCapabilities().has_value()) {
+        sendError(id, invalidParamsCode, u"Missing %1 in _meta"_s.arg(McpProtocolUtils::metaClientCapabilitiesKey));
+        return std::nullopt;
+    }
+    return version;
 }
 
 McpProtocolServerCapabilities McpProtocolServerProtocolManager::capabilities() const
@@ -732,12 +783,12 @@ void McpProtocolServerProtocolManager::listResources(const QJsonValue &id, const
     sendResult(id, McpProtocolListResourcesResult::toJson(result));
 }
 
-void McpProtocolServerProtocolManager::readResource(const QJsonValue &id, const QJsonObject &params)
+void McpProtocolServerProtocolManager::readResource(const QJsonValue &id, const QJsonObject &params, McpProtocolUtils::ProtocolVersion protocolVersion)
 {
     const QString uri = McpProtocolReadResourceRequestParams::fromJson(params).uri();
     const McpProtocolServerResource *resource = findResource(uri);
     if (!resource) {
-        sendError(id, McpProtocolUtils::resourceNotFoundErrorCode(mProtocolVersion), u"Resource not found: %1"_s.arg(uri));
+        sendError(id, McpProtocolUtils::resourceNotFoundErrorCode(protocolVersion), u"Resource not found: %1"_s.arg(uri));
         return;
     }
     const McpProtocolReadResourceResult result = resource->read();
