@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"POT-Creation-Date: 2026-12-05 18:47+0000\n"
 "PO-Revision-Date: 2026-11-26 15:35+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -96,7 +96,7 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:63
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:174
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:201
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
 #, kde-format
 msgid "Error: %1"
 msgstr "שגיאה: %1"
@@ -127,17 +127,17 @@ msgstr "שגיאה: בלתי אפשרי לקרוא לכלי „%1”."
 msgid "Server is invalid or disabled."
 msgstr "השרת שגוי או כבוי."
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:85
+#: core/mcp/textautogeneratemcptoolsutils.cpp:94
 #, kde-format
 msgid "Read-only"
 msgstr "לקריאה בלבד"
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:87
+#: core/mcp/textautogeneratemcptoolsutils.cpp:96
 #, kde-format
 msgid "Modifies data"
 msgstr "עורך נתונים"
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:89
+#: core/mcp/textautogeneratemcptoolsutils.cpp:98
 #, kde-format
 msgid "May delete or overwrite data"
 msgstr "עלול למחוק או לדרוס נתונים"
@@ -263,7 +263,7 @@ msgstr "חשיבה"
 msgid "Go to message"
 msgstr "מעבר להודעה"
 
-#: core/textautogeneratesettings.cpp:47
+#: core/textautogeneratesettings.cpp:52
 #, kde-format
 msgid ""
 "You are an AI assistant. Be helpful, professional, and courteous. Do not "
@@ -3863,19 +3863,19 @@ msgid "Enable this server to load the list of its tools."
 msgstr "יש להפעיל את השרת הזה כדי לטעון את רשימת הכלים שלו."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:183
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:188
 #, kde-format
 msgid "Not connected"
 msgstr "לא מחובר"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:186
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:191
 #, kde-format
 msgid "Connecting…"
 msgstr "בהתחברות…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:202
 #, kde-format
 msgid "Loading tools…"
 msgstr "הכלים נטענים…"
@@ -4505,23 +4505,23 @@ msgctxt "@title:window"
 msgid "Error"
 msgstr "שגיאה"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:37
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tools:"
 msgstr "כלים:"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
 #, kde-format
 msgid "No tools found"
 msgstr "לא נמצאו כלים"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
 #, kde-format
 msgid "No allowed tools"
 msgstr "אין כלים מורשים"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:194
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:199
 #, kde-format
 msgid "1 tool"
 msgid_plural "%1 tools"
@@ -4530,7 +4530,7 @@ msgstr[1] "שני כלים"
 msgstr[2] "%1 כלים"
 msgstr[3] "%1 כלים"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:204
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:209
 #, kde-format
 msgid "Tools of MCP server \"%1\" (%2)"
 msgstr "כלים לרשת ה־MCP‏ „%1” (%2)"

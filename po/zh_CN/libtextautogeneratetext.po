@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"POT-Creation-Date: 2026-12-05 18:47+0000\n"
 "PO-Revision-Date: 2025-02-21 19:27\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -95,7 +95,7 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:63
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:174
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:201
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
 #, kde-format
 msgid "Error: %1"
 msgstr "错误：%1"
@@ -126,17 +126,17 @@ msgstr "错误：无法调用工具“%1”。"
 msgid "Server is invalid or disabled."
 msgstr "服务器无效或已禁用。"
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:85
+#: core/mcp/textautogeneratemcptoolsutils.cpp:94
 #, kde-format
 msgid "Read-only"
 msgstr "只读"
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:87
+#: core/mcp/textautogeneratemcptoolsutils.cpp:96
 #, kde-format
 msgid "Modifies data"
 msgstr "修改数据"
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:89
+#: core/mcp/textautogeneratemcptoolsutils.cpp:98
 #, kde-format
 msgid "May delete or overwrite data"
 msgstr "可以删除或覆盖数据"
@@ -262,7 +262,7 @@ msgstr "思考"
 msgid "Go to message"
 msgstr "跳转到消息"
 
-#: core/textautogeneratesettings.cpp:47
+#: core/textautogeneratesettings.cpp:52
 #, kde-format
 msgid ""
 "You are an AI assistant. Be helpful, professional, and courteous. Do not "
@@ -3885,19 +3885,19 @@ msgid "Enable this server to load the list of its tools."
 msgstr "启用此服务器以加载工具列表。"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:183
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:188
 #, kde-format
 msgid "Not connected"
 msgstr "未连接"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:186
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:191
 #, kde-format
 msgid "Connecting…"
 msgstr "正在连接…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:202
 #, kde-format
 msgid "Loading tools…"
 msgstr "正在加载工具…"
@@ -4520,29 +4520,29 @@ msgctxt "@title:window"
 msgid "Error"
 msgstr "错误"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:37
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tools:"
 msgstr "工具："
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
 #, kde-format
 msgid "No tools found"
 msgstr "没有找到工具"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
 #, kde-format
 msgid "No allowed tools"
 msgstr "没有允许的工具"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:194
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:199
 #, kde-format
 msgid "1 tool"
 msgid_plural "%1 tools"
 msgstr[0] "%1 个工具"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:204
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:209
 #, kde-format
 msgid "Tools of MCP server \"%1\" (%2)"
 msgstr "MCP 服务器“%1” 的工具 (%2)"

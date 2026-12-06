@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"POT-Creation-Date: 2026-12-05 21:58+0000\n"
 "PO-Revision-Date: 2026-12-04 16:12+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -121,10 +121,38 @@ msgstr "بدأ الخادم"
 msgid "Server stopped"
 msgstr "توقف الخادم"
 
-#: core/server/mcpprotocolserverutils.cpp:142
+#: core/server/mcpprotocolserverutils.cpp:228
 #, kde-format
 msgid "List of Tools:"
 msgstr "قائمة الأدوات:"
+
+#: core/server/mcpprotocolserverutils.cpp:239
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Arguments:"
+msgid "No arguments"
+msgstr "المعاملات:"
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#: widgets/client/mcpregistryserverinfowidget.cpp:98
+#, kde-format
+msgid "(required)"
+msgstr "(ضروري)"
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#, kde-format
+msgid "(optional)"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:257
+#, kde-format
+msgid "[values: %1]"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:260
+#, kde-format
+msgid "[default: %1]"
+msgstr ""
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
@@ -539,11 +567,6 @@ msgstr "وقت التشغيل: %1"
 msgid "Environment variables:"
 msgstr "المتغيرات البيئية:"
 
-#: widgets/client/mcpregistryserverinfowidget.cpp:98
-#, kde-format
-msgid "(required)"
-msgstr "(ضروري)"
-
 #: widgets/client/mcpregistryserverinfowidget.cpp:101
 #, kde-format
 msgid "(secret)"
@@ -674,12 +697,12 @@ msgstr "صدّر الخادم"
 msgid "An error occurred when exporting server."
 msgstr "حدث خطأ أثناء تصدير الخادم."
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:27
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgid "Enabled"
 msgstr "مُمكّن"
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:29
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"

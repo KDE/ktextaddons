@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"POT-Creation-Date: 2026-12-05 21:58+0000\n"
 "PO-Revision-Date: 2026-11-28 10:20+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -120,10 +120,38 @@ msgstr "Сървърът е стартиран"
 msgid "Server stopped"
 msgstr "Сървърът е спрян"
 
-#: core/server/mcpprotocolserverutils.cpp:142
+#: core/server/mcpprotocolserverutils.cpp:228
 #, kde-format
 msgid "List of Tools:"
 msgstr "Списък с инструменти:"
+
+#: core/server/mcpprotocolserverutils.cpp:239
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Arguments:"
+msgid "No arguments"
+msgstr "Аргументи:"
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#: widgets/client/mcpregistryserverinfowidget.cpp:98
+#, kde-format
+msgid "(required)"
+msgstr "(задължително)"
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#, kde-format
+msgid "(optional)"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:257
+#, kde-format
+msgid "[values: %1]"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:260
+#, kde-format
+msgid "[default: %1]"
+msgstr ""
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
@@ -543,11 +571,6 @@ msgstr "Време за изпълнение: %1"
 msgid "Environment variables:"
 msgstr "Променливи на средата:"
 
-#: widgets/client/mcpregistryserverinfowidget.cpp:98
-#, kde-format
-msgid "(required)"
-msgstr "(задължително)"
-
 #: widgets/client/mcpregistryserverinfowidget.cpp:101
 #, kde-format
 msgid "(secret)"
@@ -678,12 +701,12 @@ msgstr "Експортиране на сървър"
 msgid "An error occurred when exporting server."
 msgstr "Възникна грешка при експортиране на сървъра."
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:27
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgid "Enabled"
 msgstr "Активиран"
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:29
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"

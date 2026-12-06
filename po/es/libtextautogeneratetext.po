@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"POT-Creation-Date: 2026-12-05 18:47+0000\n"
 "PO-Revision-Date: 2026-12-02 12:31+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -99,7 +99,7 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:63
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:174
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:201
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
 #, kde-format
 msgid "Error: %1"
 msgstr "Error: %1"
@@ -130,17 +130,17 @@ msgstr "Error: no se puede llamar a la herramienta «%1»."
 msgid "Server is invalid or disabled."
 msgstr "El servidor no es válido o está desactivado."
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:85
+#: core/mcp/textautogeneratemcptoolsutils.cpp:94
 #, kde-format
 msgid "Read-only"
 msgstr "Solo lectura"
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:87
+#: core/mcp/textautogeneratemcptoolsutils.cpp:96
 #, kde-format
 msgid "Modifies data"
 msgstr "Modifica datos"
 
-#: core/mcp/textautogeneratemcptoolsutils.cpp:89
+#: core/mcp/textautogeneratemcptoolsutils.cpp:98
 #, kde-format
 msgid "May delete or overwrite data"
 msgstr "Puede borrar o sobrescribir datos"
@@ -267,7 +267,7 @@ msgstr "Pensando"
 msgid "Go to message"
 msgstr "Ir al mensaje"
 
-#: core/textautogeneratesettings.cpp:47
+#: core/textautogeneratesettings.cpp:52
 #, kde-format
 msgid ""
 "You are an AI assistant. Be helpful, professional, and courteous. Do not "
@@ -4116,19 +4116,19 @@ msgid "Enable this server to load the list of its tools."
 msgstr "Active este servidor para cargar la lista de sus herramientas."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:183
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:188
 #, kde-format
 msgid "Not connected"
 msgstr "No conectado"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:186
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:191
 #, kde-format
 msgid "Connecting…"
 msgstr "Conectando…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:202
 #, kde-format
 msgid "Loading tools…"
 msgstr "Cargando herramientas…"
@@ -4757,30 +4757,30 @@ msgctxt "@title:window"
 msgid "Error"
 msgstr "Error"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:37
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tools:"
 msgstr "Herramientas:"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
 #, kde-format
 msgid "No tools found"
 msgstr "No se ha encontrado ninguna herramienta"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:192
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
 #, kde-format
 msgid "No allowed tools"
 msgstr "No hay ninguna herramienta permitida"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:194
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:199
 #, kde-format
 msgid "1 tool"
 msgid_plural "%1 tools"
 msgstr[0] "1 herramienta"
 msgstr[1] "%1 herramientas"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:204
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:209
 #, kde-format
 msgid "Tools of MCP server \"%1\" (%2)"
 msgstr "Herramientas del servidor MCP «%1» (%2)"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"POT-Creation-Date: 2026-12-05 21:58+0000\n"
 "PO-Revision-Date: 2026-10-30 11:56+0100\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -119,9 +119,37 @@ msgstr ""
 msgid "Server stopped"
 msgstr ""
 
-#: core/server/mcpprotocolserverutils.cpp:142
+#: core/server/mcpprotocolserverutils.cpp:228
 #, kde-format
 msgid "List of Tools:"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:239
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Arguments:"
+msgid "No arguments"
+msgstr "Argumentos:"
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#: widgets/client/mcpregistryserverinfowidget.cpp:98
+#, kde-format
+msgid "(required)"
+msgstr "(requirite )"
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#, kde-format
+msgid "(optional)"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:257
+#, kde-format
+msgid "[values: %1]"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:260
+#, kde-format
+msgid "[default: %1]"
 msgstr ""
 
 #: plugins/client/mcpclientutils.cpp:130
@@ -546,11 +574,6 @@ msgstr ""
 msgid "Environment variables:"
 msgstr "Variabiles de ambiente:"
 
-#: widgets/client/mcpregistryserverinfowidget.cpp:98
-#, kde-format
-msgid "(required)"
-msgstr "(requirite )"
-
 #: widgets/client/mcpregistryserverinfowidget.cpp:101
 #, kde-format
 msgid "(secret)"
@@ -691,12 +714,12 @@ msgstr "Adde Servitor…"
 msgid "An error occurred when exporting server."
 msgstr ""
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:27
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgid "Enabled"
 msgstr ""
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:29
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"

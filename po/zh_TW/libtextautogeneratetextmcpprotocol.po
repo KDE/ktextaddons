@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 18:26+0000\n"
+"POT-Creation-Date: 2026-12-05 21:58+0000\n"
 "PO-Revision-Date: 2026-11-05 23:22+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -118,9 +118,37 @@ msgstr "伺服器已啟動"
 msgid "Server stopped"
 msgstr "伺服器已終止"
 
-#: core/server/mcpprotocolserverutils.cpp:142
+#: core/server/mcpprotocolserverutils.cpp:228
 #, kde-format
 msgid "List of Tools:"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:239
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Arguments:"
+msgid "No arguments"
+msgstr "參數："
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#: widgets/client/mcpregistryserverinfowidget.cpp:98
+#, kde-format
+msgid "(required)"
+msgstr "（必要）"
+
+#: core/server/mcpprotocolserverutils.cpp:252
+#, kde-format
+msgid "(optional)"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:257
+#, kde-format
+msgid "[values: %1]"
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:260
+#, kde-format
+msgid "[default: %1]"
 msgstr ""
 
 #: plugins/client/mcpclientutils.cpp:130
@@ -541,11 +569,6 @@ msgstr "執行環境：%1"
 msgid "Environment variables:"
 msgstr "環境變數："
 
-#: widgets/client/mcpregistryserverinfowidget.cpp:98
-#, kde-format
-msgid "(required)"
-msgstr "（必要）"
-
 #: widgets/client/mcpregistryserverinfowidget.cpp:101
 #, kde-format
 msgid "(secret)"
@@ -684,12 +707,12 @@ msgstr "新增伺服器…"
 msgid "An error occurred when exporting server."
 msgstr ""
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:27
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgid "Enabled"
 msgstr ""
 
-#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
+#: widgets/configure/mcpserverconfigurationmodulewidget.cpp:29
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
