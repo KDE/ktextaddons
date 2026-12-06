@@ -1106,4 +1106,10 @@ qint64 McpProtocolClientProtocolManager::listRequest(MethodType type, PendingReq
     return sendRequest(request, identifier, type, std::move(pending));
 }
 
+QJsonObject McpProtocolClientProtocolManager::MessageInfo::toJson(const MessageInfo &info)
+{
+    // TODO
+    return {};
+}
+
 #include "moc_mcpprotocolclientprotocolmanager.cpp"
