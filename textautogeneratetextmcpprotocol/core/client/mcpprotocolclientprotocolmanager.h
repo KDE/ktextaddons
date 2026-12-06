@@ -102,8 +102,6 @@ public:
         /*!
          */
         qint64 elapsedMs = -1;
-
-        [[nodiscard]] QJsonObject toJson(const MessageInfo &info);
     };
 
     /*!
