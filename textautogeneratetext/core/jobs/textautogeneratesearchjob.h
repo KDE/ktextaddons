@@ -14,6 +14,11 @@
 namespace TextAutoGenerateText
 {
 class TextAutoGenerateManager;
+/*!
+ * \class TextAutoGenerateText::TextAutoGenerateSearchJob
+ * \inmodule TextAutoGenerateTextCore
+ * \inheaderfile textautogeneratesearchjob.h
+ */
 class TEXTAUTOGENERATETEXTCORE_EXPORT TextAutoGenerateSearchJob : public QObject
 {
     Q_OBJECT

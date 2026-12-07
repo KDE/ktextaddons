@@ -12,11 +12,11 @@
 namespace TextAutoGenerateText
 {
 /*!
- * \class TextAutoGenerateText::TextAutoGenerateTextToolBaseJob
- * \brief The TextAutoGenerateTextToolBaseJob class
+ * \class TextAutoGenerateText::TextAutoGenerateTextToolInternalJob
+ * \brief The TextAutoGenerateTextToolInternalJob class
  * \author Laurent Montel <montel@kde.org>
  * \inmodule TextAutoGenerateText
- * \inheaderfile TextAutoGenerateText/TextAutoGenerateTextToolBaseJob
+ * \inheaderfile TextAutoGenerateText/TextAutoGenerateTextToolInternalJob
  */
 class TEXTAUTOGENERATETEXTCORE_EXPORT TextAutoGenerateTextToolInternalJob : public TextAutoGenerateTextToolBaseJob
 {

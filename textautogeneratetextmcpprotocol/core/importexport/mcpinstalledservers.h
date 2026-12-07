@@ -18,9 +18,20 @@ namespace TextAutoGenerateTextMcpProtocolCore
 class TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT McpInstalledServers
 {
 public:
+    /*!
+     * \class TextAutoGenerateTextMcpProtocolCore::McpInstalledServers::InstalledServer
+     * \inmodule TextAutoGenerateTextMcpProtocolCore
+     * \inheaderfile mcpinstalledservers.h
+     */
     struct TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT InstalledServer {
+        /*!
+         */
         McpServer server;
+        /*!
+         */
         QString comment;
+        /*!
+         */
         QString fileName;
     };
 

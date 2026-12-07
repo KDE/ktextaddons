@@ -38,7 +38,7 @@ protected:
 };
 
 /*!
- * \class TranslatorWidget
+ * \class TextTranslator::TranslatorWidget
  * \inheaderfile TextTranslator/TranslatorWidget
  * \inmodule TextTranslator
  * \brief Complete translator widget with UI controls.

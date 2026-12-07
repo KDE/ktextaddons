@@ -22,15 +22,26 @@ class Response;
  * interface from the rest of the Qt code, and provides utility functions to
  * access alignment information with character offsets instead of byte offsets.
  */
+/*!
+ * \class Translation
+ * \inmodule TextTranslator
+ * \inheaderfile translation.h
+ */
 class LIBBERGAMOT_EXPORT Translation
 {
 public:
+    /*!
+     */
     Translation();
+    /*!
+     */
     explicit Translation(slimt::Response &&response);
 
     /**
      * Bool operator to check whether this is an initialised translation or just
      * an empty object.
+     */
+    /*!
      */
     inline operator bool() const
     {
@@ -39,6 +50,8 @@ public:
 
     /**
      * Translation result
+     */
+    /*!
      */
     [[nodiscard]] QString translation() const;
 

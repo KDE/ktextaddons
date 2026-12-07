@@ -47,6 +47,8 @@ struct TEXTEMOTICONSCORE_EXPORT RunningAnimatedImage {
      */
     RunningAnimatedImage &operator=(RunningAnimatedImage &&other) noexcept;
 
+    /*!
+     */
     QPersistentModelIndex index; /*!< The persistent model index for the animated image */
     QMovie *movie = nullptr; /*!< The QMovie instance for the animation */
 };

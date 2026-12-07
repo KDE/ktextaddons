@@ -11,15 +11,28 @@
 
 namespace TextEditTextToSpeech
 {
+/*!
+ * \class TextEditTextToSpeech::TextToSpeechKokoroInstallMessageWidget
+ * \inmodule TextEditTextToSpeech
+ * \inheaderfile texttospeechkokoroinstallmessagewidget.h
+ */
 class KOKOROINSTALLTEXTTOSPEECH_EXPORT TextToSpeechKokoroInstallMessageWidget : public KMessageWidget
 {
     Q_OBJECT
 public:
+    /*!
+     */
     explicit TextToSpeechKokoroInstallMessageWidget(QWidget *parent = nullptr);
+    /*!
+     */
     ~TextToSpeechKokoroInstallMessageWidget() override;
 
+    /*!
+     */
     void setMissingPackages(const QStringList &list);
 Q_SIGNALS:
+    /*!
+     */
     void installPackages(const QStringList &list);
 
 private:

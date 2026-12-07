@@ -22,7 +22,9 @@ class TEXTAUTOGENERATETEXTCORE_EXPORT TextAutoGenerateImportChatBaseJob : public
     Q_OBJECT
 public:
     /*!
-     * \class TextAutoGenerateImportChatBaseJob::ImportChatInfo
+     * \class TextAutoGenerateText::TextAutoGenerateImportChatBaseJob::ImportChatInfo
+     * \inmodule TextAutoGenerateTextCore
+     * \inheaderfile TextAutoGenerateText/TextAutoGenerateImportChatBaseJob
      * \brief Structure containing information for importing a chat
      */
     struct TEXTAUTOGENERATETEXTCORE_EXPORT ImportChatInfo {

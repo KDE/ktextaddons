@@ -31,12 +31,14 @@ class TEXTAUTOCORRECTIONCORE_EXPORT ImportAbstractAutocorrection
     Q_GADGET
 public:
     /*!
-     * \enum LoadAttribute
+     * \enum TextAutoCorrectionCore::ImportAbstractAutocorrection::LoadAttribute
      * Specifies what data to load during import.
+     * \value All Load all autocorrection data
+     * \value SuperScript Load only superscript entries
      */
     enum LoadAttribute {
-        All = 0, /*!< Load all autocorrection data */
-        SuperScript, /*!< Load only superscript entries */
+        All = 0,
+        SuperScript,
     };
     Q_ENUM(LoadAttribute)
 

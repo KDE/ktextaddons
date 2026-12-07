@@ -18,14 +18,18 @@ namespace TextAddonsWidgets
 namespace NeedUpdateVersionUtils
 {
 /*!
- * \enum ObsoleteVersion
+ * \enum TextAddonsWidgets::NeedUpdateVersionUtils::ObsoleteVersion
  * \brief Enumeration of version obsolescence levels
+ * \value Unknown Unknown obsolescence status
+ * \value NotObsoleteYet Version is not obsolete
+ * \value OlderThan6Months Version is older than 6 months
+ * \value OlderThan12Months Version is older than 12 months
  */
 enum class TEXTADDONSWIDGETS_EXPORT ObsoleteVersion : uint8_t {
-    Unknown, /*!< Unknown obsolescence status */
-    NotObsoleteYet, /*!< Version is not obsolete */
-    OlderThan6Months, /*!< Version is older than 6 months */
-    OlderThan12Months, /*!< Version is older than 12 months */
+    Unknown,
+    NotObsoleteYet,
+    OlderThan6Months,
+    OlderThan12Months,
 };
 /*!
  * \brief Disables the check for new version

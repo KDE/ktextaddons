@@ -39,7 +39,11 @@ class KOKOROTEXTTOSPEECH_EXPORT TextToSpeechKokoro : public QObject
 {
     Q_OBJECT
 public:
+    /*!
+     */
     explicit TextToSpeechKokoro(QObject *parent = nullptr);
+    /*!
+     */
     ~TextToSpeechKokoro() override;
 
     /*! Synthesizes \a text and plays it. */
@@ -62,27 +66,47 @@ public:
 
     /*! Suspends the playback, it can be restarted with resume(). */
     void pause();
+    /*!
+     */
     void resume();
 
     /*! The rate in the QTextToSpeech range, -1.0 (slowest) to 1.0 (fastest). */
     [[nodiscard]] double rate() const;
+    /*!
+     */
     bool setRate(double rate);
 
     /*! The volume in the QTextToSpeech range, 0.0 to 1.0. */
     [[nodiscard]] double volume() const;
+    /*!
+     */
     bool setVolume(double volume);
 
     /*! The Kokoro voice identifier, for example "ff_siwis". */
     [[nodiscard]] QString voiceIdentifier() const;
+    /*!
+     */
     bool setVoiceIdentifier(const QString &identifier);
 
+    /*!
+     */
     [[nodiscard]] QTextToSpeech::State state() const;
+    /*!
+     */
     [[nodiscard]] QTextToSpeech::ErrorReason errorReason() const;
+    /*!
+     */
     [[nodiscard]] QString errorString() const;
 
 Q_SIGNALS:
+    /*!
+     */
     void stateChanged(QTextToSpeech::State state);
+    /*!
+     */
     void errorOccurred(QTextToSpeech::ErrorReason reason, const QString &errorString);
+    /*!
+     */
     void synthesized(const QAudioFormat &format, const QByteArray &data);
 
 private:

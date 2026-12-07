@@ -15,11 +15,11 @@ namespace TextAddonsWidgets
 {
 class WhatsNewNgWidget;
 /*!
- * \class TextAddonsWidgets::WhatsNewDialogNg
+ * \class TextAddonsWidgets::WhatsNewNgDialog
  * \inmodule TextAddonsWidgets
- * \inheaderfile TextAddonsWidgets/WhatsNewDialogNg
+ * \inheaderfile TextAddonsWidgets/WhatsNewNgDialog
  *
- * \brief The WhatsNewDialogNg class
+ * \brief The WhatsNewNgDialog class
  * \author Laurent Montel <montel@kde.org>
  */
 class TEXTADDONSWIDGETS_EXPORT WhatsNewNgDialog : public QDialog

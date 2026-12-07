@@ -18,6 +18,8 @@ TEXTAUTOGENERATETEXTCORE_TESTS_EXPORT void setServerAlwaysAllowed(const QString 
  * Servers whose tools are called without confirmation.
  */
 [[nodiscard]] TEXTAUTOGENERATETEXTCORE_EXPORT QList<QByteArray> alwaysAllowedServers(const QString &serverConfigFileName);
+/*!
+ */
 TEXTAUTOGENERATETEXTCORE_EXPORT void setAlwaysAllowedServers(const QString &serverConfigFileName, const QList<QByteArray> &serverIdentifiers);
 /*!
  * Servers \a first and \a second are identical except their allowed tools: connection can be kept.

@@ -32,6 +32,8 @@ public:
     /*!
      */
     [[nodiscard]] bool hasSelection() const;
+    /*!
+     */
     enum class Format : uint8_t {
         Text,
         Html,

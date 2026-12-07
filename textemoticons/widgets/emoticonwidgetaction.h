@@ -30,6 +30,8 @@ public:
      * \brief Represents the information of a selected emoticon.
      */
     struct TEXTEMOTICONSWIDGETS_EXPORT EmoticonInfo {
+        /*!
+         */
         QString emojiStr; /*!< The emoji character string */
         QString emojiIdentifier; /*!< The emoji identifier (e.g., ":smile:") */
         /*!

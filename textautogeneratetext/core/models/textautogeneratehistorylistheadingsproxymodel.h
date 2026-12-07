@@ -23,7 +23,11 @@ class TEXTAUTOGENERATETEXTCORE_EXPORT TextAutoGenerateHistoryListHeadingsProxyMo
 {
     Q_OBJECT
 public:
+    /*!
+     */
     explicit TextAutoGenerateHistoryListHeadingsProxyModel(QObject *parent = nullptr);
+    /*!
+     */
     ~TextAutoGenerateHistoryListHeadingsProxyModel() override;
 
     /*! The number of date sections. They are always the last sections, the project sections coming
@@ -31,27 +35,61 @@ public:
     static constexpr uint sectionCount = uint(TextAutoGenerateChat::SectionHistory::NSections);
 
     // QAbstractItemModel interface
+    /*!
+     */
     [[nodiscard]] QVariant data(const QModelIndex &index, int role) const override;
+    /*!
+     */
     [[nodiscard]] QModelIndex index(int row, int column, const QModelIndex &parent) const override;
+    /*!
+     */
     [[nodiscard]] QModelIndex parent(const QModelIndex &child) const override;
+    /*!
+     */
     [[nodiscard]] int rowCount(const QModelIndex &parent) const override;
+    /*!
+     */
     [[nodiscard]] int columnCount(const QModelIndex &parent) const override;
+    /*!
+     */
     [[nodiscard]] Qt::ItemFlags flags(const QModelIndex &index) const override;
+    /*!
+     */
     [[nodiscard]] bool hasChildren(const QModelIndex &index) const override;
 
     // Drag and drop: a chat can be dragged onto a project, which moves it to that project.
+    /*!
+     */
     [[nodiscard]] QStringList mimeTypes() const override;
+    /*!
+     */
     [[nodiscard]] QMimeData *mimeData(const QModelIndexList &indexes) const override;
+    /*!
+     */
     [[nodiscard]] Qt::DropActions supportedDragActions() const override;
+    /*!
+     */
     [[nodiscard]] Qt::DropActions supportedDropActions() const override;
     //! Dropping a chat on a project never removes a row, whatever the view asks after a move.
+    /*!
+     */
     bool removeRows(int row, int count, const QModelIndex &parent) override;
+    /*!
+     */
     [[nodiscard]] bool canDropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column, const QModelIndex &parent) const override;
+    /*!
+     */
     bool dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column, const QModelIndex &parent) override;
 
     // QAbstractProxyModel interface
+    /*!
+     */
     void setSourceModel(QAbstractItemModel *sourceModel) override;
+    /*!
+     */
     [[nodiscard]] QModelIndex mapToSource(const QModelIndex &proxyIndex) const override;
+    /*!
+     */
     [[nodiscard]] QModelIndex mapFromSource(const QModelIndex &sourceIndex) const override;
 
 Q_SIGNALS:

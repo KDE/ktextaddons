@@ -25,6 +25,8 @@ namespace AutoCorrectionUtils
  * \brief Represents opening and closing typographic quote characters.
  */
 struct TEXTAUTOCORRECTIONCORE_EXPORT TypographicQuotes {
+    /*!
+     */
     QChar begin; /*!< The opening quote character */
     QChar end; /*!< The closing quote character */
     /*!

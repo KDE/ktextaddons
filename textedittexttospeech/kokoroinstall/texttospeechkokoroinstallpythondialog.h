@@ -12,17 +12,32 @@ class QPushButton;
 namespace TextEditTextToSpeech
 {
 class TextToSpeechKokoroInstallPythonWidget;
+/*!
+ * \class TextEditTextToSpeech::TextToSpeechKokoroInstallPythonDialog
+ * \inmodule TextEditTextToSpeech
+ * \inheaderfile texttospeechkokoroinstallpythondialog.h
+ */
 class KOKOROINSTALLTEXTTOSPEECH_EXPORT TextToSpeechKokoroInstallPythonDialog : public QDialog
 {
     Q_OBJECT
 public:
+    /*!
+     */
     explicit TextToSpeechKokoroInstallPythonDialog(QWidget *parent = nullptr);
+    /*!
+     */
     ~TextToSpeechKokoroInstallPythonDialog() override;
 
+    /*!
+     */
     void setModules(const QStringList &modules);
+    /*!
+     */
     void startInstall();
 
 public Q_SLOTS:
+    /*!
+     */
     void reject() override;
 
 private:

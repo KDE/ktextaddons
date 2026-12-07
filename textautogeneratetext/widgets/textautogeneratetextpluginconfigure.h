@@ -20,10 +20,16 @@ namespace TextAutoGenerateText
 class TEXTAUTOGENERATETEXT_EXPORT TextAutoGenerateTextPluginConfigure
 {
 public:
+    /*!
+     */
     virtual ~TextAutoGenerateTextPluginConfigure() = default;
+    /*!
+     */
     virtual void showConfigureDialog(QWidget *parent) = 0;
 
 protected:
+    /*!
+     */
     TextAutoGenerateTextPluginConfigure() = default;
 
 private:

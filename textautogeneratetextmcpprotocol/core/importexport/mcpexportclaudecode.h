@@ -10,17 +10,34 @@
 class QJsonObject;
 namespace TextAutoGenerateTextMcpProtocolCore
 {
+/*!
+ * \class TextAutoGenerateTextMcpProtocolCore::McpExportClaudeCode
+ * \inmodule TextAutoGenerateTextMcpProtocolCore
+ * \inheaderfile mcpexportclaudecode.h
+ */
 class TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT McpExportClaudeCode
 {
 public:
+    /*!
+     */
     McpExportClaudeCode();
+    /*!
+     */
     ~McpExportClaudeCode();
 
+    /*!
+     */
     [[nodiscard]] bool isValid() const;
 
+    /*!
+     */
     void setServer(const McpServer &server);
+    /*!
+     */
     void setPath(const QString &path);
 
+    /*!
+     */
     [[nodiscard]] bool exportServer() const;
 
 private:

@@ -11,14 +11,27 @@
 #include <QWidget>
 class QTabWidget;
 class BergamotEngineLanguageWidget;
+/*!
+ * \class BergamotEngineWidget
+ * \inmodule TextTranslator
+ * \inheaderfile bergamotenginewidget.h
+ */
 class LIBBERGAMOT_EXPORT BergamotEngineWidget : public QWidget
 {
     Q_OBJECT
 public:
+    /*!
+     */
     explicit BergamotEngineWidget(QWidget *parent = nullptr);
+    /*!
+     */
     ~BergamotEngineWidget() override;
 
+    /*!
+     */
     void setSettingsInfo(const BergamotEngineUtils::SettingsInfo &info);
+    /*!
+     */
     [[nodiscard]] BergamotEngineUtils::SettingsInfo settingsInfo() const;
 
 private:

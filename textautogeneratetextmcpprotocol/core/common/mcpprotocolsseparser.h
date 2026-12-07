@@ -17,10 +17,23 @@ namespace TextAutoGenerateTextMcpProtocolCore
 class TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT McpProtocolSseParser
 {
 public:
+    /*!
+     * \class TextAutoGenerateTextMcpProtocolCore::McpProtocolSseParser::Event
+     * \inmodule TextAutoGenerateTextMcpProtocolCore
+     * \inheaderfile mcpprotocolsseparser.h
+     */
     struct TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT Event {
+        /*!
+         */
         QByteArray event = QByteArrayLiteral("message");
+        /*!
+         */
         QByteArray data;
+        /*!
+         */
         QByteArray id;
+        /*!
+         */
         [[nodiscard]] bool operator==(const Event &other) const = default;
     };
 
@@ -38,6 +51,8 @@ public:
      */
     void resetConnection();
 
+    /*!
+     */
     [[nodiscard]] QByteArray lastEventId() const;
     /*!
      * Reconnection delay in ms sent by server ("retry" field), -1 if not defined.
