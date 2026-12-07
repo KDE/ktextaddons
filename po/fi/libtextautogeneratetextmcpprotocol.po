@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 21:58+0000\n"
-"PO-Revision-Date: 2026-10-29 18:24+0200\n"
+"POT-Creation-Date: 2026-12-06 14:34+0000\n"
+"PO-Revision-Date: 2026-11-09 12:37+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -20,29 +20,29 @@ msgstr ""
 #: core/client/mcpprotocolclientprotocolmanager.cpp:443
 #, kde-format
 msgid "Initialize request timed out."
-msgstr ""
+msgstr "Valmistelupyynnön aikakatkaisu."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:624
 #, kde-format
 msgid "Invalid server settings."
-msgstr ""
+msgstr "Virheellisiä palvelinasetuksia."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:649
 #, kde-format
 msgid "Impossible to start client."
-msgstr ""
+msgstr "Asiakasta on mahdotonta käynnistää."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:909
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1011
 #, kde-format
 msgid "Unsupported protocol version: %1"
-msgstr ""
+msgstr "Ei-tuettu yhteyskäytäntöversio: %1"
 
 #: core/client/mcpserver.cpp:115
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSE"
-msgstr ""
+msgstr "SSE"
 
 #: core/client/mcpserver.cpp:117
 #, kde-format
@@ -88,32 +88,32 @@ msgstr ""
 msgid "Reject"
 msgstr ""
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:130
+#: core/server/mcpprotocolserverprotocolmanager.cpp:133
 #, kde-format
 msgid "Starting server"
 msgstr "Käynnistetään palvelinta"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:132
+#: core/server/mcpprotocolserverprotocolmanager.cpp:135
 #, kde-format
 msgid "Starting server on %1"
 msgstr "Käynnistetään palvelinta: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:872
+#: core/server/mcpprotocolserverprotocolmanager.cpp:923
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Asiakas perui pyynnön %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:889
+#: core/server/mcpprotocolserverprotocolmanager.cpp:940
 #, kde-format
 msgid "Error: %1"
 msgstr "Virhe: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:895
+#: core/server/mcpprotocolserverprotocolmanager.cpp:946
 #, kde-format
 msgid "Server started"
 msgstr "Palvelin käynnistynyt"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:908
+#: core/server/mcpprotocolserverprotocolmanager.cpp:959
 #, kde-format
 msgid "Server stopped"
 msgstr "Palvelin pysähtynyt"
@@ -134,7 +134,7 @@ msgstr "Parametrit:"
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
 #, kde-format
 msgid "(required)"
-msgstr ""
+msgstr "(vaaditaan)"
 
 #: core/server/mcpprotocolserverutils.cpp:252
 #, kde-format
@@ -286,41 +286,41 @@ msgstr "Nimi:"
 #, kde-format
 msgctxt "@title:window"
 msgid "Add Server from MCP Registry"
-msgstr ""
+msgstr "Lisää palvelin MCP-rekisteristä"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:39
 #, kde-format
 msgctxt "@action:button"
 msgid "Load More"
-msgstr ""
+msgstr "Lataa lisää"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:49
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search in MCP registry…"
-msgstr ""
+msgstr "Etsi MCP-rekisteristä…"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:137
 #, kde-format
 msgid "Loading…"
-msgstr ""
+msgstr "Ladataan…"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:154
 #, kde-format
 msgid "Impossible to load servers: %1"
-msgstr ""
+msgstr "Palvelimia on mahdotonta ladata: %1"
 
 #: widgets/client/addmcpregistryserverwidget.cpp:162
 #, kde-format
 msgid "Invalid answer from MCP registry."
-msgstr ""
+msgstr "Virheellinen vastaus MCP-rekisteristä."
 
 #: widgets/client/addmcpregistryserverwidget.cpp:172
 #, kde-format
 msgid "1 server"
 msgid_plural "%1 servers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 palvelin"
+msgstr[1] "%1 palvelinta"
 
 #: widgets/client/addmcpserverdialog.cpp:26
 #, kde-format
@@ -522,37 +522,37 @@ msgstr "Poista otsake"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Select a server to see its information."
-msgstr ""
+msgstr "Näytä palvelimen tiedot valitsemalla se."
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:58
 #, kde-format
 msgid "<b>Version:</b> %1"
-msgstr ""
+msgstr "<b>Versio:</b> %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:61
 #, kde-format
 msgid "<b>Repository:</b> %1"
-msgstr ""
+msgstr "<b>Tietovarasto:</b> %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:64
 #, kde-format
 msgid "<b>Website:</b> %1"
-msgstr ""
+msgstr "<b>Sivusto:</b> %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:70
 #, kde-format
 msgid "Remotes"
-msgstr ""
+msgstr "Etäkohteet"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:79
 #, kde-format
 msgid "Packages"
-msgstr ""
+msgstr "Paketit"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:85
 #, kde-format
 msgid "Registry: %1"
-msgstr ""
+msgstr "Rekisteri: %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:87
 #, kde-format
@@ -562,17 +562,17 @@ msgstr ""
 #: widgets/client/mcpregistryserverinfowidget.cpp:90
 #, kde-format
 msgid "Runtime: %1"
-msgstr ""
+msgstr "Suoritusaika: %1"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:94
 #, kde-format
 msgid "Environment variables:"
-msgstr ""
+msgstr "Ympäristömuuttujat:"
 
 #: widgets/client/mcpregistryserverinfowidget.cpp:101
 #, kde-format
 msgid "(secret)"
-msgstr ""
+msgstr "(salainen)"
 
 #: widgets/client/mcpserverlistview.cpp:66
 #: widgets/client/mcpserverwidget.cpp:63
@@ -599,7 +599,7 @@ msgstr "Muokkaa…"
 #, kde-format
 msgctxt "@action"
 msgid "Configure Tools…"
-msgstr ""
+msgstr "Työkaluasetukset…"
 
 #: widgets/client/mcpserverlistview.cpp:96
 #, kde-format
@@ -641,7 +641,7 @@ msgstr "Lisää palvelin…"
 #, kde-format
 msgctxt "@action"
 msgid "From MCP Registry…"
-msgstr ""
+msgstr "MCP-rekisteristä…"
 
 #: widgets/client/mcpserverwidget.cpp:71
 #, kde-format

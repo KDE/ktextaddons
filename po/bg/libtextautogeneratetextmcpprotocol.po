@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 21:58+0000\n"
+"POT-Creation-Date: 2026-12-06 14:34+0000\n"
 "PO-Revision-Date: 2026-11-28 10:20+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -90,32 +90,32 @@ msgstr "Приемане"
 msgid "Reject"
 msgstr "Отхвърляне"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:130
+#: core/server/mcpprotocolserverprotocolmanager.cpp:133
 #, kde-format
 msgid "Starting server"
 msgstr "Стартиране на сървъра"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:132
+#: core/server/mcpprotocolserverprotocolmanager.cpp:135
 #, kde-format
 msgid "Starting server on %1"
 msgstr "Стартиране на сървъра на %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:872
+#: core/server/mcpprotocolserverprotocolmanager.cpp:923
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Заявка %1, прекратена от клиента"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:889
+#: core/server/mcpprotocolserverprotocolmanager.cpp:940
 #, kde-format
 msgid "Error: %1"
 msgstr "Грешка: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:895
+#: core/server/mcpprotocolserverprotocolmanager.cpp:946
 #, kde-format
 msgid "Server started"
 msgstr "Сървърът е стартиран"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:908
+#: core/server/mcpprotocolserverprotocolmanager.cpp:959
 #, kde-format
 msgid "Server stopped"
 msgstr "Сървърът е спрян"

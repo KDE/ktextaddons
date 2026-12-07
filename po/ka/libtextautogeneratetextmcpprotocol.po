@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 21:58+0000\n"
+"POT-Creation-Date: 2026-12-06 14:34+0000\n"
 "PO-Revision-Date: 2026-12-03 05:28+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -91,32 +91,32 @@ msgstr "მიღება"
 msgid "Reject"
 msgstr "უარყოფა"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:130
+#: core/server/mcpprotocolserverprotocolmanager.cpp:133
 #, kde-format
 msgid "Starting server"
 msgstr "სერვერის გაშვება"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:132
+#: core/server/mcpprotocolserverprotocolmanager.cpp:135
 #, kde-format
 msgid "Starting server on %1"
 msgstr "სერვერის გაშვება %1-ზე"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:872
+#: core/server/mcpprotocolserverprotocolmanager.cpp:923
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "მოთხოვნა %1 გაუქმებულია კლიენტის მიერ"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:889
+#: core/server/mcpprotocolserverprotocolmanager.cpp:940
 #, kde-format
 msgid "Error: %1"
 msgstr "შეცდომა: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:895
+#: core/server/mcpprotocolserverprotocolmanager.cpp:946
 #, kde-format
 msgid "Server started"
 msgstr "სერვერი გაეშვა"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:908
+#: core/server/mcpprotocolserverprotocolmanager.cpp:959
 #, kde-format
 msgid "Server stopped"
 msgstr "სერვერი გაჩერდა"

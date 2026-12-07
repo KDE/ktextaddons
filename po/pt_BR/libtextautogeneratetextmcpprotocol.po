@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 21:58+0000\n"
-"PO-Revision-Date: 2026-12-03 09:29-0300\n"
+"POT-Creation-Date: 2026-12-06 14:34+0000\n"
+"PO-Revision-Date: 2026-12-06 06:34-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -90,32 +90,32 @@ msgstr "Aceitar"
 msgid "Reject"
 msgstr "Rejeitar"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:130
+#: core/server/mcpprotocolserverprotocolmanager.cpp:133
 #, kde-format
 msgid "Starting server"
 msgstr "Iniciando o servidor"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:132
+#: core/server/mcpprotocolserverprotocolmanager.cpp:135
 #, kde-format
 msgid "Starting server on %1"
 msgstr "Iniciando o servidor em %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:872
+#: core/server/mcpprotocolserverprotocolmanager.cpp:923
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Solicitação %1 cancelada pelo cliente"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:889
+#: core/server/mcpprotocolserverprotocolmanager.cpp:940
 #, kde-format
 msgid "Error: %1"
 msgstr "Erro: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:895
+#: core/server/mcpprotocolserverprotocolmanager.cpp:946
 #, kde-format
 msgid "Server started"
 msgstr "Servidor iniciado"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:908
+#: core/server/mcpprotocolserverprotocolmanager.cpp:959
 #, kde-format
 msgid "Server stopped"
 msgstr "Servidor parou"
@@ -126,11 +126,9 @@ msgid "List of Tools:"
 msgstr "Lista de ferramentas:"
 
 #: core/server/mcpprotocolserverutils.cpp:239
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgid "No arguments"
-msgstr "Argumentos:"
+msgstr "Sem argumentos"
 
 #: core/server/mcpprotocolserverutils.cpp:252
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
@@ -141,17 +139,17 @@ msgstr "(necessário)"
 #: core/server/mcpprotocolserverutils.cpp:252
 #, kde-format
 msgid "(optional)"
-msgstr ""
+msgstr "(opcional)"
 
 #: core/server/mcpprotocolserverutils.cpp:257
 #, kde-format
 msgid "[values: %1]"
-msgstr ""
+msgstr "[valores: %1]"
 
 #: core/server/mcpprotocolserverutils.cpp:260
 #, kde-format
 msgid "[default: %1]"
-msgstr ""
+msgstr "[padrão: %1]"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
