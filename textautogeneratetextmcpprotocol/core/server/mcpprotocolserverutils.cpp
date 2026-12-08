@@ -236,7 +236,7 @@ void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateT
         out << "      " << TextUtils::TextUtilsColorShell::bold(tool.toolName.leftJustified(nameWidth)) << "   " << tool.description << '\n';
         if (withArguments) {
             if (tool.arguments.isEmpty()) {
-                out << "         " << TextUtils::TextUtilsColorShell::dim(i18n("No arguments")) << '\n';
+                out << "         " << TextUtils::TextUtilsColorShell::dim(i18n("No arguments")) << '\n' << '\n';
                 continue;
             }
             qsizetype argNameWidth = 0;
@@ -262,6 +262,7 @@ void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateT
                 out << '\n';
             }
         }
+        out << '\n';
     }
 }
 
