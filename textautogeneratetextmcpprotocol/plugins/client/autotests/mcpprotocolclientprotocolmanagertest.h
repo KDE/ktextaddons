@@ -58,4 +58,5 @@ private Q_SLOTS:
     void shouldInitializeWhenDiscoverIsIgnored();
     void shouldIgnoreHttpErrorOfDiscover();
     void shouldStopWhenServerOnlySupportsStatelessProtocol();
+    void shouldSendRawRequest();
 };

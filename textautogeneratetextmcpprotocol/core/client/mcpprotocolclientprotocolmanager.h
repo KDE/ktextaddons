@@ -64,6 +64,7 @@ public:
         Complete,
         SetLoggingLevel,
         Discover,
+        RawRequest,
     };
     Q_ENUM(MethodType)
 
@@ -140,6 +141,14 @@ public:
      * read with McpProtocolGetPromptResult::fromJson(). Return request id, -1 if request was not sent.
      */
     [[nodiscard]] qint64 getPrompt(const QString &name, const QMap<QString, QString> &arguments = {});
+
+    /*!
+     * Send \a request as is (e.g. typed by user, for debugging). It must contain a "method".
+     * "id" is replaced by an internal id and "jsonrpc" is added if missing. Request is sent as soon as
+     * client is started, even before initialization and without checking server capabilities.
+     * Response is emitted with received() and MethodType::RawRequest. Return request id, -1 if request was not sent.
+     */
+    [[nodiscard]] qint64 sendRawRequest(const QJsonObject &request);
 
     /*!
      * Time to wait for a response. When it expires, request is cancelled and

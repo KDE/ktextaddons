@@ -1373,4 +1373,36 @@ void McpProtocolClientProtocolManagerTest::shouldStopWhenServerOnlySupportsState
     QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 0);
 }
 
+void McpProtocolClientProtocolManagerTest::shouldSendRawRequest()
+{
+    using MethodType = McpProtocolClientProtocolManager::MethodType;
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createHandler(u"2025-11-25"_s, [](const QJsonObject &obj, QTcpSocket *socket) {
+        // Page with a cursor: raw response must not be paginated
+        sendJson(socket, result(obj.value("id"_L1), QJsonObject{{"tools"_L1, QJsonArray{}}, {"nextCursor"_L1, u"next"_s}}));
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    const QJsonObject request{{"method"_L1, u"tools/list"_s}, {"id"_L1, u"foo"_s}};
+    // Client not started
+    QCOMPARE(manager.sendRawRequest(request), -1);
+    initialize(manager);
+    QCOMPARE(manager.sendRawRequest({}), -1);
+    QCOMPARE(manager.sendRawRequest(QJsonObject{{"method"_L1, u""_s}}), -1);
+    QCOMPARE(manager.executeAction(MethodType::RawRequest), -1);
+
+    const QSignalSpy receivedSpy(&manager, &McpProtocolClientProtocolManager::received);
+    const qint64 identifier = manager.sendRawRequest(request);
+    QVERIFY(identifier > 0);
+    QTRY_COMPARE(receivedSpy.count(), 1);
+    QCOMPARE(receivedSpy.at(0).at(1).value<MethodType>(), MethodType::RawRequest);
+    const QJsonObject response = receivedSpy.at(0).at(0).toJsonObject();
+    QCOMPARE(response.value("id"_L1).toInteger(), identifier);
+    QCOMPARE(response.value("result"_L1).toObject().value("nextCursor"_L1).toString(), u"next"_s);
+
+    const QList<QJsonObject> messages = postedMessages(fakeServer, u"tools/list"_s);
+    QCOMPARE(messages.count(), 1);
+    QCOMPARE(messages.constFirst().value("id"_L1).toInteger(), identifier);
+    QCOMPARE(messages.constFirst().value("jsonrpc"_L1).toString(), u"2.0"_s);
+}
+
 #include "moc_mcpprotocolclientprotocolmanagertest.cpp"

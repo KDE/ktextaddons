@@ -116,6 +116,9 @@ qint64 McpProtocolClientProtocolManager::executeAction(MethodType type)
     case MethodType::CallTool:
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Use callTool() to call a tool.";
         break;
+    case MethodType::RawRequest:
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Use sendRawRequest() to send a raw request.";
+        break;
     case MethodType::Initialize:
     case MethodType::Discover:
     case MethodType::ServerRequest:
@@ -487,6 +490,7 @@ bool McpProtocolClientProtocolManager::serverSupports(MethodType type) const
     case MethodType::Discover:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
+    case MethodType::RawRequest:
         break;
     }
     return true;
@@ -500,6 +504,26 @@ bool McpProtocolClientProtocolManager::setServer(const McpServer &server)
     }
     mServer = server;
     return true;
+}
+
+qint64 McpProtocolClientProtocolManager::sendRawRequest(const QJsonObject &request)
+{
+    if (!mClient || !mClientStarted) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Client was not initialized";
+        return -1;
+    }
+    if (request.value("method"_L1).toString().isEmpty()) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Raw request without method:" << request;
+        return -1;
+    }
+    QJsonObject obj = request;
+    if (!obj.contains("jsonrpc"_L1)) {
+        obj.insert("jsonrpc"_L1, u"2.0"_s);
+    }
+    // Responses are matched with internal ids
+    const qint64 identifier = requestId();
+    obj.insert("id"_L1, identifier);
+    return sendRequest(obj, identifier, MethodType::RawRequest);
 }
 
 qint64 McpProtocolClientProtocolManager::callTool(const QString &name, const QJsonObject &arguments)
@@ -800,6 +824,7 @@ QString McpProtocolClientProtocolManager::listKey(MethodType type)
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
     case MethodType::CallTool:
+    case MethodType::RawRequest:
         break;
     }
     return {};
