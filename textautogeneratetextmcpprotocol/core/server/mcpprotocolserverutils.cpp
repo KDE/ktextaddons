@@ -113,7 +113,9 @@ void McpProtocolServerUtils::saveSettings(const McpProtocolSettings &settings)
     saveSettings(KSharedConfig::openConfig(McpProtocolCommonUtils::serverConfigFileName()), settings);
 }
 
-void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments)
+namespace
+{
+void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments)
 {
     struct ArgumentInfo {
         QString name;
@@ -264,6 +266,7 @@ void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateT
             out << '\n';
         }
     }
+}
 }
 
 void McpProtocolServerUtils::printToolsWithArguments(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst)

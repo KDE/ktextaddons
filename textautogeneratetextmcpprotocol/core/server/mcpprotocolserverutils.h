@@ -85,7 +85,5 @@ TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT void printTools(const QList<TextAutoG
  * \param lst
  */
 TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT void printToolsWithArguments(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst);
-
-void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments);
 }
 }
