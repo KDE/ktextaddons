@@ -171,15 +171,24 @@ public:
     void setClientName(const QString &newClientName);
 
     /*!
-     * \brief isInitialized
-     * \return
+     * Return true when requests can be sent: server answered initialize or, with the stateless
+     * protocol (2026-07-28), server answered "server/discover".
      */
     [[nodiscard]] bool isInitialized() const;
     /*!
-     * \brief initializeResult
-     * \return
+     * Result of the initialize request. Empty with the stateless protocol (see isStateless()):
+     * server capabilities are then in discoverResult().
      */
     [[nodiscard]] TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeResult initializeResult() const;
+
+    /*!
+     * Return true when client uses the stateless protocol (2026-07-28): no initialize, each request
+     * carries protocol version, client capabilities and client info in its "_meta".
+     * It's used when server announces 2026-07-28 in its "server/discover" result, unless client
+     * supports elicitation, sampling or roots and server also supports initialize: server requests
+     * are not implemented with the stateless protocol.
+     */
+    [[nodiscard]] bool isStateless() const;
 
     /*!
      * Result of the "server/discover" request sent when client starts (protocol 2026-07-28).
@@ -221,6 +230,7 @@ public:
     /*!
      * Ask server to send log messages with \a level or higher (emitted with loggingMessageReceived()).
      * Server must support logging. Response is emitted with received() and MethodType::SetLoggingLevel.
+     * With the stateless protocol, \a level is sent in "_meta" of each request: a ping is sent with it.
      * Return request id, -1 if request was not sent.
      */
     [[nodiscard]] qint64 setLoggingLevel(McpProtocolUtils::LoggingLevel level);
@@ -407,6 +417,9 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discover();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discoverResponseReceived(const QJsonObject &obj);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discoverFailed();
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void startStateless();
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool serverRequestsSupported() const;
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT QJsonObject addStatelessMeta(const QJsonObject &request) const;
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolClientCapabilities clientCapabilities() const;
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation clientInfo() const;
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendInitializedNotification();
@@ -436,6 +449,10 @@ private:
     std::optional<TextAutoGenerateTextMcpProtocolCore::McpProtocolDiscoverResult> mDiscoverResult;
     // "server/discover" probe in progress
     bool mDiscovering = false;
+    // Protocol 2026-07-28: no initialize, state is sent in "_meta" of each request
+    bool mStateless = false;
+    // Stateless protocol: log level sent in "_meta" of each request
+    std::optional<McpProtocolUtils::LoggingLevel> mLogLevel;
     TextAutoGenerateTextMcpProtocolCore::McpServer mServer;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolClient *mClient = nullptr;
     QHash<qint64, PendingRequest> mPendingRequests;

@@ -44,6 +44,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolProgressNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolPromptListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolReadResourceRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRequestMeta>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolResourceListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolResourceUpdatedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRootsListChangedNotification>
@@ -262,6 +263,14 @@ qint64 McpProtocolClientProtocolManager::setLoggingLevel(McpProtocolUtils::Loggi
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid logging level";
         return -1;
     }
+    if (mStateless) {
+        // Protocol 2026-07-28 removed logging/setLevel: level is sent in "_meta" of each request
+        mLogLevel = level;
+        McpProtocolPingRequest pingRequest;
+        const qint64 identifier = requestId();
+        pingRequest.setId(identifier);
+        return sendRequest(McpProtocolPingRequest::toJson(pingRequest), identifier, MethodType::SetLoggingLevel);
+    }
     McpProtocolSetLevelRequestParams params;
     params.setLevel(level);
     McpProtocolSetLevelRequest request;
@@ -359,7 +368,8 @@ void McpProtocolClientProtocolManager::setRoots(const QList<McpProtocolRoot> &ro
         return;
     }
     mRoots = roots;
-    if (mRootsSupported && mInitialized) {
+    // Roots are not announced with the stateless protocol
+    if (mRootsSupported && mInitialized && !mStateless) {
         const McpProtocolRootsListChangedNotification notification;
         mClient->notify(McpProtocolRootsListChangedNotification::toJson(notification));
     }
@@ -400,8 +410,9 @@ qint64 McpProtocolClientProtocolManager::sendRequest(const QJsonObject &request,
     const qint64 originalId = pending.originalId;
     // Register before sending: transport can answer synchronously
     mPendingRequests.insert(identifier, std::move(pending));
+    const QJsonObject message = mStateless ? addStatelessMeta(request) : request;
     MessageInfo info;
-    info.message = request;
+    info.message = message;
     info.dateTime = QDateTime::currentDateTime();
     info.identifier = identifier;
     info.type = type;
@@ -410,7 +421,7 @@ qint64 McpProtocolClientProtocolManager::sendRequest(const QJsonObject &request,
     if (!mTimeoutTimer->isActive()) {
         mTimeoutTimer->start(std::min(mRequestTimeout, std::chrono::milliseconds(1000)));
     }
-    mClient->request(request);
+    mClient->request(message);
     return originalId;
 }
 
@@ -465,7 +476,8 @@ void McpProtocolClientProtocolManager::checkTimeouts()
 bool McpProtocolClientProtocolManager::serverSupports(MethodType type) const
 {
     // Server must declare capability before we use it
-    const McpProtocolServerCapabilities capabilities = mInitializeResult.capabilities();
+    const McpProtocolServerCapabilities capabilities =
+        mStateless && mDiscoverResult.has_value() ? mDiscoverResult->capabilities() : mInitializeResult.capabilities();
     switch (type) {
     case MethodType::ListTools:
     case MethodType::CallTool:
@@ -479,7 +491,8 @@ bool McpProtocolClientProtocolManager::serverSupports(MethodType type) const
         return capabilities.resources().has_value();
     case MethodType::SubscribeResource:
     case MethodType::UnsubscribeResource:
-        return capabilities.resources().has_value() && capabilities.resources()->subscribe().value_or(false);
+        // Protocol 2026-07-28 replaced resources/subscribe with subscriptions/listen, not implemented yet
+        return !mStateless && capabilities.resources().has_value() && capabilities.resources()->subscribe().value_or(false);
     case MethodType::Complete:
         return capabilities.completions().has_value();
     case MethodType::SetLoggingLevel:
@@ -582,6 +595,10 @@ void McpProtocolClientProtocolManager::cancelRequest(qint64 requestId, const QSt
 
 void McpProtocolClientProtocolManager::sendCancelledNotification(qint64 identifier, const QString &reason)
 {
+    if (mStateless) {
+        // No session with protocol 2026-07-28: response received later is ignored
+        return;
+    }
     McpProtocolCancelledNotificationParams params;
     params.setRequestId(McpProtocolUtils::RequestId(identifier));
     if (!reason.isEmpty()) {
@@ -624,6 +641,11 @@ void McpProtocolClientProtocolManager::stopClient()
 bool McpProtocolClientProtocolManager::isInitialized() const
 {
     return mInitialized;
+}
+
+bool McpProtocolClientProtocolManager::isStateless() const
+{
+    return mStateless;
 }
 
 McpProtocolInitializeResult McpProtocolClientProtocolManager::initializeResult() const
@@ -685,6 +707,8 @@ void McpProtocolClientProtocolManager::slotFinished()
     mInitializeResult = {};
     mDiscoverResult.reset();
     mDiscovering = false;
+    mStateless = false;
+    mLogLevel.reset();
     mPendingRequests.clear();
     mPendingUserRequests.clear();
     mTimeoutTimer->stop();
@@ -958,6 +982,10 @@ void McpProtocolClientProtocolManager::sendInitializedNotification()
 McpProtocolClientCapabilities McpProtocolClientProtocolManager::clientCapabilities() const
 {
     McpProtocolClientCapabilities capabilities;
+    if (mStateless) {
+        // Server requests (elicitation, sampling, roots) are not implemented with the stateless protocol
+        return capabilities;
+    }
     if (mElicitationSupported || mUrlElicitationSupported) {
         // Announce supported modes: "elicitation": { "form": {}, "url": {} }
         McpProtocolClientCapabilities::Elicitation elicitation;
@@ -1026,11 +1054,25 @@ void McpProtocolClientProtocolManager::discoverResponseReceived(const QJsonObjec
     }
     mDiscovering = false;
     mDiscoverResult = result;
-    // TODO use stateless protocol when server supports 2026-07-28 and it's fully implemented.
     const QStringList supportedVersions = result.supportedVersions();
-    const bool initializeSupported = std::any_of(supportedVersions.cbegin(), supportedVersions.cend(), [](const QString &version) {
-        return McpProtocolUtils::isInitializeProtocolVersion(McpProtocolUtils::convertProtocolVersionFromString(version));
-    });
+    bool initializeSupported = false;
+    bool statelessSupported = false;
+    for (const QString &version : supportedVersions) {
+        const McpProtocolUtils::ProtocolVersion protocolVersion = McpProtocolUtils::convertProtocolVersionFromString(version);
+        if (McpProtocolUtils::isInitializeProtocolVersion(protocolVersion)) {
+            initializeSupported = true;
+        } else if (protocolVersion == McpProtocolUtils::ProtocolVersion::V2026_07_28) {
+            statelessSupported = true;
+        }
+    }
+    // Server requests need initialize: use stateless protocol without them only when server requires it
+    if (statelessSupported && (!initializeSupported || !serverRequestsSupported())) {
+        if (serverRequestsSupported()) {
+            qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Elicitation, sampling and roots are not supported with the stateless protocol";
+        }
+        startStateless();
+        return;
+    }
     if (!initializeSupported) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "No supported protocol version:" << supportedVersions;
         Q_EMIT error(i18n("Unsupported protocol version: %1", supportedVersions.join(u", "_s)));
@@ -1038,6 +1080,44 @@ void McpProtocolClientProtocolManager::discoverResponseReceived(const QJsonObjec
         return;
     }
     initialize();
+}
+
+void McpProtocolClientProtocolManager::startStateless()
+{
+    // Protocol 2026-07-28: no initialize, server capabilities come from server/discover
+    qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Use stateless protocol";
+    mStateless = true;
+    mInitialized = true;
+    Q_EMIT initialized();
+}
+
+bool McpProtocolClientProtocolManager::serverRequestsSupported() const
+{
+    return mElicitationSupported || mUrlElicitationSupported || mSamplingSupported || mRootsSupported;
+}
+
+QJsonObject McpProtocolClientProtocolManager::addStatelessMeta(const QJsonObject &request) const
+{
+    // Each stateless request carries protocol version, client capabilities and client info.
+    // Values already set by caller (raw request) are kept.
+    QJsonObject params = request.value("params"_L1).toObject();
+    McpProtocolRequestMeta meta = McpProtocolRequestMeta::fromJson(params.value("_meta"_L1).toObject());
+    if (!meta.protocolVersion().has_value()) {
+        meta.setProtocolVersion(McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2026_07_28));
+    }
+    if (!meta.clientCapabilities().has_value()) {
+        meta.setClientCapabilities(clientCapabilities());
+    }
+    if (!meta.clientInfo().has_value()) {
+        meta.setClientInfo(clientInfo());
+    }
+    if (!meta.logLevel().has_value()) {
+        meta.setLogLevel(mLogLevel);
+    }
+    params["_meta"_L1] = McpProtocolRequestMeta::toJson(meta);
+    QJsonObject obj = request;
+    obj["params"_L1] = params;
+    return obj;
 }
 
 void McpProtocolClientProtocolManager::discoverFailed()

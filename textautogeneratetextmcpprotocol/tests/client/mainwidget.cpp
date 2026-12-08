@@ -205,8 +205,12 @@ void MainWidget::connectToServer()
         log(u"Client started, initializing…"_s);
     });
     connect(mManager, &McpProtocolClientProtocolManager::initialized, this, [this]() {
-        const auto result = mManager->initializeResult();
-        log(u"Initialized: server \"%1\" %2, protocol %3"_s.arg(result.serverInfo().name(), result.serverInfo().version(), result.protocolVersion()));
+        if (mManager->isStateless()) {
+            log(u"Ready: stateless protocol 2026-07-28"_s);
+        } else {
+            const auto result = mManager->initializeResult();
+            log(u"Initialized: server \"%1\" %2, protocol %3"_s.arg(result.serverInfo().name(), result.serverInfo().version(), result.protocolVersion()));
+        }
         updateButtons();
         if (std::exchange(mRunChecksWhenInitialized, false)) {
             runAllChecks();
