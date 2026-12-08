@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 09:18+0000\n"
-"PO-Revision-Date: 2026-11-30 21:28+0300\n"
+"PO-Revision-Date: 2026-12-07 17:41+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -130,7 +130,7 @@ msgstr "Sunucu geçersiz veya devre dışı bırakılmış."
 #: core/mcp/textautogeneratemcptoolsutils.cpp:85
 #, kde-format
 msgid "Read-only"
-msgstr "Saltokunur"
+msgstr "Salt okunur"
 
 #: core/mcp/textautogeneratemcptoolsutils.cpp:87
 #, kde-format
