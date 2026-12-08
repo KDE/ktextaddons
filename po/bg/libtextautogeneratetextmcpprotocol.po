@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 14:34+0000\n"
-"PO-Revision-Date: 2026-11-28 10:20+0100\n"
+"PO-Revision-Date: 2026-12-07 21:28+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -126,11 +126,9 @@ msgid "List of Tools:"
 msgstr "Списък с инструменти:"
 
 #: core/server/mcpprotocolserverutils.cpp:239
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgid "No arguments"
-msgstr "Аргументи:"
+msgstr "Без аргументи"
 
 #: core/server/mcpprotocolserverutils.cpp:252
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
@@ -141,17 +139,17 @@ msgstr "(задължително)"
 #: core/server/mcpprotocolserverutils.cpp:252
 #, kde-format
 msgid "(optional)"
-msgstr ""
+msgstr "(незадължително)"
 
 #: core/server/mcpprotocolserverutils.cpp:257
 #, kde-format
 msgid "[values: %1]"
-msgstr ""
+msgstr "[стойности: %1]"
 
 #: core/server/mcpprotocolserverutils.cpp:260
 #, kde-format
 msgid "[default: %1]"
-msgstr ""
+msgstr "[по подразбиране: %1]"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
@@ -278,12 +276,10 @@ msgid "Message received from client is too big."
 msgstr "Полученото съобщение от клиента е твърде голямо."
 
 #: widgets/client/addmcpinstalledserversdialog.cpp:25
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server from MCP Registry"
+#, kde-format
 msgctxt "@title:window"
 msgid "Add Server from Installed Servers"
-msgstr "Добавяне на сървър от MCP регистъра"
+msgstr "Добавяне на сървър от инсталирани сървъри"
 
 #: widgets/client/addmcpinstalledserverswidget.cpp:39
 #: widgets/client/addmcpserverwidget.cpp:38
@@ -647,7 +643,7 @@ msgstr "От MCP регистъра…"
 #, kde-format
 msgctxt "@action"
 msgid "From Installed Servers…"
-msgstr ""
+msgstr "От инсталирани сървъри…"
 
 #: widgets/client/mcpserverwidget.cpp:75
 #, kde-format

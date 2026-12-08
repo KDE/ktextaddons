@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: libtextautogeneratetextmcpprotocol\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 14:34+0000\n"
-"PO-Revision-Date: 2026-12-05 00:25+0100\n"
+"PO-Revision-Date: 2026-12-07 14:48+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -128,11 +128,9 @@ msgid "List of Tools:"
 msgstr "Lista de herramientas:"
 
 #: core/server/mcpprotocolserverutils.cpp:239
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgid "No arguments"
-msgstr "Argumentos:"
+msgstr "No hay argumentos"
 
 #: core/server/mcpprotocolserverutils.cpp:252
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
@@ -143,17 +141,17 @@ msgstr "(requerido)"
 #: core/server/mcpprotocolserverutils.cpp:252
 #, kde-format
 msgid "(optional)"
-msgstr ""
+msgstr "(opcional)"
 
 #: core/server/mcpprotocolserverutils.cpp:257
 #, kde-format
 msgid "[values: %1]"
-msgstr ""
+msgstr "[valores: %1]"
 
 #: core/server/mcpprotocolserverutils.cpp:260
 #, kde-format
 msgid "[default: %1]"
-msgstr ""
+msgstr "[predeterminado: %1]"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
