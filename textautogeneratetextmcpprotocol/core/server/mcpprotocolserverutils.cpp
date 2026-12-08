@@ -261,8 +261,8 @@ void McpProtocolServerUtils::printToolsDefinitions(const QList<TextAutoGenerateT
                 }
                 out << '\n';
             }
+            out << '\n';
         }
-        out << '\n';
     }
 }
 
