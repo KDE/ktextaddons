@@ -301,8 +301,6 @@ using JSONRPCResponse = std::variant<McpProtocolJSONRPCResultResponse, McpProtoc
 using JSONRPCMessage =
     std::variant<McpProtocolJSONRPCRequest, McpProtocolJSONRPCNotification, McpProtocolJSONRPCResultResponse, McpProtocolJSONRPCErrorResponse>;
 
-[[nodiscard]] QString getProgressTokenValue(const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProgressToken &token);
-
 [[nodiscard]] ClientNotification clientNotificationFromJson(const QJsonValue &val);
 [[nodiscard]] QJsonValue clientNotificationToJson(const ClientNotification &val);
 
@@ -391,10 +389,6 @@ embeddedResourceResourceFromJson(const QJsonValue &val);
 [[nodiscard]] QJsonObject serverNotificationToJson(const ServerNotification &val);
 [[nodiscard]] TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ServerNotification serverNotificationFromJson(const QJsonValue &val);
 
-[[nodiscard]] QJsonObject samplingMessageContentBlockToJson(const SamplingMessageContentBlock &val);
-[[nodiscard]] std::optional<TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::SamplingMessageContentBlock>
-samplingMessageContentBlockFromJson(const QJsonValue &val);
-
 [[nodiscard]] QJsonValue createMessageResultContentToJson(const CreateMessageResultContent &val);
 [[nodiscard]] TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::CreateMessageResultContent createMessageResultContentFromJson(const QJsonValue &val);
 
@@ -409,9 +403,6 @@ samplingMessageContentBlockFromJson(const QJsonValue &val);
 
 [[nodiscard]] QJsonValue clientResultToJson(const ClientResult &val);
 [[nodiscard]] TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ClientResult clientResultFromJson(const QJsonValue &val);
-
-[[nodiscard]] QJsonValue elicitResultContentValueToJson(const ElicitResultContentValue &val);
-[[nodiscard]] TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitResultContentValue elicitResultContentValueFromJson(const QJsonValue &val);
 
 [[nodiscard]] QJsonObject elicitResultContentToJson(const ElicitResultContent &val);
 [[nodiscard]] TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitResultContent elicitResultContentFromJson(const QJsonObject &obj);

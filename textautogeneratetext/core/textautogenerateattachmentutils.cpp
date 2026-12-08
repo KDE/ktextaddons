@@ -13,7 +13,9 @@
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
-QByteArray TextAutoGenerateAttachmentUtils::extractContentFromFile(const QString &fileName)
+namespace
+{
+QByteArray extractContentFromFile(const QString &fileName)
 {
     if (fileName.isEmpty()) {
         qCWarning(TEXTAUTOGENERATETEXT_CORE_LOG) << "FileName is empty. It's a bug";
@@ -28,6 +30,7 @@ QByteArray TextAutoGenerateAttachmentUtils::extractContentFromFile(const QString
     const QByteArray ba = f.readAll();
 
     return ba;
+}
 }
 
 QByteArray TextAutoGenerateAttachmentUtils::generateUniqueId(const QByteArray &messageId, int index)

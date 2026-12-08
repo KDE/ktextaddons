@@ -43,7 +43,6 @@ struct TEXTAUTOGENERATETEXTCORE_EXPORT AttachmentElementInfo {
     [[nodiscard]] bool isValid() const;
 };
 
-[[nodiscard]] QByteArray extractContentFromFile(const QString &fileName);
 [[nodiscard]] QByteArray generateUniqueId(const QByteArray &messageId, int index);
 /*!
  */

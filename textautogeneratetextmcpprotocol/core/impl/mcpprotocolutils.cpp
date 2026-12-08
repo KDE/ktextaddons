@@ -115,6 +115,101 @@ std::optional<Result> validContent(T &&content)
 }
 }
 
+namespace TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils
+{
+namespace
+{
+QString getProgressTokenValue(const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProgressToken &token)
+{
+    return std::visit(
+        [](const auto &arg) -> QString {
+            using T = std::decay_t<decltype(arg)>;
+            if constexpr (std::is_same_v<T, QString>) {
+                return arg;
+            } else {
+                return QString::number(arg);
+            }
+        },
+        token);
+}
+
+std::optional<TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::SamplingMessageContentBlock> samplingMessageContentBlockFromJson(const QJsonValue &val)
+{
+    if (!val.isObject()) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid SamplingMessageContentBlock: expected object";
+        return {};
+    }
+    const QJsonObject valObj = val.toObject();
+    const QString dispatchValue = valObj.value("type"_L1).toString();
+    if (dispatchValue == QLatin1StringView(McpProtocolTextContent::type())) {
+        return validContent<SamplingMessageContentBlock>(McpProtocolTextContent::fromJson(valObj));
+    } else if (dispatchValue == QLatin1StringView(McpProtocolImageContent::type())) {
+        return validContent<SamplingMessageContentBlock>(McpProtocolImageContent::fromJson(valObj));
+    } else if (dispatchValue == QLatin1StringView(McpProtocolAudioContent::type())) {
+        return validContent<SamplingMessageContentBlock>(McpProtocolAudioContent::fromJson(valObj));
+    } else if (dispatchValue == QLatin1StringView(McpProtocolToolUseContent::type())) {
+        return validContent<SamplingMessageContentBlock>(McpProtocolToolUseContent::fromJson(valObj));
+    } else if (dispatchValue == QLatin1StringView(McpProtocolToolResultContent::type())) {
+        return validContent<SamplingMessageContentBlock>(McpProtocolToolResultContent::fromJson(valObj));
+    }
+    qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid SamplingMessageContentBlock: unknown type \"" << dispatchValue << "\"";
+    return {};
+}
+
+QJsonObject samplingMessageContentBlockToJson(const SamplingMessageContentBlock &val)
+{
+    return std::visit(
+        [](const auto &v) -> QJsonObject {
+            using T = std::decay_t<decltype(v)>;
+            return T::toJson(v);
+        },
+        val);
+}
+
+QJsonValue elicitResultContentValueToJson(const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitResultContentValue &val)
+{
+    return std::visit(
+        [](const auto &v) -> QJsonValue {
+            using T = std::decay_t<decltype(v)>;
+            if constexpr (std::is_same_v<T, QStringList>) {
+                return QJsonArray::fromStringList(v);
+            } else {
+                return QJsonValue(v);
+            }
+        },
+        val);
+}
+
+TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitResultContentValue elicitResultContentValueFromJson(const QJsonValue &val)
+{
+    if (val.isArray()) {
+        QStringList list;
+        const QJsonArray arr = val.toArray();
+        list.reserve(arr.count());
+        for (const QJsonValue &v : arr) {
+            list.append(v.toString());
+        }
+        return ElicitResultContentValue(std::move(list));
+    }
+    if (val.isBool()) {
+        return ElicitResultContentValue(val.toBool());
+    }
+    if (val.isDouble()) {
+        const double number = val.toDouble();
+        if (std::trunc(number) == number && number >= std::numeric_limits<int>::min() && number <= std::numeric_limits<int>::max()) {
+            return ElicitResultContentValue(static_cast<int>(number));
+        }
+        return ElicitResultContentValue(number);
+    }
+    if (val.isString()) {
+        return ElicitResultContentValue(val.toString());
+    }
+    qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid ElicitResultContentValue: " << val;
+    return {};
+}
+}
+}
+
 TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::Role TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertRoleFromString(const QString &str)
 {
     if (str == "assistant"_L1) {
@@ -415,21 +510,6 @@ QJsonValue TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::clientNotifica
             return T::toJson(v);
         },
         val);
-}
-
-QString
-TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::getProgressTokenValue(const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProgressToken &token)
-{
-    return std::visit(
-        [](const auto &arg) -> QString {
-            using T = std::decay_t<decltype(arg)>;
-            if constexpr (std::is_same_v<T, QString>) {
-                return arg;
-            } else {
-                return QString::number(arg);
-            }
-        },
-        token);
 }
 
 QJsonValue
@@ -754,40 +834,6 @@ QJsonValue TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::createMessageR
         val);
 }
 
-std::optional<TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::SamplingMessageContentBlock>
-TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::samplingMessageContentBlockFromJson(const QJsonValue &val)
-{
-    if (!val.isObject()) {
-        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid SamplingMessageContentBlock: expected object";
-        return {};
-    }
-    const QJsonObject valObj = val.toObject();
-    const QString dispatchValue = valObj.value("type"_L1).toString();
-    if (dispatchValue == QLatin1StringView(McpProtocolTextContent::type())) {
-        return validContent<SamplingMessageContentBlock>(McpProtocolTextContent::fromJson(valObj));
-    } else if (dispatchValue == QLatin1StringView(McpProtocolImageContent::type())) {
-        return validContent<SamplingMessageContentBlock>(McpProtocolImageContent::fromJson(valObj));
-    } else if (dispatchValue == QLatin1StringView(McpProtocolAudioContent::type())) {
-        return validContent<SamplingMessageContentBlock>(McpProtocolAudioContent::fromJson(valObj));
-    } else if (dispatchValue == QLatin1StringView(McpProtocolToolUseContent::type())) {
-        return validContent<SamplingMessageContentBlock>(McpProtocolToolUseContent::fromJson(valObj));
-    } else if (dispatchValue == QLatin1StringView(McpProtocolToolResultContent::type())) {
-        return validContent<SamplingMessageContentBlock>(McpProtocolToolResultContent::fromJson(valObj));
-    }
-    qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid SamplingMessageContentBlock: unknown type \"" << dispatchValue << "\"";
-    return {};
-}
-
-QJsonObject TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::samplingMessageContentBlockToJson(const SamplingMessageContentBlock &val)
-{
-    return std::visit(
-        [](const auto &v) -> QJsonObject {
-            using T = std::decay_t<decltype(v)>;
-            return T::toJson(v);
-        },
-        val);
-}
-
 QString TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertProtocolVersionToString(
     TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion protocol)
 {
@@ -894,50 +940,6 @@ TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::clientResultFromJson(cons
         return McpProtocolGetTaskResult::fromJson(obj);
     }
     return McpProtocolResult::fromJson(obj);
-}
-
-QJsonValue TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::elicitResultContentValueToJson(
-    const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitResultContentValue &val)
-{
-    return std::visit(
-        [](const auto &v) -> QJsonValue {
-            using T = std::decay_t<decltype(v)>;
-            if constexpr (std::is_same_v<T, QStringList>) {
-                return QJsonArray::fromStringList(v);
-            } else {
-                return QJsonValue(v);
-            }
-        },
-        val);
-}
-
-TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitResultContentValue
-TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::elicitResultContentValueFromJson(const QJsonValue &val)
-{
-    if (val.isArray()) {
-        QStringList list;
-        const QJsonArray arr = val.toArray();
-        list.reserve(arr.count());
-        for (const QJsonValue &v : arr) {
-            list.append(v.toString());
-        }
-        return ElicitResultContentValue(std::move(list));
-    }
-    if (val.isBool()) {
-        return ElicitResultContentValue(val.toBool());
-    }
-    if (val.isDouble()) {
-        const double number = val.toDouble();
-        if (std::trunc(number) == number && number >= std::numeric_limits<int>::min() && number <= std::numeric_limits<int>::max()) {
-            return ElicitResultContentValue(static_cast<int>(number));
-        }
-        return ElicitResultContentValue(number);
-    }
-    if (val.isString()) {
-        return ElicitResultContentValue(val.toString());
-    }
-    qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid ElicitResultContentValue: " << val;
-    return {};
 }
 
 QJsonObject TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::elicitResultContentToJson(
