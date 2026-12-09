@@ -323,6 +323,8 @@ target_sources(
         server/mcpprotocolservertoolarguments.cpp
         server/mcpprotocolserverutils.h
         server/mcpprotocolserverutils.cpp
+        server/mcpprotocolservercommandlineparser.h
+        server/mcpprotocolservercommandlineparser.cpp
         client/mcpprotocolclient.h
         client/mcpprotocolclient.cpp
         client/mcpprotocolclientprotocolmanager.h
@@ -401,6 +403,7 @@ ecm_generate_headers(TextAutoGenerateTextMcpProtocol_Camelcasesmcpprotocolserver
     McpProtocolServerToolCall
     McpProtocolServerToolArguments
     McpProtocolServerUtils
+    McpProtocolServerCommandLineParser
     REQUIRED_HEADERS TextAutoGenerateTextMcpProtocol_mcpprotocolserver_HEADERS
     PREFIX TextAutoGenerateTextMcpProtocolCore
     RELATIVE server
