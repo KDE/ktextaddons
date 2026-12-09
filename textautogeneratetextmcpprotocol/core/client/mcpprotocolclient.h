@@ -9,6 +9,7 @@
 #include <QObject>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolPlugin>
 class QJsonObject;
+class QJsonValue;
 namespace TextAutoGenerateTextMcpProtocolCore
 {
 class McpProtocolPluginInterface;
@@ -56,6 +57,11 @@ public:
     /*!
      */
     void respond(const QJsonObject &obj);
+    /*!
+     * Ask transport to stop waiting for the response of request \a id.
+     * Return false when transport can't cancel it: "notifications/cancelled" must then be sent.
+     */
+    [[nodiscard]] bool cancelRequest(const QJsonValue &id);
 
 Q_SIGNALS:
     /*!

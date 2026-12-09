@@ -33,4 +33,11 @@ void McpClientStreamableHttpPluginInterface::send(const QJsonObject &obj)
     mClientStreamableHttp->send(obj);
 }
 
+bool McpClientStreamableHttpPluginInterface::cancelRequest(const QJsonValue &id)
+{
+    // Closing the stream is the cancellation: there is nothing left to cancel when it's already closed
+    mClientStreamableHttp->cancelRequest(id);
+    return true;
+}
+
 #include "moc_mcpclientstreamablehttpplugininterface.cpp"

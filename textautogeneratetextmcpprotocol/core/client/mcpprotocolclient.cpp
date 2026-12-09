@@ -83,6 +83,11 @@ void McpProtocolClient::respond(const QJsonObject &obj)
     emitNotificationOrRequest(obj);
 }
 
+bool McpProtocolClient::cancelRequest(const QJsonValue &id)
+{
+    return mPluginInterface && mPluginInterface->cancelRequest(id);
+}
+
 void McpProtocolClient::emitNotificationOrRequest(const QJsonObject &obj)
 {
     if (mPluginInterface) {

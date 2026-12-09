@@ -19,6 +19,7 @@ public:
     void start() override;
     void stop() override;
     void send(const QJsonObject &obj) override;
+    [[nodiscard]] bool cancelRequest(const QJsonValue &id) override;
 
 private:
     McpClientStreamableHttp *const mClientStreamableHttp;

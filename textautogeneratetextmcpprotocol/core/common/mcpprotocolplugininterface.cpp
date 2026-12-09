@@ -23,6 +23,11 @@ bool McpProtocolPluginInterface::canStart() const
     return mProtocolSettings.isValid();
 }
 
+bool McpProtocolPluginInterface::cancelRequest([[maybe_unused]] const QJsonValue &id)
+{
+    return false;
+}
+
 McpProtocolSettings McpProtocolPluginInterface::protocolSettings() const
 {
     return mProtocolSettings;

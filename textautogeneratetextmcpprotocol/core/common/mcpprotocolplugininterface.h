@@ -9,6 +9,7 @@
 #include <QObject>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
 class QJsonObject;
+class QJsonValue;
 namespace TextAutoGenerateTextMcpProtocolCore
 {
 /*!
@@ -46,6 +47,13 @@ public:
     /*!
      */
     virtual void send(const QJsonObject &obj) = 0;
+
+    /*!
+     * Stop waiting for the response of request \a id sent with send() (e.g. close its HTTP stream).
+     * Return true when transport cancelled it, false when transport can't cancel a request:
+     * caller must then send "notifications/cancelled". Default implementation returns false.
+     */
+    [[nodiscard]] virtual bool cancelRequest(const QJsonValue &id);
 
     /*!
      */

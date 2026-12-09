@@ -7,6 +7,7 @@
 #include "fakemcphttpserver.h"
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QPointer>
 #include <QSignalSpy>
 #include <QTcpSocket>
 #include <QTest>
@@ -98,6 +99,52 @@ QJsonObject discoverResult(const QStringList &versions, const QJsonObject &capab
                        {"ttlMs"_L1, 1000},
                        {"cacheScope"_L1, u"public"_s},
                        {"resultType"_L1, u"complete"_s}};
+}
+
+// Stateless server (protocol 2026-07-28) with \a capabilities: "subscriptions/listen" streams stay open,
+// they are stored in \a listenSockets.
+FakeMcpHttpServer::Handler createListenHandler(const QJsonObject &capabilities, QList<QPointer<QTcpSocket>> *listenSockets)
+{
+    const FakeMcpHttpServer::Handler handler = createHandler();
+    return [handler, capabilities, listenSockets](const FakeMcpHttpServer::Request &request, QTcpSocket *socket) {
+        const QJsonObject obj = request.json();
+        const QString method = obj.value("method"_L1).toString();
+        if (request.method == "POST" && method == "server/discover"_L1) {
+            sendJson(socket, result(obj.value("id"_L1), discoverResult({u"2026-07-28"_s}, capabilities)));
+        } else if (request.method == "POST" && method == "subscriptions/listen"_L1) {
+            listenSockets->append(socket);
+            const QJsonObject acknowledged{{"jsonrpc"_L1, u"2.0"_s},
+                                           {"method"_L1, u"notifications/subscriptions/acknowledged"_s},
+                                           {"params"_L1,
+                                            QJsonObject{{"_meta"_L1, QJsonObject{{"io.modelcontextprotocol/subscriptionId"_L1, obj.value("id"_L1)}}},
+                                                        {"notifications"_L1, obj.value("params"_L1).toObject().value("notifications"_L1)}}}};
+            FakeMcpHttpServer::sendEventStream(socket, FakeMcpHttpServer::jsonEvent(acknowledged), false);
+        } else {
+            handler(request, socket);
+        }
+    };
+}
+
+QJsonObject listenFilter(const QJsonObject &listenRequest)
+{
+    return listenRequest.value("params"_L1).toObject().value("notifications"_L1).toObject();
+}
+
+// Responses emitted with received() for requests of \a type (notifications are ignored)
+QList<QJsonObject> receivedResponses(const QSignalSpy &spy, McpProtocolClientProtocolManager::MethodType type)
+{
+    QList<QJsonObject> responses;
+    for (const QList<QVariant> &args : spy) {
+        if (args.at(1).value<McpProtocolClientProtocolManager::MethodType>() == type) {
+            responses.append(args.at(0).toJsonObject());
+        }
+    }
+    return responses;
+}
+
+bool isClosed(const QPointer<QTcpSocket> &socket)
+{
+    return !socket || socket->state() == QAbstractSocket::UnconnectedState;
 }
 
 TextAutoGenerateTextMcpProtocolCore::McpServer createServer(const FakeMcpHttpServer &fakeServer)
@@ -1358,12 +1405,9 @@ void McpProtocolClientProtocolManagerTest::shouldUseStatelessProtocol()
     QVERIFY(!meta.value("io.modelcontextprotocol/clientInfo"_L1).toObject().value("name"_L1).toString().isEmpty());
     QVERIFY(!meta.contains("io.modelcontextprotocol/logLevel"_L1));
 
-    // No session: cancellation is not sent
     const qint64 callId = manager.callTool(u"tool"_s);
     QVERIFY(callId > 0);
-    manager.cancelRequest(callId);
-    QTest::qWait(100);
-    QCOMPARE(postedMessages(fakeServer, u"notifications/cancelled"_s).count(), 0);
+    QTRY_COMPARE(postedMessages(fakeServer, u"tools/call"_s).count(), 1);
     // Progress token is kept with stateless "_meta"
     const QJsonObject callMeta = postedMessages(fakeServer, u"tools/call"_s).constFirst().value("params"_L1).toObject().value("_meta"_L1).toObject();
     QCOMPARE(callMeta.value("progressToken"_L1).toInteger(), callId);
@@ -1479,6 +1523,98 @@ void McpProtocolClientProtocolManagerTest::shouldStopWhenNoProtocolVersionIsSupp
     QTRY_COMPARE(finishedSpy.count(), 1);
     QVERIFY(!manager.isInitialized());
     QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 0);
+}
+
+void McpProtocolClientProtocolManagerTest::shouldListenWithStatelessProtocol()
+{
+    using MethodType = McpProtocolClientProtocolManager::MethodType;
+    QList<QPointer<QTcpSocket>> listenSockets;
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(
+        createListenHandler(QJsonObject{{"tools"_L1, QJsonObject{{"listChanged"_L1, true}}}, {"resources"_L1, QJsonObject{{"subscribe"_L1, true}}}},
+                            &listenSockets));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    const QSignalSpy toolsListChangedSpy(&manager, &McpProtocolClientProtocolManager::toolsListChanged);
+    const QSignalSpy resourceUpdatedSpy(&manager, &McpProtocolClientProtocolManager::resourceUpdated);
+    const QSignalSpy receivedSpy(&manager, &McpProtocolClientProtocolManager::received);
+    const QSignalSpy errorSpy(&manager, &McpProtocolClientProtocolManager::error);
+    initialize(manager);
+    QVERIFY(manager.isStateless());
+
+    // Server announced list changes: client listens to them
+    QTRY_COMPARE(listenSockets.count(), 1);
+    QList<QJsonObject> listenRequests = postedMessages(fakeServer, u"subscriptions/listen"_s);
+    QCOMPARE(listenRequests.count(), 1);
+    QCOMPARE(listenFilter(listenRequests.at(0)), QJsonObject({{"toolsListChanged"_L1, true}}));
+    QCOMPARE(listenRequests.at(0).value("params"_L1).toObject().value("_meta"_L1).toObject().value("io.modelcontextprotocol/protocolVersion"_L1).toString(),
+             u"2026-07-28"_s);
+    FakeMcpHttpServer::sendEvents(listenSockets.at(0),
+                                  FakeMcpHttpServer::jsonEvent(QJsonObject{{"jsonrpc"_L1, u"2.0"_s}, {"method"_L1, u"notifications/tools/list_changed"_s}}));
+    QTRY_COMPARE(toolsListChangedSpy.count(), 1);
+
+    // Subscription changes filter: a new stream is opened, previous one is closed
+    QCOMPARE(manager.unsubscribeResource(u"file:///a"_s), -1);
+    const qint64 subscribeId = manager.subscribeResource(u"file:///a"_s);
+    QVERIFY(subscribeId > 0);
+    QTRY_COMPARE(listenSockets.count(), 2);
+    listenRequests = postedMessages(fakeServer, u"subscriptions/listen"_s);
+    QCOMPARE(listenFilter(listenRequests.at(1)), QJsonObject({{"toolsListChanged"_L1, true}, {"resourceSubscriptions"_L1, QJsonArray{u"file:///a"_s}}}));
+    QTRY_VERIFY(isClosed(listenSockets.at(0)));
+    // Response is emitted when server acknowledged new filter
+    QTRY_COMPARE(receivedResponses(receivedSpy, MethodType::SubscribeResource).count(), 1);
+    QCOMPARE(receivedResponses(receivedSpy, MethodType::SubscribeResource).constFirst().value("id"_L1).toInteger(), subscribeId);
+    QVERIFY(receivedResponses(receivedSpy, MethodType::SubscribeResource).constFirst().contains("result"_L1));
+    QVERIFY(postedMessages(fakeServer, u"resources/subscribe"_s).isEmpty());
+    QVERIFY(postedMessages(fakeServer, u"notifications/cancelled"_s).isEmpty());
+
+    FakeMcpHttpServer::sendEvents(listenSockets.at(1),
+                                  FakeMcpHttpServer::jsonEvent(QJsonObject{{"jsonrpc"_L1, u"2.0"_s},
+                                                                           {"method"_L1, u"notifications/resources/updated"_s},
+                                                                           {"params"_L1, QJsonObject{{"uri"_L1, u"file:///a"_s}}}}));
+    QTRY_COMPARE(resourceUpdatedSpy.count(), 1);
+    QCOMPARE(resourceUpdatedSpy.at(0).at(0).toString(), u"file:///a"_s);
+
+    const qint64 unsubscribeId = manager.unsubscribeResource(u"file:///a"_s);
+    QVERIFY(unsubscribeId > 0);
+    QTRY_COMPARE(listenSockets.count(), 3);
+    QCOMPARE(listenFilter(postedMessages(fakeServer, u"subscriptions/listen"_s).at(2)), QJsonObject({{"toolsListChanged"_L1, true}}));
+    QTRY_VERIFY(isClosed(listenSockets.at(1)));
+    QTRY_COMPARE(receivedResponses(receivedSpy, MethodType::UnsubscribeResource).count(), 1);
+    QCOMPARE(receivedResponses(receivedSpy, MethodType::UnsubscribeResource).constFirst().value("id"_L1).toInteger(), unsubscribeId);
+    // Closing streams is not an error
+    QCOMPARE(errorSpy.count(), 0);
+
+    manager.stopClient();
+    QTRY_VERIFY(isClosed(listenSockets.at(2)));
+}
+
+void McpProtocolClientProtocolManagerTest::shouldListenOnlyForSubscribedResources()
+{
+    using MethodType = McpProtocolClientProtocolManager::MethodType;
+    QList<QPointer<QTcpSocket>> listenSockets;
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createListenHandler(QJsonObject{{"resources"_L1, QJsonObject{{"subscribe"_L1, true}}}}, &listenSockets));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    const QSignalSpy receivedSpy(&manager, &McpProtocolClientProtocolManager::received);
+    initialize(manager);
+    // No list change announced: nothing to listen
+    QTest::qWait(100);
+    QVERIFY(postedMessages(fakeServer, u"subscriptions/listen"_s).isEmpty());
+
+    QVERIFY(manager.subscribeResource(u"file:///a"_s) > 0);
+    QTRY_COMPARE(listenSockets.count(), 1);
+    QCOMPARE(listenFilter(postedMessages(fakeServer, u"subscriptions/listen"_s).at(0)),
+             QJsonObject({{"resourceSubscriptions"_L1, QJsonArray{u"file:///a"_s}}}));
+    QTRY_COMPARE(receivedResponses(receivedSpy, MethodType::SubscribeResource).count(), 1);
+
+    // Last resource unsubscribed: stream is closed, no new stream
+    const qint64 unsubscribeId = manager.unsubscribeResource(u"file:///a"_s);
+    QVERIFY(unsubscribeId > 0);
+    QTRY_COMPARE(receivedResponses(receivedSpy, MethodType::UnsubscribeResource).count(), 1);
+    QCOMPARE(receivedResponses(receivedSpy, MethodType::UnsubscribeResource).constFirst().value("id"_L1).toInteger(), unsubscribeId);
+    QTRY_VERIFY(isClosed(listenSockets.at(0)));
+    QTest::qWait(100);
+    QCOMPARE(postedMessages(fakeServer, u"subscriptions/listen"_s).count(), 1);
 }
 
 void McpProtocolClientProtocolManagerTest::shouldSendRawRequest()

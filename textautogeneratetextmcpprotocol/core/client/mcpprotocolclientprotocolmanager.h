@@ -16,6 +16,7 @@
 #include <QList>
 #include <QMap>
 #include <QObject>
+#include <QStringList>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolImplementation>
@@ -25,6 +26,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 #include <chrono>
 #include <optional>
+#include <utility>
 class QTimer;
 namespace TextAutoGenerateTextMcpProtocolCore
 {
@@ -65,6 +67,7 @@ public:
         SetLoggingLevel,
         Discover,
         RawRequest,
+        SubscriptionsListen,
     };
     Q_ENUM(MethodType)
 
@@ -212,11 +215,14 @@ public:
      * Subscribe to updates of resource \a uri: resourceUpdated() is then emitted when it changes.
      * Server must support resources subscription. Response is emitted with received() and
      * MethodType::SubscribeResource. Return request id, -1 if request was not sent.
+     * With the stateless protocol, \a uri is added to the filter of "subscriptions/listen":
+     * response is emitted when server acknowledged the new filter.
      */
     [[nodiscard]] qint64 subscribeResource(const QString &uri);
     /*!
      * Stop receiving updates of resource \a uri. Response is emitted with received() and
      * MethodType::UnsubscribeResource. Return request id, -1 if request was not sent.
+     * With the stateless protocol, \a uri is removed from the filter of "subscriptions/listen".
      */
     [[nodiscard]] qint64 unsubscribeResource(const QString &uri);
 
@@ -420,6 +426,12 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void startStateless();
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool serverRequestsSupported() const;
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT QJsonObject addStatelessMeta(const QJsonObject &request) const;
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT qint64 statelessSubscriptionRequest(const QString &uri, MethodType type);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void openListen();
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void closeListen();
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listenResponseReceived(const QJsonObject &obj, const PendingRequest &pending);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void subscriptionsAcknowledged(const QJsonObject &obj);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void finishSubscriptionChanges(const std::optional<QJsonValue> &error = std::nullopt);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolClientCapabilities clientCapabilities() const;
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation clientInfo() const;
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendInitializedNotification();
@@ -453,6 +465,13 @@ private:
     bool mStateless = false;
     // Stateless protocol: log level sent in "_meta" of each request
     std::optional<McpProtocolUtils::LoggingLevel> mLogLevel;
+    // Stateless protocol: "subscriptions/listen" request in progress, -1 if none.
+    // Server sends list changes and resource updates in its stream.
+    qint64 mListenRequestId = -1;
+    // Stateless protocol: subscribed resources, sent in filter of "subscriptions/listen"
+    QStringList mResourceSubscriptions;
+    // Stateless protocol: subscribe/unsubscribe requests answered when server acknowledged new filter
+    QList<std::pair<qint64, MethodType>> mPendingSubscriptionChanges;
     TextAutoGenerateTextMcpProtocolCore::McpServer mServer;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolClient *mClient = nullptr;
     QHash<qint64, PendingRequest> mPendingRequests;

@@ -31,6 +31,8 @@ namespace
 constexpr int defaultReconnectDelay = 1000;
 constexpr int maxReconnectDelay = 30000;
 constexpr int maxReconnectAttempts = 5;
+// Id of the request whose response is read by a QNetworkReply
+constexpr char requestIdProperty[] = "mcpRequestId";
 [[nodiscard]] bool isEventStream(const QNetworkReply *reply)
 {
     return reply->header(QNetworkRequest::ContentTypeHeader).toString().startsWith("text/event-stream"_L1);
@@ -125,7 +127,7 @@ void McpClientStreamableHttp::send(const QJsonObject &obj)
         stream->requestId = obj.value("id"_L1);
     }
     QNetworkReply *reply = mNetworkAccessManager->post(request, QJsonDocument(obj).toJson(QJsonDocument::Compact));
-    trackReply(reply);
+    trackReply(reply, stream->requestId);
     connect(reply, &QNetworkReply::readyRead, this, [this, reply, stream]() {
         if (stream->isInitializeRequest && mSessionId.isEmpty()) {
             // Initialize result can be received in SSE stream before end of reply:
@@ -231,7 +233,7 @@ void McpClientStreamableHttp::resumeRequestStream(const RequestStreamPtr &stream
     request.setRawHeader("Last-Event-ID"_ba, stream->parser.lastEventId());
     stream->parser.resetConnection();
     QNetworkReply *reply = mNetworkAccessManager->get(request);
-    trackReply(reply);
+    trackReply(reply, stream->requestId);
     connect(reply, &QNetworkReply::readyRead, this, [this, reply, stream]() {
         const QByteArray data = reply->readAll();
         if (!data.isEmpty()) {
@@ -273,12 +275,35 @@ void McpClientStreamableHttp::requestFailed(RequestStream *stream, const QString
     Q_EMIT received(McpClientUtils::createConnectionErrorResponse(stream->requestId, errorMessage));
 }
 
-void McpClientStreamableHttp::trackReply(QNetworkReply *reply)
+void McpClientStreamableHttp::trackReply(QNetworkReply *reply, const QJsonValue &requestId)
 {
     mPendingReplies.removeIf([](const QPointer<QNetworkReply> &pending) {
         return pending.isNull();
     });
+    if (!requestId.isUndefined()) {
+        reply->setProperty(requestIdProperty, requestId.toVariant());
+    }
     mPendingReplies.append(reply);
+}
+
+void McpClientStreamableHttp::cancelRequest(const QJsonValue &id)
+{
+    mPendingReplies.removeIf([this, &id](const QPointer<QNetworkReply> &reply) {
+        if (reply.isNull()) {
+            return true;
+        }
+        const QVariant requestId = reply->property(requestIdProperty);
+        if (!requestId.isValid() || QJsonValue::fromVariant(requestId) != id) {
+            return false;
+        }
+        // No response will be emitted for this request
+        qCDebug(AUTOGENERATETEXT_MCPPROTOCOLCLIENT_PLUGIN_LIB_LOG) << "Close stream of request" << id;
+        // Only our connections: QNetworkAccessManager uses signals of reply to abort it
+        reply->disconnect(this);
+        reply->abort();
+        reply->deleteLater();
+        return true;
+    });
 }
 
 void McpClientStreamableHttp::abortPendingReplies()

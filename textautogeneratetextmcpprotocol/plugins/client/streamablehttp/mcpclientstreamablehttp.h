@@ -29,6 +29,8 @@ public:
 
     void send(const QJsonObject &obj) override;
     void stop() override;
+    // Close stream of request \a id: it's how a request is cancelled with protocol 2026-07-28
+    void cancelRequest(const QJsonValue &id);
 
 private:
     // State of the SSE stream returned by a POST
@@ -52,7 +54,7 @@ private:
     void postFinished(QNetworkReply *reply, const RequestStreamPtr &stream);
     void requestStreamFinished(const RequestStreamPtr &stream);
     void resumeRequestStream(const RequestStreamPtr &stream);
-    void trackReply(QNetworkReply *reply);
+    void trackReply(QNetworkReply *reply, const QJsonValue &requestId = {});
     void requestFailed(RequestStream *stream, const QString &errorMessage);
     void abortPendingReplies();
     void openEventStream();

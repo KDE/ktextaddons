@@ -50,6 +50,8 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRootsListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSetLevelRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscribeRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscriptionsAcknowledgedNotification>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscriptionsListenRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolToolListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUnsubscribeRequest>
 using namespace Qt::Literals::StringLiterals;
@@ -58,6 +60,8 @@ namespace
 {
 // Avoid infinite loop when server always returns a cursor
 constexpr int maxPages = 100;
+// "subscriptions/listen" closed by server sooner is not opened again: avoid infinite loop
+constexpr qint64 minListenDurationMs = 1000;
 }
 McpProtocolClientProtocolManager::McpProtocolClientProtocolManager(const TextAutoGenerateTextMcpProtocolCore::McpServer &server, QObject *parent)
     : QObject{parent}
@@ -122,6 +126,7 @@ qint64 McpProtocolClientProtocolManager::executeAction(MethodType type)
         break;
     case MethodType::Initialize:
     case MethodType::Discover:
+    case MethodType::SubscriptionsListen:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "It's a bug. MethodType" << type << "can't be executed by client.";
@@ -205,6 +210,9 @@ qint64 McpProtocolClientProtocolManager::resourceSubscriptionRequest(const QStri
     if (uri.isEmpty()) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "resource uri is empty";
         return -1;
+    }
+    if (mStateless) {
+        return statelessSubscriptionRequest(uri, type);
     }
     const qint64 identifier = requestId();
     QJsonObject request;
@@ -309,7 +317,10 @@ bool McpProtocolClientProtocolManager::takePendingUserRequest(const McpProtocolU
     if (mPendingUserRequests.isEmpty()) {
         // User answered: give server full timeout to answer pending requests
         for (auto &pending : mPendingRequests) {
-            pending.deadline = QDeadlineTimer(mRequestTimeout);
+            // subscriptions/listen never times out
+            if (pending.type != MethodType::SubscriptionsListen) {
+                pending.deadline = QDeadlineTimer(mRequestTimeout);
+            }
         }
     }
     return true;
@@ -491,8 +502,7 @@ bool McpProtocolClientProtocolManager::serverSupports(MethodType type) const
         return capabilities.resources().has_value();
     case MethodType::SubscribeResource:
     case MethodType::UnsubscribeResource:
-        // Protocol 2026-07-28 replaced resources/subscribe with subscriptions/listen, not implemented yet
-        return !mStateless && capabilities.resources().has_value() && capabilities.resources()->subscribe().value_or(false);
+        return capabilities.resources().has_value() && capabilities.resources()->subscribe().value_or(false);
     case MethodType::Complete:
         return capabilities.completions().has_value();
     case MethodType::SetLoggingLevel:
@@ -501,6 +511,7 @@ bool McpProtocolClientProtocolManager::serverSupports(MethodType type) const
     case MethodType::Ping:
     case MethodType::Initialize:
     case MethodType::Discover:
+    case MethodType::SubscriptionsListen:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
     case MethodType::RawRequest:
@@ -583,7 +594,7 @@ void McpProtocolClientProtocolManager::cancelRequest(qint64 requestId, const QSt
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Request not found:" << requestId;
         return;
     }
-    if (it->type == MethodType::Initialize || it->type == MethodType::Discover) {
+    if (it->type == MethodType::Initialize || it->type == MethodType::Discover || it->type == MethodType::SubscriptionsListen) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Initialize request can't be cancelled";
         return;
     }
@@ -595,8 +606,8 @@ void McpProtocolClientProtocolManager::cancelRequest(qint64 requestId, const QSt
 
 void McpProtocolClientProtocolManager::sendCancelledNotification(qint64 identifier, const QString &reason)
 {
-    if (mStateless) {
-        // No session with protocol 2026-07-28: response received later is ignored
+    // Protocol 2026-07-28 over HTTP: no session, request is cancelled by closing its stream
+    if (mStateless && mClient->cancelRequest(QJsonValue(identifier))) {
         return;
     }
     McpProtocolCancelledNotificationParams params;
@@ -709,6 +720,9 @@ void McpProtocolClientProtocolManager::slotFinished()
     mDiscovering = false;
     mStateless = false;
     mLogLevel.reset();
+    mListenRequestId = -1;
+    mResourceSubscriptions.clear();
+    mPendingSubscriptionChanges.clear();
     mPendingRequests.clear();
     mPendingUserRequests.clear();
     mTimeoutTimer->stop();
@@ -735,6 +749,10 @@ void McpProtocolClientProtocolManager::slotReceived(const QJsonObject &message)
             if (type == MethodType::Discover) {
                 // Internal probe: not forwarded with received()
                 discoverResponseReceived(obj);
+                return;
+            } else if (type == MethodType::SubscriptionsListen) {
+                // Internal request: not forwarded with received()
+                listenResponseReceived(obj, pending);
                 return;
             } else if (type == MethodType::Initialize) {
                 initializeResponseReceived(obj);
@@ -803,6 +821,8 @@ void McpProtocolClientProtocolManager::serverNotificationReceived(const QJsonObj
         Q_EMIT loggingMessageReceived(McpProtocolLoggingMessageNotification::fromJson(obj).params());
     } else if (method == QLatin1StringView(McpProtocolProgressNotification::type())) {
         progressNotificationReceived(obj);
+    } else if (method == QLatin1StringView(McpProtocolSubscriptionsAcknowledgedNotification::type())) {
+        subscriptionsAcknowledged(obj);
     } else {
         qDebug() << "obj received not emitted" << obj;
     }
@@ -845,6 +865,7 @@ QString McpProtocolClientProtocolManager::listKey(MethodType type)
     case MethodType::Ping:
     case MethodType::Initialize:
     case MethodType::Discover:
+    case MethodType::SubscriptionsListen:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
     case MethodType::CallTool:
@@ -1088,7 +1109,126 @@ void McpProtocolClientProtocolManager::startStateless()
     qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Use stateless protocol";
     mStateless = true;
     mInitialized = true;
+    // List changes are only sent in stream of subscriptions/listen
+    openListen();
     Q_EMIT initialized();
+}
+
+qint64 McpProtocolClientProtocolManager::statelessSubscriptionRequest(const QString &uri, MethodType type)
+{
+    // Protocol 2026-07-28 removed resources/subscribe: subscribed resources are a filter of subscriptions/listen
+    if (type == MethodType::SubscribeResource) {
+        if (!mResourceSubscriptions.contains(uri)) {
+            mResourceSubscriptions.append(uri);
+        }
+    } else if (!mResourceSubscriptions.removeOne(uri)) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Resource is not subscribed:" << uri;
+        return -1;
+    }
+    // Not sent: response is emitted when server acknowledged the new filter
+    const qint64 identifier = requestId();
+    mPendingSubscriptionChanges.append({identifier, type});
+    openListen();
+    return identifier;
+}
+
+void McpProtocolClientProtocolManager::openListen()
+{
+    // Filter can't be changed: open a new stream with the new filter
+    closeListen();
+    McpProtocolSubscriptionFilter filter;
+    const McpProtocolServerCapabilities capabilities = mDiscoverResult.has_value() ? mDiscoverResult->capabilities() : McpProtocolServerCapabilities();
+    if (capabilities.tools().has_value() && capabilities.tools()->listChanged().value_or(false)) {
+        filter.setToolsListChanged(true);
+    }
+    if (capabilities.prompts().has_value() && capabilities.prompts()->listChanged().value_or(false)) {
+        filter.setPromptsListChanged(true);
+    }
+    if (capabilities.resources().has_value() && capabilities.resources()->listChanged().value_or(false)) {
+        filter.setResourcesListChanged(true);
+    }
+    if (!mResourceSubscriptions.isEmpty()) {
+        filter.setResourceSubscriptions(mResourceSubscriptions);
+    }
+    if (filter == McpProtocolSubscriptionFilter()) {
+        // Nothing to listen: last resource was unsubscribed. Answer when control returns to event loop.
+        QTimer::singleShot(0, this, [this]() {
+            if (mListenRequestId < 0) {
+                finishSubscriptionChanges();
+            }
+        });
+        return;
+    }
+    McpProtocolSubscriptionsListenRequestParams params;
+    params.setNotifications(std::move(filter));
+    McpProtocolSubscriptionsListenRequest request;
+    const qint64 identifier = requestId();
+    request.setId(identifier);
+    request.setParams(std::move(params));
+    mListenRequestId = identifier;
+    sendRequest(McpProtocolSubscriptionsListenRequest::toJson(request), identifier, MethodType::SubscriptionsListen);
+    // Stream stays open until server or client closes it
+    if (const auto it = mPendingRequests.find(identifier); it != mPendingRequests.end()) {
+        it->deadline = QDeadlineTimer(QDeadlineTimer::Forever);
+    }
+}
+
+void McpProtocolClientProtocolManager::closeListen()
+{
+    if (mListenRequestId < 0) {
+        return;
+    }
+    const qint64 identifier = std::exchange(mListenRequestId, -1);
+    if (mPendingRequests.remove(identifier)) {
+        sendCancelledNotification(identifier, {});
+    }
+}
+
+void McpProtocolClientProtocolManager::listenResponseReceived(const QJsonObject &obj, const PendingRequest &pending)
+{
+    // Request is not pending anymore: it was the current one
+    mListenRequestId = -1;
+    if (const QJsonValue error = obj.value("error"_L1); !error.isUndefined()) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "subscriptions/listen failed:" << error;
+        finishSubscriptionChanges(error);
+        return;
+    }
+    // Server ended subscription (e.g. it's stopping): listen again
+    finishSubscriptionChanges();
+    if (pending.elapsed.elapsed() < minListenDurationMs) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "subscriptions/listen closed too soon by server, don't listen anymore";
+        return;
+    }
+    openListen();
+}
+
+void McpProtocolClientProtocolManager::subscriptionsAcknowledged(const QJsonObject &obj)
+{
+    if (mListenRequestId < 0) {
+        return;
+    }
+    // Acknowledgement of a previous (closed) stream must be ignored
+    const QJsonValue subscriptionId = obj.value("params"_L1).toObject().value("_meta"_L1).toObject().value("io.modelcontextprotocol/subscriptionId"_L1);
+    if (!subscriptionId.isUndefined() && subscriptionId.toInteger(-1) != mListenRequestId) {
+        qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Ignore acknowledgement of subscription" << subscriptionId;
+        return;
+    }
+    finishSubscriptionChanges();
+}
+
+void McpProtocolClientProtocolManager::finishSubscriptionChanges(const std::optional<QJsonValue> &error)
+{
+    // A slot connected to received() can subscribe again
+    const QList<std::pair<qint64, MethodType>> changes = std::exchange(mPendingSubscriptionChanges, {});
+    for (const auto &[identifier, type] : changes) {
+        QJsonObject response{{"jsonrpc"_L1, u"2.0"_s}, {"id"_L1, identifier}};
+        if (error.has_value()) {
+            response.insert("error"_L1, *error);
+        } else {
+            response.insert("result"_L1, QJsonObject());
+        }
+        Q_EMIT received(response, type);
+    }
 }
 
 bool McpProtocolClientProtocolManager::serverRequestsSupported() const
