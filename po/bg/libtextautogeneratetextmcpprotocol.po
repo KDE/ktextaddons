@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 14:34+0000\n"
+"POT-Creation-Date: 2026-12-08 18:31+0000\n"
 "PO-Revision-Date: 2026-12-07 21:28+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -17,23 +17,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 26.08.3\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:443
+#: core/client/mcpprotocolclientprotocolmanager.cpp:457
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "Изтече времето за заявка за инициализиране."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:624
+#: core/client/mcpprotocolclientprotocolmanager.cpp:670
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Невалидни настройки на сървъра."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:649
+#: core/client/mcpprotocolclientprotocolmanager.cpp:695
 #, kde-format
 msgid "Impossible to start client."
 msgstr "Невъзможно е стартирането на клиента."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:909
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1011
+#: core/client/mcpprotocolclientprotocolmanager.cpp:958
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1078
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "Неподдържана версия на протокол: %1"
@@ -120,33 +120,33 @@ msgstr "Сървърът е стартиран"
 msgid "Server stopped"
 msgstr "Сървърът е спрян"
 
-#: core/server/mcpprotocolserverutils.cpp:228
+#: core/server/mcpprotocolserverutils.cpp:230
 #, kde-format
 msgid "List of Tools:"
 msgstr "Списък с инструменти:"
 
-#: core/server/mcpprotocolserverutils.cpp:239
+#: core/server/mcpprotocolserverutils.cpp:241
 #, kde-format
 msgid "No arguments"
 msgstr "Без аргументи"
 
-#: core/server/mcpprotocolserverutils.cpp:252
+#: core/server/mcpprotocolserverutils.cpp:254
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
 #, kde-format
 msgid "(required)"
 msgstr "(задължително)"
 
-#: core/server/mcpprotocolserverutils.cpp:252
+#: core/server/mcpprotocolserverutils.cpp:254
 #, kde-format
 msgid "(optional)"
 msgstr "(незадължително)"
 
-#: core/server/mcpprotocolserverutils.cpp:257
+#: core/server/mcpprotocolserverutils.cpp:259
 #, kde-format
 msgid "[values: %1]"
 msgstr "[стойности: %1]"
 
-#: core/server/mcpprotocolserverutils.cpp:260
+#: core/server/mcpprotocolserverutils.cpp:262
 #, kde-format
 msgid "[default: %1]"
 msgstr "[по подразбиране: %1]"
