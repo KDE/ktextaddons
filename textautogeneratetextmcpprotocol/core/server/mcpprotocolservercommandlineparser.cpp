@@ -35,6 +35,10 @@ McpProtocolServerCommandLineParser::McpProtocolServerCommandLineParser(QCommandL
         selfTestOption.setFlags(QCommandLineOption::HiddenFromHelp);
         mParser->addOption(selfTestOption);
     }
+    if (mOptions & Option::NoStateless) {
+        mParser->addOption(QCommandLineOption(commandLineFromEnum(CommandLineName::NoStateless),
+                                              i18nc("@info:shell", "Disable the stateless MCP protocol (2026-07-28): clients must open a session.")));
+    }
 }
 
 McpProtocolServerCommandLineParser::~McpProtocolServerCommandLineParser() = default;
@@ -54,6 +58,8 @@ QString McpProtocolServerCommandLineParser::commandLineFromEnum(CommandLineName 
         return u"replace"_s;
     case CommandLineName::SelfTest:
         return u"self-test"_s;
+    case CommandLineName::NoStateless:
+        return u"no-stateless"_s;
     }
     return {};
 }
@@ -95,4 +101,9 @@ bool McpProtocolServerCommandLineParser::replace() const
 bool McpProtocolServerCommandLineParser::selfTest() const
 {
     return (mOptions & Option::SelfTest) && isSet(CommandLineName::SelfTest);
+}
+
+bool McpProtocolServerCommandLineParser::noStateless() const
+{
+    return (mOptions & Option::NoStateless) && isSet(CommandLineName::NoStateless);
 }

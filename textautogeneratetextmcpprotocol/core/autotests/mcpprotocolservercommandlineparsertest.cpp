@@ -25,6 +25,7 @@ void McpProtocolServerCommandLineParserTest::shouldHaveCommandLineNames()
     QCOMPARE(McpProtocolServerCommandLineParser::commandLineFromEnum(Name::Url), u"url"_s);
     QCOMPARE(McpProtocolServerCommandLineParser::commandLineFromEnum(Name::Replace), u"replace"_s);
     QCOMPARE(McpProtocolServerCommandLineParser::commandLineFromEnum(Name::SelfTest), u"self-test"_s);
+    QCOMPARE(McpProtocolServerCommandLineParser::commandLineFromEnum(Name::NoStateless), u"no-stateless"_s);
 }
 
 void McpProtocolServerCommandLineParserTest::shouldHaveDefaultValues()
@@ -32,12 +33,14 @@ void McpProtocolServerCommandLineParserTest::shouldHaveDefaultValues()
     QCommandLineParser parser;
     const McpProtocolServerCommandLineParser mcpParser(&parser,
                                                        McpProtocolServerCommandLineParser::Option::Url | McpProtocolServerCommandLineParser::Option::Replace
-                                                           | McpProtocolServerCommandLineParser::Option::SelfTest);
+                                                           | McpProtocolServerCommandLineParser::Option::SelfTest
+                                                           | McpProtocolServerCommandLineParser::Option::NoStateless);
     QVERIFY(parser.parse({u"app"_s}));
     QVERIFY(!mcpParser.toolsOptionRequested());
     QVERIFY(mcpParser.url().isEmpty());
     QVERIFY(!mcpParser.replace());
     QVERIFY(!mcpParser.selfTest());
+    QVERIFY(!mcpParser.noStateless());
 }
 
 void McpProtocolServerCommandLineParserTest::shouldAddToolsOptionsOnly()
@@ -49,9 +52,11 @@ void McpProtocolServerCommandLineParserTest::shouldAddToolsOptionsOnly()
     QVERIFY(!parser.parse({u"app"_s, u"--url"_s, u"http://127.0.0.1:1/mcp"_s}));
     QVERIFY(!parser.parse({u"app"_s, u"--replace"_s}));
     QVERIFY(!parser.parse({u"app"_s, u"--self-test"_s}));
+    QVERIFY(!parser.parse({u"app"_s, u"--no-stateless"_s}));
     QVERIFY(mcpParser.url().isEmpty());
     QVERIFY(!mcpParser.replace());
     QVERIFY(!mcpParser.selfTest());
+    QVERIFY(!mcpParser.noStateless());
 }
 
 void McpProtocolServerCommandLineParserTest::shouldDetectToolsOption_data()
@@ -80,12 +85,14 @@ void McpProtocolServerCommandLineParserTest::shouldReadOptionalOptions()
     QCommandLineParser parser;
     const McpProtocolServerCommandLineParser mcpParser(&parser,
                                                        McpProtocolServerCommandLineParser::Option::Url | McpProtocolServerCommandLineParser::Option::Replace
-                                                           | McpProtocolServerCommandLineParser::Option::SelfTest);
-    QVERIFY(parser.parse({u"app"_s, u"--url"_s, u"http://127.0.0.1:1/mcp"_s, u"--replace"_s, u"--self-test"_s}));
+                                                           | McpProtocolServerCommandLineParser::Option::SelfTest
+                                                           | McpProtocolServerCommandLineParser::Option::NoStateless);
+    QVERIFY(parser.parse({u"app"_s, u"--url"_s, u"http://127.0.0.1:1/mcp"_s, u"--replace"_s, u"--self-test"_s, u"--no-stateless"_s}));
     QVERIFY(!mcpParser.toolsOptionRequested());
     QCOMPARE(mcpParser.url(), u"http://127.0.0.1:1/mcp"_s);
     QVERIFY(mcpParser.replace());
     QVERIFY(mcpParser.selfTest());
+    QVERIFY(mcpParser.noStateless());
 }
 
 #include "moc_mcpprotocolservercommandlineparsertest.cpp"

@@ -43,12 +43,14 @@ public:
      * \value Url --url <url>: url where server listens.
      * \value Replace --replace: replace an existing instance.
      * \value SelfTest --self-test: hidden option used by automated tests.
+     * \value NoStateless --no-stateless: disable the stateless protocol (2026-07-28).
      */
     enum class Option : uint8_t {
         None = 0,
         Url = 1,
         Replace = 2,
         SelfTest = 4,
+        NoStateless = 8,
     };
     Q_DECLARE_FLAGS(Options, Option)
 
@@ -59,6 +61,7 @@ public:
      * \value Url --url <url>
      * \value Replace --replace
      * \value SelfTest --self-test
+     * \value NoStateless --no-stateless
      */
     enum class CommandLineName : uint8_t {
         ListTools = 0,
@@ -67,6 +70,7 @@ public:
         Url,
         Replace,
         SelfTest,
+        NoStateless,
     };
 
     /*!
@@ -106,6 +110,15 @@ public:
      * Returns true if --self-test was set and Option::SelfTest was given.
      */
     [[nodiscard]] bool selfTest() const;
+
+    /*!
+     * Returns true if --no-stateless was set and Option::NoStateless was given.
+     *
+     * \code
+     * manager.setStatelessProtocolEnabled(!mcpParser.noStateless());
+     * \endcode
+     */
+    [[nodiscard]] bool noStateless() const;
 
 private:
     [[nodiscard]] bool isSet(CommandLineName name) const;
