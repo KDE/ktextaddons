@@ -115,7 +115,7 @@ void McpProtocolServerUtils::saveSettings(const McpProtocolSettings &settings)
 
 namespace
 {
-void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments)
+void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, bool withArguments, const QString &toolName = {})
 {
     struct ArgumentInfo {
         QString name;
@@ -159,6 +159,9 @@ void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpP
 
     qsizetype nameWidth = 0;
     for (const auto &tool : lst) {
+        if (!toolName.isEmpty() && toolName != tool.name()) {
+            continue;
+        }
         ToolInfo i;
         i.toolName = tool.name();
         i.description = tool.description().value_or(tool.title().value_or(QString()));
@@ -230,15 +233,18 @@ void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpP
     out << TextUtils::TextUtilsColorShell::bold(i18n("List of Tools:")) << '\n';
 
     QString currentGroupName;
+    const QString tab = u"  "_s;
     for (const auto &tool : toolInfoLst) {
-        if (tool.groupName != currentGroupName) {
-            currentGroupName = tool.groupName;
-            out << "   " << TextUtils::TextUtilsColorShell::cyan(tool.groupTitle.isEmpty() ? tool.groupName : tool.groupTitle) << '\n';
+        if (toolName.isEmpty()) {
+            if (tool.groupName != currentGroupName) {
+                currentGroupName = tool.groupName;
+                out << tab << TextUtils::TextUtilsColorShell::cyan(tool.groupTitle.isEmpty() ? tool.groupName : tool.groupTitle) << '\n';
+            }
         }
-        out << "      " << TextUtils::TextUtilsColorShell::bold(tool.toolName.leftJustified(nameWidth)) << "   " << tool.description << '\n';
+        out << tab << tab << TextUtils::TextUtilsColorShell::bold(tool.toolName.leftJustified(nameWidth)) << "   " << tool.description << '\n';
         if (withArguments) {
             if (tool.arguments.isEmpty()) {
-                out << "         " << TextUtils::TextUtilsColorShell::dim(i18n("No arguments")) << '\n' << '\n';
+                out << tab << tab << tab << TextUtils::TextUtilsColorShell::dim(i18n("No arguments")) << '\n' << '\n';
                 continue;
             }
             qsizetype argNameWidth = 0;
@@ -246,20 +252,20 @@ void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpP
                 argNameWidth = std::max(argNameWidth, arg.name.size());
             }
             for (const auto &arg : tool.arguments) {
-                out << "         " << TextUtils::TextUtilsColorShell::underline(arg.name) << QString(argNameWidth - arg.name.size(), u' ');
+                out << tab << tab << tab << TextUtils::TextUtilsColorShell::underline(arg.name) << QString(argNameWidth - arg.name.size(), u' ');
                 if (!arg.type.isEmpty()) {
-                    out << "  " << TextUtils::TextUtilsColorShell::cyan(arg.type);
+                    out << tab << TextUtils::TextUtilsColorShell::cyan(arg.type);
                 }
-                out << "  "
+                out << tab
                     << (arg.required ? TextUtils::TextUtilsColorShell::red(i18n("(required)")) : TextUtils::TextUtilsColorShell::dim(i18n("(optional)")));
                 if (!arg.description.isEmpty()) {
-                    out << "  " << arg.description;
+                    out << tab << arg.description;
                 }
                 if (!arg.enumValues.isEmpty()) {
-                    out << "  " << TextUtils::TextUtilsColorShell::dim(i18n("[values: %1]", arg.enumValues));
+                    out << tab << TextUtils::TextUtilsColorShell::dim(i18n("[values: %1]", arg.enumValues));
                 }
                 if (!arg.defaultValue.isEmpty()) {
-                    out << "  " << TextUtils::TextUtilsColorShell::dim(i18n("[default: %1]", arg.defaultValue));
+                    out << tab << TextUtils::TextUtilsColorShell::dim(i18n("[default: %1]", arg.defaultValue));
                 }
                 out << '\n';
             }
@@ -277,4 +283,9 @@ void McpProtocolServerUtils::printToolsWithArguments(const QList<TextAutoGenerat
 void McpProtocolServerUtils::printTools(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst)
 {
     printToolsDefinitions(lst, false);
+}
+
+void McpProtocolServerUtils::printToolWithArguments(const QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolTool> &lst, const QString &toolName)
+{
+    printToolsDefinitions(lst, true, toolName);
 }
