@@ -17,8 +17,10 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolTool>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
+#include <functional>
 #include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 class QJsonObject;
 namespace TextAutoGenerateTextMcpProtocolCore
@@ -44,7 +46,11 @@ class McpProtocolServerToolCall;
  * Answers initialize, ping, tools/list, tools/call, prompts/list, prompts/get, resources/list, resources/read,
  * completion/complete and logging/setLevel (lists are paginated), handles notifications/cancelled.
  * Stateless requests (protocol 2026-07-28) are answered without initialize: their version and client capabilities are read
- * from "_meta" of each request and don't change the negotiated state.
+ * from "_meta" of each request and don't change the negotiated state. List changes are sent in streams of subscriptions/listen.
+ * With the stateless protocol, server can't send requests: requestSampling(), requestElicitation() and requestRoots() called
+ * by a tool while it's called (in McpProtocolServerTool::call(), or in a slot receiving the answer of a previous request)
+ * are sent to client in an "input_required" result. Tool call is suspended until client sends tools/call again with the answers:
+ * answers are then emitted as with older protocols and tool result is sent to the new request.
  * Server only has to register its tools with addTool(), its prompts with addPrompt() and its resources with addResource().
  * Prompts, resources and completions capabilities are announced when at least one of them is registered before client initialization.
  * Log messages are sent to client with sendLogMessage().
@@ -105,6 +111,19 @@ public:
      * Number of items by page in tools/list, prompts/list and resources/list results.
      */
     void setToolsPageSize(int size);
+
+    /*!
+     * Announce stateless protocol (2026-07-28) in server/discover and accept its requests. Enabled by default.
+     * Disable it when server sends requests or log messages outside of tool calls: they need a session (initialize).
+     */
+    void setStatelessProtocolEnabled(bool enabled);
+    /*!
+     */
+    [[nodiscard]] bool statelessProtocolEnabled() const;
+    /*!
+     * Time to wait for client answers of an "input_required" result before tool call is cancelled
+     */
+    static constexpr int inputTimeoutMs = 10 * 60 * 1000;
 
     /*!
      * \brief addTool
@@ -304,6 +323,29 @@ private:
         Elicitation,
         Roots,
     };
+    struct CallInfo {
+        // Current JSON-RPC request, undefined while call waits for answers of an "input_required" result
+        QJsonValue id;
+        // Protocol 2026-07-28: requests to client are sent in an "input_required" result
+        bool stateless = false;
+        TextAutoGenerateTextMcpProtocolCore::McpProtocolClientCapabilities capabilities;
+        // Requests to client not answered yet: id returned to tool -> (type, request)
+        QMap<qint64, std::pair<ClientRequestType, QJsonObject>> inputs;
+        // Key of mSuspendedCalls
+        QString requestState;
+    };
+    // Protocol 2026-07-28: subscriptions/listen request
+    struct Subscription {
+        QJsonValue id;
+        bool toolsListChanged = false;
+        bool promptsListChanged = false;
+        bool resourcesListChanged = false;
+    };
+    enum class ListType : uint8_t {
+        Tools,
+        Prompts,
+        Resources,
+    };
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void slotReceived(const QJsonObject &obj);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void handleClientResponse(const QJsonObject &obj);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void handleNotification(const QJsonObject &obj);
@@ -322,7 +364,18 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discover(const QJsonValue &id);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation effectiveServerInfo() const;
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listTools(const QJsonValue &id, const QJsonObject &params);
-    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void callTool(const QJsonValue &id, const QJsonObject &params);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void
+    callTool(const QJsonValue &id, const QJsonObject &params, const std::optional<McpProtocolClientCapabilities> &statelessCapabilities);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void
+    resumeToolCall(const QJsonValue &id, const QJsonObject &params, const McpProtocolClientCapabilities &capabilities);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void runInCallContext(McpProtocolServerToolCall *call, const std::function<void()> &function);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendInputRequests(McpProtocolServerToolCall *call);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void callFinished(McpProtocolServerToolCall *call,
+                                                                    const std::function<void(const QJsonValue &id)> &sendAnswer);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void emitClientResult(qint64 requestId, ClientRequestType type, const QJsonObject &result);
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT McpProtocolClientCapabilities currentClientCapabilities() const;
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listenSubscriptions(const QJsonValue &id, const QJsonObject &params);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendListChanged(const QJsonObject &notification, ListType type);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listPrompts(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void getPrompt(const QJsonValue &id, const QJsonObject &params);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listResources(const QJsonValue &id, const QJsonObject &params);
@@ -337,7 +390,7 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void cancelRequest(const QJsonObject &obj);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void cancelAllCalls();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void cancelToolCalls(const QString &name);
-    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void removeCall(const QString &key);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void removeCall(McpProtocolServerToolCall *call);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendToolListChanged();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendNotification(const QJsonObject &notification);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT McpProtocolServerTool *findTool(const QString &name) const;
@@ -349,6 +402,17 @@ private:
     std::vector<std::unique_ptr<McpProtocolServerResource>> mResources;
     // Key: request id type and value
     QHash<QString, McpProtocolServerToolCall *> mPendingCalls;
+    // All tool calls in progress (suspended calls are not in mPendingCalls)
+    QHash<McpProtocolServerToolCall *, CallInfo> mCalls;
+    // Protocol 2026-07-28: calls waiting for answers of an "input_required" result, by requestState
+    QHash<QString, McpProtocolServerToolCall *> mSuspendedCalls;
+    // Call running tool code: requests to client are added to its "input_required" result
+    McpProtocolServerToolCall *mCurrentCall = nullptr;
+    // Protocol 2026-07-28: subscriptions/listen in progress, by request id key
+    QHash<QString, Subscription> mSubscriptions;
+    // Answer of a stateless request is in progress: "resultType" is added to results
+    bool mStatelessAnswer = false;
+    bool mStatelessProtocolEnabled = true;
     // Requests sent to client, waiting for answer
     QHash<qint64, ClientRequestType> mPendingClientRequests;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolClientCapabilities mClientCapabilities;

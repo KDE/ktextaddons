@@ -30,6 +30,8 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerPrompt>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerProtocolManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerResource>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerTool>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerToolCall>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolTextContent>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolTextResourceContents>
 #include <memory>
@@ -111,8 +113,10 @@ QUrl freeUrl()
     return QUrl(u"http://127.0.0.1:%1/mcp"_s.arg(server.serverPort()));
 }
 
-void startServer(McpProtocolServerProtocolManager &server, const QUrl &url)
+// Most tests use a session: server requests and log messages are sent outside of tool calls
+void startServer(McpProtocolServerProtocolManager &server, const QUrl &url, bool stateless = false)
 {
+    server.setStatelessProtocolEnabled(stateless);
     McpProtocolSettings settings;
     settings.setServerUrl(url);
     server.setSettings(settings);
@@ -227,6 +231,61 @@ McpProtocolRoot root(const QString &uri)
     McpProtocolRoot root;
     root.setUri(uri);
     return root;
+}
+
+// Tool asking user name (elicitation), then client roots: request sent from slot of previous answer
+class AskTool : public McpProtocolServerTool
+{
+public:
+    explicit AskTool(McpProtocolServerProtocolManager *manager)
+        : mManager(manager)
+    {
+    }
+
+    [[nodiscard]] McpProtocolTool definition() const override
+    {
+        return createTool(u"ask"_s, u"Ask name"_s);
+    }
+
+    void call(McpProtocolServerToolCall *call) override
+    {
+        McpProtocolServerProtocolManager *manager = mManager;
+        const qint64 elicitationId = manager->requestElicitation(formParams(u"name?"_s));
+        if (elicitationId < 0) {
+            call->finishWithText(u"no elicitation"_s, true);
+            return;
+        }
+        QObject::connect(manager, &McpProtocolServerProtocolManager::clientRequestFailed, call, [call](qint64, int, const QString &message) {
+            call->finishWithText(u"failed: "_s + message, true);
+        });
+        QObject::connect(manager,
+                         &McpProtocolServerProtocolManager::elicitationResultReceived,
+                         call,
+                         [manager, call, elicitationId](qint64 id, const McpProtocolElicitResult &result) {
+                             if (id != elicitationId) {
+                                 return;
+                             }
+                             const auto content = result.content().value_or(QMap<QString, McpProtocolUtils::ElicitResultContentValue>{});
+                             const QString name = std::get<QString>(content.value(u"name"_s, QString()));
+                             const qint64 rootsId = manager->requestRoots();
+                             QObject::connect(manager,
+                                              &McpProtocolServerProtocolManager::rootsReceived,
+                                              call,
+                                              [call, rootsId, name](qint64 id, const QList<McpProtocolRoot> &roots) {
+                                                  if (id == rootsId) {
+                                                      call->finishWithText(u"Hello %1 in %2"_s.arg(name, roots.value(0).uri()));
+                                                  }
+                                              });
+                         });
+    }
+
+private:
+    McpProtocolServerProtocolManager *const mManager;
+};
+
+QString callToolText(const QJsonObject &response)
+{
+    return response.value("result"_L1).toObject().value("content"_L1).toArray().at(0).toObject().value("text"_L1).toString();
 }
 }
 
@@ -693,7 +752,7 @@ void McpProtocolServerProtocolManagerTest::shouldAnswerDiscover()
     const auto discover = client.discoverResult();
     QVERIFY(discover.has_value());
     QVERIFY(discover->supportedVersions().contains(u"2025-11-25"_s));
-    // Stateless protocol is not announced until it's fully implemented
+    // Stateless protocol is disabled
     QVERIFY(!discover->supportedVersions().contains(u"2026-07-28"_s));
     QVERIFY(discover->capabilities().tools().has_value());
     QCOMPARE(discover->instructions(), u"Use it"_s);
@@ -704,6 +763,117 @@ void McpProtocolServerProtocolManagerTest::shouldAnswerDiscover()
     QCOMPARE(info.value("name"_L1).toString(), u"testserver"_s);
     QCOMPARE(info.value("version"_L1).toString(), u"1.2"_s);
     QCOMPARE(client.initializeResult().protocolVersion(), u"2025-11-25"_s);
+}
+
+void McpProtocolServerProtocolManagerTest::shouldAnswerStatelessRequests()
+{
+    const QUrl url = freeUrl();
+    McpProtocolServerProtocolManager server(McpProtocolPlugin::TransportType::StreamableHttp);
+    server.addResource(std::make_unique<TextResource>(u"file:///a.txt"_s, u"a"_s));
+    startServer(server, url, true);
+
+    McpProtocolClientProtocolManager client(serverSettings(url));
+    initialize(client);
+    QVERIFY(client.isStateless());
+    QCOMPARE(client.discoverResult()->supportedVersions().constFirst(), u"2026-07-28"_s);
+    QVERIFY(client.discoverResult()->supportedVersions().contains(u"2025-11-25"_s));
+    // No session: state of server is not changed
+    QCOMPARE(server.clientCapabilities(), McpProtocolClientCapabilities());
+
+    const QJsonObject tools = waitResponse(client, client.executeAction(McpProtocolClientProtocolManager::MethodType::ListTools));
+    QCOMPARE(tools.value("result"_L1).toObject().value("resultType"_L1).toString(), u"complete"_s);
+    QCOMPARE(names(waitResponse(client, client.executeAction(McpProtocolClientProtocolManager::MethodType::ListResources)), u"resources"_s),
+             QStringList{u"file:///a.txt"_s});
+    // Protocol 2026-07-28 uses "Invalid params" for unknown resource
+    QCOMPARE(errorCode(waitResponse(client, client.readResource(u"file:///unknown.txt"_s))), McpProtocolServerProtocolManager::invalidParamsCode);
+}
+
+void McpProtocolServerProtocolManagerTest::shouldNotifyListChangedWithStatelessProtocol()
+{
+    const QUrl url = freeUrl();
+    McpProtocolServerProtocolManager server(McpProtocolPlugin::TransportType::StreamableHttp);
+    server.addPrompt(std::make_unique<GreetingPrompt>());
+    startServer(server, url, true);
+
+    McpProtocolClientProtocolManager client(serverSettings(url));
+    const QSignalSpy receivedSpy(&client, &McpProtocolClientProtocolManager::received);
+    initialize(client);
+    QVERIFY(client.isStateless());
+    // Client listens changes announced by server
+    QTRY_VERIFY(std::any_of(receivedSpy.cbegin(), receivedSpy.cend(), [](const QList<QVariant> &args) {
+        return args.at(0).toJsonObject().value("method"_L1).toString() == u"notifications/subscriptions/acknowledged"_s;
+    }));
+    const QSignalSpy promptsSpy(&client, &McpProtocolClientProtocolManager::promptsListChanged);
+    const QSignalSpy toolsSpy(&client, &McpProtocolClientProtocolManager::toolsListChanged);
+    server.addPrompt(std::make_unique<GreetingPrompt>(u"other"_s));
+    QTRY_COMPARE(promptsSpy.count(), 1);
+    QVERIFY(server.removeTool(u"unknown"_s) == false);
+    server.addTool(std::make_unique<AskTool>(&server));
+    QTRY_COMPARE(toolsSpy.count(), 1);
+
+    // Client stops: subscription is cancelled when connection is closed
+    client.stopClient();
+    QTest::qWait(200);
+    server.addPrompt(std::make_unique<GreetingPrompt>(u"third"_s));
+    QTest::qWait(200);
+    QCOMPARE(promptsSpy.count(), 1);
+}
+
+void McpProtocolServerProtocolManagerTest::shouldAskInputWithStatelessProtocol()
+{
+    const QUrl url = freeUrl();
+    McpProtocolServerProtocolManager server(McpProtocolPlugin::TransportType::StreamableHttp);
+    server.addTool(std::make_unique<AskTool>(&server));
+    startServer(server, url, true);
+
+    McpProtocolClientProtocolManager client(serverSettings(url));
+    client.setElicitationSupported(true);
+    client.setRootsSupported(true);
+    client.setRoots({root(u"file:///home/user/project"_s)});
+    connect(&client,
+            &McpProtocolClientProtocolManager::elicitationRequested,
+            this,
+            [&client](const McpProtocolUtils::RequestId &id, const McpProtocolElicitRequest &request) {
+                QCOMPARE(std::get<McpProtocolElicitRequestFormParams>(request.params()).message(), u"name?"_s);
+                McpProtocolElicitResult result;
+                result.setAction(McpProtocolElicitResult::Action::Accept);
+                result.setContent(QMap<QString, McpProtocolUtils::ElicitResultContentValue>{{u"name"_s, u"Konqi"_s}});
+                client.respondToElicitation(id, result);
+            });
+    const QSignalSpy logSpy(&client, &McpProtocolClientProtocolManager::messageLogged);
+    initialize(client);
+    QVERIFY(client.isStateless());
+
+    // Elicitation, then roots requested from slot receiving elicitation answer: two "input_required" results
+    const QJsonObject response = waitResponse(client, client.callTool(u"ask"_s));
+    QCOMPARE(callToolText(response), u"Hello Konqi in file:///home/user/project"_s);
+    int calls = 0;
+    for (const QList<QVariant> &args : logSpy) {
+        const auto info = args.at(0).value<McpProtocolClientProtocolManager::MessageInfo>();
+        if (info.direction == McpProtocolClientProtocolManager::MessageDirection::Sent && info.message.value("method"_L1).toString() == u"tools/call"_s) {
+            ++calls;
+        }
+    }
+    QCOMPARE(calls, 3);
+    // Server state is not used by stateless calls
+    QCOMPARE(server.clientCapabilities(), McpProtocolClientCapabilities());
+}
+
+void McpProtocolServerProtocolManagerTest::shouldFailInputWhenClientDoesNotAnswer()
+{
+    const QUrl url = freeUrl();
+    McpProtocolServerProtocolManager server(McpProtocolPlugin::TransportType::StreamableHttp);
+    server.addTool(std::make_unique<AskTool>(&server));
+    startServer(server, url, true);
+
+    // Client without elicitation: server must not ask it
+    McpProtocolClientProtocolManager client(serverSettings(url));
+    initialize(client);
+    QCOMPARE(callToolText(waitResponse(client, client.callTool(u"ask"_s))), u"no elicitation"_s);
+
+    // Unknown request state
+    QJsonObject raw{{"method"_L1, u"tools/call"_s}, {"params"_L1, QJsonObject{{"name"_L1, u"ask"_s}, {"requestState"_L1, u"invalid"_s}}}};
+    QCOMPARE(errorCode(waitResponse(client, client.sendRawRequest(raw))), McpProtocolServerProtocolManager::invalidParamsCode);
 }
 
 #include "moc_mcpprotocolserverprotocolmanagertest.cpp"

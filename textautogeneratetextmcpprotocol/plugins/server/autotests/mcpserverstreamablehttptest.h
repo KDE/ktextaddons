@@ -22,7 +22,9 @@ private Q_SLOTS:
     void shouldRequireSessionForDiscoverWithoutStatelessHeaders();
     void shouldRejectStatelessHeaderMismatch_data();
     void shouldRejectStatelessHeaderMismatch();
-    void shouldRejectUnsupportedStatelessRequest();
+    void shouldAcceptStatelessRequest();
+    void shouldCancelStatelessRequestWhenConnectionIsClosed();
+    void shouldSendSubscriptionNotificationsInListenStream();
     void shouldRejectStatelessBatch();
     void shouldRejectStatelessGetAndDelete();
     void shouldRejectRequestWithUnknownSession();

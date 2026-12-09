@@ -47,6 +47,11 @@ private:
         QHash<QByteArray, QJsonObject> responses;
         bool batch = false;
         bool initialize = false;
+        // Protocol 2026-07-28: closing connection cancels request
+        bool stateless = false;
+        QJsonValue statelessId;
+        // subscriptions/listen: response is an event stream which stays open
+        bool eventStream = false;
     };
     using PendingPostPtr = std::shared_ptr<PendingPost>;
 
@@ -67,6 +72,7 @@ private:
     // Check "Authorization: Bearer <token>" when an auth token is defined in settings
     [[nodiscard]] bool isAuthorized(const HttpRequest &request) const;
     void sendEvent(const QJsonObject &obj);
+    static void writeEvent(QTcpSocket *socket, const QJsonObject &obj);
     void sendPostResponse(const PendingPostPtr &pending);
     void terminateSession();
     void closeSockets();

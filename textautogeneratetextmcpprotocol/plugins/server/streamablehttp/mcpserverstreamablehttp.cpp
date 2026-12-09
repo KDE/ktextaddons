@@ -16,7 +16,6 @@
 #include <QTcpSocket>
 #include <QUrl>
 #include <QUuid>
-#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUnsupportedProtocolVersionError>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <algorithm>
 #include <utility>
@@ -185,9 +184,23 @@ void McpServerStreamableHttp::socketDisconnected(QTcpSocket *socket)
 {
     mBuffers.remove(socket);
     // Client doesn't wait for answers anymore
-    mPendingRequests.removeIf([socket](const auto &it) {
-        return it.value()->socket == socket;
+    QList<QJsonValue> cancelledIds;
+    mPendingRequests.removeIf([socket, &cancelledIds](const auto &it) {
+        if (it.value()->socket != socket) {
+            return false;
+        }
+        if (it.value()->stateless) {
+            cancelledIds.append(it.value()->statelessId);
+        }
+        return true;
     });
+    // Protocol 2026-07-28: client cancels a request by closing its connection
+    for (const QJsonValue &id : std::as_const(cancelledIds)) {
+        const QJsonObject cancelled{{"jsonrpc"_L1, u"2.0"_s},
+                                    {"method"_L1, u"notifications/cancelled"_s},
+                                    {"params"_L1, QJsonObject{{"requestId"_L1, id}, {"reason"_L1, u"Connection closed"_s}}}};
+        Q_EMIT received(cancelled);
+    }
     if (mEventStreamSocket == socket) {
         mEventStreamSocket.clear();
     }
@@ -466,17 +479,6 @@ void McpServerStreamableHttp::handleStatelessPost(QTcpSocket *socket, const Http
         writeJsonRpcError(socket, 400, McpProtocolHttpUtils::headerMismatchErrorCode, error, id);
         return;
     }
-    // TODO: accept all requests when protocol manager implements stateless protocol.
-    // For the moment only server/discover is stateless, it tells client to use initialize.
-    if (obj.value("method"_L1).toString() != "server/discover"_L1) {
-        const QString version = McpProtocolHttpUtils::messageProtocolVersion(obj);
-        const QJsonObject data{
-            {"supported"_L1, QJsonArray::fromStringList(McpProtocolUtils::initializeProtocolVersions())},
-            {"requested"_L1, version},
-        };
-        writeJsonRpcError(socket, 400, McpProtocolUnsupportedProtocolVersionError::errorCode, u"Unsupported protocol version: %1"_s.arg(version), id, data);
-        return;
-    }
     const QByteArray key = idKey(id);
     if (key.isEmpty() || mPendingRequests.contains(key)) {
         writeJsonRpcError(socket, 400, invalidRequestCode, u"Invalid request id"_s, id);
@@ -485,6 +487,14 @@ void McpServerStreamableHttp::handleStatelessPost(QTcpSocket *socket, const Http
     auto pending = std::make_shared<PendingPost>();
     pending->socket = socket;
     pending->ids.append(key);
+    pending->stateless = true;
+    pending->statelessId = id;
+    if (obj.value("method"_L1).toString() == "subscriptions/listen"_L1) {
+        // Notifications of the subscription are sent in this stream until client closes it
+        pending->eventStream = true;
+        socket->write("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n"_ba);
+        socket->flush();
+    }
     mPendingRequests.insert(key, pending);
     qCDebug(AUTOGENERATETEXT_MCPPROTOCOLSERVER_PLUGIN_LIB_LOG) << " received " << obj;
     Q_EMIT received(obj);
@@ -548,7 +558,14 @@ void McpServerStreamableHttp::send(const QJsonObject &obj)
     qCDebug(AUTOGENERATETEXT_MCPPROTOCOLSERVER_PLUGIN_LIB_LOG) << " send " << obj;
     if (isResponse(obj)) {
         const QByteArray key = idKey(obj.value("id"_L1));
-        if (const PendingPostPtr pending = mPendingRequests.take(key)) {
+        if (const PendingPostPtr pending = mPendingRequests.take(key); pending && pending->eventStream) {
+            // Server ended subscription: last event of the stream
+            if (pending->socket) {
+                writeEvent(pending->socket, obj);
+                pending->socket->disconnectFromHost();
+            }
+            return;
+        } else if (pending) {
             pending->responses.insert(key, obj);
             if (pending->responses.count() == pending->ids.count()) {
                 sendPostResponse(pending);
@@ -558,8 +575,24 @@ void McpServerStreamableHttp::send(const QJsonObject &obj)
         qCWarning(AUTOGENERATETEXT_MCPPROTOCOLSERVER_PLUGIN_LIB_LOG) << "No pending request for response, client is disconnected:" << obj.value("id"_L1);
         return;
     }
+    // Notification of a subscription (protocol 2026-07-28): sent in stream of subscriptions/listen
+    const QJsonValue subscriptionId =
+        obj.value("params"_L1).toObject().value("_meta"_L1).toObject().value(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::metaSubscriptionIdKey);
+    if (!subscriptionId.isUndefined()) {
+        const PendingPostPtr pending = mPendingRequests.value(idKey(subscriptionId));
+        if (pending && pending->eventStream && pending->socket) {
+            writeEvent(pending->socket, obj);
+        }
+        return;
+    }
     // Requests and notifications from server
     sendEvent(obj);
+}
+
+void McpServerStreamableHttp::writeEvent(QTcpSocket *socket, const QJsonObject &obj)
+{
+    socket->write("data: "_ba + QJsonDocument(obj).toJson(QJsonDocument::Compact) + "\n\n"_ba);
+    socket->flush();
 }
 
 void McpServerStreamableHttp::sendPostResponse(const PendingPostPtr &pending)
@@ -586,6 +619,10 @@ void McpServerStreamableHttp::sendPostResponse(const PendingPostPtr &pending)
 
 void McpServerStreamableHttp::sendEvent(const QJsonObject &obj)
 {
+    if (mSessionId.isEmpty()) {
+        // No session (no client, or only stateless clients): nobody can receive it
+        return;
+    }
     if (!mEventStreamSocket || mEventStreamSocket->state() != QAbstractSocket::ConnectedState) {
         if (mPendingMessages.count() >= maxPendingMessages) {
             qCWarning(AUTOGENERATETEXT_MCPPROTOCOLSERVER_PLUGIN_LIB_LOG) << "Client doesn't listen event stream, drop message";

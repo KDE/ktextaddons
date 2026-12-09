@@ -77,6 +77,21 @@ std::unique_ptr<McpServerStreamHttpPluginInterface> createServer(const QUrl &url
     return server;
 }
 
+// Server which doesn't answer: test sends messages itself
+std::unique_ptr<McpServerStreamHttpPluginInterface> createSilentServer(const QUrl &url)
+{
+    auto server = std::make_unique<McpServerStreamHttpPluginInterface>();
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolSettings settings;
+    settings.setServerUrl(url);
+    server->setSettings(settings);
+    QSignalSpy startedSpy(server.get(), &McpServerStreamHttpPluginInterface::started);
+    server->start();
+    if (startedSpy.count() != 1) {
+        return {};
+    }
+    return server;
+}
+
 QNetworkReply *
 post(QNetworkAccessManager &manager, const QUrl &url, const QByteArray &body, const QByteArray &sessionId = {}, const QByteArray &authorization = {})
 {
@@ -302,23 +317,74 @@ void McpServerStreamableHttpTest::shouldRejectStatelessHeaderMismatch()
     QCOMPARE(serverReceivedSpy.count(), 0);
 }
 
-void McpServerStreamableHttpTest::shouldRejectUnsupportedStatelessRequest()
+void McpServerStreamableHttpTest::shouldAcceptStatelessRequest()
 {
     const QUrl url = freeUrl();
     auto server = createServer(url);
     QVERIFY(server);
     QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
     QNetworkAccessManager manager;
-    // Server doesn't implement stateless protocol yet: client must use initialize
+    // No session: request is answered in its POST response
     std::unique_ptr<QNetworkReply> reply(statelessPost(manager, url, statelessRequest(u"tools/call"_s, 1, QJsonObject{{"name"_L1, u"météo"_s}})));
     QSignalSpy finishedSpy(reply.get(), &QNetworkReply::finished);
     QVERIFY(finishedSpy.wait());
-    QCOMPARE(statusCode(reply.get()), 400);
-    const QJsonObject error = QJsonDocument::fromJson(reply->readAll()).object().value("error"_L1).toObject();
-    QCOMPARE(error.value("code"_L1).toInt(), -32022);
-    QCOMPARE(error.value("data"_L1).toObject().value("requested"_L1).toString(), u"2026-07-28"_s);
-    QCOMPARE(error.value("data"_L1).toObject().value("supported"_L1).toArray().first().toString(), u"2025-11-25"_s);
-    QCOMPARE(serverReceivedSpy.count(), 0);
+    QCOMPARE(statusCode(reply.get()), 200);
+    QVERIFY(reply->rawHeader("Mcp-Session-Id"_ba).isEmpty());
+    QCOMPARE(QJsonDocument::fromJson(reply->readAll()).object(), result(1));
+    QCOMPARE(serverReceivedSpy.count(), 1);
+    // Response was sent: closing connection doesn't cancel anything
+    QTest::qWait(100);
+    QCOMPARE(serverReceivedSpy.count(), 1);
+}
+
+void McpServerStreamableHttpTest::shouldCancelStatelessRequestWhenConnectionIsClosed()
+{
+    const QUrl url = freeUrl();
+    auto server = createSilentServer(url);
+    QVERIFY(server);
+    QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
+    QNetworkAccessManager manager;
+    std::unique_ptr<QNetworkReply> reply(statelessPost(manager, url, statelessRequest(u"tools/call"_s, 7, QJsonObject{{"name"_L1, u"slow"_s}})));
+    QTRY_COMPARE(serverReceivedSpy.count(), 1);
+    // Protocol 2026-07-28: client cancels request by closing connection
+    reply->abort();
+    QTRY_COMPARE(serverReceivedSpy.count(), 2);
+    const QJsonObject cancelled = serverReceivedSpy.at(1).at(0).toJsonObject();
+    QCOMPARE(cancelled.value("method"_L1).toString(), u"notifications/cancelled"_s);
+    QCOMPARE(cancelled.value("params"_L1).toObject().value("requestId"_L1).toInt(), 7);
+}
+
+void McpServerStreamableHttpTest::shouldSendSubscriptionNotificationsInListenStream()
+{
+    const QUrl url = freeUrl();
+    auto server = createSilentServer(url);
+    QVERIFY(server);
+    QSignalSpy serverReceivedSpy(server.get(), &McpServerStreamHttpPluginInterface::received);
+    QNetworkAccessManager manager;
+    std::unique_ptr<QNetworkReply> reply(statelessPost(manager, url, statelessRequest(u"subscriptions/listen"_s, 3)));
+    QByteArray data;
+    connect(reply.get(), &QNetworkReply::readyRead, this, [&data, &reply]() {
+        data += reply->readAll();
+    });
+    QTRY_COMPARE(serverReceivedSpy.count(), 1);
+    QTRY_COMPARE(statusCode(reply.get()), 200);
+    QVERIFY(reply->header(QNetworkRequest::ContentTypeHeader).toString().startsWith("text/event-stream"_L1));
+
+    QJsonObject notification = jsonNotification(u"notifications/tools/list_changed"_s);
+    notification.insert("params"_L1, QJsonObject{{"_meta"_L1, QJsonObject{{"io.modelcontextprotocol/subscriptionId"_L1, 3}}}});
+    server->send(notification);
+    QTRY_VERIFY(data.contains("notifications/tools/list_changed"));
+    QVERIFY(!reply->isFinished());
+    // Notification without subscription: no session, it's not sent
+    server->send(jsonNotification(u"notifications/prompts/list_changed"_s));
+    // Result ends subscription: stream is closed
+    server->send(result(3));
+    QTRY_VERIFY(reply->isFinished());
+    QVERIFY(!data.contains("notifications/prompts/list_changed"));
+    QVERIFY(data.contains("\"result\""));
+    // Stream closed by server: subscription is not cancelled
+    QTest::qWait(100);
+    QCOMPARE(serverReceivedSpy.count(), 1);
 }
 
 void McpServerStreamableHttpTest::shouldRejectStatelessBatch()

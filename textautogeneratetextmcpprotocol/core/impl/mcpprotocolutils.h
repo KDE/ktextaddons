@@ -118,6 +118,8 @@ inline constexpr QLatin1StringView metaClientCapabilitiesKey{"io.modelcontextpro
 inline constexpr QLatin1StringView metaClientInfoKey{"io.modelcontextprotocol/clientInfo"};
 inline constexpr QLatin1StringView metaServerInfoKey{"io.modelcontextprotocol/serverInfo"};
 inline constexpr QLatin1StringView metaLogLevelKey{"io.modelcontextprotocol/logLevel"};
+// Id of the subscriptions/listen request, in "_meta" of notifications sent in its stream
+inline constexpr QLatin1StringView metaSubscriptionIdKey{"io.modelcontextprotocol/subscriptionId"};
 
 using EmbeddedResourceResource = std::variant<McpProtocolTextResourceContents, McpProtocolBlobResourceContents>;
 

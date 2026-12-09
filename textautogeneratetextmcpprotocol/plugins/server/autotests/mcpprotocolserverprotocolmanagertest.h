@@ -18,6 +18,10 @@ private Q_SLOTS:
     void shouldUseDefaultServerInfo();
     void shouldKeepServerInfo();
     void shouldAnswerDiscover();
+    void shouldAnswerStatelessRequests();
+    void shouldNotifyListChangedWithStatelessProtocol();
+    void shouldAskInputWithStatelessProtocol();
+    void shouldFailInputWhenClientDoesNotAnswer();
     void shouldAnnouncePromptsAndResourcesWhenRegistered();
     void shouldNotAnnouncePromptsAndResourcesByDefault();
     void shouldListAndGetPrompt();

@@ -15,6 +15,9 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QScopeGuard>
+#include <QTimer>
+#include <QUuid>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCallToolRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCallToolRequestParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCancelledNotification>
@@ -60,6 +63,10 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServer>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSetLevelRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSetLevelRequestParams>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscriptionFilter>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscriptionsAcknowledgedNotification>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscriptionsListenRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscriptionsListenRequestParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolToolListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUnsupportedProtocolVersionError>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
@@ -109,7 +116,10 @@ McpProtocolServerProtocolManager::~McpProtocolServerProtocolManager()
 {
     // Calls are children: avoid to emit signals to a partially destroyed object
     // Tell tools (still alive here) to stop their work
-    const auto calls = std::exchange(mPendingCalls, {});
+    const QList<McpProtocolServerToolCall *> calls = mCalls.keys();
+    mCalls.clear();
+    mPendingCalls.clear();
+    mSuspendedCalls.clear();
     for (McpProtocolServerToolCall *call : calls) {
         call->disconnect(this);
         call->cancel();
@@ -166,6 +176,16 @@ void McpProtocolServerProtocolManager::setToolsPageSize(int size)
     mToolsPageSize = size;
 }
 
+void McpProtocolServerProtocolManager::setStatelessProtocolEnabled(bool enabled)
+{
+    mStatelessProtocolEnabled = enabled;
+}
+
+bool McpProtocolServerProtocolManager::statelessProtocolEnabled() const
+{
+    return mStatelessProtocolEnabled;
+}
+
 McpProtocolServerTool *McpProtocolServerProtocolManager::findTool(const QString &name) const
 {
     for (const auto &tool : mTools) {
@@ -211,20 +231,20 @@ bool McpProtocolServerProtocolManager::removeTool(const QString &name)
 
 void McpProtocolServerProtocolManager::cancelToolCalls(const QString &name)
 {
-    // cancel() emits signals: don't iterate on mPendingCalls while calling it
+    // cancel() emits signals: don't iterate on mCalls while calling it
     QList<McpProtocolServerToolCall *> calls;
-    mPendingCalls.removeIf([&name, &calls](const auto &it) {
-        if (it.value()->name() == name) {
-            calls.append(it.value());
-            return true;
+    for (auto it = mCalls.cbegin(); it != mCalls.cend(); ++it) {
+        if (it.key()->name() == name) {
+            calls.append(it.key());
         }
-        return false;
-    });
+    }
     for (McpProtocolServerToolCall *call : std::as_const(calls)) {
-        // Client didn't cancel request: it waits for an answer
-        sendError(call->requestId(), internalErrorCode, u"Tool removed: %1"_s.arg(name));
+        // Client didn't cancel request: it waits for an answer (suspended call doesn't have request)
+        if (const QJsonValue id = mCalls.value(call).id; !id.isUndefined()) {
+            sendError(id, internalErrorCode, u"Tool removed: %1"_s.arg(name));
+        }
+        removeCall(call);
         call->cancel();
-        call->deleteLater();
     }
 }
 
@@ -240,7 +260,28 @@ QList<McpProtocolTool> McpProtocolServerProtocolManager::tools() const
 
 void McpProtocolServerProtocolManager::sendToolListChanged()
 {
-    sendNotification(McpProtocolToolListChangedNotification::toJson({}));
+    sendListChanged(McpProtocolToolListChangedNotification::toJson({}), ListType::Tools);
+}
+
+void McpProtocolServerProtocolManager::sendListChanged(const QJsonObject &notification, ListType type)
+{
+    // Clients using a session
+    sendNotification(notification);
+    // Protocol 2026-07-28: clients listening this change
+    for (const Subscription &subscription : std::as_const(mSubscriptions)) {
+        const bool listen = (type == ListType::Tools && subscription.toolsListChanged) || (type == ListType::Prompts && subscription.promptsListChanged)
+            || (type == ListType::Resources && subscription.resourcesListChanged);
+        if (!listen) {
+            continue;
+        }
+        QJsonObject obj = notification;
+        QJsonObject params = obj.value("params"_L1).toObject();
+        QJsonObject meta = params.value("_meta"_L1).toObject();
+        meta[McpProtocolUtils::metaSubscriptionIdKey] = subscription.id;
+        params["_meta"_L1] = meta;
+        obj["params"_L1] = params;
+        sendNotification(obj);
+    }
 }
 
 void McpProtocolServerProtocolManager::sendNotification(const QJsonObject &notification)
@@ -272,7 +313,7 @@ void McpProtocolServerProtocolManager::addPrompt(std::unique_ptr<McpProtocolServ
     } else {
         mPrompts.push_back(std::move(prompt));
     }
-    sendNotification(McpProtocolPromptListChangedNotification::toJson({}));
+    sendListChanged(McpProtocolPromptListChangedNotification::toJson({}), ListType::Prompts);
 }
 
 bool McpProtocolServerProtocolManager::removePrompt(const QString &name)
@@ -284,7 +325,7 @@ bool McpProtocolServerProtocolManager::removePrompt(const QString &name)
         return false;
     }
     mPrompts.erase(it);
-    sendNotification(McpProtocolPromptListChangedNotification::toJson({}));
+    sendListChanged(McpProtocolPromptListChangedNotification::toJson({}), ListType::Prompts);
     return true;
 }
 
@@ -320,7 +361,7 @@ void McpProtocolServerProtocolManager::addResource(std::unique_ptr<McpProtocolSe
     } else {
         mResources.push_back(std::move(resource));
     }
-    sendNotification(McpProtocolResourceListChangedNotification::toJson({}));
+    sendListChanged(McpProtocolResourceListChangedNotification::toJson({}), ListType::Resources);
 }
 
 bool McpProtocolServerProtocolManager::removeResource(const QString &uri)
@@ -332,7 +373,7 @@ bool McpProtocolServerProtocolManager::removeResource(const QString &uri)
         return false;
     }
     mResources.erase(it);
-    sendNotification(McpProtocolResourceListChangedNotification::toJson({}));
+    sendListChanged(McpProtocolResourceListChangedNotification::toJson({}), ListType::Resources);
     return true;
 }
 
@@ -355,7 +396,12 @@ void McpProtocolServerProtocolManager::send(const QJsonObject &obj)
 void McpProtocolServerProtocolManager::sendResult(const QJsonValue &id, const QJsonObject &result)
 {
     McpProtocolResult protocolResult;
-    protocolResult.setAdditionalProperties(result);
+    QJsonObject properties = result;
+    // Specification 2026-07-28: resultType is required
+    if (mStatelessAnswer && !properties.contains("resultType"_L1)) {
+        properties["resultType"_L1] = McpProtocolUtils::convertResultTypeToString(McpProtocolUtils::ResultType::Complete);
+    }
+    protocolResult.setAdditionalProperties(properties);
     McpProtocolJSONRPCResultResponse response;
     response.setId(McpProtocolUtils::requestIdFromJson(id));
     response.setResult(protocolResult);
@@ -428,7 +474,11 @@ void McpProtocolServerProtocolManager::handleClientResponse(const QJsonObject &o
         Q_EMIT clientRequestFailed(requestId, error.code(), error.message());
         return;
     }
-    const QJsonObject result = obj.value("result"_L1).toObject();
+    emitClientResult(requestId, type, obj.value("result"_L1).toObject());
+}
+
+void McpProtocolServerProtocolManager::emitClientResult(qint64 requestId, ClientRequestType type, const QJsonObject &result)
+{
     switch (type) {
     case ClientRequestType::Sampling:
         Q_EMIT samplingResultReceived(requestId, McpProtocolCreateMessageResult::fromJson(result));
@@ -440,6 +490,17 @@ void McpProtocolServerProtocolManager::handleClientResponse(const QJsonObject &o
         Q_EMIT rootsReceived(requestId, McpProtocolListRootsResult::fromJson(result).roots());
         break;
     }
+}
+
+McpProtocolClientCapabilities McpProtocolServerProtocolManager::currentClientCapabilities() const
+{
+    // Stateless call: capabilities sent with this request
+    if (mCurrentCall) {
+        if (const auto it = mCalls.constFind(mCurrentCall); it != mCalls.cend() && it->stateless) {
+            return it->capabilities;
+        }
+    }
+    return mClientCapabilities;
 }
 
 McpProtocolClientCapabilities McpProtocolServerProtocolManager::clientCapabilities() const
@@ -454,6 +515,16 @@ qint64 McpProtocolServerProtocolManager::sendClientRequest(ClientRequestType typ
         return -1;
     }
     const qint64 requestId = mNextClientRequestId++;
+    if (mCurrentCall) {
+        if (const auto it = mCalls.find(mCurrentCall); it != mCalls.end() && it->stateless) {
+            // Protocol 2026-07-28: server can't send requests, it's sent in "input_required" result of tool call
+            QJsonObject input = request;
+            input.remove("jsonrpc"_L1);
+            input.remove("id"_L1);
+            it->inputs.insert(requestId, {type, input});
+            return requestId;
+        }
+    }
     QJsonObject obj = request;
     obj["id"_L1] = requestId;
     mPendingClientRequests.insert(requestId, type);
@@ -463,7 +534,7 @@ qint64 McpProtocolServerProtocolManager::sendClientRequest(ClientRequestType typ
 
 qint64 McpProtocolServerProtocolManager::requestSampling(const McpProtocolCreateMessageRequestParams &params)
 {
-    const std::optional<McpProtocolClientCapabilities::Sampling> sampling = mClientCapabilities.sampling();
+    const std::optional<McpProtocolClientCapabilities::Sampling> sampling = currentClientCapabilities().sampling();
     if (!sampling.has_value()) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Client doesn't support sampling";
         return -1;
@@ -484,7 +555,7 @@ qint64 McpProtocolServerProtocolManager::requestSampling(const McpProtocolCreate
 
 qint64 McpProtocolServerProtocolManager::requestElicitation(const McpProtocolUtils::ElicitRequestParams &params)
 {
-    const std::optional<McpProtocolClientCapabilities::Elicitation> elicitation = mClientCapabilities.elicitation();
+    const std::optional<McpProtocolClientCapabilities::Elicitation> elicitation = currentClientCapabilities().elicitation();
     if (!elicitation.has_value()) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Client doesn't support elicitation";
         return -1;
@@ -514,7 +585,7 @@ qint64 McpProtocolServerProtocolManager::requestElicitation(const McpProtocolUti
 
 qint64 McpProtocolServerProtocolManager::requestRoots()
 {
-    if (!mClientCapabilities.roots().has_value()) {
+    if (!currentClientCapabilities().roots().has_value()) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Client doesn't support roots";
         return -1;
     }
@@ -523,6 +594,12 @@ qint64 McpProtocolServerProtocolManager::requestRoots()
 
 void McpProtocolServerProtocolManager::cancelClientRequest(qint64 requestId, const QString &reason)
 {
+    // Input request of a stateless call: it's not sent again
+    for (auto &info : mCalls) {
+        if (info.inputs.remove(requestId)) {
+            return;
+        }
+    }
     if (!mPendingClientRequests.remove(requestId)) {
         return;
     }
@@ -558,14 +635,26 @@ void McpProtocolServerProtocolManager::handleRequest(const QJsonObject &obj)
     if (!protocolVersion.has_value()) {
         return;
     }
-    if (method == McpProtocolInitializeRequest::type()) {
+    const bool stateless = *protocolVersion >= McpProtocolUtils::ProtocolVersion::V2026_07_28;
+    std::optional<McpProtocolClientCapabilities> statelessCapabilities;
+    if (stateless) {
+        statelessCapabilities = McpProtocolRequestMeta::fromJson(params.value("_meta"_L1).toObject()).clientCapabilities();
+    }
+    // Synchronous answers of stateless requests get a "resultType"
+    const bool previousStatelessAnswer = std::exchange(mStatelessAnswer, stateless);
+    const auto restore = qScopeGuard([this, previousStatelessAnswer]() {
+        mStatelessAnswer = previousStatelessAnswer;
+    });
+    if (stateless && method == McpProtocolSubscriptionsListenRequest::type()) {
+        listenSubscriptions(id, params);
+    } else if (method == McpProtocolInitializeRequest::type()) {
         initialize(id, params);
     } else if (method == McpProtocolPingRequest::type()) {
         sendResult(id, {});
     } else if (method == McpProtocolListToolsRequest::type()) {
         listTools(id, params);
     } else if (method == McpProtocolCallToolRequest::type()) {
-        callTool(id, params);
+        callTool(id, params, statelessCapabilities);
     } else if (method == McpProtocolListPromptsRequest::type()) {
         listPrompts(id, params);
     } else if (method == McpProtocolGetPromptRequest::type()) {
@@ -594,9 +683,11 @@ McpProtocolServerProtocolManager::requestProtocolVersion(const QJsonValue &id, c
     }
     // Version in "_meta": stateless request, it doesn't use (nor change) negotiated state
     const McpProtocolUtils::ProtocolVersion version = McpProtocolUtils::convertProtocolVersionFromString(*metaVersion);
-    if (version < McpProtocolUtils::ProtocolVersion::V2026_07_28) {
+    if (version < McpProtocolUtils::ProtocolVersion::V2026_07_28 || !mStatelessProtocolEnabled) {
         QStringList supported = McpProtocolUtils::initializeProtocolVersions();
-        supported.prepend(McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2026_07_28));
+        if (mStatelessProtocolEnabled) {
+            supported.prepend(McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2026_07_28));
+        }
         const QJsonObject data{
             {"supported"_L1, QJsonArray::fromStringList(supported)},
             {"requested"_L1, *metaVersion},
@@ -685,10 +776,12 @@ McpProtocolImplementation McpProtocolServerProtocolManager::effectiveServerInfo(
 void McpProtocolServerProtocolManager::discover(const QJsonValue &id)
 {
     // Stateless request: it doesn't change the negotiated version.
-    // Only versions using initialize are announced until the stateless protocol (2026-07-28) is fully implemented:
-    // 2026-07-28 clients fall back to initialize.
     McpProtocolDiscoverResult result;
-    result.setSupportedVersions(McpProtocolUtils::initializeProtocolVersions());
+    QStringList versions = McpProtocolUtils::initializeProtocolVersions();
+    if (mStatelessProtocolEnabled) {
+        versions.prepend(McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2026_07_28));
+    }
+    result.setSupportedVersions(versions);
     result.setCapabilities(capabilities());
     if (!mInstructions.isEmpty()) {
         result.setInstructions(mInstructions);
@@ -877,8 +970,15 @@ void McpProtocolServerProtocolManager::sendLogMessage(McpProtocolUtils::LoggingL
     sendNotification(McpProtocolLoggingMessageNotification::toJson(notification));
 }
 
-void McpProtocolServerProtocolManager::callTool(const QJsonValue &id, const QJsonObject &params)
+void McpProtocolServerProtocolManager::callTool(const QJsonValue &id,
+                                                const QJsonObject &params,
+                                                const std::optional<McpProtocolClientCapabilities> &statelessCapabilities)
 {
+    if (statelessCapabilities.has_value() && params.contains("requestState"_L1)) {
+        // Client answered an "input_required" result
+        resumeToolCall(id, params, *statelessCapabilities);
+        return;
+    }
     const McpProtocolCallToolRequestParams callToolParams = McpProtocolCallToolRequestParams::fromJson(params);
     const QString name = callToolParams.name();
     McpProtocolServerTool *tool = findTool(name);
@@ -894,23 +994,185 @@ void McpProtocolServerProtocolManager::callTool(const QJsonValue &id, const QJso
     }
     auto call = new McpProtocolServerToolCall(id, name, callToolParams.arguments().value_or(QMap<QString, QJsonValue>{}), this);
     mPendingCalls.insert(key, call);
-    connect(call, &McpProtocolServerToolCall::resultReady, this, [this, id, key](const QJsonObject &result) {
-        sendResult(id, result);
-        removeCall(key);
+    CallInfo info;
+    info.id = id;
+    info.stateless = statelessCapabilities.has_value();
+    info.capabilities = statelessCapabilities.value_or(McpProtocolClientCapabilities());
+    mCalls.insert(call, std::move(info));
+    // Id of request changes when client answers an "input_required" result
+    connect(call, &McpProtocolServerToolCall::resultReady, this, [this, call](const QJsonObject &result) {
+        callFinished(call, [this, &result](const QJsonValue &requestId) {
+            sendResult(requestId, result);
+        });
     });
-    connect(call, &McpProtocolServerToolCall::errorReady, this, [this, id, key](int code, const QString &message) {
-        sendError(id, code, message);
-        removeCall(key);
+    connect(call, &McpProtocolServerToolCall::errorReady, this, [this, call](int code, const QString &message) {
+        callFinished(call, [this, code, &message](const QJsonValue &requestId) {
+            sendError(requestId, code, message);
+        });
     });
     // Tool can answer directly (call can be deleted after it)
-    tool->call(call);
+    runInCallContext(call, [tool, call]() {
+        tool->call(call);
+    });
 }
 
-void McpProtocolServerProtocolManager::removeCall(const QString &key)
+void McpProtocolServerProtocolManager::callFinished(McpProtocolServerToolCall *call, const std::function<void(const QJsonValue &id)> &sendAnswer)
 {
-    if (McpProtocolServerToolCall *call = mPendingCalls.take(key)) {
-        call->deleteLater();
+    const auto it = mCalls.constFind(call);
+    if (it == mCalls.cend()) {
+        return;
     }
+    if (it->id.isUndefined()) {
+        // Tool finished without waiting answers of client: request was already answered with "input_required"
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Tool" << call->name() << "finished while waiting client input: answer dropped";
+    } else {
+        const bool previousStatelessAnswer = std::exchange(mStatelessAnswer, it->stateless);
+        sendAnswer(it->id);
+        mStatelessAnswer = previousStatelessAnswer;
+    }
+    removeCall(call);
+}
+
+void McpProtocolServerProtocolManager::runInCallContext(McpProtocolServerToolCall *call, const std::function<void()> &function)
+{
+    McpProtocolServerToolCall *previousCall = std::exchange(mCurrentCall, call);
+    function();
+    mCurrentCall = previousCall;
+    // Requests to client made by tool are sent in an "input_required" result (protocol 2026-07-28)
+    sendInputRequests(call);
+}
+
+void McpProtocolServerProtocolManager::sendInputRequests(McpProtocolServerToolCall *call)
+{
+    const auto it = mCalls.find(call);
+    if (it == mCalls.end() || !it->stateless || it->id.isUndefined() || it->inputs.isEmpty()) {
+        return;
+    }
+    QJsonObject inputRequests;
+    for (auto input = it->inputs.cbegin(); input != it->inputs.cend(); ++input) {
+        inputRequests.insert(QString::number(input.key()), input->second);
+    }
+    // Opaque random value: client can't guess state of another call
+    const QString requestState = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    it->requestState = requestState;
+    mSuspendedCalls.insert(requestState, call);
+    const QJsonValue id = std::exchange(it->id, QJsonValue(QJsonValue::Undefined));
+    mPendingCalls.remove(requestIdKey(McpProtocolUtils::requestIdFromJson(id)));
+    const QJsonObject result{
+        {"resultType"_L1, McpProtocolUtils::convertResultTypeToString(McpProtocolUtils::ResultType::InputRequired)},
+        {"inputRequests"_L1, inputRequests},
+        {"requestState"_L1, requestState},
+    };
+    sendResult(id, result);
+    // Client can decide to not send request again
+    QTimer::singleShot(inputTimeoutMs, call, [this, call, requestState]() {
+        if (mSuspendedCalls.value(requestState) == call) {
+            Q_EMIT logMessage(i18n("Client didn't answer input requests of tool %1", call->name()));
+            removeCall(call);
+            call->cancel();
+        }
+    });
+}
+
+void McpProtocolServerProtocolManager::resumeToolCall(const QJsonValue &id, const QJsonObject &params, const McpProtocolClientCapabilities &capabilities)
+{
+    const QString requestState = params.value("requestState"_L1).toString();
+    McpProtocolServerToolCall *call = mSuspendedCalls.value(requestState);
+    if (!call) {
+        sendError(id, invalidParamsCode, u"Unknown or expired requestState"_s);
+        return;
+    }
+    // Request state is only valid for the same tool
+    const QString name = params.value("name"_L1).toString();
+    if (name != call->name()) {
+        sendError(id, invalidParamsCode, u"requestState doesn't match tool %1"_s.arg(name));
+        return;
+    }
+    const QString key = requestIdKey(McpProtocolUtils::requestIdFromJson(id));
+    if (mPendingCalls.contains(key)) {
+        sendError(id, invalidParamsCode, u"Request id already used: %1"_s.arg(requestIdToString(McpProtocolUtils::requestIdFromJson(id))));
+        return;
+    }
+    mSuspendedCalls.remove(requestState);
+    auto it = mCalls.find(call);
+    it->id = id;
+    it->capabilities = capabilities;
+    it->requestState.clear();
+    mPendingCalls.insert(key, call);
+    const QJsonObject responses = params.value("inputResponses"_L1).toObject();
+    const auto inputs = std::exchange(it->inputs, {});
+    runInCallContext(call, [this, call, &responses, &inputs]() {
+        for (auto input = inputs.cbegin(); input != inputs.cend(); ++input) {
+            if (!mCalls.contains(call)) {
+                // Tool finished
+                return;
+            }
+            const QJsonValue response = responses.value(QString::number(input.key()));
+            if (response.isObject()) {
+                emitClientResult(input.key(), input->first, response.toObject());
+            } else {
+                // e.g. user rejected sampling: "inputResponses" can't contain an error
+                Q_EMIT clientRequestFailed(input.key(), internalErrorCode, u"Client didn't answer input request"_s);
+            }
+        }
+    });
+}
+
+void McpProtocolServerProtocolManager::removeCall(McpProtocolServerToolCall *call)
+{
+    const auto it = mCalls.constFind(call);
+    if (it == mCalls.cend()) {
+        return;
+    }
+    if (!it->id.isUndefined()) {
+        mPendingCalls.remove(requestIdKey(McpProtocolUtils::requestIdFromJson(it->id)));
+    }
+    if (!it->requestState.isEmpty()) {
+        mSuspendedCalls.remove(it->requestState);
+    }
+    mCalls.erase(it);
+    call->deleteLater();
+}
+
+void McpProtocolServerProtocolManager::listenSubscriptions(const QJsonValue &id, const QJsonObject &params)
+{
+    const QString key = requestIdKey(McpProtocolUtils::requestIdFromJson(id));
+    if (mSubscriptions.contains(key)) {
+        sendError(id, invalidParamsCode, u"Request id already used"_s);
+        return;
+    }
+    const McpProtocolSubscriptionFilter requested =
+        McpProtocolSubscriptionsListenRequestParams::fromJson(params).notifications().value_or(McpProtocolSubscriptionFilter());
+    // Only changes announced in capabilities are sent. Resource subscriptions are not supported.
+    const McpProtocolServerCapabilities serverCapabilities = capabilities();
+    Subscription subscription;
+    subscription.id = id;
+    subscription.toolsListChanged =
+        requested.toolsListChanged().value_or(false) && serverCapabilities.tools().has_value() && serverCapabilities.tools()->listChanged().value_or(false);
+    subscription.promptsListChanged = requested.promptsListChanged().value_or(false) && serverCapabilities.prompts().has_value()
+        && serverCapabilities.prompts()->listChanged().value_or(false);
+    subscription.resourcesListChanged = requested.resourcesListChanged().value_or(false) && serverCapabilities.resources().has_value()
+        && serverCapabilities.resources()->listChanged().value_or(false);
+    mSubscriptions.insert(key, subscription);
+    McpProtocolSubscriptionFilter accepted;
+    if (subscription.toolsListChanged) {
+        accepted.setToolsListChanged(true);
+    }
+    if (subscription.promptsListChanged) {
+        accepted.setPromptsListChanged(true);
+    }
+    if (subscription.resourcesListChanged) {
+        accepted.setResourcesListChanged(true);
+    }
+    // Stream stays open: request is only answered when client cancels it (or server stops)
+    const QJsonObject acknowledged{
+        {"jsonrpc"_L1, u"2.0"_s},
+        {"method"_L1, QString::fromLatin1(McpProtocolSubscriptionsAcknowledgedNotification::type())},
+        {"params"_L1,
+         QJsonObject{{"_meta"_L1, QJsonObject{{McpProtocolUtils::metaSubscriptionIdKey, id}}},
+                     {"notifications"_L1, McpProtocolSubscriptionFilter::toJson(accepted)}}},
+    };
+    sendNotification(acknowledged);
 }
 
 void McpProtocolServerProtocolManager::cancelRequest(const QJsonObject &obj)
@@ -919,16 +1181,22 @@ void McpProtocolServerProtocolManager::cancelRequest(const QJsonObject &obj)
     if (!requestId.has_value()) {
         return;
     }
-    if (McpProtocolServerToolCall *call = mPendingCalls.take(requestIdKey(*requestId))) {
+    const QString key = requestIdKey(*requestId);
+    // Protocol 2026-07-28: client doesn't listen anymore
+    mSubscriptions.remove(key);
+    if (McpProtocolServerToolCall *call = mPendingCalls.value(key)) {
         Q_EMIT logMessage(i18n("Request %1 cancelled by client", requestIdToString(*requestId)));
+        removeCall(call);
         call->cancel();
-        call->deleteLater();
     }
 }
 
 void McpProtocolServerProtocolManager::cancelAllCalls()
 {
-    const auto calls = std::exchange(mPendingCalls, {});
+    const QList<McpProtocolServerToolCall *> calls = mCalls.keys();
+    mCalls.clear();
+    mPendingCalls.clear();
+    mSuspendedCalls.clear();
     for (McpProtocolServerToolCall *call : calls) {
         call->cancel();
         call->deleteLater();
@@ -954,6 +1222,7 @@ void McpProtocolServerProtocolManager::slotFinished()
     mLoggingLevel = McpProtocolUtils::LoggingLevel::Info;
     mClientCapabilities = {};
     mProtocolVersion = McpProtocolUtils::ProtocolVersion::Unknown;
+    mSubscriptions.clear();
     cancelAllCalls();
     failAllClientRequests(u"Server stopped"_s);
     Q_EMIT logMessage(i18n("Server stopped"));
