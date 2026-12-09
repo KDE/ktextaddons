@@ -124,10 +124,10 @@ qint64 McpProtocolClientProtocolManager::executeAction(MethodType type)
     case MethodType::Discover:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
-        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "IT's a bug. MethodType" << type << "can't be executed by client.";
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "It's a bug. MethodType" << type << "can't be executed by client.";
         break;
     case MethodType::Unknown:
-        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "IT's a bug. MethodType::Unknown must not used.";
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "It's a bug. MethodType::Unknown must not used.";
         break;
     }
     return -1;
