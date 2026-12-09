@@ -187,9 +187,11 @@ public:
     /*!
      * Return true when client uses the stateless protocol (2026-07-28): no initialize, each request
      * carries protocol version, client capabilities and client info in its "_meta".
-     * It's used when server announces 2026-07-28 in its "server/discover" result, unless client
-     * supports elicitation, sampling or roots and server also supports initialize: server requests
-     * are not implemented with the stateless protocol.
+     * It's used when server announces 2026-07-28 in its "server/discover" result.
+     * Server can't send requests anymore: it answers tools/call, prompts/get or resources/read with
+     * an "input_required" result. elicitationRequested() and samplingRequested() are then emitted as with
+     * older protocols, roots are sent automatically, and request is sent again with the answers.
+     * received() is only emitted with the final response, with the id returned by the first request.
      */
     [[nodiscard]] bool isStateless() const;
 
@@ -413,6 +415,20 @@ private:
         std::optional<QString> cursor;
         QJsonArray items;
         int pageCount = 0;
+        // Request sent (without stateless "_meta"): sent again with answers of "input_required" result
+        QJsonObject request;
+        // Number of "input_required" results received for this request
+        int inputRounds = 0;
+    };
+    // Request waiting for answers of the "input_required" result of server (protocol 2026-07-28)
+    struct InputRound {
+        PendingRequest pending;
+        // Answers sent in "inputResponses", by key of "inputRequests"
+        QJsonObject responses;
+        // Opaque value sent back as is
+        std::optional<QString> requestState;
+        // Input requests not answered yet
+        int remaining = 0;
     };
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT qint64 ping();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT qint64 listRequest(MethodType type);
@@ -424,13 +440,21 @@ private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discoverResponseReceived(const QJsonObject &obj);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void discoverFailed();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void startStateless();
-    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool serverRequestsSupported() const;
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT QJsonObject addStatelessMeta(const QJsonObject &request) const;
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT qint64 statelessSubscriptionRequest(const QString &uri, MethodType type);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void openListen();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void closeListen();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void listenResponseReceived(const QJsonObject &obj, const PendingRequest &pending);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void subscriptionsAcknowledged(const QJsonObject &obj);
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT static bool isInputRequired(const QJsonObject &obj, MethodType type);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void inputRequiredReceived(const QJsonObject &obj, PendingRequest pending);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void handleInputRequest(qint64 originalId, const QString &key, const QJsonObject &inputRequest);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void setInputResponse(qint64 originalId, const QString &key, const std::optional<QJsonObject> &response);
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool answerInputRequest(const McpProtocolUtils::RequestId &id,
+                                                                                        const std::optional<QJsonObject> &response);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void retryWithInputs(const InputRound &round);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void cancelInputRound(qint64 originalId);
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool elicitationModeSupported(const QJsonObject &params) const;
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void finishSubscriptionChanges(const std::optional<QJsonValue> &error = std::nullopt);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolClientCapabilities clientCapabilities() const;
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolImplementation clientInfo() const;
@@ -472,6 +496,10 @@ private:
     QStringList mResourceSubscriptions;
     // Stateless protocol: subscribe/unsubscribe requests answered when server acknowledged new filter
     QList<std::pair<qint64, MethodType>> mPendingSubscriptionChanges;
+    // Stateless protocol: requests waiting for input answers, by id returned to caller
+    QHash<qint64, InputRound> mInputRounds;
+    // Stateless protocol: elicitation/sampling ids emitted to user -> (id returned to caller, key of input request)
+    QHash<QString, std::pair<qint64, QString>> mInputUserRequests;
     TextAutoGenerateTextMcpProtocolCore::McpServer mServer;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolClient *mClient = nullptr;
     QHash<qint64, PendingRequest> mPendingRequests;

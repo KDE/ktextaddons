@@ -8,6 +8,7 @@
 #include "textautogeneratetextmcpprotocol_core_debug.h"
 #include "textautogeneratetextmcpprotocolcore_version.h"
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageRequestParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestFormParams>
@@ -62,6 +63,8 @@ namespace
 constexpr int maxPages = 100;
 // "subscriptions/listen" closed by server sooner is not opened again: avoid infinite loop
 constexpr qint64 minListenDurationMs = 1000;
+// Server can ask input again and again: stop after this number of "input_required" results
+constexpr int maxInputRounds = 10;
 }
 McpProtocolClientProtocolManager::McpProtocolClientProtocolManager(const TextAutoGenerateTextMcpProtocolCore::McpServer &server, QObject *parent)
     : QObject{parent}
@@ -328,7 +331,7 @@ bool McpProtocolClientProtocolManager::takePendingUserRequest(const McpProtocolU
 
 void McpProtocolClientProtocolManager::respondToElicitation(const McpProtocolUtils::RequestId &id, const McpProtocolElicitResult &result)
 {
-    if (takePendingUserRequest(id)) {
+    if (takePendingUserRequest(id) && !answerInputRequest(id, McpProtocolElicitResult::toJson(result))) {
         sendResult(id, McpProtocolElicitResult::toJson(result));
     }
 }
@@ -345,14 +348,15 @@ void McpProtocolClientProtocolManager::setSamplingSupported(bool supported)
 
 void McpProtocolClientProtocolManager::respondToSampling(const McpProtocolUtils::RequestId &id, const McpProtocolCreateMessageResult &result)
 {
-    if (takePendingUserRequest(id)) {
+    if (takePendingUserRequest(id) && !answerInputRequest(id, McpProtocolCreateMessageResult::toJson(result))) {
         sendResult(id, McpProtocolCreateMessageResult::toJson(result));
     }
 }
 
 void McpProtocolClientProtocolManager::rejectSampling(const McpProtocolUtils::RequestId &id, const QString &message)
 {
-    if (takePendingUserRequest(id)) {
+    // "inputResponses" can't contain an error: answer is not sent, server decides what to do
+    if (takePendingUserRequest(id) && !answerInputRequest(id, std::nullopt)) {
         // Spec uses -1 when user rejected sampling request
         sendError(id, -1, message.isEmpty() ? u"User rejected sampling request"_s : message);
     }
@@ -418,6 +422,7 @@ qint64 McpProtocolClientProtocolManager::sendRequest(const QJsonObject &request,
         pending.originalId = identifier;
     }
     pending.elapsed.start();
+    pending.request = request;
     const qint64 originalId = pending.originalId;
     // Register before sending: transport can answer synchronously
     mPendingRequests.insert(identifier, std::move(pending));
@@ -586,6 +591,11 @@ qint64 McpProtocolClientProtocolManager::callTool(const QString &name, const QJs
 
 void McpProtocolClientProtocolManager::cancelRequest(qint64 requestId, const QString &reason)
 {
+    if (mInputRounds.contains(requestId)) {
+        // Server already answered (input_required): nothing to cancel on server side
+        cancelInputRound(requestId);
+        return;
+    }
     // List request can be in progress with another page request
     const auto it = std::find_if(mPendingRequests.cbegin(), mPendingRequests.cend(), [requestId](const PendingRequest &pending) {
         return pending.originalId == requestId;
@@ -723,6 +733,8 @@ void McpProtocolClientProtocolManager::slotFinished()
     mListenRequestId = -1;
     mResourceSubscriptions.clear();
     mPendingSubscriptionChanges.clear();
+    mInputRounds.clear();
+    mInputUserRequests.clear();
     mPendingRequests.clear();
     mPendingUserRequests.clear();
     mTimeoutTimer->stop();
@@ -756,9 +768,18 @@ void McpProtocolClientProtocolManager::slotReceived(const QJsonObject &message)
                 return;
             } else if (type == MethodType::Initialize) {
                 initializeResponseReceived(obj);
-            } else if (!listKey(type).isEmpty() && !processPaginatedResponse(obj, pending)) {
-                // Next page requested
+            } else if (isInputRequired(obj, type)) {
+                // Request is sent again when user answered
+                inputRequiredReceived(obj, std::move(pending));
                 return;
+            } else if (!listKey(type).isEmpty()) {
+                if (!processPaginatedResponse(obj, pending)) {
+                    // Next page requested
+                    return;
+                }
+            } else if (pending.originalId != *identifier) {
+                // Request was sent again with input answers: caller only knows first request id
+                obj["id"_L1] = pending.originalId;
             }
         } else {
             qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Response received for an unknown request id:" << obj.value("id"_L1);
@@ -933,11 +954,8 @@ void McpProtocolClientProtocolManager::answerServerRequest(const QJsonObject &ob
     if (elicitationSupported && method == QLatin1StringView(McpProtocolElicitRequest::type())) {
         // Specification: mode not declared in capabilities must be rejected with "Invalid params"
         const QJsonObject params = obj.value("params"_L1).toObject();
-        const QString mode = params.value("mode"_L1).toString(QString::fromLatin1(McpProtocolElicitRequestFormParams::mode()));
-        const bool modeSupported = (mode == QLatin1StringView(McpProtocolElicitRequestFormParams::mode()) && mElicitationSupported)
-            || (mode == QLatin1StringView(McpProtocolElicitRequestURLParams::mode()) && mUrlElicitationSupported);
-        if (!modeSupported) {
-            qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Unsupported elicitation mode:" << mode;
+        if (!elicitationModeSupported(params)) {
+            const QString mode = params.value("mode"_L1).toString();
             sendError(id, -32602, u"Unsupported elicitation mode: %1"_s.arg(mode)); // JSON-RPC "Invalid params"
             return;
         }
@@ -1003,10 +1021,6 @@ void McpProtocolClientProtocolManager::sendInitializedNotification()
 McpProtocolClientCapabilities McpProtocolClientProtocolManager::clientCapabilities() const
 {
     McpProtocolClientCapabilities capabilities;
-    if (mStateless) {
-        // Server requests (elicitation, sampling, roots) are not implemented with the stateless protocol
-        return capabilities;
-    }
     if (mElicitationSupported || mUrlElicitationSupported) {
         // Announce supported modes: "elicitation": { "form": {}, "url": {} }
         McpProtocolClientCapabilities::Elicitation elicitation;
@@ -1086,11 +1100,7 @@ void McpProtocolClientProtocolManager::discoverResponseReceived(const QJsonObjec
             statelessSupported = true;
         }
     }
-    // Server requests need initialize: use stateless protocol without them only when server requires it
-    if (statelessSupported && (!initializeSupported || !serverRequestsSupported())) {
-        if (serverRequestsSupported()) {
-            qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Elicitation, sampling and roots are not supported with the stateless protocol";
-        }
+    if (statelessSupported) {
         startStateless();
         return;
     }
@@ -1231,9 +1241,183 @@ void McpProtocolClientProtocolManager::finishSubscriptionChanges(const std::opti
     }
 }
 
-bool McpProtocolClientProtocolManager::serverRequestsSupported() const
+bool McpProtocolClientProtocolManager::elicitationModeSupported(const QJsonObject &params) const
 {
-    return mElicitationSupported || mUrlElicitationSupported || mSamplingSupported || mRootsSupported;
+    const QString mode = params.value("mode"_L1).toString(QString::fromLatin1(McpProtocolElicitRequestFormParams::mode()));
+    const bool supported = (mode == QLatin1StringView(McpProtocolElicitRequestFormParams::mode()) && mElicitationSupported)
+        || (mode == QLatin1StringView(McpProtocolElicitRequestURLParams::mode()) && mUrlElicitationSupported);
+    if (!supported) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Unsupported elicitation mode:" << mode;
+    }
+    return supported;
+}
+
+bool McpProtocolClientProtocolManager::isInputRequired(const QJsonObject &obj, MethodType type)
+{
+    // Specification: only these requests can be answered with "input_required"
+    if (type != MethodType::CallTool && type != MethodType::GetPrompt && type != MethodType::ReadResource) {
+        return false;
+    }
+    const QJsonValue resultType = obj.value("result"_L1).toObject().value("resultType"_L1);
+    return McpProtocolUtils::convertResultTypeFromString(resultType.toString()) == McpProtocolUtils::ResultType::InputRequired;
+}
+
+void McpProtocolClientProtocolManager::inputRequiredReceived(const QJsonObject &obj, PendingRequest pending)
+{
+    const qint64 originalId = pending.originalId;
+    const MethodType type = pending.type;
+    if (++pending.inputRounds > maxInputRounds) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Too many input_required results for request" << originalId;
+        McpProtocolError mcpError;
+        mcpError.setCode(-32603); // JSON-RPC "Internal error"
+        mcpError.setMessage(u"Server asked input too many times"_s);
+        McpProtocolJSONRPCErrorResponse response;
+        response.setId(McpProtocolUtils::RequestId(originalId));
+        response.setError(std::move(mcpError));
+        Q_EMIT received(McpProtocolJSONRPCErrorResponse::toJson(response), type);
+        return;
+    }
+    const QJsonObject result = obj.value("result"_L1).toObject();
+    const QJsonObject inputRequests = result.value("inputRequests"_L1).toObject();
+    InputRound round;
+    round.pending = std::move(pending);
+    if (const QJsonValue requestState = result.value("requestState"_L1); requestState.isString()) {
+        round.requestState = requestState.toString();
+    }
+    // All inputs are counted first: an input answered synchronously must not send request too soon
+    round.remaining = inputRequests.count();
+    if (round.remaining == 0) {
+        // Only "requestState": request can be sent again immediately
+        retryWithInputs(round);
+        return;
+    }
+    mInputRounds.insert(originalId, std::move(round));
+    for (auto it = inputRequests.constBegin(); it != inputRequests.constEnd(); ++it) {
+        handleInputRequest(originalId, it.key(), it.value().toObject());
+    }
+}
+
+void McpProtocolClientProtocolManager::handleInputRequest(qint64 originalId, const QString &key, const QJsonObject &inputRequest)
+{
+    if (!mInputRounds.contains(originalId)) {
+        // Request was cancelled by a slot
+        return;
+    }
+    const QString method = inputRequest.value("method"_L1).toString();
+    const QJsonObject params = inputRequest.value("params"_L1).toObject();
+    if (mRootsSupported && method == QLatin1StringView(McpProtocolListRootsRequest::type())) {
+        McpProtocolListRootsResult result;
+        result.setRoots(mRoots);
+        setInputResponse(originalId, key, McpProtocolListRootsResult::toJson(result));
+        return;
+    }
+    // Answered later by user: an unique id is used for elicitationRequested()/samplingRequested()
+    const QString userRequestKey = u"input-%1-%2"_s.arg(originalId).arg(key);
+    const McpProtocolUtils::RequestId userRequestId(userRequestKey);
+    // Input request has no id: same JSON-RPC request as a server request, with id given to user
+    QJsonObject message = inputRequest;
+    message["jsonrpc"_L1] = u"2.0"_s;
+    message["id"_L1] = userRequestKey;
+    if ((mElicitationSupported || mUrlElicitationSupported) && method == QLatin1StringView(McpProtocolElicitRequest::type())
+        && elicitationModeSupported(params)) {
+        const McpProtocolElicitRequest request = McpProtocolElicitRequest::fromJson(message);
+        if (request != McpProtocolElicitRequest()) {
+            mPendingUserRequests.append(userRequestId);
+            mInputUserRequests.insert(userRequestKey, {originalId, key});
+            if (!isSignalConnected(QMetaMethod::fromSignal(&McpProtocolClientProtocolManager::elicitationRequested))) {
+                McpProtocolElicitResult elicitResult;
+                elicitResult.setAction(McpProtocolElicitResult::Action::Decline);
+                respondToElicitation(userRequestId, elicitResult);
+                return;
+            }
+            Q_EMIT elicitationRequested(userRequestId, request);
+            return;
+        }
+    } else if (mSamplingSupported && method == QLatin1StringView(McpProtocolCreateMessageRequest::type())) {
+        mPendingUserRequests.append(userRequestId);
+        mInputUserRequests.insert(userRequestKey, {originalId, key});
+        if (!isSignalConnected(QMetaMethod::fromSignal(&McpProtocolClientProtocolManager::samplingRequested))) {
+            rejectSampling(userRequestId);
+            return;
+        }
+        Q_EMIT samplingRequested(userRequestId, McpProtocolCreateMessageRequest::fromJson(message));
+        return;
+    }
+    // Server must only ask what we announced: input is not answered
+    qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Unsupported input request:" << method;
+    setInputResponse(originalId, key, std::nullopt);
+}
+
+bool McpProtocolClientProtocolManager::answerInputRequest(const McpProtocolUtils::RequestId &id, const std::optional<QJsonObject> &response)
+{
+    const QString *key = std::get_if<QString>(&id);
+    if (!key) {
+        return false;
+    }
+    const auto it = mInputUserRequests.constFind(*key);
+    if (it == mInputUserRequests.cend()) {
+        return false;
+    }
+    const auto [originalId, inputKey] = *it;
+    mInputUserRequests.erase(it);
+    setInputResponse(originalId, inputKey, response);
+    return true;
+}
+
+void McpProtocolClientProtocolManager::setInputResponse(qint64 originalId, const QString &key, const std::optional<QJsonObject> &response)
+{
+    const auto it = mInputRounds.find(originalId);
+    if (it == mInputRounds.end()) {
+        return;
+    }
+    if (response.has_value()) {
+        it->responses.insert(key, *response);
+    }
+    if (--it->remaining > 0) {
+        return;
+    }
+    retryWithInputs(mInputRounds.take(originalId));
+}
+
+void McpProtocolClientProtocolManager::retryWithInputs(const InputRound &round)
+{
+    // Specification: retry is a new request with another id
+    QJsonObject request = round.pending.request;
+    const qint64 identifier = requestId();
+    request["id"_L1] = identifier;
+    QJsonObject params = request.value("params"_L1).toObject();
+    params.remove("inputResponses"_L1);
+    params.remove("requestState"_L1);
+    if (!round.responses.isEmpty()) {
+        params["inputResponses"_L1] = round.responses;
+    }
+    if (round.requestState.has_value()) {
+        params["requestState"_L1] = *round.requestState;
+    }
+    // Progress token is the request id: progress of new request must be found
+    if (QJsonObject meta = params.value("_meta"_L1).toObject(); meta.contains("progressToken"_L1)) {
+        meta["progressToken"_L1] = identifier;
+        params["_meta"_L1] = meta;
+    }
+    request["params"_L1] = params;
+    sendRequest(request, identifier, round.pending.type, round.pending);
+}
+
+void McpProtocolClientProtocolManager::cancelInputRound(qint64 originalId)
+{
+    mInputRounds.remove(originalId);
+    // User doesn't need to answer anymore
+    for (auto it = mInputUserRequests.begin(); it != mInputUserRequests.end();) {
+        if (it->first != originalId) {
+            ++it;
+            continue;
+        }
+        const McpProtocolUtils::RequestId id(it.key());
+        it = mInputUserRequests.erase(it);
+        if (takePendingUserRequest(id)) {
+            Q_EMIT userRequestCancelled(id);
+        }
+    }
 }
 
 QJsonObject McpProtocolClientProtocolManager::addStatelessMeta(const QJsonObject &request) const

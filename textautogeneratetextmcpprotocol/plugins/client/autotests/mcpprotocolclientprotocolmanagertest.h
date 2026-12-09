@@ -59,9 +59,12 @@ private Q_SLOTS:
     void shouldIgnoreHttpErrorOfDiscover();
     void shouldUseStatelessProtocol();
     void shouldSendLogLevelWithStatelessProtocol();
-    void shouldUseStatelessProtocolWithoutServerRequests();
+    void shouldAnnounceServerRequestsWithStatelessProtocol();
     void shouldStopWhenNoProtocolVersionIsSupported();
     void shouldListenWithStatelessProtocol();
     void shouldListenOnlyForSubscribedResources();
+    void shouldAnswerInputRequired();
+    void shouldCancelRequestWaitingForInput();
+    void shouldStopWhenServerAlwaysRequiresInput();
     void shouldSendRawRequest();
 };

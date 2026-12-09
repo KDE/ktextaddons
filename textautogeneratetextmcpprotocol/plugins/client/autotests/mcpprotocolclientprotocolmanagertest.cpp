@@ -103,6 +103,38 @@ QJsonObject discoverResult(const QStringList &versions, const QJsonObject &capab
 
 // Stateless server (protocol 2026-07-28) with \a capabilities: "subscriptions/listen" streams stay open,
 // they are stored in \a listenSockets.
+// Stateless server (protocol 2026-07-28): tools/call is answered by \a callTool
+FakeMcpHttpServer::Handler createStatelessHandler(const std::function<void(const QJsonObject &, QTcpSocket *)> &callTool)
+{
+    const FakeMcpHttpServer::Handler handler = createHandler();
+    return [handler, callTool](const FakeMcpHttpServer::Request &request, QTcpSocket *socket) {
+        const QJsonObject obj = request.json();
+        const QString method = obj.value("method"_L1).toString();
+        if (request.method == "POST" && method == "server/discover"_L1) {
+            sendJson(socket, result(obj.value("id"_L1), discoverResult({u"2026-07-28"_s})));
+        } else if (request.method == "POST" && method == "tools/call"_L1) {
+            callTool(obj, socket);
+        } else {
+            handler(request, socket);
+        }
+    };
+}
+
+QJsonObject inputRequiredResult(const QJsonObject &inputRequests, const QString &requestState)
+{
+    QJsonObject result{{"resultType"_L1, u"input_required"_s}, {"requestState"_L1, requestState}};
+    if (!inputRequests.isEmpty()) {
+        result.insert("inputRequests"_L1, inputRequests);
+    }
+    return result;
+}
+
+const QJsonObject nameElicitation{{"method"_L1, u"elicitation/create"_s},
+                                  {"params"_L1,
+                                   QJsonObject{{"mode"_L1, u"form"_s},
+                                               {"message"_L1, u"Name?"_s},
+                                               {"requestedSchema"_L1, QJsonObject{{"type"_L1, u"object"_s}, {"properties"_L1, QJsonObject{}}}}}}};
+
 FakeMcpHttpServer::Handler createListenHandler(const QJsonObject &capabilities, QList<QPointer<QTcpSocket>> *listenSockets)
 {
     const FakeMcpHttpServer::Handler handler = createHandler();
@@ -1363,13 +1395,13 @@ void McpProtocolClientProtocolManagerTest::shouldKeepDiscoverResult()
         sendJson(socket, result(obj.value("id"_L1), discoverResult({u"2026-07-28"_s, u"2025-11-25"_s})));
     }));
     McpProtocolClientProtocolManager manager(createServer(fakeServer));
-    // Server requests need initialize
+    // Server requests use input_required results: stateless protocol is preferred
     manager.setElicitationSupported(true);
     initialize(manager);
     QVERIFY(manager.discoverResult().has_value());
     QCOMPARE(manager.discoverResult()->supportedVersions(), QStringList({u"2026-07-28"_s, u"2025-11-25"_s}));
-    QVERIFY(!manager.isStateless());
-    QCOMPARE(manager.initializeResult().protocolVersion(), u"2025-11-25"_s);
+    QVERIFY(manager.isStateless());
+    QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 0);
 }
 
 void McpProtocolClientProtocolManagerTest::shouldUseStatelessProtocol()
@@ -1478,7 +1510,7 @@ void McpProtocolClientProtocolManagerTest::shouldIgnoreHttpErrorOfDiscover()
     QCOMPARE(errorSpy.count(), 0);
 }
 
-void McpProtocolClientProtocolManagerTest::shouldUseStatelessProtocolWithoutServerRequests()
+void McpProtocolClientProtocolManagerTest::shouldAnnounceServerRequestsWithStatelessProtocol()
 {
     FakeMcpHttpServer fakeServer;
     fakeServer.setHandler(createDiscoverHandler([](const QJsonObject &obj, QTcpSocket *socket) {
@@ -1487,7 +1519,6 @@ void McpProtocolClientProtocolManagerTest::shouldUseStatelessProtocolWithoutServ
     McpProtocolClientProtocolManager manager(createServer(fakeServer));
     manager.setElicitationSupported(true);
     manager.setRootsSupported(true);
-    // Server only supports stateless protocol: server requests are not announced
     initialize(manager);
     QVERIFY(manager.isStateless());
     QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 0);
@@ -1501,8 +1532,9 @@ void McpProtocolClientProtocolManagerTest::shouldUseStatelessProtocolWithoutServ
                                          .toObject()
                                          .value("io.modelcontextprotocol/clientCapabilities"_L1)
                                          .toObject();
-    QVERIFY(!capabilities.contains("elicitation"_L1));
-    QVERIFY(!capabilities.contains("roots"_L1));
+    // Server asks them with input_required results
+    QVERIFY(capabilities.contains("elicitation"_L1));
+    QVERIFY(capabilities.contains("roots"_L1));
     // No session: roots list change is not notified
     manager.setRoots({TextAutoGenerateTextMcpProtocolCore::McpProtocolRoot()});
     QTest::qWait(100);
@@ -1615,6 +1647,128 @@ void McpProtocolClientProtocolManagerTest::shouldListenOnlyForSubscribedResource
     QTRY_VERIFY(isClosed(listenSockets.at(0)));
     QTest::qWait(100);
     QCOMPARE(postedMessages(fakeServer, u"subscriptions/listen"_s).count(), 1);
+}
+
+void McpProtocolClientProtocolManagerTest::shouldAnswerInputRequired()
+{
+    using MethodType = McpProtocolClientProtocolManager::MethodType;
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createStatelessHandler([](const QJsonObject &obj, QTcpSocket *socket) {
+        const QJsonObject params = obj.value("params"_L1).toObject();
+        if (!params.contains("inputResponses"_L1)) {
+            const QJsonObject inputRequests{{"name"_L1, nameElicitation}, {"roots"_L1, QJsonObject{{"method"_L1, u"roots/list"_s}}}};
+            sendJson(socket, result(obj.value("id"_L1), inputRequiredResult(inputRequests, u"state-1"_s)));
+            return;
+        }
+        const QJsonObject content{{"type"_L1, u"text"_s}, {"text"_L1, u"done"_s}};
+        sendJson(socket, result(obj.value("id"_L1), QJsonObject{{"resultType"_L1, u"complete"_s}, {"content"_L1, QJsonArray{content}}}));
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    manager.setElicitationSupported(true);
+    manager.setRootsSupported(true);
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolRoot root;
+    root.setUri(u"file:///home/user/project"_s);
+    manager.setRoots({root});
+    QList<TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::RequestId> elicitationIds;
+    connect(&manager,
+            &McpProtocolClientProtocolManager::elicitationRequested,
+            &manager,
+            [&manager, &elicitationIds](const TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::RequestId &id,
+                                        const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequest &request) {
+                QVERIFY(std::holds_alternative<TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequestFormParams>(request.params()));
+                elicitationIds.append(id);
+                TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult elicitResult;
+                elicitResult.setAction(TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult::Action::Accept);
+                elicitResult.setContent(QMap<QString, TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ElicitResultContentValue>{{u"name"_s, u"Bob"_s}});
+                manager.respondToElicitation(id, elicitResult);
+            });
+    initialize(manager);
+    QVERIFY(manager.isStateless());
+
+    const QSignalSpy receivedSpy(&manager, &McpProtocolClientProtocolManager::received);
+    const qint64 callId = manager.callTool(u"tool"_s, QJsonObject{{"arg"_L1, 1}});
+    QVERIFY(callId > 0);
+    QTRY_COMPARE(receivedResponses(receivedSpy, MethodType::CallTool).count(), 1);
+    // Only final response is emitted, with id returned by callTool()
+    const QJsonObject response = receivedResponses(receivedSpy, MethodType::CallTool).constFirst();
+    QCOMPARE(response.value("id"_L1).toInteger(), callId);
+    QCOMPARE(response.value("result"_L1).toObject().value("content"_L1).toArray().at(0).toObject().value("text"_L1).toString(), u"done"_s);
+    QCOMPARE(elicitationIds.count(), 1);
+
+    // Request is sent again with a new id, answers and request state
+    const QList<QJsonObject> calls = postedMessages(fakeServer, u"tools/call"_s);
+    QCOMPARE(calls.count(), 2);
+    const qint64 retryId = calls.at(1).value("id"_L1).toInteger();
+    QVERIFY(retryId != callId);
+    const QJsonObject params = calls.at(1).value("params"_L1).toObject();
+    QCOMPARE(params.value("name"_L1).toString(), u"tool"_s);
+    QCOMPARE(params.value("arguments"_L1).toObject(), QJsonObject({{"arg"_L1, 1}}));
+    QCOMPARE(params.value("requestState"_L1).toString(), u"state-1"_s);
+    const QJsonObject inputResponses = params.value("inputResponses"_L1).toObject();
+    QCOMPARE(inputResponses.value("name"_L1).toObject().value("action"_L1).toString(), u"accept"_s);
+    QCOMPARE(inputResponses.value("name"_L1).toObject().value("content"_L1).toObject().value("name"_L1).toString(), u"Bob"_s);
+    QCOMPARE(inputResponses.value("roots"_L1).toObject().value("roots"_L1).toArray().at(0).toObject().value("uri"_L1).toString(),
+             u"file:///home/user/project"_s);
+    const QJsonObject meta = params.value("_meta"_L1).toObject();
+    QCOMPARE(meta.value("progressToken"_L1).toInteger(), retryId);
+    QCOMPARE(meta.value("io.modelcontextprotocol/protocolVersion"_L1).toString(), u"2026-07-28"_s);
+    // No JSON-RPC response is posted: answers are in the new request
+    QVERIFY(serverRequestResponse(fakeServer).isEmpty());
+    for (const auto &request : fakeServer.requests("POST")) {
+        QVERIFY(request.json().contains("method"_L1));
+    }
+}
+
+void McpProtocolClientProtocolManagerTest::shouldCancelRequestWaitingForInput()
+{
+    using RequestId = TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::RequestId;
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createStatelessHandler([](const QJsonObject &obj, QTcpSocket *socket) {
+        sendJson(socket, result(obj.value("id"_L1), inputRequiredResult(QJsonObject{{"name"_L1, nameElicitation}}, u"state"_s)));
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    manager.setElicitationSupported(true);
+    QList<RequestId> elicitationIds;
+    connect(&manager,
+            &McpProtocolClientProtocolManager::elicitationRequested,
+            &manager,
+            [&elicitationIds](const RequestId &id, const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitRequest &) {
+                elicitationIds.append(id);
+            });
+    const QSignalSpy cancelledSpy(&manager, &McpProtocolClientProtocolManager::userRequestCancelled);
+    initialize(manager);
+    const QSignalSpy receivedSpy(&manager, &McpProtocolClientProtocolManager::received);
+    const qint64 callId = manager.callTool(u"tool"_s);
+    QTRY_COMPARE(elicitationIds.count(), 1);
+    // Request doesn't time out while user answers
+    manager.cancelRequest(callId);
+    QCOMPARE(cancelledSpy.count(), 1);
+    QCOMPARE(cancelledSpy.at(0).at(0).value<RequestId>(), elicitationIds.constFirst());
+    // Answer after cancel is ignored
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult elicitResult;
+    elicitResult.setAction(TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult::Action::Cancel);
+    manager.respondToElicitation(elicitationIds.constFirst(), elicitResult);
+    QTest::qWait(100);
+    QCOMPARE(postedMessages(fakeServer, u"tools/call"_s).count(), 1);
+    QCOMPARE(receivedResponses(receivedSpy, McpProtocolClientProtocolManager::MethodType::CallTool).count(), 0);
+}
+
+void McpProtocolClientProtocolManagerTest::shouldStopWhenServerAlwaysRequiresInput()
+{
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createStatelessHandler([](const QJsonObject &obj, QTcpSocket *socket) {
+        // Only request state: client sends request again immediately
+        sendJson(socket, result(obj.value("id"_L1), inputRequiredResult({}, u"state"_s)));
+    }));
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    initialize(manager);
+    const QSignalSpy receivedSpy(&manager, &McpProtocolClientProtocolManager::received);
+    const qint64 callId = manager.callTool(u"tool"_s);
+    QTRY_COMPARE(receivedResponses(receivedSpy, McpProtocolClientProtocolManager::MethodType::CallTool).count(), 1);
+    const QJsonObject response = receivedResponses(receivedSpy, McpProtocolClientProtocolManager::MethodType::CallTool).constFirst();
+    QCOMPARE(response.value("id"_L1).toInteger(), callId);
+    QVERIFY(response.contains("error"_L1));
+    QCOMPARE(postedMessages(fakeServer, u"tools/call"_s).count(), 11);
 }
 
 void McpProtocolClientProtocolManagerTest::shouldSendRawRequest()
