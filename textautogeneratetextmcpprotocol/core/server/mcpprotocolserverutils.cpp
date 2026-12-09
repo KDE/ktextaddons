@@ -230,6 +230,10 @@ void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpP
     });
 
     QTextStream out(stdout);
+    if (!toolName.isEmpty() && toolInfoLst.isEmpty()) {
+        out << TextUtils::TextUtilsColorShell::red(i18n("Tool \"%1\" not found.", toolName)) << '\n';
+        return;
+    }
     out << TextUtils::TextUtilsColorShell::bold(i18n("List of Tools:")) << '\n';
 
     QString currentGroupName;
