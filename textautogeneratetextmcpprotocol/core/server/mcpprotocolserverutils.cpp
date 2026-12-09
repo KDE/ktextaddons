@@ -234,21 +234,25 @@ void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpP
         out << TextUtils::TextUtilsColorShell::red(i18n("Tool \"%1\" not found.", toolName)) << '\n';
         return;
     }
-    out << TextUtils::TextUtilsColorShell::bold(i18n("List of Tools:")) << '\n';
+    if (toolName.isEmpty()) {
+        out << TextUtils::TextUtilsColorShell::bold(i18n("List of Tools:")) << '\n';
+    }
 
     QString currentGroupName;
     const QString tab = u"  "_s;
     for (const auto &tool : toolInfoLst) {
+        QString firstIndent = toolName.isEmpty() ? tab : QString();
         if (toolName.isEmpty()) {
             if (tool.groupName != currentGroupName) {
                 currentGroupName = tool.groupName;
                 out << tab << TextUtils::TextUtilsColorShell::cyan(tool.groupTitle.isEmpty() ? tool.groupName : tool.groupTitle) << '\n';
             }
         }
-        out << tab << tab << TextUtils::TextUtilsColorShell::bold(tool.toolName.leftJustified(nameWidth)) << "   " << tool.description << '\n';
+        firstIndent = toolName.isEmpty() ? tab + firstIndent : firstIndent;
+        out << firstIndent << TextUtils::TextUtilsColorShell::bold(tool.toolName.leftJustified(nameWidth)) << "   " << tool.description << '\n';
         if (withArguments) {
             if (tool.arguments.isEmpty()) {
-                out << tab << tab << tab << TextUtils::TextUtilsColorShell::dim(i18n("No arguments")) << '\n' << '\n';
+                out << firstIndent << tab << TextUtils::TextUtilsColorShell::dim(i18n("No arguments")) << '\n' << '\n';
                 continue;
             }
             qsizetype argNameWidth = 0;
@@ -256,7 +260,7 @@ void printToolsDefinitions(const QList<TextAutoGenerateTextMcpProtocolCore::McpP
                 argNameWidth = std::max(argNameWidth, arg.name.size());
             }
             for (const auto &arg : tool.arguments) {
-                out << tab << tab << tab << TextUtils::TextUtilsColorShell::underline(arg.name) << QString(argNameWidth - arg.name.size(), u' ');
+                out << firstIndent << tab << TextUtils::TextUtilsColorShell::underline(arg.name) << QString(argNameWidth - arg.name.size(), u' ');
                 if (!arg.type.isEmpty()) {
                     out << tab << TextUtils::TextUtilsColorShell::cyan(arg.type);
                 }
