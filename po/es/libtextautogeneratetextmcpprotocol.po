@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetextmcpprotocol\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 18:31+0000\n"
+"POT-Creation-Date: 2026-12-09 20:34+0000\n"
 "PO-Revision-Date: 2026-12-07 14:48+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -19,23 +19,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 26.08.3\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:457
+#: core/client/mcpprotocolclientprotocolmanager.cpp:473
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "La petición de inicialización ha agotado el tiempo de espera."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:670
+#: core/client/mcpprotocolclientprotocolmanager.cpp:691
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Ajustes no válidos del servidor."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:695
+#: core/client/mcpprotocolclientprotocolmanager.cpp:716
 #, kde-format
 msgid "Impossible to start client."
 msgstr "No se ha podido iniciar el cliente."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:958
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1078
+#: core/client/mcpprotocolclientprotocolmanager.cpp:997
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1109
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "Versión incompatible de protocolo: %1"
@@ -57,6 +57,43 @@ msgstr "E/S estándar"
 msgctxt "@item:inlistbox"
 msgid "Streamable HTTP"
 msgstr "HTTP transmisible"
+
+#: core/server/mcpprotocolservercommandlineparser.cpp:22
+#, kde-format
+msgctxt "@info:shell"
+msgid "Url where server listens."
+msgstr ""
+
+#: core/server/mcpprotocolservercommandlineparser.cpp:24
+#, kde-format
+msgctxt "@info:shell"
+msgid "List supported MCP tools and exit."
+msgstr ""
+
+#: core/server/mcpprotocolservercommandlineparser.cpp:26
+#, kde-format
+msgctxt "@info:shell"
+msgid "List supported MCP tools with their arguments and exit."
+msgstr ""
+
+#: core/server/mcpprotocolservercommandlineparser.cpp:28
+#, kde-format
+msgctxt "@info:shell"
+msgid "Show the description and arguments of the given MCP tool and exit."
+msgstr ""
+
+#: core/server/mcpprotocolservercommandlineparser.cpp:31
+#, kde-format
+msgctxt "@info:shell"
+msgid "Replace an existing instance."
+msgstr ""
+
+#: core/server/mcpprotocolservercommandlineparser.cpp:40
+#, kde-format
+msgctxt "@info:shell"
+msgid ""
+"Disable the stateless MCP protocol (2026-07-28): clients must open a session."
+msgstr ""
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
@@ -92,63 +129,73 @@ msgstr "Aceptar"
 msgid "Reject"
 msgstr "Rechazar"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:133
+#: core/server/mcpprotocolserverprotocolmanager.cpp:143
 #, kde-format
 msgid "Starting server"
 msgstr "Iniciando el servidor"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:135
+#: core/server/mcpprotocolserverprotocolmanager.cpp:145
 #, kde-format
 msgid "Starting server on %1"
 msgstr "Iniciando el servidor en %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:923
+#: core/server/mcpprotocolserverprotocolmanager.cpp:1070
+#, kde-format
+msgid "Client didn't answer input requests of tool %1"
+msgstr ""
+
+#: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
 msgid "Request %1 cancelled by client"
 msgstr "Petición %1 cancelada por el cliente"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:940
+#: core/server/mcpprotocolserverprotocolmanager.cpp:1208
 #, kde-format
 msgid "Error: %1"
 msgstr "Error: %1"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:946
+#: core/server/mcpprotocolserverprotocolmanager.cpp:1214
 #, kde-format
 msgid "Server started"
 msgstr "Servidor iniciado"
 
-#: core/server/mcpprotocolserverprotocolmanager.cpp:959
+#: core/server/mcpprotocolserverprotocolmanager.cpp:1228
 #, kde-format
 msgid "Server stopped"
 msgstr "Servidor detenido"
 
-#: core/server/mcpprotocolserverutils.cpp:230
+#: core/server/mcpprotocolserverutils.cpp:234
+#, kde-format
+msgid "Tool \"%1\" not found."
+msgstr ""
+
+#: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format
 msgid "List of Tools:"
 msgstr "Lista de herramientas:"
 
-#: core/server/mcpprotocolserverutils.cpp:241
+#: core/server/mcpprotocolserverutils.cpp:255
 #, kde-format
 msgid "No arguments"
 msgstr "No hay argumentos"
 
-#: core/server/mcpprotocolserverutils.cpp:254
+#: core/server/mcpprotocolserverutils.cpp:268
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
 #, kde-format
 msgid "(required)"
 msgstr "(requerido)"
 
-#: core/server/mcpprotocolserverutils.cpp:254
+#: core/server/mcpprotocolserverutils.cpp:268
 #, kde-format
 msgid "(optional)"
 msgstr "(opcional)"
 
-#: core/server/mcpprotocolserverutils.cpp:259
+#: core/server/mcpprotocolserverutils.cpp:273
 #, kde-format
 msgid "[values: %1]"
 msgstr "[valores: %1]"
 
-#: core/server/mcpprotocolserverutils.cpp:262
+#: core/server/mcpprotocolserverutils.cpp:276
 #, kde-format
 msgid "[default: %1]"
 msgstr "[predeterminado: %1]"
@@ -201,13 +248,13 @@ msgid "Server message: %1"
 msgstr "Mensaje del servidor: %1"
 
 #: plugins/client/sse/mcpclientsse.cpp:43
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:66
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:68
 #, kde-format
 msgid "Impossible to start client. URL is invalid."
 msgstr "No se ha podido iniciar el cliente. La URL no es válida."
 
 #: plugins/client/sse/mcpclientsse.cpp:91
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:111
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:113
 #, kde-format
 msgid "Server is not ready."
 msgstr "El servidor no está preparado."
@@ -232,21 +279,21 @@ msgstr "No se ha podido enviar el mensaje. No se está ejecutando el cliente."
 msgid "Message received from server is too big."
 msgstr "El mensaje recibido del servidor es demasiado grande."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:200
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:205
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:257
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:202
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:207
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:259
 #, kde-format
 msgid "Connection lost before receiving answer."
 msgstr "Se ha perdido la conexión antes de recibir respuesta."
 
-#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:438
+#: plugins/client/streamablehttp/mcpclientstreamablehttp.cpp:463
 #, kde-format
 msgid "Session expired. Client must be restarted."
 msgstr "La sesión ha expirado. Se debe reiniciar el cliente."
 
 #: plugins/server/sse/mcpserversse.cpp:40
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:116
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:126
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:115
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:125
 #, kde-format
 msgid "Impossible to start server. URL is invalid."
 msgstr "No se ha podido iniciar el servidor. La URL no es válida."
@@ -257,7 +304,7 @@ msgid "Sending message is not implemented yet."
 msgstr "Todavía no se ha implementado el envío de mensajes."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:54
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:132
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:131
 #, kde-format
 msgid "Impossible to start server: %1"
 msgstr "No se ha podido iniciar el servidor: %1"
@@ -268,7 +315,7 @@ msgid "Stdio server is not supported on this platform."
 msgstr "El servidor stdio no está admitido en esta plataforma."
 
 #: plugins/server/stdio/mcpserverstdio.cpp:90
-#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:545
+#: plugins/server/streamablehttp/mcpserverstreamablehttp.cpp:555
 #, kde-format
 msgid "Server is not started."
 msgstr "No se ha iniciado el servidor."
