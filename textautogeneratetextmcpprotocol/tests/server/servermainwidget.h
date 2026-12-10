@@ -14,7 +14,7 @@ class ServerMainWidget : public QWidget
 {
     Q_OBJECT
 public:
-    explicit ServerMainWidget(const QString &url, const QString &token, QWidget *parent = nullptr);
+    explicit ServerMainWidget(const QString &url, const QString &token, bool stateless, QWidget *parent = nullptr);
     ~ServerMainWidget() override;
 
     void startServer();

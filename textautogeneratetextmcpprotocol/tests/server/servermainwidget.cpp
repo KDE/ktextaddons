@@ -14,7 +14,7 @@
 #include <QVBoxLayout>
 using namespace Qt::Literals::StringLiterals;
 
-ServerMainWidget::ServerMainWidget(const QString &url, const QString &token, QWidget *parent)
+ServerMainWidget::ServerMainWidget(const QString &url, const QString &token, bool stateless, QWidget *parent)
     : QWidget{parent}
     , mServer(new McpTestServer(this))
     , mUrl(new QLineEdit(url, this))
@@ -54,6 +54,10 @@ ServerMainWidget::ServerMainWidget(const QString &url, const QString &token, QWi
     connect(clearButton, &QPushButton::clicked, mLog, &QPlainTextEdit::clear);
     connect(mServer, &McpTestServer::logMessage, mLog, &QPlainTextEdit::appendPlainText);
     connect(mServer, &McpTestServer::runningChanged, this, &ServerMainWidget::updateButtons);
+    mServer->setStatelessProtocolEnabled(stateless);
+    if (!stateless) {
+        mLog->appendPlainText(u"Stateless protocol (2026-07-28) disabled"_s);
+    }
     updateButtons(false);
 }
 
