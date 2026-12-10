@@ -283,6 +283,12 @@ void TextAutoGenerateMcpToolsManager::slotReceived(const QByteArray &identifier,
     const auto mcpTools = result.tools();
     it->tools.reserve(mcpTools.size());
     for (const auto &mcpTool : mcpTools) {
+        // Tasks extension (io.modelcontextprotocol/tasks) is not supported: server rejects call of these tools
+        if (const auto execution = mcpTool.execution();
+            execution.has_value() && execution->taskSupport() == TextAutoGenerateTextMcpProtocolCore::McpProtocolToolExecution::TaskSupport::Required) {
+            qCDebug(TEXTAUTOGENERATETEXT_CORE_LOG) << "Skip tool" << mcpTool.name() << "of" << identifier << ": it requires tasks support";
+            continue;
+        }
         McpTool tool;
         tool.serverIdentifier = identifier;
         tool.name = mcpTool.name();
