@@ -10,6 +10,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageRequestParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageResult>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDetailedTask>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestFormParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestURLParams>
@@ -23,12 +24,14 @@
 #include <QMetaMethod>
 #include <QTimer>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCallToolRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCancelTaskRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCancelledNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClient>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCompleteRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolGetPromptRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolGetTaskRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolInitializeRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolInitializeRequestParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolInitializedNotification>
@@ -55,6 +58,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSubscriptionsListenRequest>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolToolListChangedNotification>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUnsubscribeRequest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUpdateTaskRequest>
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolCore;
 namespace
@@ -65,6 +69,33 @@ constexpr int maxPages = 100;
 constexpr qint64 minListenDurationMs = 1000;
 // Server can ask input again and again: stop after this number of "input_required" results
 constexpr int maxInputRounds = 10;
+// Tasks extension: task fails after this number of consecutive "tasks/get" failures
+constexpr int maxTaskPollFailures = 3;
+// Tasks extension: don't poll more often, even if server asks it
+constexpr qint64 minTaskPollIntervalMs = 100;
+// Tasks extension: notification sent by server with the new state of a task
+constexpr QLatin1StringView taskNotificationMethod{"notifications/tasks"};
+// JSON-RPC error codes
+constexpr int invalidParamsErrorCode = -32602;
+constexpr int internalErrorCode = -32603;
+constexpr int methodNotFoundErrorCode = -32601;
+constexpr int missingRequiredClientCapabilityErrorCode = -32021;
+
+McpProtocolError makeError(int code, const QString &message)
+{
+    McpProtocolError mcpError;
+    mcpError.setCode(code);
+    mcpError.setMessage(message);
+    return mcpError;
+}
+
+QJsonObject errorResponse(qint64 identifier, const McpProtocolError &mcpError)
+{
+    McpProtocolJSONRPCErrorResponse response;
+    response.setId(McpProtocolUtils::RequestId(identifier));
+    response.setError(mcpError);
+    return McpProtocolJSONRPCErrorResponse::toJson(response);
+}
 }
 McpProtocolClientProtocolManager::McpProtocolClientProtocolManager(const TextAutoGenerateTextMcpProtocolCore::McpServer &server, QObject *parent)
     : QObject{parent}
@@ -132,6 +163,9 @@ qint64 McpProtocolClientProtocolManager::executeAction(MethodType type)
     case MethodType::SubscriptionsListen:
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
+    case MethodType::GetTask:
+    case MethodType::UpdateTask:
+    case MethodType::CancelTask:
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "It's a bug. MethodType" << type << "can't be executed by client.";
         break;
     case MethodType::Unknown:
@@ -362,6 +396,16 @@ void McpProtocolClientProtocolManager::rejectSampling(const McpProtocolUtils::Re
     }
 }
 
+bool McpProtocolClientProtocolManager::tasksSupported() const
+{
+    return mTasksSupported;
+}
+
+void McpProtocolClientProtocolManager::setTasksSupported(bool supported)
+{
+    mTasksSupported = supported;
+}
+
 bool McpProtocolClientProtocolManager::rootsSupported() const
 {
     return mRootsSupported;
@@ -479,6 +523,11 @@ void McpProtocolClientProtocolManager::checkTimeouts()
         McpProtocolError mcpError;
         mcpError.setCode(-32001); // Request timeout
         mcpError.setMessage(u"Request timed out"_s);
+        if (isTaskRequest(type)) {
+            // Task continues on server side: poll it again
+            taskRequestFailed(pending.originalId, type, mcpError);
+            continue;
+        }
         McpProtocolJSONRPCErrorResponse response;
         response.setId(McpProtocolUtils::RequestId(pending.originalId));
         response.setError(std::move(mcpError));
@@ -520,6 +569,9 @@ bool McpProtocolClientProtocolManager::serverSupports(MethodType type) const
     case MethodType::ServerRequest:
     case MethodType::ServerNotification:
     case MethodType::RawRequest:
+    case MethodType::GetTask:
+    case MethodType::UpdateTask:
+    case MethodType::CancelTask:
         break;
     }
     return true;
@@ -591,6 +643,11 @@ qint64 McpProtocolClientProtocolManager::callTool(const QString &name, const QJs
 
 void McpProtocolClientProtocolManager::cancelRequest(qint64 requestId, const QString &reason)
 {
+    if (mTasks.contains(requestId)) {
+        // Request continues as a task on server side: it's cancelled with tasks/cancel
+        cancelTask(requestId);
+        return;
+    }
     if (mInputRounds.contains(requestId)) {
         // Server already answered (input_required): nothing to cancel on server side
         cancelInputRound(requestId);
@@ -598,7 +655,7 @@ void McpProtocolClientProtocolManager::cancelRequest(qint64 requestId, const QSt
     }
     // List request can be in progress with another page request
     const auto it = std::find_if(mPendingRequests.cbegin(), mPendingRequests.cend(), [requestId](const PendingRequest &pending) {
-        return pending.originalId == requestId;
+        return pending.originalId == requestId && !isTaskRequest(pending.type);
     });
     if (it == mPendingRequests.cend()) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Request not found:" << requestId;
@@ -735,6 +792,7 @@ void McpProtocolClientProtocolManager::slotFinished()
     mPendingSubscriptionChanges.clear();
     mInputRounds.clear();
     mInputUserRequests.clear();
+    mTasks.clear();
     mPendingRequests.clear();
     mPendingUserRequests.clear();
     mTimeoutTimer->stop();
@@ -766,8 +824,16 @@ void McpProtocolClientProtocolManager::slotReceived(const QJsonObject &message)
                 // Internal request: not forwarded with received()
                 listenResponseReceived(obj, pending);
                 return;
+            } else if (isTaskRequest(type)) {
+                // Internal request: not forwarded with received()
+                taskResponseReceived(obj, pending);
+                return;
             } else if (type == MethodType::Initialize) {
                 initializeResponseReceived(obj);
+            } else if (isTaskResult(obj, type)) {
+                // Request continues as a task: received() is emitted when it ends
+                taskCreated(obj, std::move(pending));
+                return;
             } else if (isInputRequired(obj, type)) {
                 // Request is sent again when user answered
                 inputRequiredReceived(obj, std::move(pending));
@@ -844,6 +910,8 @@ void McpProtocolClientProtocolManager::serverNotificationReceived(const QJsonObj
         progressNotificationReceived(obj);
     } else if (method == QLatin1StringView(McpProtocolSubscriptionsAcknowledgedNotification::type())) {
         subscriptionsAcknowledged(obj);
+    } else if (method == taskNotificationMethod) {
+        taskNotificationReceived(obj);
     } else {
         qDebug() << "obj received not emitted" << obj;
     }
@@ -891,6 +959,9 @@ QString McpProtocolClientProtocolManager::listKey(MethodType type)
     case MethodType::ServerNotification:
     case MethodType::CallTool:
     case MethodType::RawRequest:
+    case MethodType::GetTask:
+    case MethodType::UpdateTask:
+    case MethodType::CancelTask:
         break;
     }
     return {};
@@ -1040,6 +1111,10 @@ McpProtocolClientCapabilities McpProtocolClientProtocolManager::clientCapabiliti
     if (mSamplingSupported) {
         // Announce "sampling": {}
         capabilities.setSampling(McpProtocolClientCapabilities::Sampling());
+    }
+    if (mTasksSupported) {
+        // Announce "extensions": { "io.modelcontextprotocol/tasks": {} }
+        capabilities.setExtensions(QMap<QString, QJsonObject>{{QString(McpProtocolUtils::tasksExtensionKey), QJsonObject()}});
     }
     return capabilities;
 }
@@ -1376,7 +1451,13 @@ void McpProtocolClientProtocolManager::setInputResponse(qint64 originalId, const
     if (--it->remaining > 0) {
         return;
     }
-    retryWithInputs(mInputRounds.take(originalId));
+    const InputRound round = mInputRounds.take(originalId);
+    if (mTasks.contains(originalId)) {
+        // Tasks extension: answers are sent with tasks/update, task continues
+        sendTaskUpdate(originalId, round.responses);
+        return;
+    }
+    retryWithInputs(round);
 }
 
 void McpProtocolClientProtocolManager::retryWithInputs(const InputRound &round)
@@ -1418,6 +1499,332 @@ void McpProtocolClientProtocolManager::cancelInputRound(qint64 originalId)
             Q_EMIT userRequestCancelled(id);
         }
     }
+}
+
+bool McpProtocolClientProtocolManager::isTaskRequest(MethodType type)
+{
+    return type == MethodType::GetTask || type == MethodType::UpdateTask || type == MethodType::CancelTask;
+}
+
+bool McpProtocolClientProtocolManager::isTaskResult(const QJsonObject &obj, MethodType type) const
+{
+    // Server must not create a task when client didn't announce the extension
+    if (!mTasksSupported || (type != MethodType::CallTool && type != MethodType::GetPrompt && type != MethodType::ReadResource)) {
+        return false;
+    }
+    const QJsonValue resultType = obj.value("result"_L1).toObject().value("resultType"_L1);
+    return resultType.isString() && McpProtocolUtils::convertResultTypeFromString(resultType.toString()) == McpProtocolUtils::ResultType::Task;
+}
+
+void McpProtocolClientProtocolManager::taskCreated(const QJsonObject &obj, PendingRequest pending)
+{
+    const qint64 originalId = pending.originalId;
+    // CreateTaskResult: task fields are at top level of result
+    const McpProtocolDetailedTask task = McpProtocolDetailedTask::fromJson(obj.value("result"_L1).toObject());
+    if (!task.isValid()) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid task created for request" << originalId;
+        Q_EMIT received(errorResponse(originalId, makeError(internalErrorCode, u"Invalid task result"_s)), pending.type);
+        return;
+    }
+    qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Request" << originalId << "continues as task" << task.taskId();
+    TaskInfo info;
+    info.pending = std::move(pending);
+    info.taskId = task.taskId();
+    info.elapsed.start();
+    mTasks.insert(originalId, std::move(info));
+    taskUpdated(originalId, task);
+}
+
+void McpProtocolClientProtocolManager::taskUpdated(qint64 originalId, const McpProtocolDetailedTask &task)
+{
+    auto it = mTasks.find(originalId);
+    if (it == mTasks.end()) {
+        return;
+    }
+    if (task.taskId() != it->taskId) {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Unexpected task id" << task.taskId() << "for task" << it->taskId;
+        return;
+    }
+    // Server can change poll interval and ttl at any time
+    if (task.pollIntervalMs().has_value()) {
+        it->pollIntervalMs = task.pollIntervalMs();
+    }
+    it->ttlMs = task.ttlMs();
+    const bool changed = it->status != task.status() || it->statusMessage != task.statusMessage();
+    it->status = task.status();
+    it->statusMessage = task.statusMessage();
+    if (changed) {
+        Q_EMIT taskStatusChanged(originalId, task);
+        // A slot can cancel request
+        if (!mTasks.contains(originalId)) {
+            return;
+        }
+    }
+    switch (task.status()) {
+    case McpProtocolUtils::TaskStatus::Completed:
+        if (const std::optional<QJsonObject> result = task.result(); result.has_value()) {
+            // Final result of the request, with the id known by caller
+            finishTask(originalId, QJsonObject{{"jsonrpc"_L1, u"2.0"_s}, {"id"_L1, originalId}, {"result"_L1, *result}});
+        } else {
+            // CreateTaskResult doesn't contain result: it's returned by tasks/get
+            taskRequestFailed(originalId, MethodType::GetTask, makeError(internalErrorCode, u"Task completed without result"_s));
+        }
+        return;
+    case McpProtocolUtils::TaskStatus::Failed:
+        failTask(originalId, task.error().value_or(makeError(internalErrorCode, task.statusMessage().value_or(u"Task failed"_s))));
+        return;
+    case McpProtocolUtils::TaskStatus::Cancelled:
+        failTask(originalId, makeError(internalErrorCode, task.statusMessage().value_or(u"Task was cancelled"_s)));
+        return;
+    case McpProtocolUtils::TaskStatus::InputRequired:
+        handleTaskInputRequests(originalId, task.inputRequests().value_or(QJsonObject()));
+        return;
+    case McpProtocolUtils::TaskStatus::Working:
+    case McpProtocolUtils::TaskStatus::Unknown:
+        scheduleTaskPoll(originalId);
+        return;
+    }
+}
+
+void McpProtocolClientProtocolManager::handleTaskInputRequests(qint64 originalId, const QJsonObject &inputRequests)
+{
+    const auto it = mTasks.find(originalId);
+    if (it == mTasks.end()) {
+        return;
+    }
+    if (mInputRounds.contains(originalId)) {
+        // User is answering previous input requests: new ones are received after tasks/update
+        return;
+    }
+    // Same input requests are returned until they are answered
+    QJsonObject newInputRequests;
+    for (auto inputIt = inputRequests.constBegin(); inputIt != inputRequests.constEnd(); ++inputIt) {
+        if (!it->handledInputKeys.contains(inputIt.key())) {
+            it->handledInputKeys.insert(inputIt.key());
+            newInputRequests.insert(inputIt.key(), inputIt.value());
+        }
+    }
+    if (newInputRequests.isEmpty()) {
+        // Server didn't take answers into account yet
+        scheduleTaskPoll(originalId);
+        return;
+    }
+    InputRound round;
+    round.pending = it->pending;
+    // All inputs are counted first: an input answered synchronously must not send answers too soon
+    round.remaining = newInputRequests.count();
+    mInputRounds.insert(originalId, std::move(round));
+    for (auto inputIt = newInputRequests.constBegin(); inputIt != newInputRequests.constEnd(); ++inputIt) {
+        handleInputRequest(originalId, inputIt.key(), inputIt.value().toObject());
+    }
+}
+
+void McpProtocolClientProtocolManager::scheduleTaskPoll(qint64 originalId)
+{
+    const auto it = mTasks.find(originalId);
+    if (it == mTasks.end()) {
+        return;
+    }
+    const qint64 interval = std::max(minTaskPollIntervalMs, it->pollIntervalMs.value_or(defaultTaskPollInterval.count()));
+    // Previous scheduled poll is ignored
+    const quint64 generation = ++it->pollGeneration;
+    QTimer::singleShot(std::chrono::milliseconds(interval), this, [this, originalId, generation]() {
+        if (const auto it = mTasks.constFind(originalId); it != mTasks.cend() && it->pollGeneration == generation) {
+            pollTask(originalId);
+        }
+    });
+}
+
+void McpProtocolClientProtocolManager::pollTask(qint64 originalId)
+{
+    const auto it = mTasks.find(originalId);
+    if (it == mTasks.end() || it->requestInProgress) {
+        return;
+    }
+    if (it->ttlMs.has_value() && it->elapsed.elapsed() > *it->ttlMs) {
+        // Specification: task can be considered unusable after its ttl
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Task expired:" << it->taskId;
+        abortTask(originalId, makeError(internalErrorCode, u"Task expired"_s));
+        return;
+    }
+    McpProtocolGetTaskRequest::Params params;
+    params.setTaskId(it->taskId);
+    McpProtocolGetTaskRequest request;
+    const qint64 identifier = requestId();
+    request.setId(identifier);
+    request.setParams(std::move(params));
+    it->requestInProgress = true;
+    PendingRequest pending;
+    pending.originalId = originalId;
+    sendRequest(McpProtocolGetTaskRequest::toJson(request), identifier, MethodType::GetTask, std::move(pending));
+}
+
+void McpProtocolClientProtocolManager::sendTaskUpdate(qint64 originalId, const QJsonObject &inputResponses)
+{
+    const auto it = mTasks.find(originalId);
+    if (it == mTasks.end()) {
+        return;
+    }
+    if (inputResponses.isEmpty()) {
+        // Nothing can be answered (unsupported or rejected requests): task would wait forever
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "No answer for input requests of task" << it->taskId;
+        abortTask(originalId, makeError(internalErrorCode, u"Input requested by server was not provided"_s));
+        return;
+    }
+    McpProtocolUpdateTaskRequest::Params params;
+    params.setTaskId(it->taskId);
+    params.setInputResponses(inputResponses);
+    McpProtocolUpdateTaskRequest request;
+    const qint64 identifier = requestId();
+    request.setId(identifier);
+    request.setParams(std::move(params));
+    it->requestInProgress = true;
+    PendingRequest pending;
+    pending.originalId = originalId;
+    sendRequest(McpProtocolUpdateTaskRequest::toJson(request), identifier, MethodType::UpdateTask, std::move(pending));
+}
+
+void McpProtocolClientProtocolManager::taskResponseReceived(const QJsonObject &obj, const PendingRequest &pending)
+{
+    const qint64 originalId = pending.originalId;
+    const QJsonValue errorValue = obj.value("error"_L1);
+    if (pending.type == MethodType::CancelTask) {
+        // Task is already removed: server informs only if it can't cancel it
+        if (errorValue.isObject()) {
+            qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "tasks/cancel failed:" << errorValue;
+        }
+        return;
+    }
+    const auto it = mTasks.find(originalId);
+    if (it == mTasks.end()) {
+        // Task ended meanwhile (notification)
+        return;
+    }
+    it->requestInProgress = false;
+    if (errorValue.isObject()) {
+        taskRequestFailed(originalId, pending.type, McpProtocolError::fromJson(errorValue.toObject()));
+        return;
+    }
+    if (pending.type == MethodType::UpdateTask) {
+        // Answers acknowledged: next poll returns the new state
+        scheduleTaskPoll(originalId);
+        return;
+    }
+    // GetTaskResult: task fields are at top level of result
+    const McpProtocolDetailedTask task = McpProtocolDetailedTask::fromJson(obj.value("result"_L1).toObject());
+    if (!task.isValid()) {
+        taskRequestFailed(originalId, pending.type, makeError(internalErrorCode, u"Invalid tasks/get result"_s));
+        return;
+    }
+    it->pollFailures = 0;
+    taskUpdated(originalId, task);
+}
+
+void McpProtocolClientProtocolManager::taskRequestFailed(qint64 originalId, MethodType requestType, const McpProtocolError &error)
+{
+    const auto it = mTasks.find(originalId);
+    if (requestType == MethodType::CancelTask || it == mTasks.end()) {
+        return;
+    }
+    it->requestInProgress = false;
+    qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << requestType << "failed for task" << it->taskId << error.message();
+    if (requestType == MethodType::UpdateTask) {
+        // Answers are lost: server would wait for them forever
+        abortTask(originalId, error);
+        return;
+    }
+    const int code = error.code();
+    if (code == invalidParamsErrorCode || code == methodNotFoundErrorCode || code == missingRequiredClientCapabilityErrorCode) {
+        // Task doesn't exist anymore (expired…) or server can't answer: polling again doesn't help
+        failTask(originalId, error);
+        return;
+    }
+    if (++it->pollFailures >= maxTaskPollFailures) {
+        failTask(originalId, error);
+        return;
+    }
+    scheduleTaskPoll(originalId);
+}
+
+void McpProtocolClientProtocolManager::taskNotificationReceived(const QJsonObject &obj)
+{
+    // Params contain the whole task: same as a tasks/get result
+    const McpProtocolDetailedTask task = McpProtocolDetailedTask::fromJson(obj.value("params"_L1).toObject());
+    if (!task.isValid()) {
+        return;
+    }
+    const auto it = std::find_if(mTasks.cbegin(), mTasks.cend(), [&task](const TaskInfo &info) {
+        return info.taskId == task.taskId();
+    });
+    if (it == mTasks.cend()) {
+        qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Notification received for an unknown task:" << task.taskId();
+        return;
+    }
+    taskUpdated(it.key(), task);
+}
+
+std::optional<McpProtocolClientProtocolManager::TaskInfo> McpProtocolClientProtocolManager::removeTask(qint64 originalId)
+{
+    const auto it = mTasks.find(originalId);
+    if (it == mTasks.end()) {
+        return std::nullopt;
+    }
+    TaskInfo info = std::move(*it);
+    mTasks.erase(it);
+    // Responses of tasks/get or tasks/update in progress are ignored
+    for (auto pendingIt = mPendingRequests.begin(); pendingIt != mPendingRequests.end();) {
+        if (pendingIt->originalId == originalId && isTaskRequest(pendingIt->type)) {
+            pendingIt = mPendingRequests.erase(pendingIt);
+        } else {
+            ++pendingIt;
+        }
+    }
+    // User doesn't need to answer input requests anymore
+    if (mInputRounds.contains(originalId)) {
+        cancelInputRound(originalId);
+    }
+    return info;
+}
+
+void McpProtocolClientProtocolManager::finishTask(qint64 originalId, const QJsonObject &response)
+{
+    if (const std::optional<TaskInfo> info = removeTask(originalId); info.has_value()) {
+        Q_EMIT received(response, info->pending.type);
+    }
+}
+
+void McpProtocolClientProtocolManager::failTask(qint64 originalId, const McpProtocolError &error)
+{
+    finishTask(originalId, errorResponse(originalId, error));
+}
+
+void McpProtocolClientProtocolManager::abortTask(qint64 originalId, const McpProtocolError &error)
+{
+    const auto it = mTasks.constFind(originalId);
+    if (it == mTasks.cend()) {
+        return;
+    }
+    const MethodType type = it->pending.type;
+    cancelTask(originalId);
+    Q_EMIT received(errorResponse(originalId, error), type);
+}
+
+void McpProtocolClientProtocolManager::cancelTask(qint64 originalId)
+{
+    const std::optional<TaskInfo> info = removeTask(originalId);
+    if (!info.has_value()) {
+        return;
+    }
+    // Specification: tasks are cancelled with tasks/cancel, not with notifications/cancelled
+    McpProtocolCancelTaskRequest::Params params;
+    params.setTaskId(info->taskId);
+    McpProtocolCancelTaskRequest request;
+    const qint64 identifier = requestId();
+    request.setId(identifier);
+    request.setParams(std::move(params));
+    PendingRequest pending;
+    pending.originalId = originalId;
+    sendRequest(McpProtocolCancelTaskRequest::toJson(request), identifier, MethodType::CancelTask, std::move(pending));
 }
 
 QJsonObject McpProtocolClientProtocolManager::addStatelessMeta(const QJsonObject &request) const
@@ -1467,7 +1874,10 @@ void McpProtocolClientProtocolManager::initialize()
         TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_11_25));
 
     params.setClientInfo(clientInfo());
-    params.setCapabilities(clientCapabilities());
+    McpProtocolClientCapabilities capabilities = clientCapabilities();
+    // Extensions (tasks…) are only negotiated with the stateless protocol (2026-07-28)
+    capabilities.setExtensions(std::nullopt);
+    params.setCapabilities(std::move(capabilities));
 
     initRequest.setParams(std::move(params));
     const qint64 identifier = requestId();

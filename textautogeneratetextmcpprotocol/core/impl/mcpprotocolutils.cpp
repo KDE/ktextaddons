@@ -277,6 +277,8 @@ QString TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertResultType
         return u"complete"_s;
     case McpProtocolUtils::ResultType::InputRequired:
         return u"input_required"_s;
+    case McpProtocolUtils::ResultType::Task:
+        return u"task"_s;
     case McpProtocolUtils::ResultType::Unknown:
         return {};
     }
@@ -290,6 +292,8 @@ TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertResultTypeFromStri
         return McpProtocolUtils::ResultType::Complete;
     } else if (str == "input_required"_L1) {
         return McpProtocolUtils::ResultType::InputRequired;
+    } else if (str == "task"_L1) {
+        return McpProtocolUtils::ResultType::Task;
     }
     qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid ResultType: " << str;
     return McpProtocolUtils::ResultType::Unknown;

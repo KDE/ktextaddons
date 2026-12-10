@@ -25,6 +25,7 @@ QDebug operator<<(QDebug d, const TextAutoGenerateTextMcpProtocolCore::McpProtoc
 {
     d.space() << "completions:" << t.completions();
     d.space() << "experimental:" << t.experimental();
+    d.space() << "extensions:" << t.extensions();
     d.space() << "logging:" << t.logging();
     d.space() << "prompts:" << t.prompts();
     d.space() << "resources:" << t.resources();
@@ -91,6 +92,14 @@ McpProtocolServerCapabilities McpProtocolServerCapabilities::fromJson(const QJso
         }
         capabilities.setExperimental(std::move(map_experimental));
     }
+    if (const QJsonValue extensionsValue = obj.value("extensions"_L1); extensionsValue.isObject()) {
+        const QJsonObject extensionsObj = extensionsValue.toObject();
+        QMap<QString, QJsonObject> extensions;
+        for (auto it = extensionsObj.constBegin(); it != extensionsObj.constEnd(); ++it) {
+            extensions.insert(it.key(), it.value().toObject());
+        }
+        capabilities.setExtensions(std::move(extensions));
+    }
     if (const QJsonValue loggingValue = obj.value("logging"_L1); loggingValue.isObject()) {
         const QJsonObject mapObj_logging = loggingValue.toObject();
         QMap<QString, QJsonValue> map_logging;
@@ -132,6 +141,13 @@ QJsonObject McpProtocolServerCapabilities::toJson(const McpProtocolServerCapabil
             map_experimental.insert(it.key(), QJsonValue(it.value()));
         }
         obj.insert("experimental"_L1, map_experimental);
+    }
+    if (const auto extensions = capabilities.extensions(); extensions.has_value()) {
+        QJsonObject extensionsObj;
+        for (auto it = extensions->constBegin(); it != extensions->constEnd(); ++it) {
+            extensionsObj.insert(it.key(), it.value());
+        }
+        obj.insert("extensions"_L1, extensionsObj);
     }
     if (capabilities.logging().has_value()) {
         QJsonObject map_logging;
@@ -424,6 +440,21 @@ std::optional<QMap<QString, QJsonObject>> McpProtocolServerCapabilities::experim
 void McpProtocolServerCapabilities::setExperimental(std::optional<QMap<QString, QJsonObject>> newExperimental)
 {
     mExperimental = std::move(newExperimental);
+}
+
+std::optional<QMap<QString, QJsonObject>> McpProtocolServerCapabilities::extensions() const
+{
+    return mExtensions;
+}
+
+void McpProtocolServerCapabilities::setExtensions(std::optional<QMap<QString, QJsonObject>> newExtensions)
+{
+    mExtensions = std::move(newExtensions);
+}
+
+bool McpProtocolServerCapabilities::supportsExtension(QLatin1StringView identifier) const
+{
+    return mExtensions.has_value() && mExtensions->contains(QString(identifier));
 }
 
 std::optional<QMap<QString, QJsonValue>> McpProtocolServerCapabilities::logging() const

@@ -67,4 +67,11 @@ private Q_SLOTS:
     void shouldCancelRequestWaitingForInput();
     void shouldStopWhenServerAlwaysRequiresInput();
     void shouldSendRawRequest();
+    void shouldAnnounceTasksExtension();
+    void shouldPollTaskUntilCompleted();
+    void shouldAnswerTaskInputRequests();
+    void shouldCancelTask();
+    void shouldReportFailedTask();
+    void shouldFailWhenTaskIsNotFound();
+    void shouldRetryTaskPollAfterError();
 };

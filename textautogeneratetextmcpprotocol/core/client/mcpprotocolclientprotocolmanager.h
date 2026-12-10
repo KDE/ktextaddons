@@ -16,6 +16,7 @@
 #include <QList>
 #include <QMap>
 #include <QObject>
+#include <QSet>
 #include <QStringList>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverResult>
@@ -34,7 +35,9 @@ class McpProtocolClient;
 class McpProtocolCompleteRequestParams;
 class McpProtocolCreateMessageRequest;
 class McpProtocolCreateMessageResult;
+class McpProtocolDetailedTask;
 class McpProtocolElicitResult;
+class McpProtocolError;
 class McpProtocolLoggingMessageNotificationParams;
 class McpProtocolProgressNotificationParams;
 /*!
@@ -68,6 +71,10 @@ public:
         Discover,
         RawRequest,
         SubscriptionsListen,
+        // Tasks extension: internal requests, responses are not emitted with received()
+        GetTask,
+        UpdateTask,
+        CancelTask,
     };
     Q_ENUM(MethodType)
 
@@ -311,6 +318,25 @@ public:
     void rejectSampling(const McpProtocolUtils::RequestId &id, const QString &message = {});
 
     /*!
+     * Return true if tasks extension ("io.modelcontextprotocol/tasks") is announced to server.
+     */
+    [[nodiscard]] bool tasksSupported() const;
+    /*!
+     * Announce tasks extension ("io.modelcontextprotocol/tasks", protocol 2026-07-28) when \a supported is true.
+     * Server can then answer tools/call, prompts/get or resources/read with a task: client polls it
+     * with "tasks/get" until it ends, answers its input requests with "tasks/update" (elicitationRequested()
+     * and samplingRequested() are emitted as for server requests) and received() is emitted with the final
+     * result, with the id returned by the first request. cancelRequest() cancels the task ("tasks/cancel").
+     * taskStatusChanged() informs about progress. Default is false.
+     */
+    void setTasksSupported(bool supported);
+
+    /*!
+     * Interval between two "tasks/get" requests when server doesn't suggest one.
+     */
+    static constexpr std::chrono::milliseconds defaultTaskPollInterval = std::chrono::seconds(1);
+
+    /*!
      * \brief serverSupports
      * \param type
      * \return
@@ -398,6 +424,12 @@ Q_SIGNALS:
     void elicitationCompleted(const QString &elicitationId);
 
     /*!
+     * Request \a requestId (id returned by callTool()…) continues as a task, or its status changed.
+     * Emitted until task ends: received() is then emitted with its result.
+     */
+    void taskStatusChanged(qint64 requestId, const TextAutoGenerateTextMcpProtocolCore::McpProtocolDetailedTask &task);
+
+    /*!
      * Emitted for each request sent to server and for each message received from server
      * (raw message, before pagination is merged). Useful to inspect traffic.
      */
@@ -430,6 +462,26 @@ private:
         // Input requests not answered yet
         int remaining = 0;
     };
+    // Request continued as a task (tasks extension), by id returned to caller
+    struct TaskInfo {
+        // First request: its type and the id returned to caller
+        PendingRequest pending;
+        QString taskId;
+        McpProtocolUtils::TaskStatus status = McpProtocolUtils::TaskStatus::Unknown;
+        std::optional<QString> statusMessage;
+        std::optional<qint64> pollIntervalMs;
+        std::optional<qint64> ttlMs;
+        // Time since task was created
+        QElapsedTimer elapsed;
+        // Keys of "inputRequests" already handled: same request can be received in several polls
+        QSet<QString> handledInputKeys;
+        // "tasks/get" or "tasks/update" in progress
+        bool requestInProgress = false;
+        // Consecutive "tasks/get" failures
+        int pollFailures = 0;
+        // Only the last scheduled poll is sent
+        quint64 pollGeneration = 0;
+    };
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT qint64 ping();
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT qint64 listRequest(MethodType type);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT qint64 listRequest(MethodType type, PendingRequest pending);
@@ -454,6 +506,22 @@ private:
                                                                                         const std::optional<QJsonObject> &response);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void retryWithInputs(const InputRound &round);
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void cancelInputRound(qint64 originalId);
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool isTaskResult(const QJsonObject &obj, MethodType type) const;
+    [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT static bool isTaskRequest(MethodType type);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void taskCreated(const QJsonObject &obj, PendingRequest pending);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void taskUpdated(qint64 originalId, const McpProtocolDetailedTask &task);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void taskResponseReceived(const QJsonObject &obj, const PendingRequest &pending);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void taskRequestFailed(qint64 originalId, MethodType requestType, const McpProtocolError &error);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void taskNotificationReceived(const QJsonObject &obj);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void handleTaskInputRequests(qint64 originalId, const QJsonObject &inputRequests);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void scheduleTaskPoll(qint64 originalId);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void pollTask(qint64 originalId);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void sendTaskUpdate(qint64 originalId, const QJsonObject &inputResponses);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void finishTask(qint64 originalId, const QJsonObject &response);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void failTask(qint64 originalId, const McpProtocolError &error);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void abortTask(qint64 originalId, const McpProtocolError &error);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void cancelTask(qint64 originalId);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT std::optional<TaskInfo> removeTask(qint64 originalId);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT bool elicitationModeSupported(const QJsonObject &params) const;
     TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT void finishSubscriptionChanges(const std::optional<QJsonValue> &error = std::nullopt);
     [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_NO_EXPORT TextAutoGenerateTextMcpProtocolCore::McpProtocolClientCapabilities clientCapabilities() const;
@@ -512,6 +580,9 @@ private:
     bool mUrlElicitationSupported = false;
     bool mRootsSupported = false;
     bool mSamplingSupported = false;
+    bool mTasksSupported = false;
+    // Tasks extension: requests continued as a task, by id returned to caller
+    QHash<qint64, TaskInfo> mTasks;
 };
 }
 Q_DECLARE_METATYPE(TextAutoGenerateTextMcpProtocolCore::McpProtocolClientProtocolManager::MessageInfo)

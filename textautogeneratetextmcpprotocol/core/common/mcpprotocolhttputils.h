@@ -46,7 +46,7 @@ inline constexpr int headerMismatchErrorCode = -32020;
 [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT bool requiresNameHeader(const QString &method);
 
 /*!
- * Returns the value of "Mcp-Name" header for \a message: tool or prompt name, or resource uri.
+ * Returns the value of "Mcp-Name" header for \a message: tool or prompt name, resource uri or task id.
  * Empty when method doesn't use this header.
  */
 [[nodiscard]] TEXTAUTOGENERATETEXTMCPPROTOCOLCORE_EXPORT QString nameHeaderValue(const QJsonObject &message);

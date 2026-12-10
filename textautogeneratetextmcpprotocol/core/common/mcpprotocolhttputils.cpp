@@ -41,7 +41,8 @@ bool McpProtocolHttpUtils::isStatelessProtocolVersion(const QString &version)
 
 bool McpProtocolHttpUtils::requiresNameHeader(const QString &method)
 {
-    return method == "tools/call"_L1 || method == "prompts/get"_L1 || method == "resources/read"_L1;
+    return method == "tools/call"_L1 || method == "prompts/get"_L1 || method == "resources/read"_L1 || method == "tasks/get"_L1 || method == "tasks/update"_L1
+        || method == "tasks/cancel"_L1;
 }
 
 QString McpProtocolHttpUtils::nameHeaderValue(const QJsonObject &message)
@@ -51,7 +52,14 @@ QString McpProtocolHttpUtils::nameHeaderValue(const QJsonObject &message)
         return {};
     }
     const QJsonObject params = message.value("params"_L1).toObject();
-    return params.value(method == "resources/read"_L1 ? "uri"_L1 : "name"_L1).toString();
+    if (method == "resources/read"_L1) {
+        return params.value("uri"_L1).toString();
+    }
+    // Tasks extension: requests are routed with task id
+    if (method.startsWith("tasks/"_L1)) {
+        return params.value("taskId"_L1).toString();
+    }
+    return params.value("name"_L1).toString();
 }
 
 QByteArray McpProtocolHttpUtils::encodeHeaderValue(const QString &value)

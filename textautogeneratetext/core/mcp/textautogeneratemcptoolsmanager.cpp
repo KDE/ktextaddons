@@ -111,6 +111,8 @@ void TextAutoGenerateMcpToolsManager::connectServer(const QByteArray &identifier
     }
     auto client = new McpProtocolClientProtocolManager(server, this);
     state.client = client;
+    // Long tool calls can continue as tasks: client polls them until they end
+    client->setTasksSupported(true);
     connect(client, &McpProtocolClientProtocolManager::initialized, this, [this, identifier]() {
         // Request tools before changing status: server is ready when its tools are loaded
         listTools(identifier);
@@ -281,11 +283,13 @@ void TextAutoGenerateMcpToolsManager::slotReceived(const QByteArray &identifier,
     // Remove current tools first: their names must not be used to create new names
     it->tools.clear();
     const auto mcpTools = result.tools();
+    const bool isStateless = it->client && it->client->isStateless();
     it->tools.reserve(mcpTools.size());
     for (const auto &mcpTool : mcpTools) {
-        // Tasks extension (io.modelcontextprotocol/tasks) is not supported: server rejects call of these tools
-        if (const auto execution = mcpTool.execution();
-            execution.has_value() && execution->taskSupport() == TextAutoGenerateTextMcpProtocolCore::McpProtocolToolExecution::TaskSupport::Required) {
+        // Protocol 2025-11-25: these tools must be called with a "task" parameter, which isn't supported.
+        // With the stateless protocol (2026-07-28), server creates tasks itself (tasks extension).
+        if (const auto execution = mcpTool.execution(); !isStateless && execution.has_value()
+            && execution->taskSupport() == TextAutoGenerateTextMcpProtocolCore::McpProtocolToolExecution::TaskSupport::Required) {
             qCDebug(TEXTAUTOGENERATETEXT_CORE_LOG) << "Skip tool" << mcpTool.name() << "of" << identifier << ": it requires tasks support";
             continue;
         }

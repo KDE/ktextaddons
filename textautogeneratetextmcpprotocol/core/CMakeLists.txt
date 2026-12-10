@@ -58,6 +58,8 @@ target_sources(
         impl/mcpprotocolgetpromptrequestparams.cpp
         impl/mcpprotocolgettaskpayloadrequest.cpp
         impl/mcpprotocolgettaskrequest.cpp
+        impl/mcpprotocoldetailedtask.cpp
+        impl/mcpprotocolupdatetaskrequest.cpp
         impl/mcpprotocolunsubscriberequestparams.cpp
         impl/mcpprotocolresourcetemplate.cpp
         impl/mcpprotocoltoollistchangednotification.cpp
@@ -145,6 +147,8 @@ target_sources(
         impl/mcpprotocolgetpromptrequestparams.h
         impl/mcpprotocolgettaskpayloadrequest.h
         impl/mcpprotocolgettaskrequest.h
+        impl/mcpprotocoldetailedtask.h
+        impl/mcpprotocolupdatetaskrequest.h
         impl/mcpprotocolunsubscriberequestparams.h
         impl/mcpprotocolresourcetemplate.h
         impl/mcpprotocoltoollistchangednotification.h
@@ -434,6 +438,8 @@ ecm_generate_headers(TextAutoGenerateTextMcpProtocol_Camelcasesmcpprotocolimpl_H
     McpProtocolGetPromptResult
     McpProtocolGetTaskPayloadRequest
     McpProtocolGetTaskRequest
+    McpProtocolDetailedTask
+    McpProtocolUpdateTaskRequest
     McpProtocolIcon
     McpProtocolImageContent
     McpProtocolImplementation

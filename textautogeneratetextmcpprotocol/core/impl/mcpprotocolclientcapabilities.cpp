@@ -53,6 +53,7 @@ QDebug operator<<(QDebug d, const TextAutoGenerateTextMcpProtocolCore::McpProtoc
     d.space() << "roots:" << t.roots();
     d.space() << "sampling:" << t.sampling();
     d.space() << "experimental:" << t.experimental();
+    d.space() << "extensions:" << t.extensions();
     d.space() << "tasks:" << t.tasks();
     return d;
 }
@@ -156,6 +157,14 @@ McpProtocolClientCapabilities McpProtocolClientCapabilities::fromJson(const QJso
         }
         capabilities.setExperimental(std::move(map_experimental));
     }
+    if (const QJsonValue extensionsValue = obj.value("extensions"_L1); extensionsValue.isObject()) {
+        const QJsonObject extensionsObj = extensionsValue.toObject();
+        QMap<QString, QJsonObject> extensions;
+        for (auto it = extensionsObj.constBegin(); it != extensionsObj.constEnd(); ++it) {
+            extensions.insert(it.key(), it.value().toObject());
+        }
+        capabilities.setExtensions(std::move(extensions));
+    }
     if (const QJsonValue rootsValue = obj.value("roots"_L1); rootsValue.isObject()) {
         capabilities.setRoots(McpProtocolClientCapabilities::Roots::fromJson(rootsValue.toObject()));
     }
@@ -181,6 +190,13 @@ QJsonObject McpProtocolClientCapabilities::toJson(const McpProtocolClientCapabil
             map_experimental.insert(it.key(), QJsonValue(it.value()));
         }
         obj.insert("experimental"_L1, map_experimental);
+    }
+    if (const auto extensions = choice.extensions(); extensions.has_value()) {
+        QJsonObject extensionsObj;
+        for (auto it = extensions->constBegin(); it != extensions->constEnd(); ++it) {
+            extensionsObj.insert(it.key(), it.value());
+        }
+        obj.insert("extensions"_L1, extensionsObj);
     }
     if (choice.roots().has_value()) {
         obj.insert("roots"_L1, McpProtocolClientCapabilities::Roots::toJson(*choice.roots()));
@@ -232,6 +248,21 @@ std::optional<QMap<QString, QJsonObject>> McpProtocolClientCapabilities::experim
 void McpProtocolClientCapabilities::setExperimental(std::optional<QMap<QString, QJsonObject>> newExperimental)
 {
     mExperimental = std::move(newExperimental);
+}
+
+std::optional<QMap<QString, QJsonObject>> McpProtocolClientCapabilities::extensions() const
+{
+    return mExtensions;
+}
+
+void McpProtocolClientCapabilities::setExtensions(std::optional<QMap<QString, QJsonObject>> newExtensions)
+{
+    mExtensions = std::move(newExtensions);
+}
+
+bool McpProtocolClientCapabilities::supportsExtension(QLatin1StringView identifier) const
+{
+    return mExtensions.has_value() && mExtensions->contains(QString(identifier));
 }
 
 std::optional<McpProtocolClientCapabilities::Tasks> McpProtocolClientCapabilities::tasks() const

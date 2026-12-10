@@ -10,6 +10,7 @@
 #include <QJsonDocument>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCallToolResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientProtocolManager>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDetailedTask>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolJSONRPCErrorResponse>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolURLElicitationRequiredError>
 
@@ -61,6 +62,18 @@ void TextAutoGenerateMcpToolCallJob::start()
                         }
                     }
                     emitFinished(i18n("Error: %1", response.error().message()));
+                }
+            });
+    // Long tool call continues as a task: show its progress
+    connect(client,
+            &McpProtocolClientProtocolManager::taskStatusChanged,
+            this,
+            [this, name = tool->name](qint64 requestId, const TextAutoGenerateTextMcpProtocolCore::McpProtocolDetailedTask &task) {
+                if (requestId != mRequestId || task.isTerminal()) {
+                    return;
+                }
+                if (const auto statusMessage = task.statusMessage(); statusMessage.has_value() && !statusMessage->isEmpty()) {
+                    Q_EMIT toolInProgress(i18n("Calling tool \"%1\": %2", name, *statusMessage));
                 }
             });
     // Server stopped before answering

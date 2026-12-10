@@ -247,6 +247,19 @@ public:
     void setExperimental(std::optional<QMap<QString, QJsonObject>> newExperimental);
 
     /*!
+     * Extensions supported (protocol 2026-07-28), by identifier (e.g. "io.modelcontextprotocol/tasks"),
+     * with their settings. An empty object means that extension is supported.
+     */
+    [[nodiscard]] std::optional<QMap<QString, QJsonObject>> extensions() const;
+    /*!
+     */
+    void setExtensions(std::optional<QMap<QString, QJsonObject>> newExtensions);
+    /*!
+     * Return true when extension \a identifier is in extensions().
+     */
+    [[nodiscard]] bool supportsExtension(QLatin1StringView identifier) const;
+
+    /*!
      */
     [[nodiscard]] std::optional<QMap<QString, QJsonValue>> logging() const;
     /*!
@@ -284,6 +297,7 @@ public:
 private:
     std::optional<QMap<QString, QJsonValue>> mCompletions;
     std::optional<QMap<QString, QJsonObject>> mExperimental;
+    std::optional<QMap<QString, QJsonObject>> mExtensions;
     std::optional<QMap<QString, QJsonValue>> mLogging;
     std::optional<Prompts> mPrompts;
     std::optional<Resources> mResources;

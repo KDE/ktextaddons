@@ -5,6 +5,7 @@
 */
 #include "mcpprotocolservercapabilitiestest.h"
 #include "impl/mcpprotocolservercapabilities.h"
+#include "impl/mcpprotocolutils.h"
 #include <QJsonObject>
 #include <QTest>
 QTEST_GUILESS_MAIN(McpProtocolServerCapabilitiesTest)
@@ -20,6 +21,8 @@ void McpProtocolServerCapabilitiesTest::shouldHaveDefaultValues()
     const McpProtocolServerCapabilities w;
     QVERIFY(!w.completions().has_value());
     QVERIFY(!w.experimental().has_value());
+    QVERIFY(!w.extensions().has_value());
+    QVERIFY(!w.supportsExtension(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::tasksExtensionKey));
     QVERIFY(!w.logging().has_value());
     QVERIFY(!w.prompts().has_value());
     QVERIFY(!w.resources().has_value());
@@ -55,6 +58,7 @@ void McpProtocolServerCapabilitiesTest::shouldConvertJson()
     QJsonObject obj;
     obj["completions"_L1] = QJsonObject{};
     obj["experimental"_L1] = experimental;
+    obj["extensions"_L1] = QJsonObject{{"io.modelcontextprotocol/tasks"_L1, QJsonObject{}}};
     obj["logging"_L1] = QJsonObject{};
     obj["prompts"_L1] = prompts;
     obj["resources"_L1] = resources;
@@ -73,6 +77,8 @@ void McpProtocolServerCapabilitiesTest::shouldConvertJson()
     QCOMPARE(capabilities.tools()->listChanged(), true);
     QVERIFY(capabilities.experimental().has_value());
     QCOMPARE(capabilities.experimental()->value(u"myFeature"_s), experimentalEntry);
+    QVERIFY(capabilities.supportsExtension(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::tasksExtensionKey));
+    QVERIFY(!capabilities.supportsExtension("io.modelcontextprotocol/other"_L1));
     QVERIFY(capabilities.tasks().has_value());
     QVERIFY(capabilities.tasks()->cancel().has_value());
     QVERIFY(capabilities.tasks()->list().has_value());

@@ -45,6 +45,13 @@ void McpProtocolHttpUtilsTest::shouldReturnNameHeaderValue()
                  QJsonObject{{"method"_L1, u"resources/read"_s}, {"params"_L1, QJsonObject{{"uri"_L1, u"file:///a.txt"_s}, {"name"_L1, u"x"_s}}}}),
              u"file:///a.txt"_s);
     QVERIFY(McpProtocolHttpUtils::nameHeaderValue(QJsonObject{{"method"_L1, u"tools/list"_s}, {"params"_L1, QJsonObject{{"name"_L1, u"x"_s}}}}).isEmpty());
+    // Tasks extension: task id
+    for (const QString &method : {u"tasks/get"_s, u"tasks/update"_s, u"tasks/cancel"_s}) {
+        QVERIFY(McpProtocolHttpUtils::requiresNameHeader(method));
+        QCOMPARE(McpProtocolHttpUtils::nameHeaderValue(QJsonObject{{"method"_L1, method}, {"params"_L1, QJsonObject{{"taskId"_L1, u"task-1"_s}}}}),
+                 u"task-1"_s);
+    }
+    QVERIFY(!McpProtocolHttpUtils::requiresNameHeader(u"tasks/list"_s));
 }
 
 void McpProtocolHttpUtilsTest::shouldEncodeHeaderValue_data()

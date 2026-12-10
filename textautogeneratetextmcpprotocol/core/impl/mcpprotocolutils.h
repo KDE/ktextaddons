@@ -118,6 +118,8 @@ inline constexpr QLatin1StringView metaClientCapabilitiesKey{"io.modelcontextpro
 inline constexpr QLatin1StringView metaClientInfoKey{"io.modelcontextprotocol/clientInfo"};
 inline constexpr QLatin1StringView metaServerInfoKey{"io.modelcontextprotocol/serverInfo"};
 inline constexpr QLatin1StringView metaLogLevelKey{"io.modelcontextprotocol/logLevel"};
+// Tasks extension, key in "extensions" of client and server capabilities
+inline constexpr QLatin1StringView tasksExtensionKey{"io.modelcontextprotocol/tasks"};
 // Id of the subscriptions/listen request, in "_meta" of notifications sent in its stream
 inline constexpr QLatin1StringView metaSubscriptionIdKey{"io.modelcontextprotocol/subscriptionId"};
 
@@ -194,6 +196,8 @@ enum class LoggingLevel : uint8_t {
 enum class ResultType : uint8_t {
     Complete,
     InputRequired,
+    // Tasks extension: request continues as a task (CreateTaskResult)
+    Task,
     Unknown,
 };
 
