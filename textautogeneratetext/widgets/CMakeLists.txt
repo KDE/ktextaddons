@@ -310,9 +310,7 @@ target_link_libraries(
         KF6::TextSpeechToText
         KF6::WidgetsAddons
         KF6::TextWidgets
-        KF6::ColorScheme
         KF6::SyntaxHighlighting
-        KF6::ItemViews
         KF6::IconThemes
         KF6::TextUtils
         KF6::TextCustomEditor

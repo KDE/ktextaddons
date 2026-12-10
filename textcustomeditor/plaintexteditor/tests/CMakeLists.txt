@@ -4,7 +4,6 @@ add_executable(plaintexteditor_gui plaintexteditor_gui.cpp)
 target_link_libraries(
     plaintexteditor_gui
     KF6::TextCustomEditor
-    KF6::CoreAddons
     Qt::Widgets
     KF6::I18n
 )

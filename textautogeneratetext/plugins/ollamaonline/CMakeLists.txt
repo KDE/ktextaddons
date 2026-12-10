@@ -60,8 +60,6 @@ target_link_libraries(
         KF6::TextAutoGenerateText
     PRIVATE
         KF6::I18n
-        KF6::ConfigGui
-        KF6::CoreAddons
         KF6::WidgetsAddons
         textautogenerateollamacommon
 )
@@ -110,8 +108,6 @@ target_link_libraries(
         KF6::TextAutoGenerateText
     PRIVATE
         textautogenerateollamaonline
-        KF6::ConfigGui
-        KF6::CoreAddons
         KF6::I18n
         KF6::WidgetsAddons
         textautogenerateollamacommon

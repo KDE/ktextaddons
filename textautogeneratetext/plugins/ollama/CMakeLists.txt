@@ -107,8 +107,6 @@ target_link_libraries(
         textautogenerateplugincommon
     PRIVATE
         KF6::I18n
-        KF6::ConfigGui
-        KF6::CoreAddons
         KF6::WidgetsAddons
         KF6::TextAddonsWidgets
         KF6::KIOWidgets
@@ -157,8 +155,6 @@ target_link_libraries(
     autogeneratetext_ollama
     PRIVATE
         textautogenerateollama
-        KF6::ConfigGui
-        KF6::CoreAddons
         KF6::I18n
         KF6::WidgetsAddons
 )

@@ -58,9 +58,6 @@ target_link_libraries(
         textautogenerateplugincommon
     PRIVATE
         KF6::I18n
-        KF6::ConfigGui
-        KF6::CoreAddons
-        KF6::WidgetsAddons
         KF6::TextAddonsWidgets
 )
 set_target_properties(
@@ -107,10 +104,7 @@ target_link_libraries(
     autogeneratetext_llamacpp
     PRIVATE
         textautogeneratellamacpp
-        KF6::ConfigGui
-        KF6::CoreAddons
         KF6::I18n
-        KF6::WidgetsAddons
         qt6keychain
 )
 install(TARGETS autogeneratetext_llamacpp DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/textautogeneratetext/)

@@ -88,7 +88,7 @@ target_link_libraries(
         Qt::Widgets
         Qt::Network
     PRIVATE
-        Qt::MultimediaWidgets
+        Qt::Multimedia
         KF6::I18n
         KF6::WidgetsAddons
         KF6::ConfigGui

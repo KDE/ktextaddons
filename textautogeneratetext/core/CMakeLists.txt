@@ -276,7 +276,6 @@ target_link_libraries(
         KF6::TextAddonsCore
         KF6::TextAutoGenerateTextMcpProtocolCore
     PRIVATE
-        KF6::ColorScheme
         KF6::SyntaxHighlighting
         KF6::TextUtils
 )
