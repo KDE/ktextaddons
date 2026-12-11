@@ -61,6 +61,8 @@ private Q_SLOTS:
     void shouldSendLogLevelWithStatelessProtocol();
     void shouldAnnounceServerRequestsWithStatelessProtocol();
     void shouldStopWhenNoProtocolVersionIsSupported();
+    void shouldInitializeWithRequestedProtocolVersion();
+    void shouldStopWhenRequestedStatelessProtocolIsNotSupported();
     void shouldListenWithStatelessProtocol();
     void shouldListenOnlyForSubscribedResources();
     void shouldAnswerInputRequired();

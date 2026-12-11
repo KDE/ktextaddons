@@ -1612,6 +1612,42 @@ void McpProtocolClientProtocolManagerTest::shouldStopWhenNoProtocolVersionIsSupp
     QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 0);
 }
 
+void McpProtocolClientProtocolManagerTest::shouldInitializeWithRequestedProtocolVersion()
+{
+    FakeMcpHttpServer fakeServer;
+    fakeServer.setHandler(createHandler());
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    QCOMPARE(manager.protocolVersion(), TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::Unknown);
+    manager.setProtocolVersion(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_06_18);
+    QCOMPARE(manager.protocolVersion(), TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_06_18);
+    const QSignalSpy errorSpy(&manager, &McpProtocolClientProtocolManager::error);
+    initialize(manager);
+    // Older protocol: server is not probed with server/discover
+    QCOMPARE(postedMessages(fakeServer, u"server/discover"_s).count(), 0);
+    const QList<QJsonObject> messages = postedMessages(fakeServer, u"initialize"_s);
+    QCOMPARE(messages.count(), 1);
+    QCOMPARE(messages.constFirst().value("params"_L1).toObject().value("protocolVersion"_L1).toString(), u"2025-06-18"_s);
+    QCOMPARE(errorSpy.count(), 0);
+}
+
+void McpProtocolClientProtocolManagerTest::shouldStopWhenRequestedStatelessProtocolIsNotSupported()
+{
+    FakeMcpHttpServer fakeServer;
+    // Server refuses server/discover
+    fakeServer.setHandler(createHandler());
+    McpProtocolClientProtocolManager manager(createServer(fakeServer));
+    manager.setProtocolVersion(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2026_07_28);
+    const QSignalSpy errorSpy(&manager, &McpProtocolClientProtocolManager::error);
+    const QSignalSpy finishedSpy(&manager, &McpProtocolClientProtocolManager::finished);
+    manager.initializeClient();
+    QTRY_COMPARE(errorSpy.count(), 1);
+    QTRY_COMPARE(finishedSpy.count(), 1);
+    QVERIFY(!manager.isInitialized());
+    QCOMPARE(postedMessages(fakeServer, u"server/discover"_s).count(), 1);
+    // No fall back to initialize
+    QCOMPARE(postedMessages(fakeServer, u"initialize"_s).count(), 0);
+}
+
 void McpProtocolClientProtocolManagerTest::shouldListenWithStatelessProtocol()
 {
     using MethodType = McpProtocolClientProtocolManager::MethodType;

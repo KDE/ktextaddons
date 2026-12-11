@@ -406,6 +406,16 @@ void McpProtocolClientProtocolManager::setTasksSupported(bool supported)
     mTasksSupported = supported;
 }
 
+McpProtocolUtils::ProtocolVersion McpProtocolClientProtocolManager::protocolVersion() const
+{
+    return mProtocolVersion;
+}
+
+void McpProtocolClientProtocolManager::setProtocolVersion(McpProtocolUtils::ProtocolVersion version)
+{
+    mProtocolVersion = version;
+}
+
 bool McpProtocolClientProtocolManager::rootsSupported() const
 {
     return mRootsSupported;
@@ -763,7 +773,12 @@ void McpProtocolClientProtocolManager::initializeClient()
         connect(mClient, &TextAutoGenerateTextMcpProtocolCore::McpProtocolClient::finished, this, &McpProtocolClientProtocolManager::slotFinished);
         connect(mClient, &TextAutoGenerateTextMcpProtocolCore::McpProtocolClient::started, this, [this]() {
             qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << " Started ! ";
-            discover();
+            if (McpProtocolUtils::isInitializeProtocolVersion(mProtocolVersion)) {
+                // Older protocol requested: no "server/discover" probe
+                initialize();
+            } else {
+                discover();
+            }
             Q_EMIT started();
         });
     }
@@ -1179,7 +1194,7 @@ void McpProtocolClientProtocolManager::discoverResponseReceived(const QJsonObjec
         startStateless();
         return;
     }
-    if (!initializeSupported) {
+    if (!initializeSupported || mProtocolVersion == McpProtocolUtils::ProtocolVersion::V2026_07_28) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "No supported protocol version:" << supportedVersions;
         Q_EMIT error(i18n("Unsupported protocol version: %1", supportedVersions.join(u", "_s)));
         mClient->stop();
@@ -1862,6 +1877,14 @@ void McpProtocolClientProtocolManager::discoverFailed()
             return;
         }
         mDiscovering = false;
+        if (mProtocolVersion == McpProtocolUtils::ProtocolVersion::V2026_07_28) {
+            // Stateless protocol requested: don't fall back to initialize
+            qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Server doesn't support stateless protocol";
+            Q_EMIT error(i18n("Server does not support protocol version %1.",
+                              McpProtocolUtils::convertProtocolVersionToString(McpProtocolUtils::ProtocolVersion::V2026_07_28)));
+            mClient->stop();
+            return;
+        }
         initialize();
     });
 }
@@ -1870,8 +1893,9 @@ void McpProtocolClientProtocolManager::initialize()
 {
     TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeRequest initRequest;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolInitializeRequestParams params;
-    params.setProtocolVersion(TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::convertProtocolVersionToString(
-        TextAutoGenerateTextMcpProtocolCore::McpProtocolUtils::ProtocolVersion::V2025_11_25));
+    // Newest version negotiated with initialize, unless an older one is requested
+    params.setProtocolVersion(McpProtocolUtils::convertProtocolVersionToString(
+        McpProtocolUtils::isInitializeProtocolVersion(mProtocolVersion) ? mProtocolVersion : McpProtocolUtils::ProtocolVersion::V2025_11_25));
 
     params.setClientInfo(clientInfo());
     McpProtocolClientCapabilities capabilities = clientCapabilities();

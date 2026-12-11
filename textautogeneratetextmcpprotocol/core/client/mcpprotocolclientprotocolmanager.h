@@ -332,6 +332,20 @@ public:
     void setTasksSupported(bool supported);
 
     /*!
+     * Protocol version requested by client. McpProtocolUtils::ProtocolVersion::Unknown (default)
+     * negotiates the newest one supported by server.
+     */
+    [[nodiscard]] McpProtocolUtils::ProtocolVersion protocolVersion() const;
+    /*!
+     * Request protocol \a version when client starts. With McpProtocolUtils::ProtocolVersion::Unknown (default),
+     * "server/discover" is sent and initialize is used when server doesn't support protocol 2026-07-28.
+     * With a version negotiated with initialize, initialize is sent with this version: server can answer
+     * with another version it supports. With protocol 2026-07-28, client stops when server doesn't support it.
+     * It must be called before initializeClient().
+     */
+    void setProtocolVersion(McpProtocolUtils::ProtocolVersion version);
+
+    /*!
      * Interval between two "tasks/get" requests when server doesn't suggest one.
      */
     static constexpr std::chrono::milliseconds defaultTaskPollInterval = std::chrono::seconds(1);
@@ -581,6 +595,7 @@ private:
     bool mRootsSupported = false;
     bool mSamplingSupported = false;
     bool mTasksSupported = false;
+    McpProtocolUtils::ProtocolVersion mProtocolVersion = McpProtocolUtils::ProtocolVersion::Unknown;
     // Tasks extension: requests continued as a task, by id returned to caller
     QHash<qint64, TaskInfo> mTasks;
 };
