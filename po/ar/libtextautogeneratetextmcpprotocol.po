@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 20:34+0000\n"
-"PO-Revision-Date: 2026-12-04 16:12+0400\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"PO-Revision-Date: 2026-12-10 09:19+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -18,23 +18,23 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Lokalize 26.08.1\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:473
+#: core/client/mcpprotocolclientprotocolmanager.cpp:517
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "انتهت مهلة طلب التهيئة."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:691
+#: core/client/mcpprotocolclientprotocolmanager.cpp:748
 #, kde-format
 msgid "Invalid server settings."
 msgstr "إعدادات الخادم غير صالحة."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:716
+#: core/client/mcpprotocolclientprotocolmanager.cpp:773
 #, kde-format
 msgid "Impossible to start client."
 msgstr "تعذّر بدء العميل."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:997
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1109
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "إصدار ميفاق غير مدعوم: %1"
@@ -174,11 +174,9 @@ msgid "List of Tools:"
 msgstr "قائمة الأدوات:"
 
 #: core/server/mcpprotocolserverutils.cpp:255
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgid "No arguments"
-msgstr "المعاملات:"
+msgstr "لا يوجد معاملات"
 
 #: core/server/mcpprotocolserverutils.cpp:268
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
@@ -189,17 +187,17 @@ msgstr "(ضروري)"
 #: core/server/mcpprotocolserverutils.cpp:268
 #, kde-format
 msgid "(optional)"
-msgstr ""
+msgstr "(اختياري)"
 
 #: core/server/mcpprotocolserverutils.cpp:273
 #, kde-format
 msgid "[values: %1]"
-msgstr ""
+msgstr "[القيم: %1]"
 
 #: core/server/mcpprotocolserverutils.cpp:276
 #, kde-format
 msgid "[default: %1]"
-msgstr ""
+msgstr "[المبدئيّ: %1]"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format

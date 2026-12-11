@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
 "PO-Revision-Date: 2026-12-02 12:31+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -81,12 +81,12 @@ msgstr "El LLM no admite solicitudes de muestreo."
 msgid "LLM returned an empty answer."
 msgstr "El LLM ha devuelto una respuesta vacía."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:35
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:36
 #, kde-format
 msgid "Tool \"%1\" is not available."
 msgstr "La herramienta «%1» no está disponible."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:57
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:58
 #, kde-format
 msgid ""
 "Tool \"%1\" needs an authorization: user was asked to open a web page. Ask "
@@ -96,31 +96,37 @@ msgstr ""
 "abriera una página web. Pídale al usuario que le avise cuando termine y "
 "luego vuelva a llamar a la herramienta."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:63
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:174
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:64
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
 #, kde-format
 msgid "Error: %1"
 msgstr "Error: %1"
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:68
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:80
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#, fuzzy, kde-format
+#| msgid "Calling tool \"%1\"…"
+msgid "Calling tool \"%1\": %2"
+msgstr "Llamando a la herramienta «%1»…"
+
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:81
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:93
 #, kde-format
 msgid "Error: server was stopped."
 msgstr "Error: el servidor se ha detenido."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:89
 #, kde-format
 msgid "User refused to run tool \"%1\"."
 msgstr "El usuario ha denegado la ejecución de la herramienta «%1»."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:83
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:96
 #, kde-format
 msgid "Calling tool \"%1\"…"
 msgstr "Llamando a la herramienta «%1»…"
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:86
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:99
 #, kde-format
 msgid "Error: impossible to call tool \"%1\"."
 msgstr "Error: no se puede llamar a la herramienta «%1»."

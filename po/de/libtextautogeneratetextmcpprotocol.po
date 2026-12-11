@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 20:34+0000\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
 "PO-Revision-Date: 2026-05-02 10:59+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -16,23 +16,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:473
+#: core/client/mcpprotocolclientprotocolmanager.cpp:517
 #, kde-format
 msgid "Initialize request timed out."
 msgstr ""
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:691
+#: core/client/mcpprotocolclientprotocolmanager.cpp:748
 #, kde-format
 msgid "Invalid server settings."
 msgstr ""
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:716
+#: core/client/mcpprotocolclientprotocolmanager.cpp:773
 #, kde-format
 msgid "Impossible to start client."
 msgstr ""
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:997
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1109
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr ""

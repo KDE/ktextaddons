@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 20:34+0000\n"
-"PO-Revision-Date: 2026-12-06 11:26+0200\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"PO-Revision-Date: 2026-12-10 09:52+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -18,23 +18,23 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 25.12.1\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:473
+#: core/client/mcpprotocolclientprotocolmanager.cpp:517
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "Перевищено час очікування на відповідь щодо запиту ініціалізації"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:691
+#: core/client/mcpprotocolclientprotocolmanager.cpp:748
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Некоректні параметри сервера."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:716
+#: core/client/mcpprotocolclientprotocolmanager.cpp:773
 #, kde-format
 msgid "Impossible to start client."
 msgstr "Неможливо запустити клієнт."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:997
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1109
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "Непідтримувана версія протоколу: %1"
@@ -61,31 +61,34 @@ msgstr "Потоковий HTTP"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Url where server listens."
-msgstr ""
+msgstr "Адреса, на якій очікує на запити сервер."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:24
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools and exit."
-msgstr ""
+msgstr "Вивести список підтримуваних інструментів MCP і завершити роботу."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:26
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools with their arguments and exit."
 msgstr ""
+"Вивести список підтримуваних інструментів MCP з їхніми аргументами і "
+"завершити роботу."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:28
 #, kde-format
 msgctxt "@info:shell"
 msgid "Show the description and arguments of the given MCP tool and exit."
 msgstr ""
+"Показати опис і аргументи вказаного інструменту MCP і завершити роботу."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:31
 #, kde-format
 msgctxt "@info:shell"
 msgid "Replace an existing instance."
-msgstr ""
+msgstr "Замінити поточний екземпляр."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:40
 #, kde-format
@@ -93,6 +96,8 @@ msgctxt "@info:shell"
 msgid ""
 "Disable the stateless MCP protocol (2026-07-28): clients must open a session."
 msgstr ""
+"Вимкнути протокол MCP без збереження стану (2026-07-28): клієнти повинні "
+"будуть відкривати сеанс."
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
@@ -141,7 +146,7 @@ msgstr "Запускаємо сервер на %1"
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1070
 #, kde-format
 msgid "Client didn't answer input requests of tool %1"
-msgstr ""
+msgstr "Не вдалося надати відповідь на вхідні запити інструменту %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
@@ -166,7 +171,7 @@ msgstr "Роботу сервера зупинено"
 #: core/server/mcpprotocolserverutils.cpp:234
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "Інструмент «%1» не знайдено."
 
 #: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format

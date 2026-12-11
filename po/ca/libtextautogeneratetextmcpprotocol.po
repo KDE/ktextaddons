@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 20:34+0000\n"
-"PO-Revision-Date: 2026-12-06 10:09+0100\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"PO-Revision-Date: 2026-12-10 10:12+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -17,25 +17,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:473
+#: core/client/mcpprotocolclientprotocolmanager.cpp:517
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "S'ha exhaurit el temps d'espera de la petició inicial."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:691
+#: core/client/mcpprotocolclientprotocolmanager.cpp:748
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Configuració no vàlida del servidor."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:716
+#: core/client/mcpprotocolclientprotocolmanager.cpp:773
 #, kde-format
 msgid "Impossible to start client."
 msgstr "Impossible iniciar el client."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:997
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1109
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "Versió no admesa del protocol: %1"
@@ -62,31 +62,31 @@ msgstr "HTTP Streamable"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Url where server listens."
-msgstr ""
+msgstr "URL on escolta el servidor."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:24
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools and exit."
-msgstr ""
+msgstr "Llista les eines MCP admeses i surt."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:26
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools with their arguments and exit."
-msgstr ""
+msgstr "Llista les eines MCP admeses amb els seus arguments i surt."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:28
 #, kde-format
 msgctxt "@info:shell"
 msgid "Show the description and arguments of the given MCP tool and exit."
-msgstr ""
+msgstr "Mostra la descripció i els arguments de l'eina MCP indicada i surt."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:31
 #, kde-format
 msgctxt "@info:shell"
 msgid "Replace an existing instance."
-msgstr ""
+msgstr "Substitueix una instància existent."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:40
 #, kde-format
@@ -94,6 +94,8 @@ msgctxt "@info:shell"
 msgid ""
 "Disable the stateless MCP protocol (2026-07-28): clients must open a session."
 msgstr ""
+"Inhabilita el protocol MCP sense estat (2026-07-28): els clients han d'obrir "
+"una sessió."
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
@@ -142,7 +144,7 @@ msgstr "S'està iniciant el servidor a %1"
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1070
 #, kde-format
 msgid "Client didn't answer input requests of tool %1"
-msgstr ""
+msgstr "El client no ha respost les sol·licituds d'entrada de l'eina %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
@@ -167,7 +169,7 @@ msgstr "El servidor s'ha aturat"
 #: core/server/mcpprotocolserverutils.cpp:234
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "No s'ha trobat l'eina «%1»."
 
 #: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 20:34+0000\n"
-"PO-Revision-Date: 2026-12-06 10:34+0300\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"PO-Revision-Date: 2026-12-10 17:45+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -17,23 +17,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Lokalize 26.08.2\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:473
+#: core/client/mcpprotocolclientprotocolmanager.cpp:517
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "İlklendirme isteği zaman aşımına uğradı."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:691
+#: core/client/mcpprotocolclientprotocolmanager.cpp:748
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Geçersiz sunucu ayarları"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:716
+#: core/client/mcpprotocolclientprotocolmanager.cpp:773
 #, kde-format
 msgid "Impossible to start client."
 msgstr "İstemciyi başlatmak olanaksız"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:997
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1109
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
 #, kde-format
 msgid "Unsupported protocol version: %1"
 msgstr "Desteklenmeyen protokol sürümü: %1"
@@ -60,31 +60,31 @@ msgstr "Aktarılabilir HTTP"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Url where server listens."
-msgstr ""
+msgstr "Sunucunun dinlediği URL"
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:24
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools and exit."
-msgstr ""
+msgstr "Desteklenen MCP araçlarını listele ve çık."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:26
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools with their arguments and exit."
-msgstr ""
+msgstr "Desteklenen MCP araçlarını argümanlarıyla listele ve çık."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:28
 #, kde-format
 msgctxt "@info:shell"
 msgid "Show the description and arguments of the given MCP tool and exit."
-msgstr ""
+msgstr "Verilen MCP aracının açıklamasını ve argümanlarını göster ve çık."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:31
 #, kde-format
 msgctxt "@info:shell"
 msgid "Replace an existing instance."
-msgstr ""
+msgstr "Var olan bir örneği başkasıyla değiştir."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:40
 #, kde-format
@@ -92,6 +92,8 @@ msgctxt "@info:shell"
 msgid ""
 "Disable the stateless MCP protocol (2026-07-28): clients must open a session."
 msgstr ""
+"Durumsuz MCP protokolünü devre dışı bırak (2026‒07‒28): İstemciler, bir "
+"oturum açmalıdır."
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
@@ -140,7 +142,7 @@ msgstr "%1 üzerinde sunucu başlatılıyor…"
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1070
 #, kde-format
 msgid "Client didn't answer input requests of tool %1"
-msgstr ""
+msgstr "İstemci, %1 aracının girdi isteklerine yanıt vermedi."
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
@@ -165,7 +167,7 @@ msgstr "Sunucu durduruldu."
 #: core/server/mcpprotocolserverutils.cpp:234
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "“%1” aracı bulunamadı."
 
 #: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format

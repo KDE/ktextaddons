@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
 "PO-Revision-Date: 2026-05-26 21:41+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -78,43 +78,48 @@ msgstr ""
 msgid "LLM returned an empty answer."
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:35
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:36
 #, kde-format
 msgid "Tool \"%1\" is not available."
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:57
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:58
 #, kde-format
 msgid ""
 "Tool \"%1\" needs an authorization: user was asked to open a web page. Ask "
 "the user to tell you when it is done, then call the tool again."
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:63
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:174
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:64
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
 #, kde-format
 msgid "Error: %1"
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:68
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:80
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#, kde-format
+msgid "Calling tool \"%1\": %2"
+msgstr ""
+
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:81
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:93
 #, kde-format
 msgid "Error: server was stopped."
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:89
 #, kde-format
 msgid "User refused to run tool \"%1\"."
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:83
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:96
 #, kde-format
 msgid "Calling tool \"%1\"…"
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:86
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:99
 #, kde-format
 msgid "Error: impossible to call tool \"%1\"."
 msgstr ""

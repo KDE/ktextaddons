@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
 "PO-Revision-Date: 2026-12-06 23:32+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -79,12 +79,12 @@ msgstr "LLM nepodporuje žádosti o vzorky."
 msgid "LLM returned an empty answer."
 msgstr "LLM vrátilo prázdnou odpověď."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:35
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:36
 #, kde-format
 msgid "Tool \"%1\" is not available."
 msgstr "Nástroj \"%1\" není k dispozici."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:57
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:58
 #, kde-format
 msgid ""
 "Tool \"%1\" needs an authorization: user was asked to open a web page. Ask "
@@ -94,31 +94,37 @@ msgstr ""
 "stránky. Požádejte uživatele, aby vám dal vědět, až bude hotovo, a poté "
 "nástroj znovu spusťte."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:63
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:174
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:64
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
 #, kde-format
 msgid "Error: %1"
 msgstr "Chyba: %1"
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:68
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:80
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#, fuzzy, kde-format
+#| msgid "Calling tool \"%1\"…"
+msgid "Calling tool \"%1\": %2"
+msgstr "Spouštění nástroje \"%1\"…"
+
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:81
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:93
 #, kde-format
 msgid "Error: server was stopped."
 msgstr "Chyba: server byl zastaven."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:89
 #, kde-format
 msgid "User refused to run tool \"%1\"."
 msgstr "Uživatel odmítl spustit nástroj \"%1\"."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:83
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:96
 #, kde-format
 msgid "Calling tool \"%1\"…"
 msgstr "Spouštění nástroje \"%1\"…"
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:86
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:99
 #, kde-format
 msgid "Error: impossible to call tool \"%1\"."
 msgstr "Chyba: Nelze spustit nástroj \"%1\"."

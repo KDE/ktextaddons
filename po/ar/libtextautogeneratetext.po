@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
-"PO-Revision-Date: 2026-12-03 14:39+0400\n"
+"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"PO-Revision-Date: 2026-12-10 10:11+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -79,12 +79,12 @@ msgstr "النموذج اللغوي الكبير لا يدعم طلبات أخذ
 msgid "LLM returned an empty answer."
 msgstr "أعاد النموذج اللغوي الكبير إجابة فارغة."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:35
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:36
 #, kde-format
 msgid "Tool \"%1\" is not available."
 msgstr "الأداة \"%1\" غير متوفرة."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:57
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:58
 #, kde-format
 msgid ""
 "Tool \"%1\" needs an authorization: user was asked to open a web page. Ask "
@@ -93,31 +93,37 @@ msgstr ""
 "الأداة \"%1\" تحتاج إلى استيثاق: طُلب من المستخدم فتح صفحة ويب. اطلب من "
 "المستخدم إخبارك عند الانتهاء، ثم استدعِ الأداة مجددًا."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:63
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:174
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:64
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
 #, kde-format
 msgid "Error: %1"
 msgstr "خطأ: %1"
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:68
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:80
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#, fuzzy, kde-format
+#| msgid "Calling tool \"%1\"…"
+msgid "Calling tool \"%1\": %2"
+msgstr "استدعاء الأداة \"%1\"…"
+
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:81
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:93
 #, kde-format
 msgid "Error: server was stopped."
 msgstr "خطأ: أُوقف الخادم."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:76
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:89
 #, kde-format
 msgid "User refused to run tool \"%1\"."
 msgstr "رفض المستخدم تشغيل الأداة \"%1\"."
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:83
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:96
 #, kde-format
 msgid "Calling tool \"%1\"…"
 msgstr "استدعاء الأداة \"%1\"…"
 
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:86
+#: core/mcp/textautogeneratemcptoolcalljob.cpp:99
 #, kde-format
 msgid "Error: impossible to call tool \"%1\"."
 msgstr "خطأ: تعذّر استدعاء الأداة \"%1\"."
@@ -4323,7 +4329,7 @@ msgstr "غير محدد"
 #, kde-format
 msgctxt "@title:window"
 msgid "Prompt"
-msgstr "الموجه"
+msgstr "الطلب"
 
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:46
 #, kde-format
