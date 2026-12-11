@@ -115,7 +115,7 @@ QList<TextAutoGenerateTextToolPluginManager::PluginToolInfo> TextAutoGenerateTex
     const QList<TextAutoGenerateTextToolPluginManagerInfo>::ConstIterator end(activePluginsList.constEnd());
     for (QList<TextAutoGenerateTextToolPluginManagerInfo>::ConstIterator it = activePluginsList.constBegin(); it != end; ++it) {
         if (auto plugin = (*it).plugin) {
-            if (plugin->enabled()) {
+            if (plugin->enabled() && plugin->isAvailable()) {
                 TextAutoGenerateTextToolPluginManager::PluginToolInfo info{
                     .iconName = plugin->iconName(),
                     .displayName = plugin->displayName(),
@@ -187,7 +187,7 @@ QJsonArray TextAutoGenerateTextToolPluginManager::generateToolsArray(const QList
         const QList<TextAutoGenerateTextToolPluginManagerInfo>::ConstIterator end(mPluginList.constEnd());
         for (QList<TextAutoGenerateTextToolPluginManagerInfo>::ConstIterator it = mPluginList.constBegin(); it != end; ++it) {
             if (it->plugin->toolNameId() == t) {
-                if (it->plugin->enabled()) {
+                if (it->plugin->enabled() && it->plugin->isAvailable()) {
                     toolsArray.append(it->plugin->metadata());
                     found = true;
                 }

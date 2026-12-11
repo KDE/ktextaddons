@@ -113,6 +113,12 @@ public:
      */
     void setRequired(const QStringList &newRequired);
 
+    /*!
+     * \brief isAvailable
+     * \return
+     */
+    [[nodiscard]] virtual bool isAvailable() const;
+
 protected:
     /*!
      */

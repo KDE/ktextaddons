@@ -113,6 +113,11 @@ void TextAutoGenerateTextToolPlugin::setRequired(const QStringList &newRequired)
     mRequired = newRequired;
 }
 
+bool TextAutoGenerateTextToolPlugin::isAvailable() const
+{
+    return true;
+}
+
 QString TextAutoGenerateTextToolPlugin::iconName() const
 {
     return {};
