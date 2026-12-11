@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 09:18+0000\n"
-"PO-Revision-Date: 2026-11-12 09:00+0400\n"
+"PO-Revision-Date: 2026-12-10 10:11+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -3732,7 +3732,7 @@ msgstr "غير محدد"
 #, kde-format
 msgctxt "@title:window"
 msgid "Prompt"
-msgstr "الموجه"
+msgstr "الطلب"
 
 #: widgets/promptswidget/textautogeneratepromptwidget.cpp:40
 #, kde-format
