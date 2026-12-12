@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-10 20:23+0000\n"
-"PO-Revision-Date: 2026-11-29 08:27+0100\n"
+"PO-Revision-Date: 2026-12-11 05:56+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -104,10 +104,9 @@ msgid "Error: %1"
 msgstr "შეცდომა: %1"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:76
-#, fuzzy, kde-format
-#| msgid "Calling tool \"%1\"…"
+#, kde-format
 msgid "Calling tool \"%1\": %2"
-msgstr "მიმდინარეობს გამოძახება ხელსაწყოსთვის \"%1\"…"
+msgstr "მიმდინარეობს გამოძახება ხელსაწყოსთვის \"%1\": %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93

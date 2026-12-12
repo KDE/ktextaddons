@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"POT-Creation-Date: 2026-12-11 19:04+0000\n"
 "PO-Revision-Date: 2026-12-10 17:45+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -17,25 +17,31 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Lokalize 26.08.2\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:517
+#: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "İlklendirme isteği zaman aşımına uğradı."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:748
+#: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Geçersiz sunucu ayarları"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:773
+#: core/client/mcpprotocolclientprotocolmanager.cpp:788
 #, kde-format
 msgid "Impossible to start client."
 msgstr "İstemciyi başlatmak olanaksız"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1083
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1199
 #, kde-format
 msgid "Unsupported protocol version: %1"
+msgstr "Desteklenmeyen protokol sürümü: %1"
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1883
+#, fuzzy, kde-format
+#| msgid "Unsupported protocol version: %1"
+msgid "Server does not support protocol version %1."
 msgstr "Desteklenmeyen protokol sürümü: %1"
 
 #: core/client/mcpserver.cpp:115

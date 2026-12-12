@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"POT-Creation-Date: 2026-12-11 19:04+0000\n"
 "PO-Revision-Date: 2026-11-23 11:00+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -19,25 +19,31 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 25.04.0\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:517
+#: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "S'ha exhaurit el temps d'espera de la petició inicial."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:748
+#: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Configuració no vàlida del servidor."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:773
+#: core/client/mcpprotocolclientprotocolmanager.cpp:788
 #, kde-format
 msgid "Impossible to start client."
 msgstr "Impossible iniciar el client."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1083
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1199
 #, kde-format
 msgid "Unsupported protocol version: %1"
+msgstr "Versió no admesa del protocol: %1"
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1883
+#, fuzzy, kde-format
+#| msgid "Unsupported protocol version: %1"
+msgid "Server does not support protocol version %1."
 msgstr "Versió no admesa del protocol: %1"
 
 #: core/client/mcpserver.cpp:115

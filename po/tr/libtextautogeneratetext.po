@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-10 20:23+0000\n"
-"PO-Revision-Date: 2026-12-07 17:41+0300\n"
+"PO-Revision-Date: 2026-12-11 17:25+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -102,10 +102,9 @@ msgid "Error: %1"
 msgstr "Hata: %1"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:76
-#, fuzzy, kde-format
-#| msgid "Calling tool \"%1\"…"
+#, kde-format
 msgid "Calling tool \"%1\": %2"
-msgstr "“%1” aracı aranıyor…"
+msgstr "“%1” aracı aranıyor: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93

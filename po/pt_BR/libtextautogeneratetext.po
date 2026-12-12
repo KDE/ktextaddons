@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-10 20:23+0000\n"
-"PO-Revision-Date: 2026-11-28 07:26-0300\n"
+"PO-Revision-Date: 2026-12-11 08:37-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -105,10 +105,9 @@ msgid "Error: %1"
 msgstr "Erro: %1"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:76
-#, fuzzy, kde-format
-#| msgid "Calling tool \"%1\"…"
+#, kde-format
 msgid "Calling tool \"%1\": %2"
-msgstr "Chamando ferramenta \"%1\"…"
+msgstr "Chamando ferramenta \"%1\": %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"POT-Creation-Date: 2026-12-11 19:04+0000\n"
 "PO-Revision-Date: 2026-05-05 07:05\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -18,25 +18,31 @@ msgstr ""
 "libtextautogeneratetextmcpprotocol.pot\n"
 "X-Crowdin-File-ID: 60128\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:517
+#: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "初始化请求超时。"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:748
+#: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
 msgid "Invalid server settings."
 msgstr "无效的服务器设置。"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:773
+#: core/client/mcpprotocolclientprotocolmanager.cpp:788
 #, kde-format
 msgid "Impossible to start client."
 msgstr "无法启动客户端。"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1083
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1199
 #, kde-format
 msgid "Unsupported protocol version: %1"
+msgstr "不支持的协议版本：%1"
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1883
+#, fuzzy, kde-format
+#| msgid "Unsupported protocol version: %1"
+msgid "Server does not support protocol version %1."
 msgstr "不支持的协议版本：%1"
 
 #: core/client/mcpserver.cpp:115

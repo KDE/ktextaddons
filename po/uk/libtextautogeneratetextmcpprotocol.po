@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"POT-Creation-Date: 2026-12-11 19:04+0000\n"
 "PO-Revision-Date: 2026-12-10 09:52+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -18,25 +18,31 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 25.12.1\n"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:517
+#: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
 msgid "Initialize request timed out."
 msgstr "Перевищено час очікування на відповідь щодо запиту ініціалізації"
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:748
+#: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
 msgid "Invalid server settings."
 msgstr "Некоректні параметри сервера."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:773
+#: core/client/mcpprotocolclientprotocolmanager.cpp:788
 #, kde-format
 msgid "Impossible to start client."
 msgstr "Неможливо запустити клієнт."
 
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1068
-#: core/client/mcpprotocolclientprotocolmanager.cpp:1184
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1083
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1199
 #, kde-format
 msgid "Unsupported protocol version: %1"
+msgstr "Непідтримувана версія протоколу: %1"
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1883
+#, fuzzy, kde-format
+#| msgid "Unsupported protocol version: %1"
+msgid "Server does not support protocol version %1."
 msgstr "Непідтримувана версія протоколу: %1"
 
 #: core/client/mcpserver.cpp:115
