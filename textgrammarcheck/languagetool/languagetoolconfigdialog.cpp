@@ -12,11 +12,11 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myConfigGroupName[] = "LanguageToolConfigDialog";
+constexpr auto myConfigGroupName = "LanguageToolConfigDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 using namespace TextGrammarCheck;
 LanguageToolConfigDialog::LanguageToolConfigDialog(QWidget *parent)
     : QDialog(parent)
@@ -35,7 +35,7 @@ LanguageToolConfigDialog::LanguageToolConfigDialog(QWidget *parent)
     connect(box, &QDialogButtonBox::accepted, this, &LanguageToolConfigDialog::slotAccepted);
     connect(box, &QDialogButtonBox::rejected, this, &LanguageToolConfigDialog::reject);
     connect(box->button(QDialogButtonBox::Reset), &QPushButton::clicked, mConfigWidget, &LanguageToolConfigWidget::resetValue);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myConfigGroupName), QSize(500, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myConfigGroupName, QSize(500, 300));
 }
 
 LanguageToolConfigDialog::~LanguageToolConfigDialog() = default;

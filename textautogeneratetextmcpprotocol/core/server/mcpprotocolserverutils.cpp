@@ -24,8 +24,8 @@ using namespace TextAutoGenerateTextMcpProtocolCore;
 
 namespace
 {
-const char myLocalServerGroupName[] = "Local Server";
-const char myHasAuthTokenKey[] = "HasAuthToken";
+constexpr auto myLocalServerGroupName = "Local Server"_L1;
+constexpr auto myHasAuthTokenKey = "HasAuthToken"_L1;
 }
 
 QByteArray McpProtocolServerUtils::generateAuthToken()
@@ -69,7 +69,7 @@ void McpProtocolServerUtils::loadSettings(QObject *context, std::function<void(c
 
 void McpProtocolServerUtils::loadSettings(const KSharedConfig::Ptr &config, QObject *context, std::function<void(const McpProtocolSettings &)> callback)
 {
-    const KConfigGroup group(config, QLatin1StringView(myLocalServerGroupName));
+    const KConfigGroup group(config, myLocalServerGroupName);
     McpProtocolSettings settings;
     settings.load(group);
     if (settings.serverUrl().isEmpty()) {
@@ -90,7 +90,7 @@ void McpProtocolServerUtils::loadSettings(const KSharedConfig::Ptr &config, QObj
 
 void McpProtocolServerUtils::saveSettings(const KSharedConfig::Ptr &config, const McpProtocolSettings &settings)
 {
-    KConfigGroup group(config, QLatin1StringView(myLocalServerGroupName));
+    KConfigGroup group(config, myLocalServerGroupName);
     const bool hadAuthToken = group.readEntry(myHasAuthTokenKey, false);
     group.deleteGroup();
     settings.save(group);

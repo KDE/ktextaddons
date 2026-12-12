@@ -19,9 +19,10 @@
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 
 #include <cerrno>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTranslatorDebugDialogConfigGroupName[] = "TranslatorDebugDialog";
+constexpr auto myTranslatorDebugDialogConfigGroupName = "TranslatorDebugDialog"_L1;
 }
 using namespace TextTranslator;
 TranslatorDebugDialog::TranslatorDebugDialog(QWidget *parent)
@@ -43,7 +44,7 @@ TranslatorDebugDialog::TranslatorDebugDialog(QWidget *parent)
     mainLayout->addWidget(mEdit);
     mainLayout->addWidget(buttonBox);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTranslatorDebugDialogConfigGroupName), QSize(800, 600));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTranslatorDebugDialogConfigGroupName, QSize(800, 600));
     mUser1Button->setEnabled(!mEdit->toPlainText().isEmpty());
 }
 

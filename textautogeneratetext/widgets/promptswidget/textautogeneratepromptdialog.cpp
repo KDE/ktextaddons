@@ -15,7 +15,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace
 {
-const char myTextAutoGeneratePromptDialogGroupName[] = "TextAutoGeneratePromptDialog";
+constexpr auto myTextAutoGeneratePromptDialogGroupName = "TextAutoGeneratePromptDialog"_L1;
 }
 TextAutoGeneratePromptDialog::TextAutoGeneratePromptDialog(QWidget *parent)
     : QDialog(parent)
@@ -39,7 +39,7 @@ TextAutoGeneratePromptDialog::TextAutoGeneratePromptDialog(QWidget *parent)
     okButton->setEnabled(false);
     connect(mPromptWidget, &TextAutoGeneratePromptWidget::enableOkButton, okButton, &QPushButton::setEnabled);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGeneratePromptDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGeneratePromptDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGeneratePromptDialog::~TextAutoGeneratePromptDialog() = default;

@@ -15,7 +15,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace
 {
-const char myTextAutoGenerateMcpServerToolsDialogGroupName[] = "TextAutoGenerateMcpServerToolsDialog";
+constexpr auto myTextAutoGenerateMcpServerToolsDialogGroupName = "TextAutoGenerateMcpServerToolsDialog"_L1;
 }
 TextAutoGenerateMcpServerToolsDialog::TextAutoGenerateMcpServerToolsDialog(TextAutoGenerateText::TextAutoGenerateManager *manager, QWidget *parent)
     : QDialog(parent)
@@ -33,7 +33,7 @@ TextAutoGenerateMcpServerToolsDialog::TextAutoGenerateMcpServerToolsDialog(TextA
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::accepted, this, &TextAutoGenerateMcpServerToolsDialog::accept);
     connect(button, &QDialogButtonBox::rejected, this, &TextAutoGenerateMcpServerToolsDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateMcpServerToolsDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateMcpServerToolsDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateMcpServerToolsDialog::~TextAutoGenerateMcpServerToolsDialog() = default;

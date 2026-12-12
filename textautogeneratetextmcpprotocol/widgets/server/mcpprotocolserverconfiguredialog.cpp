@@ -12,11 +12,11 @@
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerUtils>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myMcpProtocolServerConfigureDialogGroupName[] = "McpProtocolServerConfigureDialog";
+constexpr auto myMcpProtocolServerConfigureDialogGroupName = "McpProtocolServerConfigureDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolWidgets;
 McpProtocolServerConfigureDialog::McpProtocolServerConfigureDialog(QWidget *parent)
     : QDialog(parent)
@@ -48,7 +48,7 @@ McpProtocolServerConfigureDialog::McpProtocolServerConfigureDialog(QWidget *pare
                                                                               [this](const TextAutoGenerateTextMcpProtocolCore::McpProtocolSettings &settings) {
                                                                                   mMcpProtocolServerConfigureWidget->setSettings(settings);
                                                                               });
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myMcpProtocolServerConfigureDialogGroupName), QSize(500, 200));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myMcpProtocolServerConfigureDialogGroupName, QSize(500, 200));
 }
 
 McpProtocolServerConfigureDialog::~McpProtocolServerConfigureDialog() = default;

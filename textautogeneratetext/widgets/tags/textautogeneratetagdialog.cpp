@@ -14,7 +14,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace
 {
-const char myTextAutoGenerateTagDialogGroupName[] = "TextAutoGenerateTagDialog";
+constexpr auto myTextAutoGenerateTagDialogGroupName = "TextAutoGenerateTagDialog"_L1;
 }
 TextAutoGenerateTagDialog::TextAutoGenerateTagDialog(QWidget *parent)
     : QDialog(parent)
@@ -39,7 +39,7 @@ TextAutoGenerateTagDialog::TextAutoGenerateTagDialog(QWidget *parent)
     mOkButton->setEnabled(false);
     connect(mTagWidget, &TextAutoGenerateTagWidget::enableOkButton, mOkButton, &QPushButton::setEnabled);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateTagDialogGroupName), QSize(400, 150));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateTagDialogGroupName, QSize(400, 150));
 }
 
 TextAutoGenerateTagDialog::~TextAutoGenerateTagDialog() = default;

@@ -11,12 +11,12 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextAutoGenerateMenuConfigureDialogGroupName[] = "TextAutoGenerateMenuConfigureDialog";
+constexpr auto myTextAutoGenerateMenuConfigureDialogGroupName = "TextAutoGenerateMenuConfigureDialog"_L1;
 }
 using namespace TextAutoGenerateText;
-using namespace Qt::Literals::StringLiterals;
 TextAutoGenerateMenuConfigureDialog::TextAutoGenerateMenuConfigureDialog(QWidget *parent)
     : QDialog(parent)
     , mTextMenuConfigureWidget(new TextAutoGenerateMenuConfigureWidget(this))
@@ -33,7 +33,7 @@ TextAutoGenerateMenuConfigureDialog::TextAutoGenerateMenuConfigureDialog(QWidget
     mainLayout->addWidget(box);
     connect(box, &QDialogButtonBox::accepted, this, &TextAutoGenerateMenuConfigureDialog::accept);
     connect(box, &QDialogButtonBox::rejected, this, &TextAutoGenerateMenuConfigureDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateMenuConfigureDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateMenuConfigureDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateMenuConfigureDialog::~TextAutoGenerateMenuConfigureDialog() = default;

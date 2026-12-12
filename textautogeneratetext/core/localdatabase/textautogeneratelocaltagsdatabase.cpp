@@ -17,7 +17,7 @@
 #include <QSqlTableModel>
 
 using namespace Qt::Literals::StringLiterals;
-static const char s_schemaTagsDataBase[] = "CREATE TABLE TAGS (tagId TEXT PRIMARY KEY NOT NULL, json TEXT)";
+static constexpr auto s_schemaTagsDataBase = "CREATE TABLE TAGS (tagId TEXT PRIMARY KEY NOT NULL, json TEXT)"_L1;
 enum class TagsFields {
     TagId,
     Json,
@@ -59,7 +59,7 @@ std::unique_ptr<QSqlTableModel> TextAutoGenerateLocalTagsDatabase::createTagsMod
 
 QString TextAutoGenerateLocalTagsDatabase::schemaDataBase() const
 {
-    return QString::fromLatin1(s_schemaTagsDataBase);
+    return s_schemaTagsDataBase;
 }
 
 void TextAutoGenerateLocalTagsDatabase::insertOrUpdateTag(const TextAutoGenerateTag &tag)

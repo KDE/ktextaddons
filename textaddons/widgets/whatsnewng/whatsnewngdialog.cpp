@@ -17,7 +17,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-const char myWhatsNewNgDialogNgGroupName[] = "WhatsNewNgDialogNg";
+constexpr auto myWhatsNewNgDialogNgGroupName = "WhatsNewNgDialogNg"_L1;
 }
 using namespace TextAddonsWidgets;
 WhatsNewNgDialog::WhatsNewNgDialog(const QString &applicationName, QWidget *parent)
@@ -50,7 +50,7 @@ void WhatsNewNgDialog::initialize()
     button->setObjectName(u"button"_s);
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::rejected, this, &WhatsNewNgDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myWhatsNewNgDialogNgGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myWhatsNewNgDialogNgGroupName, QSize(400, 300));
 }
 
 WhatsNewNgDialog::~WhatsNewNgDialog() = default;

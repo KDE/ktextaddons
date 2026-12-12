@@ -13,12 +13,12 @@
 #include <KLocalizedString>
 #include <QPushButton>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myOllamaOnlineConfigureDialogGroupName[] = "OllamaOnlineConfigureDialog";
+constexpr auto myOllamaOnlineConfigureDialogGroupName = "OllamaOnlineConfigureDialog"_L1;
 }
 
-using namespace Qt::Literals::StringLiterals;
 OllamaOnlineConfigureDialog::OllamaOnlineConfigureDialog(OllamaOnlineManager *manager, QWidget *parent)
     : KPageDialog(parent)
     , mOllamaOnlineConfigureWidget(new OllamaOnlineConfigureWidget(manager, this))
@@ -54,7 +54,7 @@ OllamaOnlineConfigureDialog::OllamaOnlineConfigureDialog(OllamaOnlineManager *ma
 
     connect(buttonBox(), &QDialogButtonBox::accepted, this, &OllamaOnlineConfigureDialog::slotAccepted);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myOllamaOnlineConfigureDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myOllamaOnlineConfigureDialogGroupName, QSize(400, 300));
     auto okButton = button(QDialogButtonBox::StandardButton::Ok);
     connect(mOllamaOnlineConfigureWidget, &OllamaOnlineConfigureWidget::enableOkButton, this, [okButton](bool state) {
         okButton->setEnabled(state);

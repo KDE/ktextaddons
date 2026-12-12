@@ -12,12 +12,12 @@
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myAddMcpInstalledServersDialogGroupName[] = "AddMcpInstalledServersDialog";
+constexpr auto myAddMcpInstalledServersDialogGroupName = "AddMcpInstalledServersDialog"_L1;
 }
 using namespace TextAutoGenerateTextMcpProtocolWidgets;
-using namespace Qt::Literals::StringLiterals;
 AddMcpInstalledServersDialog::AddMcpInstalledServersDialog(QWidget *parent)
     : QDialog(parent)
     , mAddMcpInstalledServersWidget(new AddMcpInstalledServersWidget(this))
@@ -37,7 +37,7 @@ AddMcpInstalledServersDialog::AddMcpInstalledServersDialog(QWidget *parent)
     connect(button, &QDialogButtonBox::accepted, this, &AddMcpInstalledServersDialog::accept);
     connect(mAddMcpInstalledServersWidget, &AddMcpInstalledServersWidget::serverChanged, buttonOk, &QPushButton::setEnabled);
     mAddMcpInstalledServersWidget->loadInstalledServers();
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myAddMcpInstalledServersDialogGroupName), QSize(500, 400));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myAddMcpInstalledServersDialogGroupName, QSize(500, 400));
 }
 
 AddMcpInstalledServersDialog::~AddMcpInstalledServersDialog() = default;

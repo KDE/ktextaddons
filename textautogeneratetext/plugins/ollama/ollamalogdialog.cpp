@@ -10,11 +10,11 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myOllamaLogDialogGroupName[] = "OllamaLogDialog";
+constexpr auto myOllamaLogDialogGroupName = "OllamaLogDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 OllamaLogDialog::OllamaLogDialog(QWidget *parent)
     : QDialog(parent)
     , mPlainTextEdit(new OllamaLogTextEdit(this))
@@ -30,7 +30,7 @@ OllamaLogDialog::OllamaLogDialog(QWidget *parent)
     button->setObjectName(u"button"_s);
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::rejected, this, &OllamaLogDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myOllamaLogDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myOllamaLogDialogGroupName, QSize(400, 300));
 }
 
 OllamaLogDialog::~OllamaLogDialog() = default;

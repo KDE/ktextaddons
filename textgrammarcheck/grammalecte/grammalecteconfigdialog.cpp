@@ -11,11 +11,11 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myConfigGrammalecteConfigDialog[] = "GrammalecteConfigDialog";
+constexpr auto myConfigGrammalecteConfigDialog = "GrammalecteConfigDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 using namespace TextGrammarCheck;
 GrammalecteConfigDialog::GrammalecteConfigDialog(QWidget *parent, bool disableMessageBox)
     : QDialog(parent)
@@ -33,7 +33,7 @@ GrammalecteConfigDialog::GrammalecteConfigDialog(QWidget *parent, bool disableMe
     mainLayout->addWidget(box);
     connect(box, &QDialogButtonBox::accepted, this, &GrammalecteConfigDialog::slotAccepted);
     connect(box, &QDialogButtonBox::rejected, this, &GrammalecteConfigDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myConfigGrammalecteConfigDialog), QSize(500, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myConfigGrammalecteConfigDialog, QSize(500, 300));
 }
 
 GrammalecteConfigDialog::~GrammalecteConfigDialog() = default;

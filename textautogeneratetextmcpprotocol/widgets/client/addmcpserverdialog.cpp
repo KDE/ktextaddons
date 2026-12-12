@@ -13,12 +13,12 @@
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myAddMcpServerDialogGroupName[] = "AddMcpServerDialog";
+constexpr auto myAddMcpServerDialogGroupName = "AddMcpServerDialog"_L1;
 }
 using namespace TextAutoGenerateTextMcpProtocolWidgets;
-using namespace Qt::Literals::StringLiterals;
 AddMcpServerDialog::AddMcpServerDialog(QWidget *parent)
     : QDialog(parent)
     , mAddMcpServerWidget(new AddMcpServerWidget(this))
@@ -39,7 +39,7 @@ AddMcpServerDialog::AddMcpServerDialog(QWidget *parent)
     connect(mAddMcpServerWidget, &AddMcpServerWidget::buttonOkEnabled, this, [buttonOk](bool state) {
         buttonOk->setEnabled(state);
     });
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myAddMcpServerDialogGroupName), QSize(500, 400));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myAddMcpServerDialogGroupName, QSize(500, 400));
 }
 
 AddMcpServerDialog::~AddMcpServerDialog() = default;

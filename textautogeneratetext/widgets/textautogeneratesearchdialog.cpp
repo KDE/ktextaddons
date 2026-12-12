@@ -12,11 +12,11 @@
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextAutoGenerateSearchDialogGroupName[] = "TextAutoGenerateSearchDialog";
+constexpr auto myTextAutoGenerateSearchDialogGroupName = "TextAutoGenerateSearchDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 TextAutoGenerateSearchDialog::TextAutoGenerateSearchDialog(TextAutoGenerateText::TextAutoGenerateManager *manager, QWidget *parent)
     : QDialog{parent}
@@ -34,7 +34,7 @@ TextAutoGenerateSearchDialog::TextAutoGenerateSearchDialog(TextAutoGenerateText:
     button->setObjectName(u"button"_s);
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::rejected, this, &TextAutoGenerateSearchDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateSearchDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateSearchDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateSearchDialog::~TextAutoGenerateSearchDialog() = default;

@@ -13,12 +13,12 @@
 #include <KLocalizedString>
 #include <QPushButton>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myOllamaCloudConfigureDialogGroupName[] = "OllamaCloudConfigureDialog";
+constexpr auto myOllamaCloudConfigureDialogGroupName = "OllamaCloudConfigureDialog"_L1;
 }
 
-using namespace Qt::Literals::StringLiterals;
 OllamaCloudConfigureDialog::OllamaCloudConfigureDialog(OllamaCloudManager *manager, QWidget *parent)
     : KPageDialog(parent)
     , mOllamaCloudConfigureWidget(new OllamaCloudConfigureWidget(manager, this))
@@ -54,7 +54,7 @@ OllamaCloudConfigureDialog::OllamaCloudConfigureDialog(OllamaCloudManager *manag
     }
     connect(buttonBox(), &QDialogButtonBox::accepted, this, &OllamaCloudConfigureDialog::slotAccepted);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myOllamaCloudConfigureDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myOllamaCloudConfigureDialogGroupName, QSize(400, 300));
     auto okButton = button(QDialogButtonBox::StandardButton::Ok);
     connect(mOllamaCloudConfigureWidget, &OllamaCloudConfigureWidget::enableOkButton, this, [okButton](bool state) {
         okButton->setEnabled(state);

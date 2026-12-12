@@ -21,7 +21,7 @@ using namespace TextAutoGenerateText;
 namespace
 {
 //! The chats dropped on a project, as a list of chat identifiers.
-const char s_chatsMimeType[] = "application/x-textautogeneratetext-chatids";
+constexpr auto s_chatsMimeType = "application/x-textautogeneratetext-chatids"_L1;
 }
 TextAutoGenerateHistoryListHeadingsProxyModel::TextAutoGenerateHistoryListHeadingsProxyModel(QObject *parent)
     : QAbstractProxyModel{parent}
@@ -187,7 +187,7 @@ Qt::ItemFlags TextAutoGenerateHistoryListHeadingsProxyModel::flags(const QModelI
 
 QStringList TextAutoGenerateHistoryListHeadingsProxyModel::mimeTypes() const
 {
-    return {QString::fromLatin1(s_chatsMimeType)};
+    return {s_chatsMimeType};
 }
 
 QMimeData *TextAutoGenerateHistoryListHeadingsProxyModel::mimeData(const QModelIndexList &indexes) const
@@ -209,7 +209,7 @@ QMimeData *TextAutoGenerateHistoryListHeadingsProxyModel::mimeData(const QModelI
     stream << chatIds;
 
     auto mimeData = new QMimeData;
-    mimeData->setData(QString::fromLatin1(s_chatsMimeType), encoded);
+    mimeData->setData(s_chatsMimeType, encoded);
     return mimeData;
 }
 
@@ -247,7 +247,7 @@ bool TextAutoGenerateHistoryListHeadingsProxyModel::canDropMimeData(const QMimeD
                                                                     [[maybe_unused]] int column,
                                                                     const QModelIndex &parent) const
 {
-    if (!data || !data->hasFormat(QString::fromLatin1(s_chatsMimeType))) {
+    if (!data || !data->hasFormat(s_chatsMimeType)) {
         return false;
     }
     return !dropProjectId(parent).isEmpty();
@@ -260,7 +260,7 @@ bool TextAutoGenerateHistoryListHeadingsProxyModel::dropMimeData(const QMimeData
     }
     const QByteArray projectId = dropProjectId(parent);
 
-    QByteArray encoded = data->data(QString::fromLatin1(s_chatsMimeType));
+    QByteArray encoded = data->data(s_chatsMimeType);
     QDataStream stream(&encoded, QIODevice::ReadOnly);
     QList<QByteArray> chatIds;
     stream >> chatIds;

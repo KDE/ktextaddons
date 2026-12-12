@@ -9,11 +9,11 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 #include <QStandardPaths>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myConfigGroupName[] = "Grammalecte";
+constexpr auto myConfigGroupName = "Grammalecte"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 using namespace TextGrammarCheck;
 GrammalecteManager::GrammalecteManager(QObject *parent)
     : QObject(parent)
@@ -31,7 +31,7 @@ GrammalecteManager *GrammalecteManager::self()
 
 void GrammalecteManager::saveSettings()
 {
-    KConfigGroup grp(KSharedConfig::openConfig(), QLatin1StringView(myConfigGroupName));
+    KConfigGroup grp(KSharedConfig::openConfig(), myConfigGroupName);
     grp.writeEntry(u"pythonpath"_s, mPythonPath);
     grp.writeEntry(u"grammalectepath"_s, mGrammalectePath);
     grp.writeEntry(u"options"_s, mOptions);
@@ -49,7 +49,7 @@ void GrammalecteManager::setOptions(const QStringList &saveOptions)
 
 void GrammalecteManager::loadSettings()
 {
-    const KConfigGroup grp(KSharedConfig::openConfig(), QLatin1StringView(myConfigGroupName));
+    const KConfigGroup grp(KSharedConfig::openConfig(), myConfigGroupName);
     mPythonPath = grp.readEntry(u"pythonpath"_s);
     if (mPythonPath.isEmpty()) {
         mPythonPath = QStandardPaths::findExecutable(u"python3"_s);

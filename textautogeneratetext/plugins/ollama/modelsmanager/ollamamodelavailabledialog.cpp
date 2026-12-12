@@ -12,11 +12,11 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myOllamaModelDialogGroupName[] = "OllamaModelAvailableDialog";
+constexpr auto myOllamaModelDialogGroupName = "OllamaModelAvailableDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 OllamaModelAvailableDialog::OllamaModelAvailableDialog(OllamaManager *manager, QWidget *parent)
     : QDialog(parent)
     , mOllamaModelWidget(new OllamaModelAvailableWidget(manager, this))
@@ -35,7 +35,7 @@ OllamaModelAvailableDialog::OllamaModelAvailableDialog(OllamaManager *manager, Q
     mainLayout->addWidget(box);
     connect(box, &QDialogButtonBox::accepted, this, &OllamaModelAvailableDialog::accept);
     connect(box, &QDialogButtonBox::rejected, this, &OllamaModelAvailableDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myOllamaModelDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myOllamaModelDialogGroupName, QSize(400, 300));
 }
 
 OllamaModelAvailableDialog::~OllamaModelAvailableDialog() = default;

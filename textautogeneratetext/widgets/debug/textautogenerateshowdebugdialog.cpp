@@ -9,11 +9,11 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextAutoGenerateShowDebugDialogGroupName[] = "TextAutoGenerateShowDebugDialog";
+constexpr auto myTextAutoGenerateShowDebugDialogGroupName = "TextAutoGenerateShowDebugDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 TextAutoGenerateShowDebugDialog::TextAutoGenerateShowDebugDialog(QWidget *parent)
     : QDialog(parent)
@@ -30,7 +30,7 @@ TextAutoGenerateShowDebugDialog::TextAutoGenerateShowDebugDialog(QWidget *parent
     button->setObjectName(u"button"_s);
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::rejected, this, &TextAutoGenerateShowDebugDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateShowDebugDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateShowDebugDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateShowDebugDialog::~TextAutoGenerateShowDebugDialog() = default;

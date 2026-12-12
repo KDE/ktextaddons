@@ -12,9 +12,10 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextToSpeechConfigDialogConfigGroupName[] = "TextToSpeechConfigDialog";
+constexpr auto myTextToSpeechConfigDialogConfigGroupName = "TextToSpeechConfigDialog"_L1;
 }
 using namespace TextEditTextToSpeech;
 
@@ -34,7 +35,7 @@ TextToSpeechConfigDialog::TextToSpeechConfigDialog(QWidget *parent)
     connect(buttonBox, &QDialogButtonBox::rejected, this, &TextToSpeechConfigDialog::reject);
     connect(buttonBox->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, this, &TextToSpeechConfigDialog::slotRestoreDefaults);
     mainLayout->addWidget(buttonBox);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextToSpeechConfigDialogConfigGroupName), QSize(300, 200));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextToSpeechConfigDialogConfigGroupName, QSize(300, 200));
     mTextToSpeechConfigWidget->initializeSettings();
 }
 

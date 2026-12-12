@@ -17,7 +17,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-const char mySelectSpecialCharDialogConfigGroupName[] = "SelectSpecialCharDialog";
+constexpr auto mySelectSpecialCharDialogConfigGroupName = "SelectSpecialCharDialog"_L1;
 }
 
 namespace TextAddonsWidgets
@@ -77,7 +77,7 @@ SelectSpecialCharDialog::SelectSpecialCharDialog(QWidget *parent)
     : QDialog(parent)
     , d(new SelectSpecialCharDialogPrivate(this))
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySelectSpecialCharDialogConfigGroupName), QSize(300, 200));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySelectSpecialCharDialogConfigGroupName, QSize(300, 200));
 }
 
 SelectSpecialCharDialog::~SelectSpecialCharDialog() = default;

@@ -14,7 +14,7 @@
 using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myLanguageToolManagerGroupName[] = "LanguageTool";
+constexpr auto myLanguageToolManagerGroupName = "LanguageTool"_L1;
 }
 using namespace TextGrammarCheck;
 LanguageToolManager::LanguageToolManager(QObject *parent)
@@ -85,7 +85,7 @@ void LanguageToolManager::setLanguageToolPath(const QString &path)
 
 void LanguageToolManager::loadSettings()
 {
-    const KConfigGroup grp(KSharedConfig::openConfig(), QLatin1StringView(myLanguageToolManagerGroupName));
+    const KConfigGroup grp(KSharedConfig::openConfig(), myLanguageToolManagerGroupName);
     mLanguageToolPath = grp.readEntry(u"languagetoolpath"_s, u"https://api.languagetoolplus.com/v2"_s);
     if (mLanguageToolPath == "https://languagetool.org/api/v2"_L1) {
         mLanguageToolPath = u"https://api.languagetoolplus.com/v2"_s;
@@ -97,7 +97,7 @@ void LanguageToolManager::loadSettings()
 
 void LanguageToolManager::saveSettings()
 {
-    KConfigGroup grp(KSharedConfig::openConfig(), QLatin1StringView(myLanguageToolManagerGroupName));
+    KConfigGroup grp(KSharedConfig::openConfig(), myLanguageToolManagerGroupName);
     grp.writeEntry(u"languagetoolpath"_s, mLanguageToolPath);
     grp.writeEntry(u"language"_s, mLanguage);
     grp.writeEntry(u"useLocalInstance"_s, mUseLocalInstance);

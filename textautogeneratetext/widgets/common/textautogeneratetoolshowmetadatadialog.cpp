@@ -14,7 +14,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace
 {
-const char myTextAutoGenerateToolPluginShowMetaDataDialogGroupName[] = "TextAutoGenerateToolPluginShowMetaDataDialog";
+constexpr auto myTextAutoGenerateToolPluginShowMetaDataDialogGroupName = "TextAutoGenerateToolPluginShowMetaDataDialog"_L1;
 }
 TextAutoGenerateToolShowMetaDataDialog::TextAutoGenerateToolShowMetaDataDialog(QWidget *parent)
     : QDialog(parent)
@@ -32,7 +32,7 @@ TextAutoGenerateToolShowMetaDataDialog::TextAutoGenerateToolShowMetaDataDialog(Q
     button->setObjectName(u"button"_s);
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::rejected, this, &TextAutoGenerateToolShowMetaDataDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateToolPluginShowMetaDataDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateToolPluginShowMetaDataDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateToolShowMetaDataDialog::~TextAutoGenerateToolShowMetaDataDialog() = default;

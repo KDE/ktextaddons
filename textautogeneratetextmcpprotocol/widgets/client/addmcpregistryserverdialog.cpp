@@ -12,12 +12,12 @@
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 #include <TextAutoGenerateTextMcpProtocolCore/McpRegistryServerInfo>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myAddMcpRegistryServerDialogGroupName[] = "AddMcpRegistryServerDialog";
+constexpr auto myAddMcpRegistryServerDialogGroupName = "AddMcpRegistryServerDialog"_L1;
 }
 using namespace TextAutoGenerateTextMcpProtocolWidgets;
-using namespace Qt::Literals::StringLiterals;
 AddMcpRegistryServerDialog::AddMcpRegistryServerDialog(QWidget *parent)
     : QDialog(parent)
     , mAddMcpRegistryServerWidget(new AddMcpRegistryServerWidget(this))
@@ -41,7 +41,7 @@ AddMcpRegistryServerDialog::AddMcpRegistryServerDialog(QWidget *parent)
             [buttonOk](const TextAutoGenerateTextMcpProtocolCore::McpRegistryServerInfo &info) {
                 buttonOk->setEnabled(info.isValid());
             });
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myAddMcpRegistryServerDialogGroupName), QSize(800, 500));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myAddMcpRegistryServerDialogGroupName, QSize(800, 500));
 }
 
 AddMcpRegistryServerDialog::~AddMcpRegistryServerDialog() = default;

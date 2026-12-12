@@ -12,13 +12,13 @@
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextToSpeechKokoroInstallPythonDialogGroupName[] = "TextToSpeechKokoroInstallPythonDialog";
+constexpr auto myTextToSpeechKokoroInstallPythonDialogGroupName = "TextToSpeechKokoroInstallPythonDialog"_L1;
 }
 
 using namespace TextEditTextToSpeech;
-using namespace Qt::Literals::StringLiterals;
 TextToSpeechKokoroInstallPythonDialog::TextToSpeechKokoroInstallPythonDialog(QWidget *parent)
     : QDialog(parent)
     , mKokoroInstallPythonWidget(new TextToSpeechKokoroInstallPythonWidget(this))
@@ -48,7 +48,7 @@ TextToSpeechKokoroInstallPythonDialog::TextToSpeechKokoroInstallPythonDialog(QWi
     connect(mKokoroInstallPythonWidget, &TextToSpeechKokoroInstallPythonWidget::installInProgress, mCloseButton, [this](bool status) {
         mCloseButton->setEnabled(!status);
     });
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextToSpeechKokoroInstallPythonDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextToSpeechKokoroInstallPythonDialogGroupName, QSize(400, 300));
 }
 
 TextToSpeechKokoroInstallPythonDialog::~TextToSpeechKokoroInstallPythonDialog() = default;

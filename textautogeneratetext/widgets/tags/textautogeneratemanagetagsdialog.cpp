@@ -13,7 +13,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace
 {
-const char myTextAutoGenerateManageTagsDialogGroupName[] = "TextAutoGenerateManageTagsDialog";
+constexpr auto myTextAutoGenerateManageTagsDialogGroupName = "TextAutoGenerateManageTagsDialog"_L1;
 }
 TextAutoGenerateManageTagsDialog::TextAutoGenerateManageTagsDialog(QWidget *parent)
     : QDialog(parent)
@@ -32,7 +32,7 @@ TextAutoGenerateManageTagsDialog::TextAutoGenerateManageTagsDialog(QWidget *pare
     connect(button, &QDialogButtonBox::rejected, this, &TextAutoGenerateManageTagsDialog::reject);
     connect(button, &QDialogButtonBox::accepted, this, &TextAutoGenerateManageTagsDialog::accept);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateManageTagsDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateManageTagsDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateManageTagsDialog::~TextAutoGenerateManageTagsDialog() = default;

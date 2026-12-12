@@ -12,12 +12,12 @@
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myConfigGroupName[] = "VoskEngineDialog";
+constexpr auto myConfigGroupName = "VoskEngineDialog"_L1;
 }
 
-using namespace Qt::Literals::StringLiterals;
 VoskEngineDialog::VoskEngineDialog(QWidget *parent)
     : QDialog(parent)
     , mVoskEngineWidget(new VoskEngineLanguageWidget(this))
@@ -34,7 +34,7 @@ VoskEngineDialog::VoskEngineDialog(QWidget *parent)
     mainLayout->addWidget(buttonBox);
     connect(buttonBox, &QDialogButtonBox::accepted, this, &VoskEngineDialog::accept);
     connect(buttonBox, &QDialogButtonBox::rejected, this, &VoskEngineDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myConfigGroupName), QSize(500, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myConfigGroupName, QSize(500, 300));
 }
 
 VoskEngineDialog::~VoskEngineDialog() = default;

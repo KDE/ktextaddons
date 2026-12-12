@@ -17,7 +17,7 @@
 #include <QSqlTableModel>
 
 using namespace Qt::Literals::StringLiterals;
-static const char s_schemaChatsDataBase[] = "CREATE TABLE CHATS (chatId TEXT PRIMARY KEY NOT NULL, json TEXT)";
+static constexpr auto s_schemaChatsDataBase = "CREATE TABLE CHATS (chatId TEXT PRIMARY KEY NOT NULL, json TEXT)"_L1;
 enum class ChatsFields {
     ChatId,
     Json,
@@ -62,7 +62,7 @@ std::unique_ptr<QSqlTableModel> TextAutoGenerateLocalChatsDatabase::createChatsM
 
 QString TextAutoGenerateLocalChatsDatabase::schemaDataBase() const
 {
-    return QString::fromLatin1(s_schemaChatsDataBase);
+    return s_schemaChatsDataBase;
 }
 
 void TextAutoGenerateLocalChatsDatabase::insertOrUpdateChat(const TextAutoGenerateChat &chat)

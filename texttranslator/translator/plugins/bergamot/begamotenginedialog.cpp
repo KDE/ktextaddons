@@ -16,7 +16,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-const char myConfigGroupName[] = "BegamotEngineDialog";
+constexpr auto myConfigGroupName = "BegamotEngineDialog"_L1;
 }
 BegamotEngineDialog::BegamotEngineDialog(QWidget *parent)
     : QDialog(parent)
@@ -34,7 +34,7 @@ BegamotEngineDialog::BegamotEngineDialog(QWidget *parent)
     mainLayout->addWidget(buttonBox);
     connect(buttonBox, &QDialogButtonBox::accepted, this, &BegamotEngineDialog::accept);
     connect(buttonBox, &QDialogButtonBox::rejected, this, &BegamotEngineDialog::reject);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myConfigGroupName), QSize(500, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myConfigGroupName, QSize(500, 300));
 }
 
 BegamotEngineDialog::~BegamotEngineDialog() = default;

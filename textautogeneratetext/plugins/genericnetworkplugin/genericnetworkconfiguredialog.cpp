@@ -12,11 +12,11 @@
 #include <QDialogButtonBox>
 #include <QPushButton>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myGenericNetworkConfigureDialogGroupName[] = "GenericNetworkConfigureDialog";
+constexpr auto myGenericNetworkConfigureDialogGroupName = "GenericNetworkConfigureDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 GenericNetworkConfigureDialog::GenericNetworkConfigureDialog(GenericNetworkManager *manager, QWidget *parent)
     : KPageDialog(parent)
     , mConfigureWidget(new GenericNetworkNetworkPluginConfigureWidget(manager, this))
@@ -43,7 +43,7 @@ GenericNetworkConfigureDialog::GenericNetworkConfigureDialog(GenericNetworkManag
     });
 
     connect(buttonBox(), &QDialogButtonBox::accepted, this, &GenericNetworkConfigureDialog::slotAccepted);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myGenericNetworkConfigureDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myGenericNetworkConfigureDialogGroupName, QSize(400, 300));
 }
 
 GenericNetworkConfigureDialog::~GenericNetworkConfigureDialog() = default;

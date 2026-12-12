@@ -15,7 +15,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace
 {
-const char myTextAutoGenerateSkillDialogGroupName[] = "TextAutoGenerateSkillDialog";
+constexpr auto myTextAutoGenerateSkillDialogGroupName = "TextAutoGenerateSkillDialog"_L1;
 }
 TextAutoGenerateSkillDialog::TextAutoGenerateSkillDialog(QWidget *parent)
     : QDialog(parent)
@@ -39,7 +39,7 @@ TextAutoGenerateSkillDialog::TextAutoGenerateSkillDialog(QWidget *parent)
     okButton->setEnabled(false);
     connect(mSkillWidget, &TextAutoGenerateSkillWidget::enableOkButton, okButton, &QPushButton::setEnabled);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateSkillDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateSkillDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateSkillDialog::~TextAutoGenerateSkillDialog() = default;

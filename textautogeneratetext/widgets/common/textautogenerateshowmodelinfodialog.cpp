@@ -9,12 +9,12 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextAutoGenerateShowModelInfoDialogGroupName[] = "TextAutoGenerateShowModelInfoDialog";
+constexpr auto myTextAutoGenerateShowModelInfoDialogGroupName = "TextAutoGenerateShowModelInfoDialog"_L1;
 }
 
-using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 TextAutoGenerateShowModelInfoDialog::TextAutoGenerateShowModelInfoDialog(QWidget *parent)
     : QDialog(parent)
@@ -32,7 +32,7 @@ TextAutoGenerateShowModelInfoDialog::TextAutoGenerateShowModelInfoDialog(QWidget
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::rejected, this, &TextAutoGenerateShowModelInfoDialog::reject);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateShowModelInfoDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateShowModelInfoDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateShowModelInfoDialog::~TextAutoGenerateShowModelInfoDialog() = default;

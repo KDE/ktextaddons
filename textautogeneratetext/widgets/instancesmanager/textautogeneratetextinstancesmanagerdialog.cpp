@@ -11,12 +11,12 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextAutoGenerateTextInstancesManagerDialogGroupName[] = "TextAutoGenerateTextInstancesManagerDialog";
+constexpr auto myTextAutoGenerateTextInstancesManagerDialogGroupName = "TextAutoGenerateTextInstancesManagerDialog"_L1;
 }
 using namespace TextAutoGenerateText;
-using namespace Qt::Literals::StringLiterals;
 TextAutoGenerateTextInstancesManagerDialog::TextAutoGenerateTextInstancesManagerDialog(TextAutoGenerateText::TextAutoGenerateManager *manager, QWidget *parent)
     : QDialog(parent)
     , mTextAutoGenerateTextInstancesManagerWidget(new TextAutoGenerateTextInstancesManagerWidget(manager, this))
@@ -34,7 +34,7 @@ TextAutoGenerateTextInstancesManagerDialog::TextAutoGenerateTextInstancesManager
     mainLayout->addWidget(button);
     connect(button, &QDialogButtonBox::rejected, this, &TextAutoGenerateTextInstancesManagerDialog::reject);
     connect(button, &QDialogButtonBox::accepted, this, &TextAutoGenerateTextInstancesManagerDialog::slotAccept);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateTextInstancesManagerDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateTextInstancesManagerDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateTextInstancesManagerDialog::~TextAutoGenerateTextInstancesManagerDialog() = default;

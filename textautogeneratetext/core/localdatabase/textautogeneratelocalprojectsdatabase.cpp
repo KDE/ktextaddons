@@ -17,7 +17,7 @@
 #include <QSqlTableModel>
 
 using namespace Qt::Literals::StringLiterals;
-static const char s_schemaProjectsDataBase[] = "CREATE TABLE PROJECTS (projectId TEXT PRIMARY KEY NOT NULL, json TEXT)";
+static constexpr auto s_schemaProjectsDataBase = "CREATE TABLE PROJECTS (projectId TEXT PRIMARY KEY NOT NULL, json TEXT)"_L1;
 enum class ProjectsFields {
     ProjectId,
     Json,
@@ -60,7 +60,7 @@ std::unique_ptr<QSqlTableModel> TextAutoGenerateLocalProjectsDatabase::createPro
 
 QString TextAutoGenerateLocalProjectsDatabase::schemaDataBase() const
 {
-    return QString::fromLatin1(s_schemaProjectsDataBase);
+    return s_schemaProjectsDataBase;
 }
 
 void TextAutoGenerateLocalProjectsDatabase::insertOrUpdateProject(const TextAutoGenerateProject &project)

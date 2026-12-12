@@ -16,7 +16,7 @@
 #include <QSqlTableModel>
 using namespace Qt::Literals::StringLiterals;
 
-static const char s_schemaRoomPendingTypedDataBase[] = "CREATE TABLE ROOMPENDINGTYPED (roomId TEXT PRIMARY KEY NOT NULL, json TEXT)";
+static constexpr auto s_schemaRoomPendingTypedDataBase = "CREATE TABLE ROOMPENDINGTYPED (roomId TEXT PRIMARY KEY NOT NULL, json TEXT)"_L1;
 enum class RoomPendingTypedFields {
     RoomId,
     Json,
@@ -32,7 +32,7 @@ TextAutoGenerateLocalChatPendingTypedInfoDatabase::~TextAutoGenerateLocalChatPen
 
 QString TextAutoGenerateLocalChatPendingTypedInfoDatabase::schemaDataBase() const
 {
-    return QString::fromLatin1(s_schemaRoomPendingTypedDataBase);
+    return s_schemaRoomPendingTypedDataBase;
 }
 
 std::unique_ptr<QSqlTableModel> TextAutoGenerateLocalChatPendingTypedInfoDatabase::createChatPendingInfoModel() const

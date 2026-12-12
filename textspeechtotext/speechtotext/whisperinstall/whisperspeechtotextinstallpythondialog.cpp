@@ -13,12 +13,11 @@
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myWhisperSpeechToTextInstallPythonDialogGroupName[] = "WhisperSpeechToTextInstallPythonDialog";
+constexpr auto myWhisperSpeechToTextInstallPythonDialogGroupName = "WhisperSpeechToTextInstallPythonDialog"_L1;
 }
-
-using namespace Qt::Literals::StringLiterals;
 
 WhisperSpeechToTextInstallPythonDialog::WhisperSpeechToTextInstallPythonDialog(QWidget *parent)
     : QDialog(parent)
@@ -45,7 +44,7 @@ WhisperSpeechToTextInstallPythonDialog::WhisperSpeechToTextInstallPythonDialog(Q
     });
     connect(mWhisperInstallPythonWidget, &WhisperSpeechToTextInstallPythonWidget::installDone, this, &WhisperSpeechToTextInstallPythonDialog::installDone);
     connect(mWhisperInstallPythonWidget, &WhisperSpeechToTextInstallPythonWidget::installFailed, this, &WhisperSpeechToTextInstallPythonDialog::installFailed);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myWhisperSpeechToTextInstallPythonDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myWhisperSpeechToTextInstallPythonDialogGroupName, QSize(400, 300));
 }
 
 WhisperSpeechToTextInstallPythonDialog::~WhisperSpeechToTextInstallPythonDialog() = default;

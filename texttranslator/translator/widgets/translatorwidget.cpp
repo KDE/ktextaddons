@@ -39,7 +39,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextTranslator;
 namespace
 {
-const char myTranslatorWidgetConfigGroupName[] = "TranslatorWidget";
+constexpr auto myTranslatorWidgetConfigGroupName = "TranslatorWidget"_L1;
 }
 class Q_DECL_HIDDEN TranslatorWidget::TranslatorWidgetPrivate
 {
@@ -154,7 +154,7 @@ void TranslatorWidget::writeConfig()
         myGroup.sync();
 #endif
     }
-    KConfigGroup myGroupUi(KSharedConfig::openStateConfig(), QLatin1StringView(myTranslatorWidgetConfigGroupName));
+    KConfigGroup myGroupUi(KSharedConfig::openStateConfig(), myTranslatorWidgetConfigGroupName);
     myGroupUi.writeEntry("mainSplitter", d->splitter->sizes());
 #if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
     myGroupUi.syncNow();
@@ -165,7 +165,7 @@ void TranslatorWidget::writeConfig()
 
 void TranslatorWidget::readConfig()
 {
-    const KConfigGroup myGroupUi(KSharedConfig::openStateConfig(), QLatin1StringView(myTranslatorWidgetConfigGroupName));
+    const KConfigGroup myGroupUi(KSharedConfig::openStateConfig(), myTranslatorWidgetConfigGroupName);
     const QList<int> size = {100, 100};
     d->splitter->setSizes(myGroupUi.readEntry("mainSplitter", size));
 

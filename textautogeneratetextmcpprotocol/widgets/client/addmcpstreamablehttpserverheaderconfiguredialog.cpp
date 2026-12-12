@@ -12,12 +12,12 @@
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myAddMcpStreamableHttpServerHeaderConfigureDialogGroupName[] = "AddMcpStreamableHttpServerHeaderConfigureDialog";
+constexpr auto myAddMcpStreamableHttpServerHeaderConfigureDialogGroupName = "AddMcpStreamableHttpServerHeaderConfigureDialog"_L1;
 }
 using namespace TextAutoGenerateTextMcpProtocolWidgets;
-using namespace Qt::Literals::StringLiterals;
 AddMcpStreamableHttpServerHeaderConfigureDialog::AddMcpStreamableHttpServerHeaderConfigureDialog(QWidget *parent)
     : QDialog(parent)
     , mAddMcpStreamableHttpServerHeaderConfigureWidget(new AddMcpStreamableHttpServerHeaderConfigureWidget(this))
@@ -38,9 +38,7 @@ AddMcpStreamableHttpServerHeaderConfigureDialog::AddMcpStreamableHttpServerHeade
     connect(mAddMcpStreamableHttpServerHeaderConfigureWidget, &AddMcpStreamableHttpServerHeaderConfigureWidget::buttonOkEnabled, this, [buttonOk](bool state) {
         buttonOk->setEnabled(state);
     });
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this,
-                                                             QLatin1StringView(myAddMcpStreamableHttpServerHeaderConfigureDialogGroupName),
-                                                             QSize(400, 200));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myAddMcpStreamableHttpServerHeaderConfigureDialogGroupName, QSize(400, 200));
 }
 
 AddMcpStreamableHttpServerHeaderConfigureDialog::~AddMcpStreamableHttpServerHeaderConfigureDialog() = default;

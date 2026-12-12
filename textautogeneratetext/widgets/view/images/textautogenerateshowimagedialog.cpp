@@ -15,11 +15,11 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myTextAutoGenerateShowImageDialogGroupName[] = "TextAutoGenerateShowImageDialog";
+constexpr auto myTextAutoGenerateShowImageDialogGroupName = "TextAutoGenerateShowImageDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 TextAutoGenerateShowImageDialog::TextAutoGenerateShowImageDialog(TextAutoGenerateText::TextAutoGenerateManager *manager, QWidget *parent)
     : QDialog(parent)
@@ -74,7 +74,7 @@ TextAutoGenerateShowImageDialog::TextAutoGenerateShowImageDialog(TextAutoGenerat
 
     // TODO connect(mShowImageWidget, &TextAutoGenerateShowImageWidget::updateMenu, this, &TextAutoGenerateShowImageDialog::slotUpdateMenu);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateShowImageDialogGroupName), QSize(800, 600));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateShowImageDialogGroupName, QSize(800, 600));
 }
 
 TextAutoGenerateShowImageDialog::~TextAutoGenerateShowImageDialog() = default;

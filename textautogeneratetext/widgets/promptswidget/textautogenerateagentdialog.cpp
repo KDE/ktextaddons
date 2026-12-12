@@ -15,7 +15,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace
 {
-const char myTextAutoGenerateAgentDialogGroupName[] = "TextAutoGenerateAgentDialog";
+constexpr auto myTextAutoGenerateAgentDialogGroupName = "TextAutoGenerateAgentDialog"_L1;
 }
 TextAutoGenerateAgentDialog::TextAutoGenerateAgentDialog(QWidget *parent)
     : QDialog(parent)
@@ -39,7 +39,7 @@ TextAutoGenerateAgentDialog::TextAutoGenerateAgentDialog(QWidget *parent)
     okButton->setEnabled(false);
     connect(mAgentWidget, &TextAutoGenerateAgentWidget::enableOkButton, okButton, &QPushButton::setEnabled);
 
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myTextAutoGenerateAgentDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myTextAutoGenerateAgentDialogGroupName, QSize(400, 300));
 }
 
 TextAutoGenerateAgentDialog::~TextAutoGenerateAgentDialog() = default;

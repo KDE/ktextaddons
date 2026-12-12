@@ -14,12 +14,12 @@
 #include <QDialogButtonBox>
 #include <QPushButton>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char myLMStudioConfigureDialogGroupName[] = "LMStudioConfigureDialog";
+constexpr auto myLMStudioConfigureDialogGroupName = "LMStudioConfigureDialog"_L1;
 }
 
-using namespace Qt::Literals::StringLiterals;
 LMStudioConfigureDialog::LMStudioConfigureDialog(LMStudioManager *manager, LMStudioPlugin *plugin, QWidget *parent)
     : KPageDialog(parent)
     , mConfigureWidget(new LMStudioConfigureWidget(manager, plugin, this))
@@ -48,7 +48,7 @@ LMStudioConfigureDialog::LMStudioConfigureDialog(LMStudioManager *manager, LMStu
     connect(buttonBox()->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, this, &LMStudioConfigureDialog::slotRestoreDefaults);
 
     connect(buttonBox(), &QDialogButtonBox::accepted, this, &LMStudioConfigureDialog::slotAccepted);
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myLMStudioConfigureDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myLMStudioConfigureDialogGroupName, QSize(400, 300));
 }
 
 LMStudioConfigureDialog::~LMStudioConfigureDialog() = default;
