@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-10 20:23+0000\n"
-"PO-Revision-Date: 2026-12-02 12:31+0100\n"
+"PO-Revision-Date: 2026-12-12 19:47+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -105,10 +105,9 @@ msgid "Error: %1"
 msgstr "Error: %1"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:76
-#, fuzzy, kde-format
-#| msgid "Calling tool \"%1\"…"
+#, kde-format
 msgid "Calling tool \"%1\": %2"
-msgstr "Llamando a la herramienta «%1»…"
+msgstr "Llamando a la herramienta «%1»: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -3274,6 +3273,9 @@ msgid ""
 "Laguna S 2.1 is Poolside's most capable model to date, designed for long-"
 "horizon work. 70.2% on Terminal-Bench 2.1 at 118B-A8B."
 msgstr ""
+"Laguna S 2.1 es el modelo más capaz de Poolside hasta la fecha, diseñado "
+"para tareas a largo plazo. Obtuvo un 70,2 % en Terminal-Bench 2.1 con una "
+"configuración de 118B-A8B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:399
 #, kde-format
@@ -3282,6 +3284,10 @@ msgid ""
 "activated parameters per token designed for agentic coding and long-horizon "
 "work on a local machine."
 msgstr ""
+"Laguna XS 2.1 es un modelo de tipo «mezcla de expertos» con un total de 33 "
+"mil millones de parámetros y 3 mil millones de parámetros activados por "
+"token, diseñado para tareas de programación mediante agentes y trabajos de "
+"largo alcance en una máquina local."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:402
 #, kde-format
@@ -3290,6 +3296,10 @@ msgid ""
 "activated parameters per token designed for agentic coding and long-horizon "
 "work on a local machine."
 msgstr ""
+"Laguna XS.2 es un modelo de «mezcla de expertos» con un total de 33 mil "
+"millones de parámetros y 3 mil millones de parámetros activados por token, "
+"diseñado para tareas de programación mediante agentes y trabajos de largo "
+"alcance en una máquina local."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:404
 #, kde-format
@@ -3297,6 +3307,8 @@ msgid ""
 "Laya is a 421M decision model from Convai Innovations, fine-tuned from "
 "ModernBERT-large."
 msgstr ""
+"Laya es un modelo de decisión de 421 millones de parámetros, desarrollado "
+"por Convai Innovations y ajustado a partir de ModernBERT-large."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:405
 #, kde-format
@@ -3304,6 +3316,8 @@ msgid ""
 "LFM2.5-8B-A1B, an edge model built for fast, reliable tool calling on "
 "consumer hardware."
 msgstr ""
+"LFM2.5-8B-A1B, un modelo para el entorno local diseñado para realizar "
+"llamadas a herramientas de forma rápida y fiable en hardware de consumo."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:406
 #, kde-format
@@ -3311,11 +3325,14 @@ msgid ""
 "LFM3-1.7B is a tri-hybrid model for local agents and specialized "
 "applications."
 msgstr ""
+"LFM3-1.7B es un modelo trihíbrido para agentes locales y aplicaciones "
+"especializadas."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:407
 #, kde-format
 msgid "LFM3-Audio-2B is a compact, fully featured audio model."
 msgstr ""
+"LFM3-Audio-2B es un modelo de audio compacto y con todas las funcionalidades."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:408
 #, kde-format
@@ -3323,12 +3340,16 @@ msgid ""
 "A single end-to-end model that understands text, images, video and audio, "
 "and answers in text and speech."
 msgstr ""
+"Un único modelo integral que comprende texto, imágenes, vídeo y audio, y "
+"responde mediante texto y voz."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:409
 #, kde-format
 msgid ""
 "LFM3-VL-2B is a vision-language model for on-device visual understanding."
 msgstr ""
+"LFM3-VL-2B es un modelo de lenguaje visual para la comprensión visual en "
+"dispositivos."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:410
 #, kde-format
@@ -3336,11 +3357,13 @@ msgid ""
 "MedGemma is a collection of Gemma 3 variants that are trained for "
 "performance on medical text and image comprehension."
 msgstr ""
+"MedGemma es una colección de variantes de Gemma 3 entrenadas para ofrecer un "
+"buen rendimiento en la comprensión de textos e imágenes de ámbito médico."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:411
 #, kde-format
 msgid "MedGemma 1.5 4B is an updated version of the MedGemma 4B model."
-msgstr ""
+msgstr "MedGemma 1.5 4B es una versión actualizada del modelo MedGemma 4B."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:412
 #, kde-format
@@ -3348,6 +3371,8 @@ msgid ""
 "MiMo-V2.6-Distill-Qwen-9B is Xiaomi MiMo's 9B model for code and agent "
 "workflows."
 msgstr ""
+"MiMo-V2.6-Distill-Qwen-9B es el modelo de 9B de Xiaomi MiMo destinado a "
+"flujos de trabajo de código y agentes."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:414
 #, kde-format
@@ -3355,6 +3380,10 @@ msgid ""
 "Xiaomi's efficiency-balanced MiMo-V2.6 checkpoint, with 309B total "
 "parameters, 15B active, omnimodal input, and a 1M token context."
 msgstr ""
+"Punto de control MiMo-V2.6 de Xiaomi, equilibrado en términos de eficiencia, "
+"cuenta con 309 000 millones de parámetros en total (15 000 millones "
+"activos), admite entradas omnimodales y ofrece un contexto de 1 millón de "
+"tókenes."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:415
 #, kde-format
@@ -3362,6 +3391,9 @@ msgid ""
 "Xiaomi's flagship MiMo-V2.6 checkpoint, with 1.02T total parameters, 42B "
 "active, omnimodal input, and a 1M token context."
 msgstr ""
+"Punto de control insignia de Xiaomi, MiMo-V2.6, cuenta con un total de 1,02 "
+"billones de parámetros (42 000 millones de ellos activos), admite entradas "
+"omnimodales y ofrece un contexto de 1 millón de tókenes."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:416
 #, kde-format
@@ -3369,6 +3401,8 @@ msgid ""
 "A GPT-4o Level MLLM for Single Image, Multi Image and High-FPS Video "
 "Understanding on Your Phone."
 msgstr ""
+"Un MLLM de nivel GPT-4o para la comprensión de una sola imagen, múltiples "
+"imágenes y vídeo de alta tasa de fotogramas en el teléfono móvil."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:417
 #, kde-format
@@ -3376,6 +3410,8 @@ msgid ""
 "A Pocket-Sized MLLM for Ultra-Efficient Image and Video Understanding on "
 "Your Phone."
 msgstr ""
+"Un MLLM de bolsillo para la comprensión de imágenes y vídeos ultraeficiente "
+"en el teléfono móvil."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:418
 #, kde-format
@@ -3383,6 +3419,8 @@ msgid ""
 "MiniMax M3: Coding & Agentic Frontier. 1M context window. Native "
 "Multimodality."
 msgstr ""
+"MiniMax M3: Codificación y vanguardia en agentes. Ventana de contexto de 1 "
+"millón. Multimodalidad nativa."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:420
 #, kde-format
@@ -3391,6 +3429,10 @@ msgid ""
 "agentic tasks, coding, Computer Use and cybersecurity, while making online "
 "inference nearly three times faster and reducing usage costs by 70%."
 msgstr ""
+"Como modelo Flash de nueva generación, M3.1 Flash supone un salto "
+"generacional en tareas de tipo agente, programación, uso de computadoras y "
+"ciberseguridad, a la vez que hace que la inferencia en línea sea casi tres "
+"veces más rápida y reduce el coste de uso en un 70 %."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:423
 #, kde-format
@@ -3399,6 +3441,11 @@ msgid ""
 "Its granular Mixture-of-Experts design activates 52B of 1.05T total "
 "parameters, with a 1.6B vision encoder handling images."
 msgstr ""
+"Mistral Large 4 es el modelo multimodal de propósito general de Mistral con "
+"pesos abiertos. Su diseño granular de «mezcla de expertos» activa 52 000 "
+"millones de parámetros de un total de 1,05 billones, e incluye un "
+"codificador visual de 1600 millones de parámetros para el procesamiento de "
+"imágenes."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:426
 #, kde-format
@@ -3406,6 +3453,9 @@ msgid ""
 "Mistral Medium 3.5 is the first flagship model of Mistral AI that merged "
 "instruction-following, reasoning, and coding in a single set of 128B weights."
 msgstr ""
+"Mistral Medium 3.5 es el primer modelo emblemático de Mistral AI que integró "
+"el seguimiento de instrucciones, el razonamiento y la programación en un "
+"único conjunto de 128 000 millones de parámetros."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:429
 #, kde-format
@@ -3414,6 +3464,11 @@ msgid ""
 "licensed under Apache 2.0 and runs on a single GPU - tuned for tool use, "
 "long tasks, and failure recovery."
 msgstr ""
+"El modelo abierto más reciente de Meta, diseñado para agentes locales que "
+"operan de forma continua. Cuenta con 30 mil millones de parámetros, está "
+"bajo licencia Apache 2.0 y funciona en una sola GPU; además, ha sido "
+"optimizado para el uso de herramientas, la ejecución de tareas de larga "
+"duración y la recuperación ante fallos."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:432
 #, kde-format
@@ -3423,6 +3478,11 @@ msgid ""
 "work, it excels at long-horizon tasks, complex software engineering, and "
 "multi-step reasoning."
 msgstr ""
+"Muse Spark Open es un modelo intrínsecamente multimodal con 816 000 millones "
+"de parámetros en total (42 000 millones activos) y una ventana de contexto "
+"de 1 millón de tókenes. Diseñado para la programación y el trabajo mediante "
+"agentes, destaca en tareas de largo alcance, ingeniería de software compleja "
+"y razonamiento de múltiples pasos."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:434
 #, kde-format
@@ -3430,6 +3490,8 @@ msgid ""
 "NVIDIA Nemotron 3 Ultra is built for high-throughput reasoning and long-"
 "running agent workflows."
 msgstr ""
+"NVIDIA Nemotron 3 Ultra está diseñado para el razonamiento de alto "
+"rendimiento y los flujos de trabajo de agentes de larga duración."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:435
 #, kde-format
@@ -3437,6 +3499,9 @@ msgid ""
 "Nemotron 3.5 Bolt is NVIDIA's compact vision-language model for local "
 "coding, reasoning, and tool use."
 msgstr ""
+"Nemotron 3.5 Bolt es el modelo compacto de visión-lenguaje de NVIDIA, "
+"diseñado para la programación, el razonamiento y el uso de herramientas a "
+"nivel local."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:437
 #, kde-format
@@ -3444,6 +3509,9 @@ msgid ""
 "NVIDIA Nemotron 3.5 Lightning is an open 30B mixture-of-experts (MoE) model "
 "with 3B active parameters built for always-on agents."
 msgstr ""
+"NVIDIA Nemotron 3.5 Lightning es un modelo abierto de tipo «mezcla de "
+"expertos» de 30 000 millones de parámetros (con 3000 millones de parámetros "
+"activos), diseñado para agentes que permanecen siempre activos."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:438
 #, kde-format
@@ -3451,6 +3519,9 @@ msgid ""
 "Nemotron 3.5 Super is NVIDIA's vision-language model for coding, reasoning, "
 "tool use, and document understanding."
 msgstr ""
+"Nemotron 3.5 Super es el modelo de visión-lenguaje de NVIDIA para la "
+"programación, el razonamiento, el uso de herramientas y la comprensión de "
+"documentos."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:440
 #, kde-format
@@ -3459,11 +3530,17 @@ msgid ""
 "unifies video, audio, image, and text understanding to support enterprise-"
 "grade Q&A, summarization, transcription, and document intelligence workflows."
 msgstr ""
+"NVIDIA Nemotron 3 Nano Omni es un modelo de lenguaje extenso multimodal que "
+"unifica la comprensión de vídeo, audio, imágenes y texto para dar soporte a "
+"flujos de trabajo de nivel empresarial que incluyen preguntas y respuestas, "
+"creación de resúmenes, transcripción e inteligencia documental."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:442
 #, kde-format
 msgid "A 9B decision model from Bespoke Labs for fast, typed classification."
 msgstr ""
+"Un modelo de decisión de 9B de Bespoke Labs para una clasificación rápida y "
+"tipada."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:443
 #, kde-format
@@ -3471,6 +3548,8 @@ msgid ""
 "A 9B decision model from Bespoke Labs for fast classification, routing, and "
 "scoring."
 msgstr ""
+"Un modelo de decisión de 9B de Bespoke Labs para una rápida clasificación, "
+"enrutamiento y puntuación."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:445
 #, kde-format

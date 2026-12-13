@@ -102,10 +102,9 @@ msgid "Error: %1"
 msgstr "Chyba: %1"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:76
-#, fuzzy, kde-format
-#| msgid "Calling tool \"%1\"…"
+#, kde-format
 msgid "Calling tool \"%1\": %2"
-msgstr "Volá sa nástroj „%1“…"
+msgstr "Volá sa nástroj „%1“: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -4438,12 +4437,10 @@ msgid "Command Completion:"
 msgstr "Dopĺňanie príkazov:"
 
 #: widgets/promptswidget/textautogeneratesearchpromptwidget.cpp:28
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search prompt…"
-msgstr "Hľadať…"
+msgstr "Hľadať výzvu…"
 
 #: widgets/promptswidget/textautogenerateselectagentlistwidget.cpp:27
 #, kde-format
@@ -4469,12 +4466,10 @@ msgid "Remove Agent"
 msgstr "Odstrániť agenta"
 
 #: widgets/promptswidget/textautogenerateselectagentwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search agent…"
-msgstr "Hľadať…"
+msgstr "Hľadať agenta…"
 
 #: widgets/promptswidget/textautogenerateselectpromptlistwidget.cpp:29
 #, kde-format
@@ -4523,12 +4518,10 @@ msgid "Remove Skill"
 msgstr "Odstrániť zručnosť"
 
 #: widgets/promptswidget/textautogenerateselectskillwidget.cpp:31
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Search…"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Search skill…"
-msgstr "Hľadať…"
+msgstr "Hľadať zručnosť…"
 
 #: widgets/promptswidget/textautogenerateskilldialog.cpp:24
 #, kde-format

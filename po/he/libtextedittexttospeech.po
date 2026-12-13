@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-12 12:39+0000\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
 "PO-Revision-Date: 2026-09-30 08:36+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -210,7 +210,7 @@ msgstr "השהיה"
 msgid "Play"
 msgstr "השמעה"
 
-#: texttospeechconfigdialog.cpp:25
+#: texttospeechconfigdialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Text-To-Speech"

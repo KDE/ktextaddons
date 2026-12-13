@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
 "PO-Revision-Date: 2026-08-27 21:59+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -658,18 +658,18 @@ msgctxt "@label:textbox"
 msgid "Engine:"
 msgstr "Motorra:"
 
-#: translator/widgets/translatordebugdialog.cpp:32
+#: translator/widgets/translatordebugdialog.cpp:33
 #, kde-format
 msgctxt "@title:window"
 msgid "Translator Debug"
 msgstr "Itzultzailearen arazketa"
 
-#: translator/widgets/translatordebugdialog.cpp:39
+#: translator/widgets/translatordebugdialog.cpp:40
 #, kde-format
 msgid "Save As…"
 msgstr "Gorde honela…"
 
-#: translator/widgets/translatordebugdialog.cpp:68
+#: translator/widgets/translatordebugdialog.cpp:69
 #, kde-format
 msgid ""
 "Could not write the file %1:\n"
@@ -678,13 +678,13 @@ msgstr ""
 "Ezin izan da %1 fitxategia idatzi:\n"
 "«%2» da errorearen deskribapen xehatua."
 
-#: translator/widgets/translatordebugdialog.cpp:72
+#: translator/widgets/translatordebugdialog.cpp:73
 #, kde-format
 msgctxt "@title:window"
 msgid "Save File Error"
 msgstr "Fitxategia gordetzeko errorea"
 
-#: translator/widgets/translatordebugdialog.cpp:93
+#: translator/widgets/translatordebugdialog.cpp:94
 #, kde-format
 msgid "All Files (*)"
 msgstr "Fitxategi guztiak (*)"

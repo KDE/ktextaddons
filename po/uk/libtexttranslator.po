@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ruqola\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
 "PO-Revision-Date: 2026-11-26 08:50+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -648,18 +648,18 @@ msgctxt "@label:textbox"
 msgid "Engine:"
 msgstr "Рушій:"
 
-#: translator/widgets/translatordebugdialog.cpp:32
+#: translator/widgets/translatordebugdialog.cpp:33
 #, kde-format
 msgctxt "@title:window"
 msgid "Translator Debug"
 msgstr "Діагностика перекладача"
 
-#: translator/widgets/translatordebugdialog.cpp:39
+#: translator/widgets/translatordebugdialog.cpp:40
 #, kde-format
 msgid "Save As…"
 msgstr "Зберегти як…"
 
-#: translator/widgets/translatordebugdialog.cpp:68
+#: translator/widgets/translatordebugdialog.cpp:69
 #, kde-format
 msgid ""
 "Could not write the file %1:\n"
@@ -668,13 +668,13 @@ msgstr ""
 "Не вдалося виконати запис до файла %1.\n"
 "Докладний опис помилки: «%2»."
 
-#: translator/widgets/translatordebugdialog.cpp:72
+#: translator/widgets/translatordebugdialog.cpp:73
 #, kde-format
 msgctxt "@title:window"
 msgid "Save File Error"
 msgstr "Помилка під час збереження файла"
 
-#: translator/widgets/translatordebugdialog.cpp:93
+#: translator/widgets/translatordebugdialog.cpp:94
 #, kde-format
 msgid "All Files (*)"
 msgstr "усі файли (*)"

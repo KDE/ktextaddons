@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 19:04+0000\n"
-"PO-Revision-Date: 2026-12-10 16:29+0100\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"PO-Revision-Date: 2026-12-12 18:05+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -39,10 +39,9 @@ msgid "Unsupported protocol version: %1"
 msgstr "Niet ondersteunde protocolversie: %1"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
-#, fuzzy, kde-format
-#| msgid "Unsupported protocol version: %1"
+#, kde-format
 msgid "Server does not support protocol version %1."
-msgstr "Niet ondersteunde protocolversie: %1"
+msgstr "Server ondersteunt protocolversie %1 niet."
 
 #: core/client/mcpserver.cpp:115
 #, kde-format
@@ -538,7 +537,7 @@ msgctxt "@title:window"
 msgid "Add Custom Header"
 msgstr "Aangepaste berichtkop toevoegen"
 
-#: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:51
+#: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:49
 #, kde-format
 msgctxt "@title:window"
 msgid "Modify Custom Header"

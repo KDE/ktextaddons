@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -646,18 +646,18 @@ msgctxt "@label:textbox"
 msgid "Engine:"
 msgstr "ماتور:"
 
-#: translator/widgets/translatordebugdialog.cpp:32
+#: translator/widgets/translatordebugdialog.cpp:33
 #, kde-format
 msgctxt "@title:window"
 msgid "Translator Debug"
 msgstr ""
 
-#: translator/widgets/translatordebugdialog.cpp:39
+#: translator/widgets/translatordebugdialog.cpp:40
 #, kde-format
 msgid "Save As…"
 msgstr ""
 
-#: translator/widgets/translatordebugdialog.cpp:68
+#: translator/widgets/translatordebugdialog.cpp:69
 #, kde-format
 msgid ""
 "Could not write the file %1:\n"
@@ -666,13 +666,13 @@ msgstr ""
 "%1 ھۆججەتكە يازغىلى بولمىدى:\n"
 "خاتالىقنىڭ تەپسىلاتى «%2»."
 
-#: translator/widgets/translatordebugdialog.cpp:72
+#: translator/widgets/translatordebugdialog.cpp:73
 #, kde-format
 msgctxt "@title:window"
 msgid "Save File Error"
 msgstr "ھۆججەت ساقلاش خاتالىقى"
 
-#: translator/widgets/translatordebugdialog.cpp:93
+#: translator/widgets/translatordebugdialog.cpp:94
 #, kde-format
 msgid "All Files (*)"
 msgstr "ھەممە ھۆججەت(*)"

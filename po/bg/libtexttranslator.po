@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
 "PO-Revision-Date: 2026-11-28 10:20+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -650,18 +650,18 @@ msgctxt "@label:textbox"
 msgid "Engine:"
 msgstr "Основна преводна програма:"
 
-#: translator/widgets/translatordebugdialog.cpp:32
+#: translator/widgets/translatordebugdialog.cpp:33
 #, kde-format
 msgctxt "@title:window"
 msgid "Translator Debug"
 msgstr "Откриване на грешки на преводната програма"
 
-#: translator/widgets/translatordebugdialog.cpp:39
+#: translator/widgets/translatordebugdialog.cpp:40
 #, kde-format
 msgid "Save As…"
 msgstr "Запазване като…"
 
-#: translator/widgets/translatordebugdialog.cpp:68
+#: translator/widgets/translatordebugdialog.cpp:69
 #, kde-format
 msgid ""
 "Could not write the file %1:\n"
@@ -670,13 +670,13 @@ msgstr ""
 "Не можа да се запише файла %1: \n"
 "„%2“ е подробното описание на грешката."
 
-#: translator/widgets/translatordebugdialog.cpp:72
+#: translator/widgets/translatordebugdialog.cpp:73
 #, kde-format
 msgctxt "@title:window"
 msgid "Save File Error"
 msgstr "Грешка при запазване на файл"
 
-#: translator/widgets/translatordebugdialog.cpp:93
+#: translator/widgets/translatordebugdialog.cpp:94
 #, kde-format
 msgid "All Files (*)"
 msgstr "Всички файлове (*)"

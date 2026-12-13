@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 19:04+0000\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
 "PO-Revision-Date: 2026-05-04 12:00+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -36,10 +36,9 @@ msgid "Unsupported protocol version: %1"
 msgstr "Nepodporovaná verzia protokolu: %1"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
-#, fuzzy, kde-format
-#| msgid "Unsupported protocol version: %1"
+#, kde-format
 msgid "Server does not support protocol version %1."
-msgstr "Nepodporovaná verzia protokolu: %1"
+msgstr "Server nepodporuje verziu protokolu %1."
 
 #: core/client/mcpserver.cpp:115
 #, kde-format
@@ -63,31 +62,31 @@ msgstr "Streamovateľné HTTP"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Url where server listens."
-msgstr ""
+msgstr "URL, na ktorej server počúva."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:24
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools and exit."
-msgstr ""
+msgstr "Vypísať podporované nástroje MCP a skončiť."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:26
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools with their arguments and exit."
-msgstr ""
+msgstr "Vypísať podporované nástroje MCP s ich argumentmi a skončiť."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:28
 #, kde-format
 msgctxt "@info:shell"
 msgid "Show the description and arguments of the given MCP tool and exit."
-msgstr ""
+msgstr "Zobraziť popis a argumenty zadaného nástroja MCP a skončiť."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:31
 #, kde-format
 msgctxt "@info:shell"
 msgid "Replace an existing instance."
-msgstr ""
+msgstr "Nahradiť existujúcu inštanciu."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:40
 #, kde-format
@@ -95,16 +94,17 @@ msgctxt "@info:shell"
 msgid ""
 "Disable the stateless MCP protocol (2026-07-28): clients must open a session."
 msgstr ""
+"Vypnúť bezstavový protokol MCP (2026-07-28): klienti musia otvoriť sedenie."
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
 msgid "Too many confirmations are pending"
-msgstr ""
+msgstr "Čaká príliš veľa potvrdení"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:117
 #, kde-format
 msgid "MCP tool asks confirmation"
-msgstr ""
+msgstr "Nástroj MCP žiada potvrdenie"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:118
 #, kde-format
@@ -112,21 +112,23 @@ msgid ""
 "Run \"%1\"?\n"
 "%2"
 msgstr ""
+"Spustiť „%1“?\n"
+"%2"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:131
 #, kde-format
 msgid "Action refused by user"
-msgstr ""
+msgstr "Akciu odmietol používateľ"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:135
 #, kde-format
 msgid "Accept"
-msgstr ""
+msgstr "Prijať"
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:146
 #, kde-format
 msgid "Reject"
-msgstr ""
+msgstr "Odmietnuť"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:143
 #, kde-format
@@ -141,7 +143,7 @@ msgstr "Spúšťa sa server na %1"
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1070
 #, kde-format
 msgid "Client didn't answer input requests of tool %1"
-msgstr ""
+msgstr "Klient neodpovedal na požiadavky na vstup nástroja %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
@@ -166,19 +168,17 @@ msgstr "Server sa zastavil"
 #: core/server/mcpprotocolserverutils.cpp:234
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "Nástroj „%1“ sa nenašiel."
 
 #: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format
 msgid "List of Tools:"
-msgstr ""
+msgstr "Zoznam nástrojov:"
 
 #: core/server/mcpprotocolserverutils.cpp:255
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgid "No arguments"
-msgstr "Argumenty:"
+msgstr "Žiadne argumenty"
 
 #: core/server/mcpprotocolserverutils.cpp:268
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
@@ -189,17 +189,17 @@ msgstr "(povinné)"
 #: core/server/mcpprotocolserverutils.cpp:268
 #, kde-format
 msgid "(optional)"
-msgstr ""
+msgstr "(nepovinné)"
 
 #: core/server/mcpprotocolserverutils.cpp:273
 #, kde-format
 msgid "[values: %1]"
-msgstr ""
+msgstr "[hodnoty: %1]"
 
 #: core/server/mcpprotocolserverutils.cpp:276
 #, kde-format
 msgid "[default: %1]"
-msgstr ""
+msgstr "[predvolené: %1]"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
@@ -323,12 +323,10 @@ msgid "Message received from client is too big."
 msgstr "Správa prijatá od klienta je príliš veľká."
 
 #: widgets/client/addmcpinstalledserversdialog.cpp:25
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server from MCP Registry"
+#, kde-format
 msgctxt "@title:window"
 msgid "Add Server from Installed Servers"
-msgstr "Pridať server z registra MCP"
+msgstr "Pridať server z nainštalovaných serverov"
 
 #: widgets/client/addmcpinstalledserverswidget.cpp:39
 #: widgets/client/addmcpserverwidget.cpp:38
@@ -530,7 +528,7 @@ msgctxt "@title:window"
 msgid "Add Custom Header"
 msgstr "Pridať vlastnú hlavičku"
 
-#: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:51
+#: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:49
 #, kde-format
 msgctxt "@title:window"
 msgid "Modify Custom Header"
@@ -693,7 +691,7 @@ msgstr "Z registra MCP…"
 #, kde-format
 msgctxt "@action"
 msgid "From Installed Servers…"
-msgstr ""
+msgstr "Z nainštalovaných serverov…"
 
 #: widgets/client/mcpserverwidget.cpp:75
 #, kde-format
@@ -751,13 +749,13 @@ msgstr "Pri exporte servera nastala chyba."
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:28
 #, kde-format
 msgid "Enabled"
-msgstr ""
+msgstr "Zapnuté"
 
 #: widgets/configure/mcpserverconfigurationmodulewidget.cpp:29
 #, kde-format
 msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
-msgstr ""
+msgstr "Pýtať sa na potvrdenie pred spustením nástrojov, ktoré menia údaje"
 
 #: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
 #, kde-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 18:47+0000\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
 "PO-Revision-Date: 2026-11-03 20:24+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -645,18 +645,18 @@ msgctxt "@label:textbox"
 msgid "Engine:"
 msgstr "引擎："
 
-#: translator/widgets/translatordebugdialog.cpp:32
+#: translator/widgets/translatordebugdialog.cpp:33
 #, kde-format
 msgctxt "@title:window"
 msgid "Translator Debug"
 msgstr "翻譯程式除錯"
 
-#: translator/widgets/translatordebugdialog.cpp:39
+#: translator/widgets/translatordebugdialog.cpp:40
 #, kde-format
 msgid "Save As…"
 msgstr "另存為…"
 
-#: translator/widgets/translatordebugdialog.cpp:68
+#: translator/widgets/translatordebugdialog.cpp:69
 #, kde-format
 msgid ""
 "Could not write the file %1:\n"
@@ -665,13 +665,13 @@ msgstr ""
 "無法寫入檔案 %1：\n"
 "詳細錯誤描述為「%2」。"
 
-#: translator/widgets/translatordebugdialog.cpp:72
+#: translator/widgets/translatordebugdialog.cpp:73
 #, kde-format
 msgctxt "@title:window"
 msgid "Save File Error"
 msgstr "儲存檔案時出錯"
 
-#: translator/widgets/translatordebugdialog.cpp:93
+#: translator/widgets/translatordebugdialog.cpp:94
 #, kde-format
 msgid "All Files (*)"
 msgstr "所有檔案 (*)"

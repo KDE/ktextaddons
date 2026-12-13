@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 19:04+0000\n"
-"PO-Revision-Date: 2026-12-10 10:12+0100\n"
+"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"PO-Revision-Date: 2026-12-12 11:11+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 25.04.0\n"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
@@ -41,10 +41,9 @@ msgid "Unsupported protocol version: %1"
 msgstr "Versió no admesa del protocol: %1"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
-#, fuzzy, kde-format
-#| msgid "Unsupported protocol version: %1"
+#, kde-format
 msgid "Server does not support protocol version %1."
-msgstr "Versió no admesa del protocol: %1"
+msgstr "El servidor no admet la versió %1 del protocol."
 
 #: core/client/mcpserver.cpp:115
 #, kde-format
@@ -539,7 +538,7 @@ msgctxt "@title:window"
 msgid "Add Custom Header"
 msgstr "Addició de capçalera personalitzada"
 
-#: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:51
+#: widgets/client/addmcpstreamablehttpserverheaderconfiguredialog.cpp:49
 #, kde-format
 msgctxt "@title:window"
 msgid "Modify Custom Header"
