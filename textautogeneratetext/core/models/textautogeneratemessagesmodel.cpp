@@ -69,6 +69,8 @@ QVariant TextAutoGenerateMessagesModel::data(const QModelIndex &index, int role)
         return messageElement.answerUuid();
     case TextToSpeechInProgressRole:
         return messageElement.textToSpeechInProgress();
+    case ToolStatusRole:
+        return {}; // TODO
     default:
         break;
     }
@@ -412,6 +414,7 @@ bool TextAutoGenerateMessagesModel::setData(const QModelIndex &idx, const QVaria
     case MessageRoles::WaitingAnswerRole:
     case MessageRoles::ModelInfoRole:
     case MessageRoles::OriginalMessageRole:
+    case MessageRoles::ToolStatusRole:
         return false;
     default:
         break;
@@ -453,7 +456,7 @@ void TextAutoGenerateMessagesModel::appendToolExchange(const QByteArray &uuid,
         const int i = std::distance(mMessages.begin(), it);
         const QModelIndex index = createIndex(i, 0);
         // MessageHtmlGeneratedRole: message is saved
-        Q_EMIT dataChanged(index, index, {MessageHtmlGeneratedRole});
+        Q_EMIT dataChanged(index, index, {MessageHtmlGeneratedRole, ToolStatusRole});
     }
 }
 
@@ -523,6 +526,7 @@ QHash<int, QByteArray> TextAutoGenerateMessagesModel::roleNames() const
     roles.insert(OriginalMessageRole, "originalmessage"_ba);
     roles.insert(ToolsRole, "tools"_ba);
     roles.insert(AnswerUuidRole, "answeruuid"_ba);
+    roles.insert(ToolStatusRole, "toolstatusrole"_ba);
     return roles;
 }
 

@@ -44,6 +44,7 @@ public:
         ToolsRole,
         AnswerUuidRole,
         TextToSpeechInProgressRole,
+        ToolStatusRole,
     };
 
     /*!
