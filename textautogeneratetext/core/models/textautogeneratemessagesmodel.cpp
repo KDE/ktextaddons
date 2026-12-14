@@ -203,8 +203,8 @@ QModelIndex TextAutoGenerateMessagesModel::refreshAnswer(const QByteArray &uuid)
     if (uuid.isEmpty()) {
         return {};
     }
-    auto it = findMessageByAnswerUuid(uuid);
-    if (it == mMessages.end()) {
+    const auto it = findMessageByAnswerUuid(uuid);
+    if (it == mMessages.cend()) {
         return {};
     }
     const QModelIndex idx = createIndex(std::distance(mMessages.cbegin(), it), 0);
@@ -353,7 +353,7 @@ QList<QByteArray> TextAutoGenerateMessagesModel::removeDiscussion(const QByteArr
         const int i = std::distance(mMessages.begin(), it);
         beginRemoveRows(QModelIndex(), i, mMessages.count() - 1);
         for (int j = mMessages.count() - 1; j >= i; --j) {
-            auto m = mMessages.takeAt(j);
+            const auto m = mMessages.takeAt(j);
             lst.append(m.uuid());
         }
         endRemoveRows();
