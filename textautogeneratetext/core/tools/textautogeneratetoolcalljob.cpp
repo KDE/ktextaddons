@@ -10,10 +10,12 @@
 #include "core/tools/textautogeneratetexttoolinternalinterface.h"
 #include "core/tools/textautogeneratetexttoolinternaljob.h"
 #include "core/tools/textautogeneratetexttoolplugin.h"
+#include "core/tools/textautogeneratetexttoolpluginconfirmation.h"
 #include "core/tools/textautogeneratetexttoolpluginjob.h"
 #include "core/tools/textautogeneratetexttoolpluginmanager.h"
 #include "textautogeneratetextcore_debug.h"
 #include <KLocalizedString>
+#include <QPointer>
 
 using namespace TextAutoGenerateText;
 TextAutoGenerateToolCallJob::TextAutoGenerateToolCallJob(const QByteArray &chatId,
@@ -58,8 +60,40 @@ void TextAutoGenerateToolCallJob::start()
     // Start jobs when all are created: a job can finish synchronously
     const auto jobs = mListJob;
     for (auto job : jobs) {
-        job->start();
+        startJob(job);
     }
+}
+
+void TextAutoGenerateToolCallJob::startJob(TextAutoGenerateText::TextAutoGenerateTextToolBaseJob *job)
+{
+    const auto pluginJob = qobject_cast<TextAutoGenerateTextToolPluginJob *>(job);
+    const auto it = mJobIndex.constFind(job);
+    if (!pluginJob || !mTextAutoGenerateTextToolPluginConfirmation || it == mJobIndex.cend()) {
+        job->start();
+        return;
+    }
+    const auto &info = mInfos.at(it.value());
+    const auto plugin = TextAutoGenerateTextToolPluginManager::self()->pluginFromToolNameId(info.toolName);
+    const QPointer<TextAutoGenerateTextToolPluginJob> guard(pluginJob);
+    const QString displayName = plugin ? plugin->displayName() : QString::fromLatin1(info.toolName);
+    // User must accept tool call when tool modifies data or runs commands
+    mTextAutoGenerateTextToolPluginConfirmation
+        ->confirmToolCall(mChatId, plugin, info.toolCallArgument, this, [this, guard, displayName, toolName = info.toolName](bool accepted) {
+            if (!guard) {
+                return;
+            }
+            if (!mListJob.contains(guard.data())) {
+                // Tool calls were cancelled while user was answering
+                guard->deleteLater();
+                return;
+            }
+            if (accepted) {
+                guard->start();
+                return;
+            }
+            jobFinished(guard.data(), i18n("User refused to run tool \"%1\".", displayName), toolName, {});
+            guard->deleteLater();
+        });
 }
 
 bool TextAutoGenerateToolCallJob::canStart() const
@@ -160,6 +194,11 @@ void TextAutoGenerateToolCallJob::setTextAutoGenerateMcpToolsManager(TextAutoGen
 void TextAutoGenerateToolCallJob::setActiveTools(const QList<QByteArray> &activeTools)
 {
     mActiveTools = activeTools;
+}
+
+void TextAutoGenerateToolCallJob::setTextAutoGenerateTextToolPluginConfirmation(TextAutoGenerateTextToolPluginConfirmation *confirmation)
+{
+    mTextAutoGenerateTextToolPluginConfirmation = confirmation;
 }
 
 void TextAutoGenerateToolCallJob::jobFinished(TextAutoGenerateText::TextAutoGenerateTextToolBaseJob *job,

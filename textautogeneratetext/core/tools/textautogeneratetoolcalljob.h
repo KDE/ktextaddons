@@ -17,6 +17,7 @@ namespace TextAutoGenerateText
 class TextAutoGenerateTextToolInternalInterface;
 class TextAutoGenerateMcpToolsManager;
 class TextAutoGenerateTextToolBaseJob;
+class TextAutoGenerateTextToolPluginConfirmation;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateToolCallJob
  * \brief The TextAutoGenerateToolCallJob class
@@ -76,6 +77,12 @@ public:
      */
     void setActiveTools(const QList<QByteArray> &activeTools);
 
+    /*!
+     * Used to ask user before running tool plugins which modify data or run commands.
+     * Without it tool plugins are called without confirmation.
+     */
+    void setTextAutoGenerateTextToolPluginConfirmation(TextAutoGenerateTextToolPluginConfirmation *confirmation);
+
 Q_SIGNALS:
     /*!
      * \brief Emitted when tool processing is in progress
@@ -100,6 +107,7 @@ private:
                                                         const QByteArray &toolIdentifier,
                                                         const QList<TextAutoGenerateAttachmentUtils::AttachmentElementInfo> &attachments);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void emitFinished();
+    TEXTAUTOGENERATETEXTCORE_NO_EXPORT void startJob(TextAutoGenerateText::TextAutoGenerateTextToolBaseJob *job);
     QList<TextAutoGenerateText::TextAutoGenerateTextToolBaseJob *> mListJob;
     const QByteArray mChatId;
     const QByteArray mMessageUuid;
@@ -112,6 +120,7 @@ private:
     QByteArray mToolIdentifier;
     TextAutoGenerateTextToolInternalInterface *mTextAutoGenerateTextToolInternalInterface = nullptr;
     TextAutoGenerateMcpToolsManager *mTextAutoGenerateMcpToolsManager = nullptr;
+    TextAutoGenerateTextToolPluginConfirmation *mTextAutoGenerateTextToolPluginConfirmation = nullptr;
     std::optional<QList<QByteArray>> mActiveTools;
 };
 }

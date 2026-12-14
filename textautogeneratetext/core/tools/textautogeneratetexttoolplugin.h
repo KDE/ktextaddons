@@ -49,6 +49,24 @@ public:
     };
 
     /*!
+     * \enum TextAutoGenerateText::TextAutoGenerateTextToolPlugin::TextToolRisk
+     * \brief Describes the impact a tool can have when it is called.
+     *
+     * \value ReadOnly
+     *        The tool only reads data and has no side effect.
+     * \value Write
+     *        The tool can create, modify or delete data.
+     * \value Execute
+     *        The tool can run commands or programs.
+     */
+    enum class TextToolRisk : uint8_t {
+        ReadOnly,
+        Write,
+        Execute,
+    };
+    Q_ENUM(TextToolRisk)
+
+    /*!
      */
     explicit TextAutoGenerateTextToolPlugin(QObject *parent = nullptr);
     /*!
@@ -118,6 +136,14 @@ public:
      * \return
      */
     [[nodiscard]] virtual bool isAvailable() const;
+
+    /*!
+     * \brief Returns the impact this tool can have when it is called.
+     *
+     * The default implementation returns TextToolRisk::ReadOnly.
+     * Reimplement it in tools that modify data or run commands.
+     */
+    [[nodiscard]] virtual TextToolRisk risk() const;
 
 protected:
     /*!

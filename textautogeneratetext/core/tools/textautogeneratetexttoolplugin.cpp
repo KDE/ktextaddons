@@ -123,6 +123,11 @@ QString TextAutoGenerateTextToolPlugin::iconName() const
     return {};
 }
 
+TextAutoGenerateTextToolPlugin::TextToolRisk TextAutoGenerateTextToolPlugin::risk() const
+{
+    return TextToolRisk::ReadOnly;
+}
+
 QDebug operator<<(QDebug d, const TextAutoGenerateText::TextAutoGenerateTextToolPlugin::TextToolPluginInfo &t)
 {
     d.space() << "content" << t.content;

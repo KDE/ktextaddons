@@ -193,6 +193,8 @@ target_sources(
         mcp/textautogeneratemcptoolsutils.cpp
         tools/textautogeneratetexttoolplugin.h
         tools/textautogeneratetexttoolplugin.cpp
+        tools/textautogeneratetexttoolpluginconfirmation.h
+        tools/textautogeneratetexttoolpluginconfirmation.cpp
         tools/textautogeneratetexttoolpluginmanager.cpp
         tools/textautogeneratetexttoolpluginmanager.h
         tools/textautogeneratetexttoolpluginproperty.h

@@ -17,6 +17,7 @@
 #include "core/textautogeneratetagsmanager.h"
 #include "core/textautogeneratetextutils.h"
 #include "core/tools/textautogeneratetexttoolinternalinterface.h"
+#include "core/tools/textautogeneratetexttoolpluginconfirmation.h"
 #include "core/tools/textautogeneratetexttoolpluginmanager.h"
 #include "core/tools/textautogeneratetoolcalljob.h"
 #include "textautogeneratechatsettings.h"
@@ -66,6 +67,7 @@ TextAutoGenerateManager::TextAutoGenerateManager(QObject *parent)
     , mTextAutoGenerateAgentPrompSkillManager(new TextAutoGenerateAgentPrompSkillManager(this))
     , mTextAutoGenerateTextMcpServerManager(new TextAutoGenerateTextMcpProtocolCore::McpServerManager(this))
     , mTextAutoGenerateMcpToolsManager(new TextAutoGenerateMcpToolsManager(mTextAutoGenerateTextMcpServerManager, this))
+    , mTextAutoGenerateTextToolPluginConfirmation(new TextAutoGenerateTextToolPluginConfirmation)
     , mTextAutoGenerateTagsManager(new TextAutoGenerateTagsManager(this))
     , mTextAutoGenerateProjectsManager(new TextAutoGenerateProjectsManager(this))
 {
@@ -344,6 +346,7 @@ TextAutoGenerateToolCallJob *TextAutoGenerateManager::createToolCallJob(const QB
     auto job = new TextAutoGenerateToolCallJob(chatId, uuid, info, this);
     job->setTextAutoGenerateTextToolInternalInterface(mTextAutoGenerateTextToolInternalInterface);
     job->setTextAutoGenerateMcpToolsManager(mTextAutoGenerateMcpToolsManager);
+    job->setTextAutoGenerateTextToolPluginConfirmation(mTextAutoGenerateTextToolPluginConfirmation.get());
     job->setActiveTools(activeTools);
     connect(job, &TextAutoGenerateToolCallJob::toolInProgress, this, &TextAutoGenerateManager::toolInProgress);
     return job;
@@ -965,6 +968,11 @@ void TextAutoGenerateManager::setTextAutoGenerateTextToolInternalInterface(
 TextAutoGenerateMcpToolsManager *TextAutoGenerateManager::textAutoGenerateMcpToolsManager() const
 {
     return mTextAutoGenerateMcpToolsManager;
+}
+
+TextAutoGenerateTextToolPluginConfirmation *TextAutoGenerateManager::textAutoGenerateTextToolPluginConfirmation() const
+{
+    return mTextAutoGenerateTextToolPluginConfirmation.get();
 }
 
 TextAutoGenerateTextMcpProtocolCore::McpServerManager *TextAutoGenerateManager::textAutoGenerateTextMcpServerManager() const

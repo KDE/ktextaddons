@@ -19,6 +19,7 @@
 #include "widgets/textautogenerateheaderwidget.h"
 #include "widgets/textautogeneratehistorywidget.h"
 #include "widgets/textautogeneratesearchdialog.h"
+#include "widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.h"
 
 #include <KConfigGroup>
 #include <KLocalizedString>
@@ -150,6 +151,8 @@ TextAutoGenerateWidget::TextAutoGenerateWidget(TextAutoGenerateText::TextAutoGen
     if (mManager) {
         // Ask user before running tools of MCP servers
         TextAutoGenerateMcpToolConfirmation::installConfirmationHandler(mManager->textAutoGenerateMcpToolsManager(), this);
+        // Ask user before running tool plugins which modify data or run commands
+        TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(mManager->textAutoGenerateTextToolPluginConfirmation(), this);
         // Ask user to answer requests of MCP servers
         TextAutoGenerateMcpElicitation::installElicitationHandler(mManager->textAutoGenerateMcpToolsManager(), this);
         // Ask user before sending sampling requests of MCP servers to LLM

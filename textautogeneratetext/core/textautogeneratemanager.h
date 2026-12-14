@@ -25,6 +25,7 @@ namespace TextAutoGenerateText
 {
 class TextAutoGenerateToolCallJob;
 class TextAutoGenerateMcpToolsManager;
+class TextAutoGenerateTextToolPluginConfirmation;
 class TextAutoGenerateMessagesModel;
 class TextAutoGenerateLocalDatabaseManager;
 class TextAutoGenerateChatsModel;
@@ -485,6 +486,12 @@ public:
     [[nodiscard]] TextAutoGenerateMcpToolsManager *textAutoGenerateMcpToolsManager() const;
 
     /*!
+     * \brief textAutoGenerateTextToolPluginConfirmation
+     * \return object used to ask user before running tool plugins which modify data or run commands
+     */
+    [[nodiscard]] TextAutoGenerateTextToolPluginConfirmation *textAutoGenerateTextToolPluginConfirmation() const;
+
+    /*!
      */
     [[nodiscard]] TextAutoGenerateTextToolInternalInterface *textAutoGenerateTextToolInternalInterface() const;
     /*!
@@ -740,6 +747,7 @@ private:
     TextAutoGenerateAgentPrompSkillManager *const mTextAutoGenerateAgentPrompSkillManager;
     TextAutoGenerateTextMcpProtocolCore::McpServerManager *const mTextAutoGenerateTextMcpServerManager;
     TextAutoGenerateMcpToolsManager *const mTextAutoGenerateMcpToolsManager;
+    std::unique_ptr<TextAutoGenerateTextToolPluginConfirmation> const mTextAutoGenerateTextToolPluginConfirmation;
     TextAutoGenerateTagsManager *const mTextAutoGenerateTagsManager;
     TextAutoGenerateProjectsManager *const mTextAutoGenerateProjectsManager;
     QByteArray mCurrentChatId;
