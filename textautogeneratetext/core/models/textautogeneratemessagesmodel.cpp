@@ -70,10 +70,16 @@ QVariant TextAutoGenerateMessagesModel::data(const QModelIndex &index, int role)
     case TextToSpeechInProgressRole:
         return messageElement.textToSpeechInProgress();
     case ToolStatusRole:
-        return {}; // TODO
+        return generateToolStatus(messageElement);
     default:
         break;
     }
+    return {};
+}
+
+QString TextAutoGenerateMessagesModel::generateToolStatus(const TextAutoGenerateMessage &m) const
+{
+    // TODO
     return {};
 }
 

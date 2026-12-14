@@ -272,6 +272,7 @@ private:
     [[nodiscard]] TEXTAUTOGENERATETEXTCORE_NO_EXPORT bool waitingAnswer(const TextAutoGenerateMessage &message) const;
     [[nodiscard]] TEXTAUTOGENERATETEXTCORE_NO_EXPORT QString generateModelInfo(const TextAutoGenerateMessage &m) const;
     [[nodiscard]] TEXTAUTOGENERATETEXTCORE_NO_EXPORT int updateAllGeneratedMessages();
+    [[nodiscard]] TEXTAUTOGENERATETEXTCORE_NO_EXPORT QString generateToolStatus(const TextAutoGenerateMessage &m) const;
     QList<TextAutoGenerateMessage> mMessages;
     QString mSearchText;
     QByteArray mChatId;
