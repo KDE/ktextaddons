@@ -63,6 +63,7 @@ QDebug operator<<(QDebug d, const TextAutoGenerateText::TextAutoGenerateMessage 
     d.space() << "answerUuid:" << t.answerUuid();
     d.space() << "mouseHover:" << t.mouseHover();
     d.space() << "editingMode:" << t.editingMode();
+    d.space() << "toolStatus:" << t.toolStatus();
     if (t.messageInfo()) {
         d.space() << "message Info:" << *t.messageInfo();
     }
@@ -520,6 +521,16 @@ TextAutoGenerateTextReplyInfo TextAutoGenerateMessage::info() const
 void TextAutoGenerateMessage::setInfo(const TextAutoGenerateText::TextAutoGenerateTextReplyInfo &newInfo)
 {
     mInfo = newInfo;
+}
+
+void TextAutoGenerateMessage::setToolStatus(const QString &info)
+{
+    mToolStatus = info;
+}
+
+QString TextAutoGenerateMessage::toolStatus() const
+{
+    return mToolStatus;
 }
 
 bool TextAutoGenerateMessage::allowInsertText()

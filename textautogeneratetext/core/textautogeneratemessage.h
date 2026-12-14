@@ -305,6 +305,16 @@ public:
     void setInfo(const TextAutoGenerateText::TextAutoGenerateTextReplyInfo &newInfo);
 
     /*!
+     * \brief setToolStatus
+     * \param info
+     */
+    void setToolStatus(const QString &info);
+    /*!
+     * \brief toolStatus
+     * \return
+     */
+    [[nodiscard]] QString toolStatus() const;
+    /*!
      * Tool calls requested by LLM and their results, before final answer (content).
      * Each element is a message: {"role":"assistant","content","tool_calls":[{"id","name","arguments"}]}
      * or {"role":"tool","tool_call_id","name","content"}.
@@ -339,6 +349,7 @@ private:
     QString mContent;
     QString mHtmlGenerated;
     QString mDateTimeStr;
+    QString mToolStatus;
     TextAutoGenerateMessage::Sender mSender = TextAutoGenerateMessage::Sender::Unknown;
     TextAutoGenerateText::TextAutoGenerateTextReplyInfo mInfo;
     QJsonArray mToolExchange;

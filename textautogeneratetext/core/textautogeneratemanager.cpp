@@ -348,7 +348,14 @@ TextAutoGenerateToolCallJob *TextAutoGenerateManager::createToolCallJob(const QB
     job->setTextAutoGenerateMcpToolsManager(mTextAutoGenerateMcpToolsManager);
     job->setTextAutoGenerateTextToolPluginConfirmation(mTextAutoGenerateTextToolPluginConfirmation.get());
     job->setActiveTools(activeTools);
-    connect(job, &TextAutoGenerateToolCallJob::toolInProgress, this, &TextAutoGenerateManager::toolInProgress);
+    connect(job, &TextAutoGenerateToolCallJob::toolInProgress, this, [this, chatId, uuid](const QString &info) {
+        if (auto messagesModel = messagesModelFromChatId(chatId); messagesModel) {
+            messagesModel->setToolStatusInfo(uuid, info);
+        } else {
+            qCWarning(TEXTAUTOGENERATETEXT_CORE_LOG) << "Impossible to find model for " << chatId;
+        }
+        Q_EMIT toolInProgress(info);
+    });
     return job;
 }
 

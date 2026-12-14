@@ -79,8 +79,7 @@ QVariant TextAutoGenerateMessagesModel::data(const QModelIndex &index, int role)
 
 QString TextAutoGenerateMessagesModel::generateToolStatus(const TextAutoGenerateMessage &m) const
 {
-    // TODO
-    return {};
+    return m.toolStatus();
 }
 
 QString TextAutoGenerateMessagesModel::generateModelInfo(const TextAutoGenerateMessage &m) const
@@ -534,6 +533,14 @@ QHash<int, QByteArray> TextAutoGenerateMessagesModel::roleNames() const
     roles.insert(AnswerUuidRole, "answeruuid"_ba);
     roles.insert(ToolStatusRole, "toolstatusrole"_ba);
     return roles;
+}
+
+void TextAutoGenerateMessagesModel::setToolStatusInfo(const QByteArray &uuid, const QString &statusInfo)
+{
+    if (const QModelIndex index = indexForUuid(uuid); index.isValid()) {
+        mMessages[index.row()].setToolStatus(statusInfo);
+        Q_EMIT dataChanged(index, index, {ToolStatusRole});
+    }
 }
 
 #include "moc_textautogeneratemessagesmodel.cpp"

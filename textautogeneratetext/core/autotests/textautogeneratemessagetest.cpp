@@ -40,7 +40,8 @@ void TextAutoGenerateMessageTest::shouldHaveDefaultValues()
 
     // 10/05/2025 => size 224
     QVERIFY(msg.toolExchange().isEmpty());
-    QCOMPARE(sizeof(TextAutoGenerateText::TextAutoGenerateMessage), 240);
+    QVERIFY(msg.toolStatus().isEmpty());
+    QCOMPARE(sizeof(TextAutoGenerateText::TextAutoGenerateMessage), 264);
 }
 
 void TextAutoGenerateMessageTest::shouldCheckFromString()

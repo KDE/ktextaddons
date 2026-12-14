@@ -258,6 +258,13 @@ public:
      * \return
      */
     [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
+
+    /*!
+     * \brief setToolStatusInfo
+     * \param uuid
+     * \param statusInfo
+     */
+    void setToolStatusInfo(const QByteArray &uuid, const QString &statusInfo);
 Q_SIGNALS:
     /*!
      * Emitted when the conversation is cleared.
