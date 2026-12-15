@@ -4,6 +4,7 @@
    SPDX-License-Identifier: LGPL-2.0-or-later
 */
 #include "textautogeneratetoolexchangedetailswidgettest.h"
+#include "debug/textautogeneratejsonplaintexteditwidget.h"
 #include "widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.h"
 #include <QLabel>
 #include <QListWidget>
@@ -59,10 +60,8 @@ void TextAutoGenerateToolExchangeDetailsWidgetTest::shouldHaveDefaultValues()
     QVERIFY(mIdLabel);
     QVERIFY(mIdLabel->text().isEmpty());
 
-    auto mArgumentsEdit = w.findChild<QPlainTextEdit *>(u"mArgumentsEdit"_s);
+    auto mArgumentsEdit = w.findChild<TextAutoGenerateText::TextAutoGenerateJsonPlainTextEditWidget *>(u"mArgumentsEdit"_s);
     QVERIFY(mArgumentsEdit);
-    QVERIFY(mArgumentsEdit->isReadOnly());
-    QVERIFY(mArgumentsEdit->toPlainText().isEmpty());
 
     auto mResultLabel = w.findChild<QLabel *>(u"mResultLabel"_s);
     QVERIFY(mResultLabel);
@@ -80,7 +79,7 @@ void TextAutoGenerateToolExchangeDetailsWidgetTest::shouldShowDetails()
     auto mListWidget = w.findChild<QListWidget *>(u"mListWidget"_s);
     auto mNameLabel = w.findChild<QLabel *>(u"mNameLabel"_s);
     auto mIdLabel = w.findChild<QLabel *>(u"mIdLabel"_s);
-    auto mArgumentsEdit = w.findChild<QPlainTextEdit *>(u"mArgumentsEdit"_s);
+    auto mArgumentsEdit = w.findChild<TextAutoGenerateText::TextAutoGenerateJsonPlainTextEditWidget *>(u"mArgumentsEdit"_s);
     auto mResultEdit = w.findChild<QPlainTextEdit *>(u"mResultEdit"_s);
 
     w.setToolExchangeDetails(
