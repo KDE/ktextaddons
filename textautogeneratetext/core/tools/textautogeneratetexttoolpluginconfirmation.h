@@ -5,7 +5,7 @@
 */
 #pragma once
 
-#include "textautogeneratetextcore_private_export.h"
+#include "textautogeneratetextcore_export.h"
 #include <QByteArray>
 #include <QList>
 #include <QString>
@@ -21,7 +21,7 @@ namespace TextAutoGenerateText
  * \brief Asks user before running a tool plugin which modifies data or runs commands.
  * \inmodule TextAutoGenerateText
  */
-class TEXTAUTOGENERATETEXTCORE_TESTS_EXPORT TextAutoGenerateTextToolPluginConfirmation
+class TEXTAUTOGENERATETEXTCORE_EXPORT TextAutoGenerateTextToolPluginConfirmation
 {
 public:
     enum class ToolConfirmation : uint8_t {
