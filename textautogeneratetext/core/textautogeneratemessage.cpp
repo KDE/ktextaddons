@@ -431,7 +431,13 @@ QString TextAutoGenerateMessage::generateToolExchangeHtml() const
     if (mToolExchange.isEmpty()) {
         return {};
     }
-    // TODO
+    QStringList toolNames;
+    toolNames.reserve(mToolExchange.count());
+    for (const auto &value : mToolExchange) {
+        toolNames.append(value["name"_L1].toString());
+    }
+    // mToolExchange.count()
+    //  TODO
     return {};
 }
 
