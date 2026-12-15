@@ -30,6 +30,7 @@ public:
     ~TextAutoGenerateJsonPlainTextEditWidget() override;
 
     void setPlainText(const QString &str);
+    [[nodiscard]] QString toPlainText() const;
 
 private:
     TextCustomEditor::PlainTextEditorWidget *const mPlainTextEdit;

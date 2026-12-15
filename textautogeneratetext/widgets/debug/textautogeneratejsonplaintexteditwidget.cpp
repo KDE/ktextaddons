@@ -52,4 +52,9 @@ void TextAutoGenerateJsonPlainTextEditWidget::setPlainText(const QString &str)
     mPlainTextEdit->setPlainText(str);
 }
 
+QString TextAutoGenerateJsonPlainTextEditWidget::toPlainText() const
+{
+    return mPlainTextEdit->toPlainText();
+}
+
 #include "moc_textautogeneratejsonplaintexteditwidget.cpp"
