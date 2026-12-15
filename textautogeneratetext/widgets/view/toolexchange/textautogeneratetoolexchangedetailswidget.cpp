@@ -51,6 +51,10 @@ TextAutoGenerateToolExchangeDetailsWidget::TextAutoGenerateToolExchangeDetailsWi
     mListWidget->setObjectName(u"mListWidget"_s);
     splitter->addWidget(mListWidget);
 
+    auto detailsSplitter = new QSplitter(Qt::Vertical, this);
+    detailsSplitter->setObjectName(u"detailsSplitter"_s);
+    splitter->addWidget(detailsSplitter);
+
     auto detailsWidget = new QWidget(splitter);
     detailsWidget->setObjectName(u"detailsWidget"_s);
     auto detailsLayout = new QVBoxLayout(detailsWidget);
@@ -67,19 +71,34 @@ TextAutoGenerateToolExchangeDetailsWidget::TextAutoGenerateToolExchangeDetailsWi
     formLayout->addRow(i18nc("@label", "Id:"), mIdLabel);
     detailsLayout->addLayout(formLayout);
 
-    auto argumentsLabel = new QLabel(i18nc("@label", "Arguments:"), detailsWidget);
+    auto argumentsWidget = new QWidget(this);
+    argumentsWidget->setObjectName(u"argumentsWidget"_s);
+
+    auto argumentsWidgetLayout = new QVBoxLayout(argumentsWidget);
+    argumentsWidgetLayout->setObjectName(u"argumentsWidgetLayout"_s);
+    argumentsWidgetLayout->setContentsMargins({});
+
+    auto argumentsLabel = new QLabel(i18nc("@label", "Arguments:"), argumentsWidget);
     argumentsLabel->setObjectName(u"argumentsLabel"_s);
-    detailsLayout->addWidget(argumentsLabel);
+    argumentsWidgetLayout->addWidget(argumentsLabel);
     mArgumentsEdit->setObjectName(u"mArgumentsEdit"_s);
-    detailsLayout->addWidget(mArgumentsEdit, 1);
+    argumentsWidgetLayout->addWidget(mArgumentsEdit, 1);
+    detailsLayout->addWidget(argumentsWidget);
+
+    // Result
+    auto resultWidget = new QWidget(this);
+    resultWidget->setObjectName(u"resultWidget"_s);
+    auto resultWidgetLayout = new QVBoxLayout(resultWidget);
+    resultWidgetLayout->setObjectName(u"resultWidgetLayout"_s);
+    resultWidgetLayout->setContentsMargins({});
 
     mResultLabel->setObjectName(u"mResultLabel"_s);
-    detailsLayout->addWidget(mResultLabel);
+    resultWidgetLayout->addWidget(mResultLabel);
     mResultEdit->setObjectName(u"mResultEdit"_s);
-    detailsLayout->addWidget(mResultEdit, 3);
+    resultWidgetLayout->addWidget(mResultEdit);
 
-    splitter->addWidget(detailsWidget);
-    splitter->setStretchFactor(1, 1);
+    detailsSplitter->addWidget(detailsWidget);
+    detailsSplitter->addWidget(resultWidget);
 
     connect(mListWidget, &QListWidget::currentRowChanged, this, &TextAutoGenerateToolExchangeDetailsWidget::slotCurrentRowChanged);
     slotCurrentRowChanged(-1);
