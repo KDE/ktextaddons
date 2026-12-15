@@ -339,6 +339,12 @@ public:
      */
     [[nodiscard]] static QJsonObject convertToolExchangeToChatJson(const QJsonObject &obj, ToolCallFormat format);
 
+    /*!
+     * \brief generateToolExchangeHtml
+     * \return
+     */
+    [[nodiscard]] QString generateToolExchangeHtml() const;
+
 private:
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void assignMessageStateValue(MessageState type, bool status);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT bool messageStateValue(MessageState type) const;

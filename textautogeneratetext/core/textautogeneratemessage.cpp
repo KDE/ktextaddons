@@ -426,6 +426,15 @@ void TextAutoGenerateMessage::setToolExchange(const QJsonArray &newToolExchange)
     mToolExchange = newToolExchange;
 }
 
+QString TextAutoGenerateMessage::generateToolExchangeHtml() const
+{
+    if (mToolExchange.isEmpty()) {
+        return {};
+    }
+    // TODO
+    return {};
+}
+
 void TextAutoGenerateMessage::appendToolExchange(const QString &content,
                                                  const QList<TextAutoGenerateText::TextAutoGenerateReply::ToolCallArgumentInfo> &toolCalls,
                                                  const QList<std::pair<QByteArray, QString>> &results)
