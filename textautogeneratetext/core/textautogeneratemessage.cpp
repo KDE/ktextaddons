@@ -448,19 +448,12 @@ QList<TextAutoGenerateToolExchange::ToolExchangeInfo> TextAutoGenerateMessage::t
     return {};
 }
 
-QString TextAutoGenerateMessage::generateToolExchangeHtml() const
+QList<TextAutoGenerateToolExchange::ToolExchangeDetails> TextAutoGenerateMessage::toolExchangeFullDetails() const
 {
-    const QList<TextAutoGenerateToolExchange::ToolExchangeInfo> infos = toolExchangeInfo();
-    if (infos.isEmpty()) {
-        return {};
+    if (mToolExchange) {
+        return mToolExchange->fullDetails();
     }
-    QStringList toolNames;
-    toolNames.reserve(infos.count());
-    for (const auto &info : infos) {
-        toolNames.append(info.name);
-    }
-    // TODO
-    return toolNames.join(u", "_s);
+    return {};
 }
 
 void TextAutoGenerateMessage::appendToolExchange(const QString &content,

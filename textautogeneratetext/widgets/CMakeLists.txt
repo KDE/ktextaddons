@@ -133,7 +133,13 @@ target_sources(
         view/delegate/textautogenerateattachmentdelegatehelperfile.h
         view/delegate/textautogeneratelistviewmessagebasedelegate.h
         view/delegate/textautogeneratelistviewmessagebasedelegate.cpp
+        view/delegate/textautogeneratetoolexchangedelegatehelper.h
+        view/delegate/textautogeneratetoolexchangedelegatehelper.cpp
         view/lrucache.h
+        view/toolexchange/textautogeneratetoolexchangedetailsdialog.h
+        view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp
+        view/toolexchange/textautogeneratetoolexchangedetailswidget.h
+        view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp
         view/images/textautogenerateshowimagedialog.h
         view/images/textautogenerateshowimagedialog.cpp
         view/images/textautogenerateshowimagewidget.h

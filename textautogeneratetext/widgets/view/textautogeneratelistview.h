@@ -66,6 +66,7 @@ private:
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotRefreshMessage(const QByteArray &currentIdentifier, const QByteArray &previousIdentifier, int index);
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotUpdateColors();
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotForkRequested(const QModelIndex &index);
+    TEXTAUTOGENERATETEXT_NO_EXPORT void slotShowToolExchangeDetails(const QModelIndex &index, int toolIndex);
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateCurrentModel();
     [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QByteArray displayedChatId() const;
     QByteArray mMessageIdBeingEdited;

@@ -21,4 +21,6 @@ private Q_SLOTS:
     void shouldRebuildInfoFromJson();
     void shouldMatchResultByNameWithoutId();
     void shouldCompareOnlyExchange();
+    void shouldReturnFullDetails();
+    void shouldReturnFullDetailsWithoutId();
 };

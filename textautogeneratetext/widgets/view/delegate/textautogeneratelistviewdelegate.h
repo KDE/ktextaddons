@@ -11,6 +11,7 @@
 class QListView;
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateToolExchangeDelegateHelper;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateListViewDelegate
  * \inmodule TextAutoGenerateText
@@ -115,6 +116,10 @@ Q_SIGNALS:
     /*!
      */
     void information(const QString &str);
+    /*!
+     * Emitted to show full details of tools of message \a index, starting with tool \a toolIndex.
+     */
+    void showToolExchangeDetails(const QModelIndex &index, int toolIndex);
 
 private:
     struct MessageLayout {
@@ -162,6 +167,9 @@ private:
         QRect toolStatusRect;
         QString toolStatus;
 
+        // Tool exchange
+        QRect toolExchangeRect;
+
         // Attachment Rect
         QList<QRect> attachmentsRectList;
     };
@@ -190,6 +198,7 @@ private:
     const QIcon mRemoveIcon;
     const QIcon mTextToSpeechIcon;
     const QIcon mForkIcon;
+    TextAutoGenerateToolExchangeDelegateHelper *const mHelperToolExchange;
 
     QColor mEditingColorMode;
 

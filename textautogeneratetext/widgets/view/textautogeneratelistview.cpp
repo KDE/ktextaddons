@@ -12,6 +12,7 @@
 #include "textautogeneratemessagewaitingansweranimation.h"
 #include "textautogenerateselectedmessagebackgroundanimation.h"
 #include "textautogeneratetextwidget_animation_debug.h"
+#include "toolexchange/textautogeneratetoolexchangedetailsdialog.h"
 #include <QMouseEvent>
 #include <QScrollBar>
 
@@ -54,6 +55,7 @@ TextAutoGenerateListView::TextAutoGenerateListView(TextAutoGenerateText::TextAut
     connect(delegate, &TextAutoGenerateListViewDelegate::refreshRequested, this, &TextAutoGenerateListView::slotRefreshRequested);
     connect(delegate, &TextAutoGenerateListViewDelegate::removeMessage, this, &TextAutoGenerateListView::slotRemoveRequested);
     connect(delegate, &TextAutoGenerateListViewDelegate::forkRequested, this, &TextAutoGenerateListView::slotForkRequested);
+    connect(delegate, &TextAutoGenerateListViewDelegate::showToolExchangeDetails, this, &TextAutoGenerateListView::slotShowToolExchangeDetails);
 #if HAVE_KTEXTADDONS_TEXT_TO_SPEECH_SUPPORT
     connect(delegate, &TextAutoGenerateListViewDelegate::textToSpeechRequested, this, &TextAutoGenerateListView::slotTextToSpeechRequested);
     connect(delegate, &TextAutoGenerateListViewDelegate::stopTextToSpeechRequested, this, &TextAutoGenerateListView::slotStopTextToSpeechRequested);
@@ -119,6 +121,17 @@ void TextAutoGenerateListView::slotForkRequested(const QModelIndex &index)
         const QByteArray chatId = displayedChatId();
         mManager->forkDiscussionUntilMessage(chatId, uuid);
     }
+}
+
+void TextAutoGenerateListView::slotShowToolExchangeDetails(const QModelIndex &index, int toolIndex)
+{
+    const TextAutoGenerateMessage *message = index.data(TextAutoGenerateMessagesModel::MessagePointer).value<TextAutoGenerateMessage *>();
+    if (!message) {
+        return;
+    }
+    TextAutoGenerateToolExchangeDetailsDialog dlg(this);
+    dlg.setToolExchangeDetails(message->toolExchangeFullDetails(), toolIndex);
+    dlg.exec();
 }
 
 void TextAutoGenerateListView::slotRemoveRequested(const QModelIndex &index)

@@ -335,6 +335,10 @@ public:
      * Summary of each tool call (computed once when tool exchange changes), used for display.
      */
     [[nodiscard]] QList<TextAutoGenerateToolExchange::ToolExchangeInfo> toolExchangeInfo() const;
+    /*!
+     * Full information of each tool call, used to show details (computed on each call).
+     */
+    [[nodiscard]] QList<TextAutoGenerateToolExchange::ToolExchangeDetails> toolExchangeFullDetails() const;
 
     /*!
      * Convert message (tool exchange and content) to messages sent to LLM.
@@ -344,12 +348,6 @@ public:
      * Convert an element of tool exchange to a message for LLM using \a format
      */
     [[nodiscard]] static QJsonObject convertToolExchangeToChatJson(const QJsonObject &obj, ToolCallFormat format);
-
-    /*!
-     * \brief generateToolExchangeHtml
-     * \return
-     */
-    [[nodiscard]] QString generateToolExchangeHtml() const;
 
     [[nodiscard]] bool toolExchangeExpanded() const;
     void setToolExchangeExpanded(bool newToolExchangeExpanded);

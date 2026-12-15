@@ -23,6 +23,17 @@ namespace
     }
     return str;
 }
+
+[[nodiscard]] bool isToolResult(const QJsonObject &obj)
+{
+    return obj.value("role"_L1).toString() == "tool"_L1;
+}
+
+// Ollama doesn't generate id: result belongs to first call with same name without result
+[[nodiscard]] bool resultMatchesCall(const QString &resultId, const QString &resultName, const QString &callId, const QString &callName)
+{
+    return resultId.isEmpty() ? callName == resultName : callId == resultId;
+}
 }
 
 bool TextAutoGenerateToolExchange::ToolExchangeInfo::hasResult() const
@@ -33,6 +44,11 @@ bool TextAutoGenerateToolExchange::ToolExchangeInfo::hasResult() const
 bool TextAutoGenerateToolExchange::ToolExchangeInfo::operator==(const ToolExchangeInfo &other) const
 {
     return id == other.id && name == other.name && arguments == other.arguments && resultPreview == other.resultPreview && resultSize == other.resultSize;
+}
+
+bool TextAutoGenerateToolExchange::ToolExchangeDetails::operator==(const ToolExchangeDetails &other) const
+{
+    return id == other.id && name == other.name && arguments == other.arguments && result == other.result && hasResult == other.hasResult;
 }
 
 TextAutoGenerateToolExchange::TextAutoGenerateToolExchange()
@@ -100,12 +116,11 @@ void TextAutoGenerateToolExchange::appendEntry(const QJsonObject &obj)
 
 void TextAutoGenerateToolExchange::updateInfo(const QJsonObject &obj)
 {
-    if (obj.value("role"_L1).toString() == "tool"_L1) {
-        // Ollama doesn't generate id: use name of first call without result
+    if (isToolResult(obj)) {
         const QString id = obj.value("tool_call_id"_L1).toString();
         const QString name = obj.value("name"_L1).toString();
         for (auto &info : mToolExchangeInfo) {
-            if (!info.hasResult() && (id.isEmpty() ? info.name == name : info.id == id)) {
+            if (!info.hasResult() && resultMatchesCall(id, name, info.id, info.name)) {
                 const QString content = obj.value("content"_L1).toString();
                 info.resultPreview = preview(content);
                 info.resultSize = content.size();
@@ -130,6 +145,37 @@ QList<TextAutoGenerateToolExchange::ToolExchangeInfo> TextAutoGenerateToolExchan
     return mToolExchangeInfo;
 }
 
+QList<TextAutoGenerateToolExchange::ToolExchangeDetails> TextAutoGenerateToolExchange::fullDetails() const
+{
+    QList<ToolExchangeDetails> detailsList;
+    detailsList.reserve(mToolExchangeInfo.count());
+    for (const auto &value : mToolExchange) {
+        const QJsonObject obj = value.toObject();
+        if (isToolResult(obj)) {
+            const QString id = obj.value("tool_call_id"_L1).toString();
+            const QString name = obj.value("name"_L1).toString();
+            for (auto &details : detailsList) {
+                if (!details.hasResult && resultMatchesCall(id, name, details.id, details.name)) {
+                    details.result = obj.value("content"_L1).toString();
+                    details.hasResult = true;
+                    break;
+                }
+            }
+            continue;
+        }
+        const QJsonArray calls = obj.value("tool_calls"_L1).toArray();
+        for (const auto &callValue : calls) {
+            const QJsonObject call = callValue.toObject();
+            ToolExchangeDetails details;
+            details.id = call.value("id"_L1).toString();
+            details.name = call.value("name"_L1).toString();
+            details.arguments = QString::fromUtf8(QJsonDocument(call.value("arguments"_L1).toObject()).toJson(QJsonDocument::Indented)).trimmed();
+            detailsList.append(std::move(details));
+        }
+    }
+    return detailsList;
+}
+
 bool TextAutoGenerateToolExchange::isEmpty() const
 {
     return mToolExchange.isEmpty();
@@ -147,6 +193,16 @@ QDebug operator<<(QDebug d, const TextAutoGenerateText::TextAutoGenerateToolExch
     d.space() << "arguments:" << t.arguments;
     d.space() << "resultPreview:" << t.resultPreview;
     d.space() << "resultSize:" << t.resultSize;
+    return d;
+}
+
+QDebug operator<<(QDebug d, const TextAutoGenerateText::TextAutoGenerateToolExchange::ToolExchangeDetails &t)
+{
+    d.space() << "id:" << t.id;
+    d.space() << "name:" << t.name;
+    d.space() << "arguments:" << t.arguments;
+    d.space() << "result:" << t.result;
+    d.space() << "hasResult:" << t.hasResult;
     return d;
 }
 

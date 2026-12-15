@@ -118,3 +118,58 @@ void TextAutoGenerateToolExchangeTest::shouldCompareOnlyExchange()
     second.setToolExchange(first.toolExchange());
     QVERIFY(first == second);
 }
+
+void TextAutoGenerateToolExchangeTest::shouldReturnFullDetails()
+{
+    QVERIFY(TextAutoGenerateToolExchange().fullDetails().isEmpty());
+
+    const TextAutoGenerateToolExchange::ToolExchangeDetails defaultDetails;
+    QVERIFY(defaultDetails.id.isEmpty());
+    QVERIFY(defaultDetails.name.isEmpty());
+    QVERIFY(defaultDetails.arguments.isEmpty());
+    QVERIFY(defaultDetails.result.isEmpty());
+    QVERIFY(!defaultDetails.hasResult);
+
+    const QString bigResult = u"line1\nline2 "_s + QString(1000, u'x');
+    TextAutoGenerateToolExchange exchange;
+    exchange.appendToolExchange(u"Let me check"_s,
+                                {toolCall("call_1"_ba, "read"_ba, QJsonObject{{"path"_L1, u"/tmp/foo"_s}}), toolCall("call_2"_ba, "time"_ba, {})},
+                                {{"call_2"_ba, u"10:00"_s}, {"call_1"_ba, bigResult}});
+    // A tool call without result yet
+    exchange.appendToolExchange({}, {toolCall("call_3"_ba, "weather"_ba, {})}, {});
+
+    const auto detailsList = exchange.fullDetails();
+    QCOMPARE(detailsList.count(), 3);
+    QCOMPARE(detailsList.at(0).id, u"call_1"_s);
+    QCOMPARE(detailsList.at(0).name, u"read"_s);
+    QCOMPARE(detailsList.at(0).arguments, u"{\n    \"path\": \"/tmp/foo\"\n}"_s);
+    // Result is not truncated
+    QCOMPARE(detailsList.at(0).result, bigResult);
+    QVERIFY(detailsList.at(0).hasResult);
+    QCOMPARE(detailsList.at(1).name, u"time"_s);
+    QCOMPARE(detailsList.at(1).arguments, u"{\n}"_s);
+    QCOMPARE(detailsList.at(1).result, u"10:00"_s);
+    QVERIFY(detailsList.at(1).hasResult);
+    QCOMPARE(detailsList.at(2).name, u"weather"_s);
+    QVERIFY(!detailsList.at(2).hasResult);
+    QVERIFY(detailsList.at(2).result.isEmpty());
+
+    // Same as summary
+    QCOMPARE(detailsList.count(), exchange.toolExchangeInfo().count());
+}
+
+void TextAutoGenerateToolExchangeTest::shouldReturnFullDetailsWithoutId()
+{
+    // Ollama doesn't generate tool call id: same tool called twice
+    TextAutoGenerateToolExchange exchange;
+    exchange.appendToolExchange(
+        {},
+        {toolCall({}, "weather"_ba, QJsonObject{{"city"_L1, u"Paris"_s}}), toolCall({}, "weather"_ba, QJsonObject{{"city"_L1, u"Rome"_s}})},
+        {{{}, u"Sunny"_s}, {{}, u"Rainy"_s}});
+    const auto detailsList = exchange.fullDetails();
+    QCOMPARE(detailsList.count(), 2);
+    QVERIFY(detailsList.at(0).arguments.contains(u"Paris"_s));
+    QCOMPARE(detailsList.at(0).result, u"Sunny"_s);
+    QVERIFY(detailsList.at(1).arguments.contains(u"Rome"_s));
+    QCOMPARE(detailsList.at(1).result, u"Rainy"_s);
+}
