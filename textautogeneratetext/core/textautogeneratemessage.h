@@ -12,6 +12,7 @@
 #include <TextAutoGenerateText/TextAutoGenerateAttachments>
 #include <TextAutoGenerateText/TextAutoGenerateReply>
 #include <TextAutoGenerateText/TextAutoGenerateTextReplyInfo>
+#include <TextAutoGenerateText/TextAutoGenerateToolExchange>
 
 class QDebug;
 namespace TextAutoGenerateText
@@ -330,6 +331,10 @@ public:
     void appendToolExchange(const QString &content,
                             const QList<TextAutoGenerateText::TextAutoGenerateReply::ToolCallArgumentInfo> &toolCalls,
                             const QList<std::pair<QByteArray, QString>> &results);
+    /*!
+     * Summary of each tool call (computed once when tool exchange changes), used for display.
+     */
+    [[nodiscard]] QList<TextAutoGenerateToolExchange::ToolExchangeInfo> toolExchangeInfo() const;
 
     /*!
      * Convert message (tool exchange and content) to messages sent to LLM.
@@ -354,6 +359,7 @@ private:
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT bool messageStateValue(MessageState type) const;
     QSharedDataPointer<TextAutoGenerateAnswerInfo> mMessageInfo;
     QSharedDataPointer<TextAutoGenerateAttachments> mMessageAttachments;
+    QSharedDataPointer<TextAutoGenerateToolExchange> mToolExchange;
     QByteArray mAnswerUuid;
     QByteArray mUuid;
     QString mContent;
@@ -362,7 +368,6 @@ private:
     QString mToolStatus;
     TextAutoGenerateMessage::Sender mSender = TextAutoGenerateMessage::Sender::Unknown;
     TextAutoGenerateText::TextAutoGenerateTextReplyInfo mInfo;
-    QJsonArray mToolExchange;
 
     MessageStates mMessageStates = MessageStates(MessageState::None);
     int mNumberOfTextSearched = -1;

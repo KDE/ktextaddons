@@ -99,6 +99,8 @@ target_sources(
         textautogeneratemessage.cpp
         textautogenerateanswerinfo.h
         textautogenerateanswerinfo.cpp
+        textautogeneratetoolexchange.h
+        textautogeneratetoolexchange.cpp
         textautogenerateattachment.h
         textautogenerateattachment.cpp
         textautogenerateattachments.h
@@ -314,6 +316,7 @@ ecm_generate_headers(TextAutoGenerateText_Camelcasestextautogeneratetextcore_HEA
     TextAutoGenerateManager
     TextAutoGenerateMessage
     TextAutoGenerateAnswerInfo
+    TextAutoGenerateToolExchange
     TextAutoGenerateAttachment
     TextAutoGenerateAttachments
     TextAutoGenerateChat

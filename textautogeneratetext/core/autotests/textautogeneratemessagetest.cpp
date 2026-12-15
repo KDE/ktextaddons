@@ -41,6 +41,7 @@ void TextAutoGenerateMessageTest::shouldHaveDefaultValues()
 
     // 10/05/2025 => size 224
     QVERIFY(msg.toolExchange().isEmpty());
+    QVERIFY(msg.toolExchangeInfo().isEmpty());
     QVERIFY(msg.toolStatus().isEmpty());
     QCOMPARE(sizeof(TextAutoGenerateText::TextAutoGenerateMessage), 264);
 }
@@ -267,6 +268,9 @@ void TextAutoGenerateMessageTest::shouldSerializeToolExchange()
     const TextAutoGenerateText::TextAutoGenerateMessage output =
         TextAutoGenerateText::TextAutoGenerateMessage::deserialize(QCborValue::fromCbor(ba).toMap().toJsonObject());
     QCOMPARE(output.toolExchange(), message.toolExchange());
+    QCOMPARE(output.toolExchangeInfo(), message.toolExchangeInfo());
+    QCOMPARE(output.toolExchangeInfo().count(), 1);
+    QCOMPARE(output.toolExchangeInfo().constFirst().resultPreview, u"Sunny"_s);
     QCOMPARE(message, output);
 }
 

@@ -71,6 +71,7 @@ QDebug operator<<(QDebug d, const TextAutoGenerateText::TextAutoGenerateMessage 
     if (t.messageAttachments()) {
         d.space() << "Message Attachments:" << *t.messageAttachments();
     }
+    d.space() << "toolExchangeInfo:" << t.toolExchangeInfo();
 
     return d;
 }
@@ -133,7 +134,7 @@ void TextAutoGenerateMessage::setInProgress(bool newInProgress)
 bool TextAutoGenerateMessage::operator==(const TextAutoGenerateMessage &other) const
 {
     bool result = other.mUuid == mUuid && other.inProgress() == inProgress() && other.mSender == mSender && other.mDateTime == mDateTime
-        && other.mContent == mContent && other.mAnswerUuid == mAnswerUuid && other.editingMode() == editingMode() && other.mToolExchange == mToolExchange;
+        && other.mContent == mContent && other.mAnswerUuid == mAnswerUuid && other.editingMode() == editingMode() && other.toolExchange() == toolExchange();
     if (!result) {
         return false;
     }
@@ -326,8 +327,8 @@ QJsonObject TextAutoGenerateMessage::serializeToJson(const TextAutoGenerateMessa
     if (const auto msgInfo = msg.info(); msgInfo.isValid()) {
         o["replyInfo"_L1] = TextAutoGenerateText::TextAutoGenerateTextReplyInfo::serialize(msgInfo);
     }
-    if (!msg.mToolExchange.isEmpty()) {
-        o["toolExchange"_L1] = msg.mToolExchange;
+    if (msg.mToolExchange && !msg.mToolExchange->isEmpty()) {
+        o["toolExchange"_L1] = msg.mToolExchange->toolExchange();
         o["toolExchangeExpanded"_L1] = msg.toolExchangeExpanded();
     }
     return o;
@@ -421,26 +422,42 @@ QJsonObject TextAutoGenerateMessage::convertToOllamaChatJson(bool hasSystemMessa
 
 QJsonArray TextAutoGenerateMessage::toolExchange() const
 {
-    return mToolExchange;
+    if (mToolExchange) {
+        return mToolExchange->toolExchange();
+    }
+    return {};
 }
 
 void TextAutoGenerateMessage::setToolExchange(const QJsonArray &newToolExchange)
 {
-    mToolExchange = newToolExchange;
+    if (newToolExchange.isEmpty()) {
+        mToolExchange.reset();
+        return;
+    }
+    if (!mToolExchange) {
+        mToolExchange = new TextAutoGenerateToolExchange;
+    }
+    mToolExchange->setToolExchange(newToolExchange);
+}
+
+QList<TextAutoGenerateToolExchange::ToolExchangeInfo> TextAutoGenerateMessage::toolExchangeInfo() const
+{
+    if (mToolExchange) {
+        return mToolExchange->toolExchangeInfo();
+    }
+    return {};
 }
 
 QString TextAutoGenerateMessage::generateToolExchangeHtml() const
 {
-    if (mToolExchange.isEmpty()) {
+    const QList<TextAutoGenerateToolExchange::ToolExchangeInfo> infos = toolExchangeInfo();
+    if (infos.isEmpty()) {
         return {};
     }
     QStringList toolNames;
-    toolNames.reserve(mToolExchange.count());
-    for (const auto &value : mToolExchange) {
-        const QJsonObject obj = value.toObject();
-        if (obj["role"_L1].toString() == "tool"_L1) {
-            toolNames.append(obj["name"_L1].toString());
-        }
+    toolNames.reserve(infos.count());
+    for (const auto &info : infos) {
+        toolNames.append(info.name);
     }
     // TODO
     return toolNames.join(u", "_s);
@@ -450,25 +467,10 @@ void TextAutoGenerateMessage::appendToolExchange(const QString &content,
                                                  const QList<TextAutoGenerateText::TextAutoGenerateReply::ToolCallArgumentInfo> &toolCalls,
                                                  const QList<std::pair<QByteArray, QString>> &results)
 {
-    QJsonArray calls;
-    for (const auto &toolCall : toolCalls) {
-        calls.append(QJsonObject{
-            {"id"_L1, QString::fromLatin1(toolCall.id)},
-            {"name"_L1, QString::fromLatin1(toolCall.toolName)},
-            {"arguments"_L1, toolCall.arguments},
-        });
+    if (!mToolExchange) {
+        mToolExchange = new TextAutoGenerateToolExchange;
     }
-    mToolExchange.append(QJsonObject{{"role"_L1, u"assistant"_s}, {"content"_L1, content}, {"tool_calls"_L1, calls}});
-    for (int i = 0; i < results.count(); ++i) {
-        // Results are in same order as tool calls
-        const QByteArray name = i < toolCalls.count() ? toolCalls.at(i).toolName : QByteArray();
-        mToolExchange.append(QJsonObject{
-            {"role"_L1, u"tool"_s},
-            {"tool_call_id"_L1, QString::fromLatin1(results.at(i).first)},
-            {"name"_L1, QString::fromLatin1(name)},
-            {"content"_L1, results.at(i).second},
-        });
-    }
+    mToolExchange->appendToolExchange(content, toolCalls, results);
 }
 
 QJsonObject TextAutoGenerateMessage::convertToolExchangeToChatJson(const QJsonObject &obj, ToolCallFormat format)
@@ -513,7 +515,7 @@ QJsonObject TextAutoGenerateMessage::convertToolExchangeToChatJson(const QJsonOb
 QList<QJsonObject> TextAutoGenerateMessage::convertToChatJson(bool hasSystemMessageSupport, bool hasTextOnlySupport, ToolCallFormat format) const
 {
     QList<QJsonObject> list;
-    for (const auto &value : mToolExchange) {
+    for (const auto &value : toolExchange()) {
         list.append(convertToolExchangeToChatJson(value.toObject(), format));
     }
     if (QJsonObject obj = convertToOllamaChatJson(hasSystemMessageSupport, hasTextOnlySupport); !obj.isEmpty()) {
