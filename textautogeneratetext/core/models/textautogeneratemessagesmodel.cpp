@@ -229,7 +229,7 @@ void TextAutoGenerateMessagesModel::addMessage(const TextAutoGenerateMessage &ms
     beginInsertRows(QModelIndex(), mMessages.count(), mMessages.count());
     mMessages.append(msg);
     if (msg.sender() == TextAutoGenerateMessage::Sender::Assistant) {
-        auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
+        const auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
             const QModelIndex index = createIndex(rowNumber, 0);
             Q_EMIT dataChanged(index, index, roles);
         };
@@ -252,7 +252,7 @@ QByteArray TextAutoGenerateMessagesModel::editMessage(const QByteArray &uuid, co
         // Update date time
         const auto dt = QDateTime::currentSecsSinceEpoch();
         (*it).setDateTime(dt);
-        auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
+        const auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
             const QModelIndex index = createIndex(rowNumber, 0);
             Q_EMIT dataChanged(index, index, roles);
         };
@@ -307,7 +307,7 @@ void TextAutoGenerateMessagesModel::updateMessageInfo(const QByteArray &uuid, co
     if (auto it = findMessage(uuid); it != mMessages.end()) {
         (*it).setMessageInfo(messageInfo);
         const int i = std::distance(mMessages.begin(), it);
-        auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
+        const auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
             const QModelIndex index = createIndex(rowNumber, 0);
             Q_EMIT dataChanged(index, index, roles);
         };
@@ -374,7 +374,7 @@ void TextAutoGenerateMessagesModel::changeTextToSpeechInProgress(const QByteArra
     if (auto it = findMessage(uuid); it != mMessages.end()) {
         (*it).setTextToSpeechInProgress(inProgress);
         const int i = std::distance(mMessages.begin(), it);
-        auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
+        const auto emitChanged = [this](int rowNumber, const QList<int> &roles = QList<int>()) {
             const QModelIndex index = createIndex(rowNumber, 0);
             Q_EMIT dataChanged(index, index, roles);
         };
