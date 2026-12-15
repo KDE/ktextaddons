@@ -47,6 +47,16 @@ void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks_data()
     QTest::newRow("text-between-links") << u"bla [a](http://www.kde.org) foo [b](http://www.kde.org/b) bar"_s
                                         << u"<p>{bla }<a href=\"http://www.kde.org\">a</a>{ foo }<a href=\"http://www.kde.org/b\">b</a>{ bar}</p>\n"_s;
     QTest::newRow("url-tilde") << u"https://example.org/a~b~c"_s << u"<p>{https://example.org/a~b~c}</p>\n"_s;
+    QTest::newRow("url-tilde-after-slash") << u"see http://a.com/~x and c~ d"_s << u"<p>{see http://a.com/~x and c~ d}</p>\n"_s;
+    QTest::newRow("strikeout-intraword") << u"~foo~bar"_s << u"<p><s>{foo}</s>{bar}</p>\n"_s;
+    QTest::newRow("strikeout-around-url") << u"~a~ http://a.com/~x"_s << u"<p><s>{a}</s>{ http://a.com/~x}</p>\n"_s;
+    QTest::newRow("strikeout-ending-in-url") << u"~http://a.com~"_s << u"<p><s>{http://a.com}</s></p>\n"_s;
+    QTest::newRow("strikeout-ending-inside-url") << u"~http://a.com/x~y~"_s << u"<p><s>{http://a.com/x}</s>{y~}</p>\n"_s;
+    QTest::newRow("strikeout-in-link-label") << u"[~a~](http://kde.org)"_s << u"<p><a href=\"http://kde.org\"><s>{a}</s></a></p>\n"_s;
+    QTest::newRow("strikeout-before-url") << u"~a~(http://kde.org)"_s << u"<p><s>{a}</s>{(http://kde.org)}</p>\n"_s;
+    QTest::newRow("strikeout-after-link") << u"[a](http://kde.org)~b~"_s << u"<p><a href=\"http://kde.org\">a</a><s>{b}</s></p>\n"_s;
+    QTest::newRow("strikeout-after-code") << u"`http://x`~a~"_s << u"<p>{`http://x`}<s>{a}</s></p>\n"_s;
+    QTest::newRow("strikeout-after-autolink") << u"<http://a.com>~b~"_s << u"<p><a href=\"http://a.com\">http://a.com</a><s>{b}</s></p>\n"_s;
 }
 
 void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks()

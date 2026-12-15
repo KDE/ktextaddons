@@ -69,6 +69,10 @@ typedef struct {
     bufsize_t backticks[MAXBACKTICKS + 1];
     bool scanned_for_backticks;
     bool no_link_openers;
+    // state of is_in_bare_url()
+    bufsize_t url_boundary;
+    bufsize_t url_scan_pos;
+    bufsize_t url_pos;
 } subject;
 
 static inline bool S_is_line_end_char(char c)
@@ -212,6 +216,9 @@ static void subject_from_buf(cmark_mem *mem, int line_number, int block_offset, 
     }
     e->scanned_for_backticks = false;
     e->no_link_openers = true;
+    e->url_boundary = 0;
+    e->url_scan_pos = 0;
+    e->url_pos = -1;
 }
 
 static inline int isbacktick(int c)
@@ -427,6 +434,23 @@ static cmark_node *handle_backticks(subject *subj, int options)
     }
 }
 
+// Returns whether pos is inside a bare URL, i.e. after a "scheme://" in the
+// same run of non-space text, not counting text already parsed as another
+// inline.
+static bool is_in_bare_url(subject *subj, bufsize_t pos)
+{
+    for (; subj->url_scan_pos < pos; subj->url_scan_pos++) {
+        const bufsize_t i = subj->url_scan_pos;
+        if (cmark_isspace(peek_at(subj, i))) {
+            subj->url_pos = -1;
+        } else if (subj->url_pos == -1 && i > subj->url_boundary && i + 3 <= subj->input.len
+                   && memcmp(subj->input.data + i, "://", 3) == 0 && cmark_isalpha(peek_at(subj, i - 1))) {
+            subj->url_pos = i;
+        }
+    }
+    return subj->url_pos != -1;
+}
+
 // Scan ***, **, or * and return number scanned, or 0.
 // Advances position.
 static int scan_delims(subject *subj, unsigned char c, bool *can_open, bool *can_close)
@@ -472,11 +496,15 @@ static int scan_delims(subject *subj, unsigned char c, bool *can_open, bool *can
     right_flanking = numdelims > 0 && !cmark_utf8proc_is_space(before_char)
         && (!cmark_utf8proc_is_punctuation_or_symbol(before_char) || cmark_utf8proc_is_space(after_char)
             || cmark_utf8proc_is_punctuation_or_symbol(after_char));
-    if (c == '_' || c == '~') {
+    if (c == '_') {
         *can_open = left_flanking && (!right_flanking || cmark_utf8proc_is_punctuation_or_symbol(before_char));
         *can_close = right_flanking && (!left_flanking || cmark_utf8proc_is_punctuation_or_symbol(after_char));
     } else if (c == '\'' || c == '"') {
         *can_open = left_flanking && (!right_flanking || before_char == '(' || before_char == '[') && before_char != ']' && before_char != ')';
+        *can_close = right_flanking;
+    } else if (c == '~') {
+        // RC never starts a strikeout inside a URL, but a ~ in it can end one started before
+        *can_open = left_flanking && !is_in_bare_url(subj, subj->pos - numdelims);
         *can_close = right_flanking;
     } else {
         *can_open = left_flanking;
@@ -1395,6 +1423,12 @@ static int parse_inline(subject *subj, cmark_node *parent, int options)
         }
 
         new_inl = make_str(subj, startpos, endpos - 1, contents);
+    }
+    if (new_inl == NULL || new_inl->type != CMARK_NODE_TEXT) {
+        // a link, code span, autolink or HTML ends any bare URL
+        subj->url_boundary = subj->pos;
+        subj->url_scan_pos = subj->pos;
+        subj->url_pos = -1;
     }
     if (new_inl != NULL) {
         append_child(parent, new_inl);
