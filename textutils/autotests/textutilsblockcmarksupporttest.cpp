@@ -46,6 +46,7 @@ void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks_data()
     QTest::newRow("text-after-link") << u"[a](http://www.kde.org) foo"_s << u"<p><a href=\"http://www.kde.org\">a</a>{ foo}</p>\n"_s;
     QTest::newRow("text-between-links") << u"bla [a](http://www.kde.org) foo [b](http://www.kde.org/b) bar"_s
                                         << u"<p>{bla }<a href=\"http://www.kde.org\">a</a>{ foo }<a href=\"http://www.kde.org/b\">b</a>{ bar}</p>\n"_s;
+    QTest::newRow("url-tilde") << u"https://example.org/a~b~c"_s << u"<p>{https://example.org/a~b~c}</p>\n"_s;
 }
 
 void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks()

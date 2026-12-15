@@ -472,7 +472,7 @@ static int scan_delims(subject *subj, unsigned char c, bool *can_open, bool *can
     right_flanking = numdelims > 0 && !cmark_utf8proc_is_space(before_char)
         && (!cmark_utf8proc_is_punctuation_or_symbol(before_char) || cmark_utf8proc_is_space(after_char)
             || cmark_utf8proc_is_punctuation_or_symbol(after_char));
-    if (c == '_') {
+    if (c == '_' || c == '~') {
         *can_open = left_flanking && (!right_flanking || cmark_utf8proc_is_punctuation_or_symbol(before_char));
         *can_close = right_flanking && (!left_flanking || cmark_utf8proc_is_punctuation_or_symbol(after_char));
     } else if (c == '\'' || c == '"') {
