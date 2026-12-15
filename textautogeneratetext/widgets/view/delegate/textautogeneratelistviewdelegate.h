@@ -158,6 +158,10 @@ private:
         // Fork Icon
         QRect forkIconRect;
 
+        // Tool status
+        QRect toolStatusRect;
+        QString toolStatus;
+
         // Attachment Rect
         QList<QRect> attachmentsRectList;
     };
@@ -175,6 +179,7 @@ private:
     [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT int buttonIconSize(const QStyleOptionViewItem &option) const;
     TEXTAUTOGENERATETEXT_NO_EXPORT void
     drawInProgressIndicator(QPainter *painter, const QModelIndex &index, const QStyleOptionViewItem &option, const MessageLayout &layout) const;
+    TEXTAUTOGENERATETEXT_NO_EXPORT void drawToolStatus(QPainter *painter, const QStyleOptionViewItem &option, const MessageLayout &layout) const;
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotUpdateColors();
 
     const QIcon mEditedIcon;

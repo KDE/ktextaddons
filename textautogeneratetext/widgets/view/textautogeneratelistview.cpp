@@ -332,7 +332,8 @@ void TextAutoGenerateListView::setModel(QAbstractItemModel *newModel)
         connect(verticalScrollBar(), &QScrollBar::rangeChanged, this, &TextAutoGenerateListView::maybeScrollToBottom, Qt::UniqueConnection);
 
         connect(newModel, &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &topLeft, const QModelIndex &, const QList<int> &roles) {
-            if (roles.contains(TextAutoGenerateMessagesModel::MessageHtmlGeneratedRole) || roles.contains(TextAutoGenerateMessagesModel::FinishedRole)) {
+            if (roles.contains(TextAutoGenerateMessagesModel::MessageHtmlGeneratedRole) || roles.contains(TextAutoGenerateMessagesModel::FinishedRole)
+                || roles.contains(TextAutoGenerateMessagesModel::ToolStatusRole)) {
                 if (const QByteArray uuid = topLeft.data(TextAutoGenerateMessagesModel::UuidRole).toByteArray(); !uuid.isEmpty()) {
                     mDelegate->removeMessageCache(uuid);
                 }
