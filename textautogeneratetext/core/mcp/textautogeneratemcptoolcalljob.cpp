@@ -73,7 +73,7 @@ void TextAutoGenerateMcpToolCallJob::start()
                     return;
                 }
                 if (const auto statusMessage = task.statusMessage(); statusMessage.has_value() && !statusMessage->isEmpty()) {
-                    Q_EMIT toolInProgress(i18n("Calling tool \"%1\": %2", name, *statusMessage));
+                    Q_EMIT toolInProgress(i18nc("%1: tool name, %2: status message", "%1: %2", name, *statusMessage));
                 }
             });
     // Server stopped before answering
@@ -93,7 +93,7 @@ void TextAutoGenerateMcpToolCallJob::start()
             emitFinished(i18n("Error: server was stopped."));
             return;
         }
-        Q_EMIT toolInProgress(i18n("Calling tool \"%1\"…", name));
+        Q_EMIT toolInProgress(name);
         mRequestId = mClient->callTool(name, mArguments);
         if (mRequestId == -1) {
             emitFinished(i18n("Error: impossible to call tool \"%1\".", name));

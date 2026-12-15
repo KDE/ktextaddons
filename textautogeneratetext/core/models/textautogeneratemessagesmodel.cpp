@@ -79,7 +79,11 @@ QVariant TextAutoGenerateMessagesModel::data(const QModelIndex &index, int role)
 
 QString TextAutoGenerateMessagesModel::generateToolStatus(const TextAutoGenerateMessage &m) const
 {
-    return m.toolStatus();
+    const QString toolStatus = m.toolStatus();
+    if (toolStatus.isEmpty()) {
+        return {};
+    }
+    return i18n("Tool in progress: %1", toolStatus);
 }
 
 QString TextAutoGenerateMessagesModel::generateModelInfo(const TextAutoGenerateMessage &m) const
