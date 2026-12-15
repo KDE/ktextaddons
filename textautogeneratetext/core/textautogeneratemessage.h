@@ -57,6 +57,7 @@ public:
         Edited = 2,
         InProgress = 4,
         TextToSpeechInProgress = 8,
+        ToolExchangeExpanded = 16,
     };
     Q_DECLARE_FLAGS(MessageStates, MessageState)
     Q_FLAG(MessageStates)
@@ -344,6 +345,9 @@ public:
      * \return
      */
     [[nodiscard]] QString generateToolExchangeHtml() const;
+
+    [[nodiscard]] bool toolExchangeExpanded() const;
+    void setToolExchangeExpanded(bool newToolExchangeExpanded);
 
 private:
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void assignMessageStateValue(MessageState type, bool status);

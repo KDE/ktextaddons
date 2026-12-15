@@ -71,6 +71,8 @@ QVariant TextAutoGenerateMessagesModel::data(const QModelIndex &index, int role)
         return messageElement.textToSpeechInProgress();
     case ToolStatusRole:
         return generateToolStatus(messageElement);
+    case ToolExchangeExpandedRole:
+        return messageElement.toolExchangeExpanded();
     default:
         break;
     }
@@ -415,6 +417,10 @@ bool TextAutoGenerateMessagesModel::setData(const QModelIndex &idx, const QVaria
     case MessageRoles::TextToSpeechInProgressRole:
         msg.setTextToSpeechInProgress(value.toBool());
         Q_EMIT dataChanged(idx, idx, {MessageRoles::TextToSpeechInProgressRole});
+        return true;
+    case MessageRoles::ToolExchangeExpandedRole:
+        msg.setToolExchangeExpanded(value.toBool());
+        Q_EMIT dataChanged(idx, idx, {MessageRoles::ToolExchangeExpandedRole});
         return true;
     case MessageRoles::MessageHtmlGeneratedRole:
     case MessageRoles::SenderRole:

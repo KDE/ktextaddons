@@ -333,7 +333,7 @@ void TextAutoGenerateListView::setModel(QAbstractItemModel *newModel)
 
         connect(newModel, &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &topLeft, const QModelIndex &, const QList<int> &roles) {
             if (roles.contains(TextAutoGenerateMessagesModel::MessageHtmlGeneratedRole) || roles.contains(TextAutoGenerateMessagesModel::FinishedRole)
-                || roles.contains(TextAutoGenerateMessagesModel::ToolStatusRole)) {
+                || roles.contains(TextAutoGenerateMessagesModel::ToolStatusRole) || roles.contains(TextAutoGenerateMessagesModel::ToolExchangeExpandedRole)) {
                 if (const QByteArray uuid = topLeft.data(TextAutoGenerateMessagesModel::UuidRole).toByteArray(); !uuid.isEmpty()) {
                     mDelegate->removeMessageCache(uuid);
                 }

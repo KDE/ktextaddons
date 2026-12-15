@@ -64,6 +64,7 @@ QDebug operator<<(QDebug d, const TextAutoGenerateText::TextAutoGenerateMessage 
     d.space() << "mouseHover:" << t.mouseHover();
     d.space() << "editingMode:" << t.editingMode();
     d.space() << "toolStatus:" << t.toolStatus();
+    d.space() << "toolExchangeExpanded:" << t.toolExchangeExpanded();
     if (t.messageInfo()) {
         d.space() << "message Info:" << *t.messageInfo();
     }
@@ -327,6 +328,7 @@ QJsonObject TextAutoGenerateMessage::serializeToJson(const TextAutoGenerateMessa
     }
     if (!msg.mToolExchange.isEmpty()) {
         o["toolExchange"_L1] = msg.mToolExchange;
+        o["toolExchangeExpanded"_L1] = msg.toolExchangeExpanded();
     }
     return o;
 }
@@ -368,6 +370,7 @@ TextAutoGenerateMessage TextAutoGenerateMessage::deserialize(const QJsonObject &
 
     msg.setInfo(TextAutoGenerateText::TextAutoGenerateTextReplyInfo::deserialize(o["replyInfo"_L1].toObject()));
     msg.setToolExchange(o["toolExchange"_L1].toArray());
+    msg.setToolExchangeExpanded(o["toolExchangeExpanded"_L1].toBool(false));
     return msg;
 }
 
@@ -434,11 +437,13 @@ QString TextAutoGenerateMessage::generateToolExchangeHtml() const
     QStringList toolNames;
     toolNames.reserve(mToolExchange.count());
     for (const auto &value : mToolExchange) {
-        toolNames.append(value["name"_L1].toString());
+        const QJsonObject obj = value.toObject();
+        if (obj["role"_L1].toString() == "tool"_L1) {
+            toolNames.append(obj["name"_L1].toString());
+        }
     }
-    // mToolExchange.count()
-    //  TODO
-    return {};
+    // TODO
+    return toolNames.join(u", "_s);
 }
 
 void TextAutoGenerateMessage::appendToolExchange(const QString &content,
@@ -526,6 +531,16 @@ QList<QJsonObject> TextAutoGenerateMessage::convertToChatJson(bool hasSystemMess
 bool TextAutoGenerateMessage::messageStateValue(MessageState type) const
 {
     return mMessageStates & type;
+}
+
+bool TextAutoGenerateMessage::toolExchangeExpanded() const
+{
+    return messageStateValue(MessageState::ToolExchangeExpanded);
+}
+
+void TextAutoGenerateMessage::setToolExchangeExpanded(bool newToolExchangeExpanded)
+{
+    assignMessageStateValue(MessageState::ToolExchangeExpanded, newToolExchangeExpanded);
 }
 
 TextAutoGenerateTextReplyInfo TextAutoGenerateMessage::info() const
