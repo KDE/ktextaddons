@@ -37,6 +37,7 @@ void TextAutoGenerateMessageTest::shouldHaveDefaultValues()
     QVERIFY(msg.tools().isEmpty());
     QCOMPARE(msg.numberOfTextSearched(), -1);
     QVERIFY(!msg.messageAttachments());
+    QVERIFY(!msg.toolExchangeExpanded());
 
     // 10/05/2025 => size 224
     QVERIFY(msg.toolExchange().isEmpty());
@@ -143,6 +144,45 @@ void TextAutoGenerateMessageTest::shouldSerializeMessage()
         firstMessageRef.setUuid("79aa1eac872647a2ac12cb56ddd00e1f");
         firstMessageRef.setContent(u"test1"_s);
         firstMessageRef.setSender(TextAutoGenerateText::TextAutoGenerateMessage::Sender::User);
+        firstMessageRef.generateHtml();
+
+        TextAutoGenerateText::TextAutoGenerateAttachments t;
+        QList<TextAutoGenerateText::TextAutoGenerateAttachment> list;
+        {
+            TextAutoGenerateText::TextAutoGenerateAttachment att;
+            att.setContent("sdfsdf"_ba);
+            att.setMimeType("mp4");
+            att.setName(u"foo"_s);
+            att.setAttachmentId("idttt"_ba);
+            att.setAttachmentType(TextAutoGenerateText::TextAutoGenerateAttachment::AttachmentType::Audio);
+            list.append(att);
+        }
+        {
+            TextAutoGenerateText::TextAutoGenerateAttachment att;
+            att.setContent("foo11"_ba);
+            att.setMimeType("doc");
+            att.setName(u"foo2"_s);
+            att.setAttachmentId("idttt2"_ba);
+            att.setAttachmentType(TextAutoGenerateText::TextAutoGenerateAttachment::AttachmentType::File);
+            list.append(att);
+        }
+        t.setMessageAttachments(list);
+        firstMessageRef.setMessageAttachments(t);
+
+        const QByteArray ba = TextAutoGenerateText::TextAutoGenerateMessage::serialize(firstMessageRef);
+        const TextAutoGenerateText::TextAutoGenerateMessage output =
+            TextAutoGenerateText::TextAutoGenerateMessage::deserialize(QCborValue::fromCbor(ba).toMap().toJsonObject());
+        QCOMPARE(firstMessageRef, output);
+    }
+
+    {
+        TextAutoGenerateText::TextAutoGenerateMessage firstMessageRef;
+        firstMessageRef.setAnswerUuid("b84a362695c34e5491b54e414192fb70");
+        firstMessageRef.setDateTime(1753338999);
+        firstMessageRef.setUuid("79aa1eac872647a2ac12cb56ddd00e1f");
+        firstMessageRef.setContent(u"test1"_s);
+        firstMessageRef.setSender(TextAutoGenerateText::TextAutoGenerateMessage::Sender::User);
+        firstMessageRef.setToolExchangeExpanded(true);
         firstMessageRef.generateHtml();
 
         TextAutoGenerateText::TextAutoGenerateAttachments t;
