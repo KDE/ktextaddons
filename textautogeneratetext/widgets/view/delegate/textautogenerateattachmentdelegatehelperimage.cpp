@@ -95,7 +95,7 @@ bool TextAutoGenerateAttachmentDelegateHelperImage::handleMouseEvent(const TextA
     const QEvent::Type eventType = mouseEvent->type();
     switch (eventType) {
     case QEvent::MouseButtonRelease: {
-        const QPoint pos = mouseEvent->pos();
+        // const QPoint pos = mouseEvent->pos();
         const ImageLayout layout = layoutImage(msgAttach, option, attachmentsRect.width(), attachmentsRect.height());
         // TODO implement it
         break;
