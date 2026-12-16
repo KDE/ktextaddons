@@ -39,6 +39,7 @@ typedef struct delimiter {
     unsigned char delim_char;
     bool can_open;
     bool can_close;
+    int line; // see subject::line_count
 } delimiter;
 
 typedef struct bracket {
@@ -73,6 +74,7 @@ typedef struct {
     bufsize_t url_boundary;
     bufsize_t url_scan_pos;
     bufsize_t url_pos;
+    int line_count; // newlines parsed so far, even without CMARK_OPT_SOURCEPOS
 } subject;
 
 static inline bool S_is_line_end_char(char c)
@@ -219,6 +221,7 @@ static void subject_from_buf(cmark_mem *mem, int line_number, int block_offset, 
     e->url_boundary = 0;
     e->url_scan_pos = 0;
     e->url_pos = -1;
+    e->line_count = 0;
 }
 
 static inline int isbacktick(int c)
@@ -565,6 +568,7 @@ static void push_delimiter(subject *subj, unsigned char c, bool can_open, bool c
     delim->inl_text = inl_text;
     delim->position = subj->pos;
     delim->length = inl_text->len;
+    delim->line = subj->line_count;
     delim->previous = subj->last_delim;
     delim->next = NULL;
     if (delim->previous != NULL) {
@@ -737,6 +741,9 @@ static void process_emphasis(subject *subj, bufsize_t stack_bottom)
             opener = closer->previous;
             opener_found = false;
             while (opener != NULL && opener->position >= openers_bottom[openers_bottom_index]) {
+                if (closer->delim_char == '~' && opener->line != closer->line) {
+                    break; // RC doesn't strike out across lines
+                }
                 if (opener->can_open && opener->delim_char == closer->delim_char) {
                     // interior closer of size 2 can't match opener of size 1
                     // or of size 1 can't match 2
@@ -1369,6 +1376,7 @@ static bufsize_t subject_find_special_char(subject *subj, int options)
 // Return 0 if no inline can be parsed, 1 otherwise.
 static int parse_inline(subject *subj, cmark_node *parent, int options)
 {
+    const bufsize_t inline_start = subj->pos;
     cmark_node *new_inl = NULL;
     cmark_chunk contents;
     unsigned char c;
@@ -1439,6 +1447,12 @@ static int parse_inline(subject *subj, cmark_node *parent, int options)
         new_inl = make_str(subj, startpos, endpos - 1, contents);
     }
     if (new_inl == NULL || new_inl->type != CMARK_NODE_TEXT) {
+        for (bufsize_t pos = inline_start; pos < subj->pos; ++pos) {
+            const unsigned char ch = peek_at(subj, pos);
+            if (ch == '\n' || (ch == '\r' && (pos + 1 == subj->input.len || peek_at(subj, pos + 1) != '\n'))) {
+                ++subj->line_count;
+            }
+        }
         // a link, code span, autolink or HTML ends any bare URL
         subj->url_boundary = subj->pos;
         subj->url_scan_pos = subj->pos;
