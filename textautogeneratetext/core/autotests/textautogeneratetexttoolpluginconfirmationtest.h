@@ -19,6 +19,8 @@ private Q_SLOTS:
     void shouldNotNeedConfirmationWithoutHandler();
     void shouldNeedConfirmationDependingOnRisk();
     void shouldCallHandler();
+    void shouldJoinArgumentsInDefaultConfirmationDetails();
+    void shouldUsePluginConfirmationDetails();
     void shouldDeny();
     void shouldAlwaysAllowWriteTool();
     void shouldNotAlwaysAllowExecuteTool();

@@ -39,6 +39,7 @@ public:
         QList<TextAutoGenerateReply::ToolCallArgument> arguments;
         // Chat whose answer calls tool, empty when it's unknown
         QByteArray chatId;
+        QString confirmationDetails;
     };
 
     /*!

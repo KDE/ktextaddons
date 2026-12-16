@@ -145,6 +145,14 @@ public:
      */
     [[nodiscard]] virtual TextToolRisk risk() const;
 
+    /*!
+     * \brief Returns the text shown to the user when asking to confirm a call of this tool with \a arguments.
+     *
+     * The default implementation returns one "key: value" line per argument.
+     * Reimplement it to show something more readable, for example the command that will be run.
+     */
+    [[nodiscard]] virtual QString confirmationDetails(const QList<TextAutoGenerateText::TextAutoGenerateReply::ToolCallArgument> &arguments) const;
+
 protected:
     /*!
      */

@@ -138,4 +138,14 @@ QDebug operator<<(QDebug d, const TextAutoGenerateText::TextAutoGenerateTextTool
     return d;
 }
 
+QString TextAutoGenerateTextToolPlugin::confirmationDetails(const QList<TextAutoGenerateText::TextAutoGenerateReply::ToolCallArgument> &arguments) const
+{
+    QStringList argumentsList;
+    argumentsList.reserve(arguments.count());
+    for (const auto &argument : arguments) {
+        argumentsList.append(u"%1: %2"_s.arg(argument.keyTool, argument.value));
+    }
+    return argumentsList.join(u'\n');
+}
+
 #include "moc_textautogeneratetexttoolplugin.cpp"

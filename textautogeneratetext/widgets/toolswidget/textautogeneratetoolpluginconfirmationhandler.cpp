@@ -18,12 +18,7 @@ void TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(T
     const QPointer<QWidget> parentWidget(parent);
     confirmation->setConfirmationHandler([parentWidget](const TextAutoGenerateTextToolPluginConfirmation::ToolConfirmationInfo &info,
                                                         const std::function<void(TextAutoGenerateTextToolPluginConfirmation::ToolConfirmation)> &answer) {
-        QStringList arguments;
-        arguments.reserve(info.arguments.count());
-        for (const auto &argument : info.arguments) {
-            arguments.append(u"%1: %2"_s.arg(argument.keyTool, argument.value));
-        }
-        const QString details = info.description + u"\n\n"_s + i18n("Arguments:\n%1", arguments.join(u'\n'));
+        const QString details = info.description + u"\n\n"_s + i18n("Arguments:\n%1", info.confirmationDetails);
         const KGuiItem allowItem(i18nc("@action:button", "Allow"), u"dialog-ok"_s);
         const KGuiItem denyItem(i18nc("@action:button", "Deny"), u"dialog-cancel"_s);
         const auto options = KMessageBox::Notify | KMessageBox::PlainText;

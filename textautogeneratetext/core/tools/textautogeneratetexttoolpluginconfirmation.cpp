@@ -67,6 +67,7 @@ void TextAutoGenerateTextToolPluginConfirmation::confirmToolCall(const QByteArra
         .risk = plugin->risk(),
         .arguments = arguments,
         .chatId = chatId,
+        .confirmationDetails = plugin->confirmationDetails(arguments),
     };
     const QPointer<QObject> guard(context);
     mConfirmationHandler(info, [this, guard, callback, toolNameId = info.toolNameId, risk = info.risk](ToolConfirmation confirmation) {

@@ -53,6 +53,16 @@ private:
     const TextToolRisk mRisk;
 };
 
+class FakeToolPluginWithDetails : public FakeToolPlugin
+{
+public:
+    using FakeToolPlugin::FakeToolPlugin;
+    [[nodiscard]] QString confirmationDetails(const QList<TextAutoGenerateReply::ToolCallArgument> &arguments) const override
+    {
+        return u"Run %1"_s.arg(arguments.at(0).value);
+    }
+};
+
 // Answers handler with \a answer and records received info
 struct HandlerRecorder {
     TextAutoGenerateTextToolPluginConfirmation::ToolConfirmation answer = TextAutoGenerateTextToolPluginConfirmation::ToolConfirmation::Allow;
@@ -143,8 +153,29 @@ void TextAutoGenerateTextToolPluginConfirmationTest::shouldCallHandler()
     QCOMPARE(recorder.lastInfo.arguments.count(), 1);
     QCOMPARE(recorder.lastInfo.arguments.at(0).keyTool, u"command"_s);
     QCOMPARE(recorder.lastInfo.arguments.at(0).value, u"ls"_s);
+    QCOMPARE(recorder.lastInfo.confirmationDetails, u"command: ls"_s);
     // Allow is not stored
     QVERIFY(!confirmation.isToolAlwaysAllowed("write"_ba));
+}
+
+void TextAutoGenerateTextToolPluginConfirmationTest::shouldJoinArgumentsInDefaultConfirmationDetails()
+{
+    const FakeToolPlugin plugin("write"_ba, TextAutoGenerateTextToolPlugin::TextToolRisk::Write);
+    QVERIFY(plugin.confirmationDetails({}).isEmpty());
+    QCOMPARE(plugin.confirmationDetails({{.keyTool = u"path"_s, .value = u"/tmp/foo"_s}, {.keyTool = u"content"_s, .value = u"bar"_s}}),
+             u"path: /tmp/foo\ncontent: bar"_s);
+}
+
+void TextAutoGenerateTextToolPluginConfirmationTest::shouldUsePluginConfirmationDetails()
+{
+    TextAutoGenerateTextToolPluginConfirmation confirmation;
+    confirmation.setConfigFileName(configFileName);
+    HandlerRecorder recorder;
+    recorder.install(confirmation);
+    const FakeToolPluginWithDetails plugin("execute"_ba, TextAutoGenerateTextToolPlugin::TextToolRisk::Execute);
+    QObject context;
+    QCOMPARE(confirm(confirmation, plugin, &context), std::optional<bool>(true));
+    QCOMPARE(recorder.lastInfo.confirmationDetails, u"Run ls"_s);
 }
 
 void TextAutoGenerateTextToolPluginConfirmationTest::shouldDeny()
