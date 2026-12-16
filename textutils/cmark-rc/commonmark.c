@@ -240,6 +240,9 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event
         if (numticks < 3) {
             numticks = 3;
         }
+        if (fencechar[0] == '`' && code[0] == '\0') {
+            numticks = 4; // RC doesn't read ``` around no code as a code block
+        }
         for (i = 0; i < numticks; i++) {
             LIT(fencechar);
         }
