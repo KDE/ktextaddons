@@ -503,8 +503,9 @@ static int scan_delims(subject *subj, unsigned char c, bool *can_open, bool *can
         *can_open = left_flanking && (!right_flanking || before_char == '(' || before_char == '[') && before_char != ']' && before_char != ')';
         *can_close = right_flanking;
     } else if (c == '~') {
-        // RC ignores spaces around ~, but never starts a strikeout inside a URL
-        *can_open = !is_in_bare_url(subj, subj->pos - numdelims);
+        // RC ignores spaces around ~, but never starts a strikeout inside a URL.
+        // A ~ at the end of a URL is not part of it.
+        *can_open = cmark_utf8proc_is_space(after_char) || !is_in_bare_url(subj, subj->pos - numdelims);
         *can_close = true;
     } else {
         *can_open = left_flanking;
