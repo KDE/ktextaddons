@@ -86,8 +86,8 @@ target_link_libraries(
     PUBLIC
         Qt::Gui
         Qt::Widgets
-        Qt::Network
     PRIVATE
+        Qt::Network
         Qt::Multimedia
         KF6::I18n
         KF6::WidgetsAddons

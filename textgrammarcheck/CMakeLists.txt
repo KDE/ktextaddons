@@ -120,8 +120,8 @@ target_link_libraries(
     PUBLIC
         Qt::Gui
         Qt::Widgets
-        Qt::Network
     PRIVATE
+        Qt::Network
         KF6::I18n
         KF6::WidgetsAddons
         KF6::ConfigCore

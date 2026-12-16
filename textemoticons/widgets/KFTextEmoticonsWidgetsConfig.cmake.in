@@ -4,6 +4,11 @@
 @PACKAGE_INIT@
 include(CMakeFindDependencyMacro)
 find_dependency(
+    Qt6Widgets
+    "@QT_REQUIRED_VERSION@"
+)
+
+find_dependency(
     KF6TextEmoticonsCore
     "@KTEXTADDONS_CURRENT_VERSION@"
 )

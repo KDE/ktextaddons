@@ -42,8 +42,8 @@ target_link_libraries(
     mcpprotocolserverplugin
     PUBLIC
         KF6::TextAutoGenerateTextMcpProtocolCore
-        Qt::Network
     PRIVATE
+        Qt::Network
         KF6::I18n
 )
 
@@ -90,5 +90,6 @@ target_link_libraries(
     autogeneratetext_mcpprotocolserverplugin
     PRIVATE
         KF6::TextAutoGenerateTextMcpProtocolCore
+        KF6::CoreAddons
         mcpprotocolserverplugin
 )

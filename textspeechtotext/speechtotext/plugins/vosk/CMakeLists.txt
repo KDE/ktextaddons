@@ -45,6 +45,7 @@ ecm_qt_declare_logging_category(voskspeechtotext HEADER libvoskspeechtotext_debu
 target_link_libraries(
     voskspeechtotext
     Qt::Widgets
+    Qt::Network
     KF6::Archive
     KF6::I18n
     KF6::TextSpeechToText

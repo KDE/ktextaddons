@@ -51,10 +51,10 @@ endif()
 target_link_libraries(
     KF6TextEmoticonsWidgets
     PUBLIC
+        Qt::Widgets
         KF6::WidgetsAddons
         KF6::TextEmoticonsCore
     PRIVATE
-        Qt::Widgets
         KF6::I18n
 )
 
