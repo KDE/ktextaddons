@@ -48,6 +48,11 @@ void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks_data()
                                         << u"<p>{bla }<a href=\"http://www.kde.org\">a</a>{ foo }<a href=\"http://www.kde.org/b\">b</a>{ bar}</p>\n"_s;
     QTest::newRow("url-tilde") << u"https://example.org/a~b~c"_s << u"<p>{https://example.org/a~b~c}</p>\n"_s;
     QTest::newRow("url-tilde-after-slash") << u"see http://a.com/~x and c~ d"_s << u"<p>{see http://a.com/~x and c~ d}</p>\n"_s;
+    QTest::newRow("strikeout-tilde-runs-2-2") << u"~~a~~"_s << u"<p><s>{a}</s></p>\n"_s;
+    QTest::newRow("strikeout-tilde-runs-2-1") << u"~~a~"_s << u"<p>{~}<s>{a}</s></p>\n"_s;
+    QTest::newRow("strikeout-tilde-runs-1-2") << u"~a~~"_s << u"<p><s>{a}</s>{~}</p>\n"_s;
+    QTest::newRow("strikeout-tilde-runs-3-3") << u"x ~~~a~~~"_s << u"<p>{x ~}<s>{a}</s>{~}</p>\n"_s;
+    QTest::newRow("strikeout-tilde-runs-1-2-1") << u"~a~~b~"_s << u"<p><s>{a}</s><s>{b}</s></p>\n"_s;
     QTest::newRow("strikeout-with-spaces") << u"x~ and y~ a ~ b ~ c"_s << u"<p>{x}<s>{ and y}</s>{ a }<s>{ b }</s>{ c}</p>\n"_s;
     QTest::newRow("strikeout-space-after-opener") << u"~ a~"_s << u"<p><s>{ a}</s></p>\n"_s;
     QTest::newRow("strikeout-intraword") << u"~foo~bar"_s << u"<p><s>{foo}</s>{bar}</p>\n"_s;

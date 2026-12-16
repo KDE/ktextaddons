@@ -724,8 +724,10 @@ static void process_emphasis(subject *subj, bufsize_t stack_bottom)
                 openers_bottom_index = 2 + (closer->can_open ? 3 : 0) + (closer->length % 3);
                 break;
             case '*':
-            case '~': // Hack
                 openers_bottom_index = 8 + (closer->can_open ? 3 : 0) + (closer->length % 3);
+                break;
+            case '~':
+                openers_bottom_index = 14;
                 break;
             default:
                 assert(false);
@@ -738,7 +740,7 @@ static void process_emphasis(subject *subj, bufsize_t stack_bottom)
                 if (opener->can_open && opener->delim_char == closer->delim_char) {
                     // interior closer of size 2 can't match opener of size 1
                     // or of size 1 can't match 2
-                    if (!(closer->can_open || opener->can_close) || closer->length % 3 == 0 || (opener->length + closer->length) % 3 != 0) {
+                    if (closer->delim_char == '~' || !(closer->can_open || opener->can_close) || closer->length % 3 == 0 || (opener->length + closer->length) % 3 != 0) {
                         opener_found = true;
                         break;
                     }
@@ -870,6 +872,17 @@ static delimiter *S_insert_emph(subject *subj, delimiter *opener, delimiter *clo
         tmp_delim = closer->next;
         remove_delimiter(subj, closer);
         closer = tmp_delim;
+    }
+
+    // The rest of the opening ~ run stays literal; the rest of the closing
+    // run can only open a new strikeout: "~a~~b~" strikes out a and b
+    if (emph->type == CMARK_NODE_STRIKE) {
+        if (opener_num_chars > 0) {
+            remove_delimiter(subj, opener);
+        }
+        if (closer_num_chars > 0) {
+            closer->can_close = false;
+        }
     }
 
     return closer;
