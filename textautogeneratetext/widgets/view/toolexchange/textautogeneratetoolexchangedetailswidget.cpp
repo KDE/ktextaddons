@@ -64,9 +64,11 @@ TextAutoGenerateToolExchangeDetailsWidget::TextAutoGenerateToolExchangeDetailsWi
     auto formLayout = new QFormLayout;
     formLayout->setObjectName(u"formLayout"_s);
     mNameLabel->setObjectName(u"mNameLabel"_s);
+    mNameLabel->setTextFormat(Qt::PlainText);
     mNameLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     formLayout->addRow(i18nc("@label", "Tool:"), mNameLabel);
     mIdLabel->setObjectName(u"mIdLabel"_s);
+    mIdLabel->setTextFormat(Qt::PlainText);
     mIdLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     formLayout->addRow(i18nc("@label", "Id:"), mIdLabel);
     detailsLayout->addLayout(formLayout);

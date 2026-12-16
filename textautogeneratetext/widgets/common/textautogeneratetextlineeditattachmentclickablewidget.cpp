@@ -68,6 +68,7 @@ TextAutoGenerateTextLineEditAttachmentClickableWidget::TextAutoGenerateTextLineE
     mainLayout->addLayout(vboxLayout);
 
     mFileNameLabel->setObjectName(u"mFileNameLabel"_s);
+    mFileNameLabel->setTextFormat(Qt::PlainText);
     vboxLayout->addWidget(mFileNameLabel);
 
     mSizeLabel->setObjectName(u"sizeLabel"_s);

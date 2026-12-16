@@ -28,6 +28,7 @@ TextAutoGenerateQuickAskHeaderWidget::TextAutoGenerateQuickAskHeaderWidget(TextA
     mainLayout->setContentsMargins({});
 
     mModelInstanceLabel->setObjectName(u"mModelInstanceLabel"_s);
+    mModelInstanceLabel->setTextFormat(Qt::PlainText);
     mainLayout->addWidget(mModelInstanceLabel);
 
     mModelComboBox->setObjectName(u"mModelComboBox"_s);

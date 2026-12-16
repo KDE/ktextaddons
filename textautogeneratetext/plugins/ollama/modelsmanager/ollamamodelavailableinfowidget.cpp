@@ -26,6 +26,7 @@ OllamaModelAvailableInfoWidget::OllamaModelAvailableInfoWidget(OllamaManager *ma
 {
     mMainLayout->setObjectName(u"mainlayout"_s);
     mMainLayout->setContentsMargins({});
+    mModelName->setTextFormat(Qt::PlainText);
     QFont f = mModelName->font();
     f.setBold(true);
     mModelName->setFont(f);

@@ -32,6 +32,7 @@ OllamaModelInstalledInfoWidget::OllamaModelInstalledInfoWidget(QWidget *parent)
         changeFont(label);
 
         mFamilyNameLabel->setObjectName(u"mFamilyNameLabel"_s);
+        mFamilyNameLabel->setTextFormat(Qt::PlainText);
         mMainLayout->addWidget(mFamilyNameLabel, 0, Qt::AlignTop);
     }
 
@@ -41,6 +42,7 @@ OllamaModelInstalledInfoWidget::OllamaModelInstalledInfoWidget(QWidget *parent)
         changeFont(label);
 
         mParameterSizeLabel->setObjectName(u"mParameterSizeLabel"_s);
+        mParameterSizeLabel->setTextFormat(Qt::PlainText);
         mMainLayout->addWidget(mParameterSizeLabel, 0, Qt::AlignTop);
     }
 
@@ -50,6 +52,7 @@ OllamaModelInstalledInfoWidget::OllamaModelInstalledInfoWidget(QWidget *parent)
         changeFont(label);
 
         mQuantizationLevelLabel->setObjectName(u"mQuantizationLevelLabel"_s);
+        mQuantizationLevelLabel->setTextFormat(Qt::PlainText);
         mMainLayout->addWidget(mQuantizationLevelLabel, 0, Qt::AlignTop);
     }
 

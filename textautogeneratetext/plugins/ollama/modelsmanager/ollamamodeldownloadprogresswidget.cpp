@@ -27,6 +27,7 @@ OllamaModelDownloadProgressWidget::OllamaModelDownloadProgressWidget(OllamaManag
     mainLayout->setContentsMargins({});
 
     mModelNameLabel->setObjectName(u"mModelNameLabel"_s);
+    mModelNameLabel->setTextFormat(Qt::PlainText);
     QFont f = mModelNameLabel->font();
     f.setBold(true);
     mModelNameLabel->setFont(f);
@@ -34,6 +35,7 @@ OllamaModelDownloadProgressWidget::OllamaModelDownloadProgressWidget(OllamaManag
     mainLayout->addWidget(mModelNameLabel, 0, Qt::AlignHCenter);
 
     mProgressStatusLabel->setObjectName(u"mProgressStatusLabel"_s);
+    mProgressStatusLabel->setTextFormat(Qt::PlainText);
     mainLayout->addWidget(mProgressStatusLabel, 0, Qt::AlignHCenter);
 
     auto hboxLayout = new QHBoxLayout;

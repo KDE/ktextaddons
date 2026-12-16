@@ -29,6 +29,7 @@ TextAutoGenerateHeaderWidget::TextAutoGenerateHeaderWidget(TextAutoGenerateText:
     mainLayout->setContentsMargins({});
 
     mEngineName->setObjectName("mEngineName"_L1);
+    mEngineName->setTextFormat(Qt::PlainText);
     mainLayout->addWidget(mEngineName);
     QFont f = mEngineName->font();
     f.setBold(true);

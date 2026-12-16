@@ -25,6 +25,7 @@ OllamaModelDownloadWidget::OllamaModelDownloadWidget(const QString &tagName, con
 
     auto labelTag = new QLabel(tagName, this);
     labelTag->setObjectName(u"labelTag"_s);
+    labelTag->setTextFormat(Qt::PlainText);
     infoLayout->addWidget(labelTag);
     QFont f = labelTag->font();
     f.setBold(true);
@@ -32,6 +33,7 @@ OllamaModelDownloadWidget::OllamaModelDownloadWidget(const QString &tagName, con
 
     auto labelSize = new QLabel(modelSize, this);
     labelSize->setObjectName(u"labelSize"_s);
+    labelSize->setTextFormat(Qt::PlainText);
     infoLayout->addWidget(labelSize);
 
     mainLayout->addLayout(infoLayout);

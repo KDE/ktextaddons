@@ -30,6 +30,7 @@ OllamaCommonModelAvailableInfoWidget::OllamaCommonModelAvailableInfoWidget(QWidg
         changeFont(label);
 
         mNameLabel->setObjectName(u"mNameLabel"_s);
+        mNameLabel->setTextFormat(Qt::PlainText);
         mMainLayout->addWidget(mNameLabel, 0, Qt::AlignTop);
     }
 }

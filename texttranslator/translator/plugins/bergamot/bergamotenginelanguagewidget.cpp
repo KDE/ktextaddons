@@ -109,6 +109,7 @@ BergamotEngineLanguageWidget::BergamotEngineLanguageWidget(QWidget *parent)
     progressBarLayout->setObjectName(u"progressBarLayout"_s);
 
     mProgressBarLabel->setObjectName(u"mProgressBarLabel"_s);
+    mProgressBarLabel->setTextFormat(Qt::PlainText);
     progressBarLayout->addWidget(mProgressBarLabel);
 
     mProgressBar->setObjectName(u"mProgressBar"_s);
