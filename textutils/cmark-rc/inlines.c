@@ -131,18 +131,6 @@ static cmark_node *make_str_from_buf(subject *subj, int sc, int ec, cmark_strbuf
     return e;
 }
 
-// Like make_str, but parses entities.
-static cmark_node *make_str_with_entities(subject *subj, int start_column, int end_column, cmark_chunk *content)
-{
-    cmark_strbuf unescaped = CMARK_BUF_INIT(subj->mem);
-
-    if (houdini_unescape_html(&unescaped, content->data, content->len)) {
-        return make_str_from_buf(subj, start_column, end_column, &unescaped);
-    } else {
-        return make_str(subj, start_column, end_column, *content);
-    }
-}
-
 // Like cmark_node_append_child but without costly sanity checks.
 // Assumes that child was newly created.
 static void append_child(cmark_node *node, cmark_node *child)
@@ -173,31 +161,6 @@ static unsigned char *cmark_strdup(cmark_mem *mem, unsigned char *src)
     unsigned char *data = (unsigned char *)mem->realloc(NULL, len + 1);
     memcpy(data, src, len + 1);
     return data;
-}
-
-static unsigned char *cmark_clean_autolink(cmark_mem *mem, cmark_chunk *url, int is_email)
-{
-    cmark_strbuf buf = CMARK_BUF_INIT(mem);
-
-    cmark_chunk_trim(url);
-
-    if (is_email)
-        cmark_strbuf_puts(&buf, "mailto:");
-
-    houdini_unescape_html_f(&buf, url->data, url->len);
-    return cmark_strbuf_detach(&buf);
-}
-
-static inline cmark_node *make_autolink(subject *subj, int start_column, int end_column, cmark_chunk url, int is_email)
-{
-    cmark_node *link = make_simple(subj->mem, CMARK_NODE_LINK);
-    link->as.link.url = cmark_clean_autolink(subj->mem, &url, is_email);
-    link->as.link.title = NULL;
-    link->start_line = link->end_line = subj->line;
-    link->start_column = start_column + 1;
-    link->end_column = end_column + 1;
-    append_child(link, make_str_with_entities(subj, start_column + 1, end_column - 1, &url));
-    return link;
 }
 
 static void subject_from_buf(cmark_mem *mem, int line_number, int block_offset, subject *e, cmark_chunk *chunk, cmark_reference_map *refmap)
@@ -965,34 +928,17 @@ unsigned char *cmark_clean_title(cmark_mem *mem, cmark_chunk *title)
     return cmark_strbuf_detach(&buf);
 }
 
-// Parse an autolink or HTML tag.
+// Parse an HTML tag.
 // Assumes the subject has a '<' character at the current position.
 static cmark_node *handle_pointy_brace(subject *subj, int options)
 {
     bufsize_t matchlen = 0;
-    cmark_chunk contents;
 
     advance(subj); // advance past first <
 
-    // first try to match a URL autolink
-    matchlen = scan_autolink_uri(&subj->input, subj->pos);
-    if (matchlen > 0) {
-        contents = cmark_chunk_dup(&subj->input, subj->pos, matchlen - 1);
-        subj->pos += matchlen;
+    // RC has no <url> or <email> autolinks
 
-        return make_autolink(subj, subj->pos - 1 - matchlen, subj->pos - 1, contents, 0);
-    }
-
-    // next try to match an email autolink
-    matchlen = scan_autolink_email(&subj->input, subj->pos);
-    if (matchlen > 0) {
-        contents = cmark_chunk_dup(&subj->input, subj->pos, matchlen - 1);
-        subj->pos += matchlen;
-
-        return make_autolink(subj, subj->pos - 1 - matchlen, subj->pos - 1, contents, 1);
-    }
-
-    // finally, try to match an html tag
+    // try to match an html tag
     if (subj->pos + 2 <= subj->input.len) {
         int c = subj->input.data[subj->pos];
         if (c == '!' && (subj->flags & FLAG_SKIP_HTML_COMMENT) == 0) {
@@ -1453,7 +1399,7 @@ static int parse_inline(subject *subj, cmark_node *parent, int options)
                 ++subj->line_count;
             }
         }
-        // a link, code span, autolink or HTML ends any bare URL
+        // a link, code span or HTML ends any bare URL
         subj->url_boundary = subj->pos;
         subj->url_scan_pos = subj->pos;
         subj->url_pos = -1;

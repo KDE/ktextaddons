@@ -68,7 +68,7 @@ void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks_data()
     QTest::newRow("strikeout-before-url") << u"~a~(http://kde.org)"_s << u"<p><s>{a}</s>{(http://kde.org)}</p>\n"_s;
     QTest::newRow("strikeout-after-link") << u"[a](http://kde.org)~b~"_s << u"<p><a href=\"http://kde.org\">a</a><s>{b}</s></p>\n"_s;
     QTest::newRow("strikeout-after-code") << u"`http://x`~a~"_s << u"<p>{`http://x`}<s>{a}</s></p>\n"_s;
-    QTest::newRow("strikeout-after-autolink") << u"<http://a.com>~b~"_s << u"<p><a href=\"http://a.com\">http://a.com</a><s>{b}</s></p>\n"_s;
+    QTest::newRow("no-autolink") << u"<http://a.com> <a@b.com>"_s << u"<p>{<http://a.com> <a@b.com>}</p>\n"_s;
 }
 
 void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks()

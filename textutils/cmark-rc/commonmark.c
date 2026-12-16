@@ -108,38 +108,6 @@ static int shortest_unused_backtick_sequence(const char *code)
     return (int)i;
 }
 
-static bool is_autolink(cmark_node *node)
-{
-    const unsigned char *title;
-    const unsigned char *url;
-    cmark_node *link_text;
-
-    if (node->type != CMARK_NODE_LINK) {
-        return false;
-    }
-
-    url = node->as.link.url;
-    if (url == NULL || _scan_scheme(url) == 0) {
-        return false;
-    }
-
-    title = node->as.link.title;
-    // if it has a title, we can't treat it as an autolink:
-    if (title && title[0]) {
-        return false;
-    }
-
-    link_text = node->first_child;
-    if (link_text == NULL) {
-        return false;
-    }
-    cmark_consolidate_text_nodes(link_text);
-    if (strncmp((const char *)url, "mailto:", 7) == 0) {
-        url += 7;
-    }
-    return link_text->data != NULL && strcmp((const char *)url, (char *)link_text->data) == 0;
-}
-
 static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event_type ev_type, int options)
 {
     cmark_node *tmp;
@@ -380,32 +348,18 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event
         break;
 
     case CMARK_NODE_LINK:
-        if (is_autolink(node)) {
-            if (entering) {
-                LIT("<");
-                if (strncmp(cmark_node_get_url(node), "mailto:", 7) == 0) {
-                    LIT((const char *)cmark_node_get_url(node) + 7);
-                } else {
-                    LIT((const char *)cmark_node_get_url(node));
-                }
-                LIT(">");
-                // return signal to skip contents of node...
-                return 0;
-            }
+        if (entering) {
+            LIT("[");
         } else {
-            if (entering) {
-                LIT("[");
-            } else {
-                LIT("](");
-                OUT(cmark_node_get_url(node), false, URL);
-                title = cmark_node_get_title(node);
-                if (strlen(title) > 0) {
-                    LIT(" \"");
-                    OUT(title, false, TITLE);
-                    LIT("\"");
-                }
-                LIT(")");
+            LIT("](");
+            OUT(cmark_node_get_url(node), false, URL);
+            title = cmark_node_get_title(node);
+            if (strlen(title) > 0) {
+                LIT(" \"");
+                OUT(title, false, TITLE);
+                LIT("\"");
             }
+            LIT(")");
         }
         break;
 
