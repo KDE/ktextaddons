@@ -30,7 +30,7 @@ static inline void outc(cmark_renderer *renderer, cmark_escaping escape, int32_t
 
     needs_escaping = c < 0x80 && escape != LITERAL
         && ((escape == NORMAL
-             && (c < 0x20 || c == '*' || c == '_' || c == '[' || c == ']' || c == '#' || c == '<' || c == '>' || c == '\\' || c == '`'
+             && (c < 0x20 || c == '*' || c == '_' || c == '[' || c == ']' || c == '#' || c == '<' || c == '>' || c == '\\' || c == '`' || c == '~'
                  || (c == '!' && (!nextc || nextc == '[')) || (c == '&' && cmark_isalpha(nextc)) || (c == '!' && nextc == '[')
                  || ((CMARK_OPT_SMART & options) && ((c == '-' && nextc == '-') || (c == '.' && nextc == '.') || c == '"' || c == '\''))
                  || (renderer->begin_content && (c == '-' || c == '+' || c == '=') &&
