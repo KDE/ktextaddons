@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 20:23+0000\n"
+"POT-Creation-Date: 2026-12-15 12:59+0000\n"
 "PO-Revision-Date: 2026-12-11 08:37-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -106,8 +106,9 @@ msgstr "Erro: %1"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:76
 #, kde-format
-msgid "Calling tool \"%1\": %2"
-msgstr "Chamando ferramenta \"%1\": %2"
+msgctxt "%1: tool name, %2: status message"
+msgid "%1: %2"
+msgstr ""
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -116,14 +117,10 @@ msgid "Error: server was stopped."
 msgstr "Erro: o servidor foi parado."
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:89
+#: core/tools/textautogeneratetoolcalljob.cpp:94
 #, kde-format
 msgid "User refused to run tool \"%1\"."
 msgstr "O usuário recusou-se a executar a ferramenta \"%1\"."
-
-#: core/mcp/textautogeneratemcptoolcalljob.cpp:96
-#, kde-format
-msgid "Calling tool \"%1\"…"
-msgstr "Chamando ferramenta \"%1\"…"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:99
 #, kde-format
@@ -190,78 +187,84 @@ msgstr "Mais tarde"
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: core/models/textautogeneratemessagesmodel.cpp:83
+#: core/models/textautogeneratemessagesmodel.cpp:88
+#, fuzzy, kde-format
+#| msgid "Tool identifier: %1"
+msgid "Tool in progress: %1"
+msgstr "Identificador da ferramenta: %1"
+
+#: core/models/textautogeneratemessagesmodel.cpp:96
 #, kde-format
 msgid "<b>Engine:</b> %1<br><b>Model:</b> %2<br><b>Instance Name:</b> %3"
 msgstr "<b>Motor:</b> %1<br><b>Modelo:</b> %2<br><b>Nome da instância:</b> %3"
 
-#: core/models/textautogeneratemessagesmodel.cpp:87
+#: core/models/textautogeneratemessagesmodel.cpp:100
 #, kde-format
 msgid "<br><b>Tools:</b> %1"
 msgstr "<br><b>Ferramentas:</b> %1"
 
-#: core/textautogeneratemanager.cpp:164
+#: core/textautogeneratemanager.cpp:166
 #, kde-format
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: core/textautogeneratemanager.cpp:166
+#: core/textautogeneratemanager.cpp:168
 #, kde-format
 msgid "Small"
 msgstr "Pequena"
 
-#: core/textautogeneratemanager.cpp:168
+#: core/textautogeneratemanager.cpp:170
 #, kde-format
 msgid "Medium"
 msgstr "Média"
 
-#: core/textautogeneratemanager.cpp:170
+#: core/textautogeneratemanager.cpp:172
 #, kde-format
 msgid "Big"
 msgstr "Grande"
 
-#: core/textautogeneratemanager.cpp:172
+#: core/textautogeneratemanager.cpp:174
 #, kde-format
 msgid "Huge"
 msgstr "Gigante"
 
-#: core/textautogeneratemanager.cpp:174
+#: core/textautogeneratemanager.cpp:176
 #, kde-format
 msgid "Multilingual"
 msgstr "Multilíngue"
 
-#: core/textautogeneratemanager.cpp:176
+#: core/textautogeneratemanager.cpp:178
 #: widgets/promptswidget/textautogeneratepromptcategorycombobox.cpp:20
 #, kde-format
 msgid "Code"
 msgstr "Código"
 
-#: core/textautogeneratemanager.cpp:178
+#: core/textautogeneratemanager.cpp:180
 #, kde-format
 msgid "Math"
 msgstr "Matemática"
 
-#: core/textautogeneratemanager.cpp:180
+#: core/textautogeneratemanager.cpp:182
 #, kde-format
 msgid "Vision"
 msgstr "Visão"
 
-#: core/textautogeneratemanager.cpp:182
+#: core/textautogeneratemanager.cpp:184
 #, kde-format
 msgid "Embedding"
 msgstr "Incorporação"
 
-#: core/textautogeneratemanager.cpp:184
+#: core/textautogeneratemanager.cpp:186
 #, kde-format
 msgid "Reasoning"
 msgstr "Raciocínio"
 
-#: core/textautogeneratemanager.cpp:186
+#: core/textautogeneratemanager.cpp:188
 #, kde-format
 msgid "Cloud"
 msgstr "Nuvem"
 
-#: core/textautogeneratemanager.cpp:188
+#: core/textautogeneratemanager.cpp:190
 #, kde-format
 msgid "Thinking"
 msgstr "Pensando"
@@ -358,7 +361,7 @@ msgstr "Desligado"
 msgid "Activate: %1"
 msgstr "Ativar: %1"
 
-#: core/tools/textautogeneratetoolcalljob.cpp:49
+#: core/tools/textautogeneratetoolcalljob.cpp:51
 #, kde-format
 msgid "Tool \"%1\" not found."
 msgstr "Ferramenta \"%1\" não encontrada."
@@ -804,7 +807,7 @@ msgid "Please enter model name as \"name:tag\""
 msgstr "Digite o nome do modelo como \"nome:etiqueta\""
 
 #: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:48
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:517
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:567
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel"
@@ -3875,7 +3878,7 @@ msgid "Enter a message"
 msgstr "Inserir uma mensagem"
 
 #: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:82
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:504
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:554
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Remove"
@@ -4214,6 +4217,7 @@ msgid "The MCP server \"%1\" wants to run the tool \"%2\"."
 msgstr "O servidor MCP \"%1\" deseja executar a ferramenta \"%2\"."
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:24
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
 #, kde-format
 msgid ""
 "Arguments:\n"
@@ -4223,12 +4227,14 @@ msgstr ""
 "%1"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:47
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Tool"
 msgstr "Executar ferramenta"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
@@ -4241,6 +4247,7 @@ msgid "Always Allow This Server"
 msgstr "Sempre permitir este servidor"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:30
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:28
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
@@ -4816,21 +4823,45 @@ msgctxt "@title:window"
 msgid "Search"
 msgstr "Pesquisar"
 
-#: widgets/textautogeneratewidget.cpp:135
+#: widgets/textautogeneratewidget.cpp:136
 #, kde-format
 msgid "No plugin found."
 msgstr "Nenhum plugin encontrado."
 
-#: widgets/textautogeneratewidget.cpp:254
+#: widgets/textautogeneratewidget.cpp:257
 #, kde-format
 msgid "Error reported: %1"
 msgstr "Erro reportado: %1"
 
-#: widgets/textautogeneratewidget.cpp:254
+#: widgets/textautogeneratewidget.cpp:257
 #, kde-format
 msgctxt "@title:window"
 msgid "Error"
 msgstr "Erro"
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:32
+#, kde-format
+msgid "The tool \"%1\" wants to run a command on your computer."
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:35
+#, kde-format
+msgctxt "@title:window"
+msgid "Run Command"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
+#, kde-format
+msgid "The tool \"%1\" wants to modify data on your computer."
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:49
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Always Allow This Server"
+msgctxt "@action:button"
+msgid "Always Allow This Tool"
+msgstr "Sempre permitir este servidor"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
 #, kde-format
@@ -4860,47 +4891,63 @@ msgstr[1] "%1 ferramentas"
 msgid "Tools of MCP server \"%1\" (%2)"
 msgstr "Ferramentas do servidor MCP \"%1\" (%2)"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:500
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:550
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Edit…"
 msgstr "Editar…"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:509
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:559
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop"
 msgstr "Parar"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:509
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:559
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Speak"
 msgstr "Falar"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:513
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:563
 #: widgets/view/textautogeneratedelegateutils.cpp:71
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Copy"
 msgstr "Copiar"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:521
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:571
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh"
 msgstr "Atualizar"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:525
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:575
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Fork"
 msgstr "Bifurcar"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:657
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:711
 #, kde-format
 msgid "Block Code copied."
 msgstr "Código de bloco copiado."
+
+#: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:48
+#, fuzzy, kde-format
+#| msgid "1 tool"
+#| msgid_plural "%1 tools"
+msgid "Used 1 tool:"
+msgid_plural "Used %1 tools:"
+msgstr[0] "1 ferramenta"
+msgstr[1] "%1 ferramentas"
+
+#: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
+#, kde-format
+msgid "Used 1 tool: %2"
+msgid_plural "Used %1 tools: %2"
+msgstr[0] ""
+msgstr[1] ""
 
 #: widgets/view/images/textautogenerateshowimagedialog.cpp:32
 #, kde-format
@@ -5032,6 +5079,61 @@ msgstr "Nenhum arquivo encontrado."
 #, kde-format
 msgid "No Messages Found."
 msgstr "Nenhuma mensagem encontrada."
+
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp:25
+#, fuzzy, kde-format
+#| msgid "Tools"
+msgctxt "@title:window"
+msgid "Tools Used"
+msgstr "Ferramentas"
+
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:68
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Tools:"
+msgctxt "@label"
+msgid "Tool:"
+msgstr "Ferramentas:"
+
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:71
+#, kde-format
+msgctxt "@label"
+msgid "Id:"
+msgstr ""
+
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:81
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Arguments:"
+msgctxt "@label"
+msgid "Arguments:"
+msgstr "Argumentos:"
+
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:140
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:152
+#, kde-format
+msgctxt "@label"
+msgid "Result:"
+msgstr ""
+
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:149
+#, kde-format
+msgctxt "@label"
+msgid "Result (%1 character):"
+msgid_plural "Result (%1 characters):"
+msgstr[0] ""
+msgstr[1] ""
+
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:153
+#, kde-format
+msgid "No result yet."
+msgstr ""
+
+#~ msgid "Calling tool \"%1\": %2"
+#~ msgstr "Chamando ferramenta \"%1\": %2"
+
+#~ msgid "Calling tool \"%1\"…"
+#~ msgstr "Chamando ferramenta \"%1\"…"
 
 #~ msgctxt "@title"
 #~ msgid "Copy Block Code"
