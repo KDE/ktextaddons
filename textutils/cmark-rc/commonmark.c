@@ -108,6 +108,19 @@ static int shortest_unused_backtick_sequence(const char *code)
     return (int)i;
 }
 
+// Whether node is inside another node of its type, so it needs the double
+// delimiter: "*foo*bar*baz*" reads back as two spans, "*foo**bar**baz*" as
+// nested ones
+static bool has_same_type_ancestor(cmark_node *node)
+{
+    for (cmark_node *p = node->parent; p != NULL; p = p->parent) {
+        if (p->type == node->type) {
+            return true;
+        }
+    }
+    return false;
+}
+
 static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event_type ev_type, int options)
 {
     cmark_node *tmp;
@@ -324,11 +337,7 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event
         break;
 
     case CMARK_NODE_STRONG:
-        if (entering) {
-            LIT("*");
-        } else {
-            LIT("*");
-        }
+        LIT(has_same_type_ancestor(node) ? "**" : "*");
         break;
 
     case CMARK_NODE_STRIKE:
@@ -340,11 +349,7 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event
         break;
 
     case CMARK_NODE_EMPH:
-        if (entering) {
-            LIT("_");
-        } else {
-            LIT("_");
-        }
+        LIT(has_same_type_ancestor(node) ? "__" : "_");
         break;
 
     case CMARK_NODE_LINK:
