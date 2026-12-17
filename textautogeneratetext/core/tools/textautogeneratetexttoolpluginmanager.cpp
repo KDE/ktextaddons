@@ -121,6 +121,7 @@ QList<TextAutoGenerateTextToolPluginManager::PluginToolInfo> TextAutoGenerateTex
                     .displayName = plugin->displayName(),
                     .description = plugin->description(),
                     .identifier = plugin->toolNameId(),
+                    .category = plugin->toolCategory(),
                 };
                 list.append(std::move(info));
             }

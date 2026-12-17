@@ -12,10 +12,10 @@
 #include <QList>
 #include <QObject>
 #include <TextAddonsCore/PluginUtil>
+#include <TextAutoGenerateText/TextAutoGenerateTextToolPlugin>
 
 namespace TextAutoGenerateText
 {
-class TextAutoGenerateTextToolPlugin;
 class TextAutoGenerateManager;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateTextToolPluginManagerInfo
@@ -77,6 +77,9 @@ public:
         /*!
          */
         QByteArray identifier;
+        /*!
+         */
+        TextAutoGenerateTextToolPlugin::TextToolCategory category = TextAutoGenerateTextToolPlugin::TextToolCategory::Unknown;
     };
     /*!
      */
