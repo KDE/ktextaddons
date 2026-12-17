@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 12:59+0000\n"
+"POT-Creation-Date: 2026-12-16 18:58+0000\n"
 "PO-Revision-Date: 2026-12-10 10:11+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -721,14 +721,14 @@ msgctxt "@title:window"
 msgid "Manage Ollama Models"
 msgstr "إدارة نماذج أولاما"
 
-#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:58
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:100
-#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:58
+#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:59
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:103
+#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:59
 #, kde-format
 msgid "Languages Supported"
 msgstr "اللغات المدعومة"
 
-#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:71
+#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:72
 #, kde-format
 msgid "Models"
 msgstr "النّماذج"
@@ -800,24 +800,24 @@ msgstr "نزل النموذج"
 msgid "Please enter model name as \"name:tag\""
 msgstr "الرجاء إدخال اسم النموذج كـ \"name:tag\""
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:48
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:50
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:567
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel"
 msgstr "ألغِ"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:74
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:76
 #, kde-format
 msgid "Download model reported an error: %1"
 msgstr "أبلغ نموذج التنزيل عن خطأ: %1"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:74
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:76
 #, kde-format
 msgid "Download Model Error"
 msgstr "خطأ تنزيل النموذج"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadwidget.cpp:46
+#: plugins/ollama/modelsmanager/ollamamodeldownloadwidget.cpp:48
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Download"
@@ -828,28 +828,28 @@ msgstr "نزّل"
 msgid "Family:"
 msgstr "العائلة:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:39
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:40
 #, kde-format
 msgid "Parameter Size:"
 msgstr "حجم المعلمة:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:48
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:50
 #, kde-format
 msgid "Quantization Level:"
 msgstr "مستوى القياس:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:57
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:60
 #, kde-format
 msgid "Modified At:"
 msgstr "عُدّل في:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:92
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:95
 #, kde-format
 msgid "Parent Model:"
 msgstr "النموذج الأب:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:123
-#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:81
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:126
+#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:82
 #, kde-format
 msgid "Features Supported"
 msgstr "المميزات المتاحة"
@@ -3685,7 +3685,7 @@ msgctxt "@info:placeholder"
 msgid "Enter a message"
 msgstr "أدخل رسالة"
 
-#: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:82
+#: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:83
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:554
 #, kde-format
 msgctxt "@info:tooltip"
@@ -4023,7 +4023,7 @@ msgid "The MCP server \"%1\" wants to run the tool \"%2\"."
 msgstr "يريد خادم MCP \"%1\" تشغيل الأداة \"%2\"."
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:24
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:21
 #, kde-format
 msgid ""
 "Arguments:\n"
@@ -4033,14 +4033,14 @@ msgstr ""
 "%1"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:47
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:42
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Tool"
 msgstr "شغّل الأداة"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:22
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
@@ -4053,7 +4053,7 @@ msgid "Always Allow This Server"
 msgstr "اسمح لهذا الخادم دائمًا"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:30
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:28
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:23
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
@@ -4451,33 +4451,33 @@ msgctxt "@title:window"
 msgid "Quick Ask"
 msgstr "سؤال سريع"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:37
-#: widgets/textautogenerateheaderwidget.cpp:41
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:38
+#: widgets/textautogenerateheaderwidget.cpp:42
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search…"
 msgstr "ابحث…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:48
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:49
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show internal tools…"
 msgstr "أظهر الأدوات الداخلية…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:55
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:56
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Configure…"
 msgstr "اضبط…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:62
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:63
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Clear"
 msgstr "امحُ"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:69
-#: widgets/textautogenerateheaderwidget.cpp:77
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:70
+#: widgets/textautogenerateheaderwidget.cpp:78
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Save Discussion in Database"
@@ -4565,19 +4565,19 @@ msgctxt "@title:window"
 msgid "Conversation"
 msgstr "محادثة"
 
-#: widgets/textautogenerateheaderwidget.cpp:49
+#: widgets/textautogenerateheaderwidget.cpp:50
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "New Chat"
 msgstr "محادثة جديدة"
 
-#: widgets/textautogenerateheaderwidget.cpp:56
+#: widgets/textautogenerateheaderwidget.cpp:57
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Ephemeral Discussion"
 msgstr "مناقشة Ephemeral"
 
-#: widgets/textautogenerateheaderwidget.cpp:63
+#: widgets/textautogenerateheaderwidget.cpp:64
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Favorite"
@@ -4641,23 +4641,23 @@ msgctxt "@title:window"
 msgid "Error"
 msgstr "خطأ"
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:32
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:35
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
 #, kde-format
 msgid "The tool \"%1\" wants to modify data on your computer."
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:49
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Always Allow This Server"
@@ -4901,7 +4901,7 @@ msgctxt "@title:window"
 msgid "Tools Used"
 msgstr "أدوات"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:68
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:69
 #, fuzzy, kde-format
 #| msgctxt "@label:textbox"
 #| msgid "Tools:"
@@ -4909,13 +4909,13 @@ msgctxt "@label"
 msgid "Tool:"
 msgstr "أدوات:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:71
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:73
 #, kde-format
 msgctxt "@label"
 msgid "Id:"
 msgstr ""
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:81
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:83
 #, fuzzy, kde-format
 #| msgctxt "@label:textbox"
 #| msgid "Arguments:"
@@ -4923,14 +4923,14 @@ msgctxt "@label"
 msgid "Arguments:"
 msgstr "المعاملات:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:140
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:152
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:142
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:154
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
 msgstr ""
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:149
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:151
 #, kde-format
 msgctxt "@label"
 msgid "Result (%1 character):"
@@ -4942,7 +4942,7 @@ msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:153
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:155
 #, kde-format
 msgid "No result yet."
 msgstr ""

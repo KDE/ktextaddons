@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 12:59+0000\n"
-"PO-Revision-Date: 2026-12-11 09:41+0100\n"
+"POT-Creation-Date: 2026-12-16 18:58+0000\n"
+"PO-Revision-Date: 2026-12-16 15:20+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -108,7 +108,7 @@ msgstr "Error: %1"
 #, kde-format
 msgctxt "%1: tool name, %2: status message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -190,10 +190,9 @@ msgid "Unknown"
 msgstr "Desconegut"
 
 #: core/models/textautogeneratemessagesmodel.cpp:88
-#, fuzzy, kde-format
-#| msgid "Tool identifier: %1"
+#, kde-format
 msgid "Tool in progress: %1"
-msgstr "Identificador de l'eina: %1"
+msgstr "Eina en curs: %1"
 
 #: core/models/textautogeneratemessagesmodel.cpp:96
 #, kde-format
@@ -730,14 +729,14 @@ msgctxt "@title:window"
 msgid "Manage Ollama Models"
 msgstr "Gestió dels models d'Ollama"
 
-#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:58
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:100
-#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:58
+#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:59
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:103
+#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:59
 #, kde-format
 msgid "Languages Supported"
 msgstr "Idiomes acceptats"
 
-#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:71
+#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:72
 #, kde-format
 msgid "Models"
 msgstr "Models"
@@ -811,24 +810,24 @@ msgstr "Baixada de model"
 msgid "Please enter model name as \"name:tag\""
 msgstr "Introduïu el nom del model com a «nom:etiqueta»"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:48
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:50
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:567
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel"
 msgstr "Cancel·la"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:74
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:76
 #, kde-format
 msgid "Download model reported an error: %1"
 msgstr "La baixada del model ha informat un error: %1"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:74
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:76
 #, kde-format
 msgid "Download Model Error"
 msgstr "Error de baixada de model"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadwidget.cpp:46
+#: plugins/ollama/modelsmanager/ollamamodeldownloadwidget.cpp:48
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Download"
@@ -839,28 +838,28 @@ msgstr "Baixa"
 msgid "Family:"
 msgstr "Família:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:39
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:40
 #, kde-format
 msgid "Parameter Size:"
 msgstr "Mida dels paràmetres:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:48
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:50
 #, kde-format
 msgid "Quantization Level:"
 msgstr "Nivell de quantificació:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:57
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:60
 #, kde-format
 msgid "Modified At:"
 msgstr "Modificat el:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:92
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:95
 #, kde-format
 msgid "Parent Model:"
 msgstr "Model pare:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:123
-#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:81
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:126
+#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:82
 #, kde-format
 msgid "Features Supported"
 msgstr "Característiques admeses"
@@ -3858,7 +3857,7 @@ msgctxt "@info:placeholder"
 msgid "Enter a message"
 msgstr "Introduïu un missatge"
 
-#: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:82
+#: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:83
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:554
 #, kde-format
 msgctxt "@info:tooltip"
@@ -4196,7 +4195,7 @@ msgid "The MCP server \"%1\" wants to run the tool \"%2\"."
 msgstr "El servidor MCP «%1» vol executar l'eina «%2»."
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:24
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:21
 #, kde-format
 msgid ""
 "Arguments:\n"
@@ -4206,14 +4205,14 @@ msgstr ""
 "%1"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:47
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:42
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Tool"
 msgstr "Execució d'eina"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:22
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
@@ -4226,7 +4225,7 @@ msgid "Always Allow This Server"
 msgstr "Permet sempre aquest servidor"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:30
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:28
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:23
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
@@ -4627,33 +4626,33 @@ msgctxt "@title:window"
 msgid "Quick Ask"
 msgstr "Pregunta ràpida"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:37
-#: widgets/textautogenerateheaderwidget.cpp:41
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:38
+#: widgets/textautogenerateheaderwidget.cpp:42
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search…"
 msgstr "Cerca…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:48
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:49
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show internal tools…"
 msgstr "Mostra les eines internes…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:55
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:56
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Configure…"
 msgstr "Configura…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:62
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:63
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Clear"
 msgstr "Neteja"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:69
-#: widgets/textautogenerateheaderwidget.cpp:77
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:70
+#: widgets/textautogenerateheaderwidget.cpp:78
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Save Discussion in Database"
@@ -4741,19 +4740,19 @@ msgctxt "@title:window"
 msgid "Conversation"
 msgstr "Conversa"
 
-#: widgets/textautogenerateheaderwidget.cpp:49
+#: widgets/textautogenerateheaderwidget.cpp:50
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "New Chat"
 msgstr "Xat nou"
 
-#: widgets/textautogenerateheaderwidget.cpp:56
+#: widgets/textautogenerateheaderwidget.cpp:57
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Ephemeral Discussion"
 msgstr "Debat efímer"
 
-#: widgets/textautogenerateheaderwidget.cpp:63
+#: widgets/textautogenerateheaderwidget.cpp:64
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Favorite"
@@ -4817,29 +4816,27 @@ msgctxt "@title:window"
 msgid "Error"
 msgstr "Error"
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:32
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
-msgstr ""
+msgstr "L'eina «%1» vol executar una ordre en el vostre ordinador."
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:35
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
-msgstr ""
+msgstr "Execució d'ordre"
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
+#, kde-format
+msgid "The tool \"%1\" wants to modify data on your computer."
+msgstr "L'eina «%1» vol modificar dades en el vostre ordinador."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
 #, kde-format
-msgid "The tool \"%1\" wants to modify data on your computer."
-msgstr ""
-
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:49
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Always Allow This Server"
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
-msgstr "Permet sempre aquest servidor"
+msgstr "Permet sempre aquesta eina"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
 #, kde-format
@@ -4912,20 +4909,18 @@ msgid "Block Code copied."
 msgstr "S'ha copiat el bloc de codi."
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:48
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "Used 1 tool:"
 msgid_plural "Used %1 tools:"
-msgstr[0] "1 eina"
-msgstr[1] "%1 eines"
+msgstr[0] "Ha fet servir 1 eina:"
+msgstr[1] "Ha fet servir %1 eines:"
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
 #, kde-format
 msgid "Used 1 tool: %2"
 msgid_plural "Used %1 tools: %2"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ha fet servir 1 eina: %2"
+msgstr[1] "Ha fet servir %1 eines: %2"
 
 #: widgets/view/images/textautogenerateshowimagedialog.cpp:32
 #, kde-format
@@ -5059,53 +5054,48 @@ msgid "No Messages Found."
 msgstr "No s'ha trobat cap missatge."
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp:25
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@title:window"
 msgid "Tools Used"
-msgstr "Eines"
+msgstr "Eines utilitzades"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:68
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:69
+#, kde-format
 msgctxt "@label"
 msgid "Tool:"
-msgstr "Eines:"
+msgstr "Eina:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:71
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:73
 #, kde-format
 msgctxt "@label"
 msgid "Id:"
-msgstr ""
+msgstr "ID:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:81
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:83
+#, kde-format
 msgctxt "@label"
 msgid "Arguments:"
 msgstr "Arguments:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:140
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:152
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:142
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:154
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Resultat:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:149
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:151
 #, kde-format
 msgctxt "@label"
 msgid "Result (%1 character):"
 msgid_plural "Result (%1 characters):"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Resultat (%1 caràcter):"
+msgstr[1] "Resultat (%1 caràcters):"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:153
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:155
 #, kde-format
 msgid "No result yet."
-msgstr ""
+msgstr "Encara sense resultat."
 
 #~ msgid "Calling tool \"%1\": %2"
 #~ msgstr "S'està invocant l'eina «%1»: %2"

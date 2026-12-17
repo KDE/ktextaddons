@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-15 12:59+0000\n"
-"PO-Revision-Date: 2026-12-11 15:14+0100\n"
+"POT-Creation-Date: 2026-12-16 18:58+0000\n"
+"PO-Revision-Date: 2026-12-16 10:07+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -108,7 +108,7 @@ msgstr "Napaka: %1"
 #, kde-format
 msgctxt "%1: tool name, %2: status message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -188,10 +188,9 @@ msgid "Unknown"
 msgstr "Neznano"
 
 #: core/models/textautogeneratemessagesmodel.cpp:88
-#, fuzzy, kde-format
-#| msgid "Tool identifier: %1"
+#, kde-format
 msgid "Tool in progress: %1"
-msgstr "Določilnik orodja: %1"
+msgstr "Orodje v obdelavi: %1"
 
 #: core/models/textautogeneratemessagesmodel.cpp:96
 #, kde-format
@@ -727,14 +726,14 @@ msgctxt "@title:window"
 msgid "Manage Ollama Models"
 msgstr "Upravlja modele Ollama"
 
-#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:58
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:100
-#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:58
+#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:59
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:103
+#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:59
 #, kde-format
 msgid "Languages Supported"
 msgstr "Podprti jeziki"
 
-#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:71
+#: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:72
 #, kde-format
 msgid "Models"
 msgstr "Modeli"
@@ -806,24 +805,24 @@ msgstr "Prenesi model sem"
 msgid "Please enter model name as \"name:tag\""
 msgstr "Vnesite ime modela kot \"ime:značka\""
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:48
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:50
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:567
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:74
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:76
 #, kde-format
 msgid "Download model reported an error: %1"
 msgstr "Prenos modela je sporočil napako: %1"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:74
+#: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:76
 #, kde-format
 msgid "Download Model Error"
 msgstr "Napaka pri prenosu modela"
 
-#: plugins/ollama/modelsmanager/ollamamodeldownloadwidget.cpp:46
+#: plugins/ollama/modelsmanager/ollamamodeldownloadwidget.cpp:48
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Download"
@@ -834,28 +833,28 @@ msgstr "Prenesi sem"
 msgid "Family:"
 msgstr "Družina:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:39
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:40
 #, kde-format
 msgid "Parameter Size:"
 msgstr "Velikost parametra:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:48
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:50
 #, kde-format
 msgid "Quantization Level:"
 msgstr "Raven kvantizacije:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:57
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:60
 #, kde-format
 msgid "Modified At:"
 msgstr "Spremenjena pri:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:92
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:95
 #, kde-format
 msgid "Parent Model:"
 msgstr "Nadrejeni model:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:123
-#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:81
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:126
+#: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:82
 #, kde-format
 msgid "Features Supported"
 msgstr "Podprte zmožnosti"
@@ -3839,7 +3838,7 @@ msgctxt "@info:placeholder"
 msgid "Enter a message"
 msgstr "Vnesite sporočilo"
 
-#: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:82
+#: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:83
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:554
 #, kde-format
 msgctxt "@info:tooltip"
@@ -4177,7 +4176,7 @@ msgid "The MCP server \"%1\" wants to run the tool \"%2\"."
 msgstr "Strežnik MCP \"%1\" želi zagnati orodje \"%2\" ."
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:24
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:21
 #, kde-format
 msgid ""
 "Arguments:\n"
@@ -4187,14 +4186,14 @@ msgstr ""
 "%1"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:47
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:42
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Tool"
 msgstr "Zaženi orodje"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:22
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
@@ -4207,7 +4206,7 @@ msgid "Always Allow This Server"
 msgstr "Vedno dovoli ta strežnik"
 
 #: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:30
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:28
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:23
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
@@ -4607,33 +4606,33 @@ msgctxt "@title:window"
 msgid "Quick Ask"
 msgstr "Hitro vprašaj"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:37
-#: widgets/textautogenerateheaderwidget.cpp:41
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:38
+#: widgets/textautogenerateheaderwidget.cpp:42
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search…"
 msgstr "Išči…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:48
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:49
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show internal tools…"
 msgstr "Prikaži notranja orodja …"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:55
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:56
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Configure…"
 msgstr "Konfiguriraj…"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:62
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:63
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Clear"
 msgstr "Očisti"
 
-#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:69
-#: widgets/textautogenerateheaderwidget.cpp:77
+#: widgets/quickask/textautogeneratequickaskheaderwidget.cpp:70
+#: widgets/textautogenerateheaderwidget.cpp:78
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Save Discussion in Database"
@@ -4721,19 +4720,19 @@ msgctxt "@title:window"
 msgid "Conversation"
 msgstr "Pogovor"
 
-#: widgets/textautogenerateheaderwidget.cpp:49
+#: widgets/textautogenerateheaderwidget.cpp:50
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "New Chat"
 msgstr "Novi klepet"
 
-#: widgets/textautogenerateheaderwidget.cpp:56
+#: widgets/textautogenerateheaderwidget.cpp:57
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Ephemeral Discussion"
 msgstr "Minljiva razprava"
 
-#: widgets/textautogenerateheaderwidget.cpp:63
+#: widgets/textautogenerateheaderwidget.cpp:64
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Favorite"
@@ -4797,29 +4796,27 @@ msgctxt "@title:window"
 msgid "Error"
 msgstr "Napaka"
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:32
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
-msgstr ""
+msgstr "Orodje \"%1\" želi zagnati ukaz na vašem računalniku."
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:35
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
-msgstr ""
+msgstr "Zaženi ukaz"
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
+#, kde-format
+msgid "The tool \"%1\" wants to modify data on your computer."
+msgstr "Orodje \"%1\" želi spremeniti podatke v vašem računalniku."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
 #, kde-format
-msgid "The tool \"%1\" wants to modify data on your computer."
-msgstr ""
-
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:49
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Always Allow This Server"
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
-msgstr "Vedno dovoli ta strežnik"
+msgstr "Vedno dovoli to orodje"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
 #, kde-format
@@ -4894,24 +4891,22 @@ msgid "Block Code copied."
 msgstr "Blok kode skopiran."
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:48
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "Used 1 tool:"
 msgid_plural "Used %1 tools:"
-msgstr[0] "%1 orodij"
-msgstr[1] "%1 orodje"
-msgstr[2] "%1 orodja"
-msgstr[3] "%1 orodja"
+msgstr[0] "Uporabljeno %1 orodij"
+msgstr[1] "Uporabljeno %1 orodje"
+msgstr[2] "Uporabljeni %1 orodji"
+msgstr[3] "Uporabljena %1 orodja"
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
 #, kde-format
 msgid "Used 1 tool: %2"
 msgid_plural "Used %1 tools: %2"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Uporabljeno %1 orodij: %2"
+msgstr[1] "Uporabljeno %1 orodje: %2"
+msgstr[2] "Uporabljeni %1 orodji: %2"
+msgstr[3] "Uporabljena %1 orodja: %2"
 
 #: widgets/view/images/textautogenerateshowimagedialog.cpp:32
 #, kde-format
@@ -5045,55 +5040,50 @@ msgid "No Messages Found."
 msgstr "Ni najdenih sporočil."
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp:25
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@title:window"
 msgid "Tools Used"
-msgstr "Orodja"
+msgstr "Uporabljena orodja"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:68
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:69
+#, kde-format
 msgctxt "@label"
 msgid "Tool:"
-msgstr "Orodja:"
+msgstr "Orodje:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:71
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:73
 #, kde-format
 msgctxt "@label"
 msgid "Id:"
-msgstr ""
+msgstr "Id:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:81
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:83
+#, kde-format
 msgctxt "@label"
 msgid "Arguments:"
 msgstr "Argumenti:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:140
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:152
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:142
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:154
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Rezultat:"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:149
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:151
 #, kde-format
 msgctxt "@label"
 msgid "Result (%1 character):"
 msgid_plural "Result (%1 characters):"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Rezultat (%1 znakov):"
+msgstr[1] "Rezultat (%1 znak):"
+msgstr[2] "Rezultat (%1 znaka):"
+msgstr[3] "Rezultat (%1 znaki):"
 
-#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:153
+#: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:155
 #, kde-format
 msgid "No result yet."
-msgstr ""
+msgstr "Še ni rezultatov."
 
 #~ msgid "Calling tool \"%1\": %2"
 #~ msgstr "Orodje za klicanje \"%1\": %2"

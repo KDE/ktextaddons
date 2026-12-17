@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-16 06:17+0000\n"
 "PO-Revision-Date: 2024-05-12 15:41+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-i18n-doc@kde.org>\n"
@@ -108,12 +108,12 @@ msgctxt "@info:tooltip"
 msgid "Update list of languages from network"
 msgstr "மொழிகளின் பட்டியலை இணையம் மூலமாக புதுப்பிக்கும்."
 
-#: speechtotext/plugins/vosk/voskenginelanguagewidget.cpp:193
+#: speechtotext/plugins/vosk/voskenginelanguagewidget.cpp:194
 #, kde-format
 msgid "Error: %1"
 msgstr "சிக்கல்: %1"
 
-#: speechtotext/plugins/vosk/voskenginelanguagewidget.cpp:193
+#: speechtotext/plugins/vosk/voskenginelanguagewidget.cpp:194
 #: speechtotext/plugins/vosk/voskspeechtotextclient.cpp:30
 #, kde-format
 msgid "Vosk"
