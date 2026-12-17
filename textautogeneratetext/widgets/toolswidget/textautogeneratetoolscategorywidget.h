@@ -28,11 +28,14 @@ public:
 
     [[nodiscard]] QList<QByteArray> checkedTools() const;
     /*!
-     * Checks \a identifiers and unchecks other tools.
+     * Checks \a identifiers and unchecks other tools, without emitting checkedToolsChanged().
      */
     void setCheckedTools(const QList<QByteArray> &identifiers);
 
 Q_SIGNALS:
+    /*!
+     * Emitted when the user checks or unchecks a tool.
+     */
     void checkedToolsChanged();
 
 private:

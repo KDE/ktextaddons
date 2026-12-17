@@ -19,4 +19,5 @@ private Q_SLOTS:
     void shouldShowMcpServers();
     void shouldRestoreMcpServerSelection();
     void shouldSelectMcpTools();
+    void shouldRestoreDefaultLocalTools();
 };

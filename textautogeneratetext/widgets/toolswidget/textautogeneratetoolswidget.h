@@ -26,7 +26,9 @@ public:
     void setDefaultActivatedTools();
 
 private:
-    [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QList<QByteArray> activatedMcpServers() const;
+    [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QList<QByteArray> defaultActivatedTools() const;
+    TEXTAUTOGENERATETEXT_NO_EXPORT void saveDefaultActivatedTools(const QList<QByteArray> &lst);
+    TEXTAUTOGENERATETEXT_NO_EXPORT void saveLocalToolsActivated();
     TEXTAUTOGENERATETEXT_NO_EXPORT void disableTools();
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateLocalToolsButton();
     TEXTAUTOGENERATETEXT_NO_EXPORT void createMcpServerButtons();

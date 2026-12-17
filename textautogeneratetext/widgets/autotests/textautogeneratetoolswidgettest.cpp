@@ -8,11 +8,14 @@
 #include "core/textautogeneratemanager.h"
 #include "fakemcpserver.h"
 #include "widgets/toolswidget/textautogeneratetoolswidget.h"
+#include <KConfigGroup>
+#include <KSharedConfig>
 #include <QLabel>
 #include <QMenu>
 #include <QStandardPaths>
 #include <QTest>
 #include <QToolButton>
+#include <QTreeWidget>
 #include <TextAddonsWidgets/TextAddonsWidgetFlowLayout>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
@@ -22,6 +25,7 @@ TextAutoGenerateToolsWidgetTest::TextAutoGenerateToolsWidgetTest(QObject *parent
     : QObject{parent}
 {
     QStandardPaths::setTestModeEnabled(true);
+    KSharedConfig::openConfig()->deleteGroup(u"MCP Tools"_s);
 }
 
 void TextAutoGenerateToolsWidgetTest::shouldHaveDefaultValues()
@@ -152,6 +156,44 @@ void TextAutoGenerateToolsWidgetTest::shouldSelectMcpTools()
     QCOMPARE(w.generateListOfActiveTools(), QList<QByteArray>{getTime});
     QVERIFY(button->menu()->actions().at(0)->isChecked());
     QVERIFY(!button->menu()->actions().at(2)->isChecked());
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldRestoreDefaultLocalTools()
+{
+    // GIVEN
+    TextAutoGenerateText::TextAutoGenerateToolsWidget w;
+    auto mLocalToolsButton = w.findChild<QToolButton *>(u"mLocalToolsButton"_s);
+    if (!mLocalToolsButton) {
+        QSKIP("No tool plugin installed");
+    }
+    auto treeWidget = w.findChild<QTreeWidget *>(u"mTreeWidget"_s);
+    QVERIFY(treeWidget);
+    QVERIFY(!mLocalToolsButton->isChecked());
+
+    // WHEN
+    QTreeWidgetItem *toolItem = treeWidget->topLevelItem(0)->child(0);
+    toolItem->setCheckState(0, Qt::Checked);
+    const QList<QByteArray> checkedTools = w.generateListOfActiveTools();
+    w.setActivatedTools({});
+    w.setDefaultActivatedTools();
+
+    // THEN
+    QCOMPARE(checkedTools.count(), 1);
+    QCOMPARE(w.generateListOfActiveTools(), checkedTools);
+    QVERIFY(mLocalToolsButton->isChecked());
+    // Restoring a chat doesn't change default tools
+    w.setActivatedTools({});
+    const TextAutoGenerateText::TextAutoGenerateToolsWidget other;
+    QCOMPARE(other.generateListOfActiveTools(), checkedTools);
+
+    // WHEN
+    w.setDefaultActivatedTools();
+    mLocalToolsButton->click();
+
+    // THEN
+    QVERIFY(!mLocalToolsButton->isChecked());
+    w.setDefaultActivatedTools();
+    QVERIFY(w.generateListOfActiveTools().isEmpty());
 }
 
 #include "moc_textautogeneratetoolswidgettest.cpp"

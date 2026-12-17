@@ -72,9 +72,15 @@ TextAutoGenerateToolsWidget::TextAutoGenerateToolsWidget(TextAutoGenerateText::T
         }
         connect(mLocalToolsButton, &QToolButton::clicked, this, [this, identifiers](bool checked) {
             mCategoryWidget->setCheckedTools(checked ? identifiers : QList<QByteArray>());
+            updateLocalToolsButton();
+            saveLocalToolsActivated();
         });
-        connect(mCategoryWidget, &TextAutoGenerateToolsCategoryWidget::checkedToolsChanged, this, &TextAutoGenerateToolsWidget::updateLocalToolsButton);
+        connect(mCategoryWidget, &TextAutoGenerateToolsCategoryWidget::checkedToolsChanged, this, [this]() {
+            updateLocalToolsButton();
+            saveLocalToolsActivated();
+        });
         mainLayout->addWidget(mLocalToolsButton);
+        mCategoryWidget->setCheckedTools(defaultActivatedTools());
         updateLocalToolsButton();
     }
     if (mManager) {
@@ -91,18 +97,29 @@ TextAutoGenerateToolsWidget::TextAutoGenerateToolsWidget(TextAutoGenerateText::T
     }
 }
 
-QList<QByteArray> TextAutoGenerateToolsWidget::activatedMcpServers() const
+QList<QByteArray> TextAutoGenerateToolsWidget::defaultActivatedTools() const
 {
+    // Group name kept for compatibility, it contains local tools too
     const KSharedConfig::Ptr config = KSharedConfig::openConfig();
     const KConfigGroup group(config, u"MCP Tools"_s);
     return group.readEntry("tools_activated", QList<QByteArray>());
 }
 
-void TextAutoGenerateToolsWidget::changeMcpServerActivated(const QByteArray &serverIdentifier, bool state)
+void TextAutoGenerateToolsWidget::saveDefaultActivatedTools(const QList<QByteArray> &lst)
 {
     const KSharedConfig::Ptr config = KSharedConfig::openConfig();
     KConfigGroup group(config, u"MCP Tools"_s);
-    QList<QByteArray> lst = group.readEntry("tools_activated", QList<QByteArray>());
+    group.writeEntry("tools_activated", lst);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
+    group.sync();
+#endif
+}
+
+void TextAutoGenerateToolsWidget::changeMcpServerActivated(const QByteArray &serverIdentifier, bool state)
+{
+    QList<QByteArray> lst = defaultActivatedTools();
     // Store identifier of button
     const QByteArray identifier = TextAutoGenerateMcpToolsManager::toolIdentifier(serverIdentifier);
     if (state) {
@@ -112,12 +129,17 @@ void TextAutoGenerateToolsWidget::changeMcpServerActivated(const QByteArray &ser
     } else {
         lst.removeAll(identifier);
     }
-    group.writeEntry("tools_activated", lst);
-#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
-    group.syncNow();
-#else
-    group.sync();
-#endif
+    saveDefaultActivatedTools(lst);
+}
+
+void TextAutoGenerateToolsWidget::saveLocalToolsActivated()
+{
+    QList<QByteArray> lst = defaultActivatedTools();
+    lst.removeIf([this](const QByteArray &identifier) {
+        return mCategoryWidget->hasTool(identifier);
+    });
+    lst.append(mCategoryWidget->checkedTools());
+    saveDefaultActivatedTools(lst);
 }
 
 void TextAutoGenerateToolsWidget::createMcpServerButtons()
@@ -125,7 +147,7 @@ void TextAutoGenerateToolsWidget::createMcpServerButtons()
     // Keep selected servers
     QList<QByteArray> checkedServers;
     if (!mInitialized) {
-        checkedServers = activatedMcpServers();
+        checkedServers = defaultActivatedTools();
         mInitialized = true;
     }
     for (auto b : std::as_const(mMcpServerButtons)) {
@@ -325,6 +347,7 @@ void TextAutoGenerateToolsWidget::disableTools()
 {
     if (mCategoryWidget) {
         mCategoryWidget->setCheckedTools({});
+        updateLocalToolsButton();
     }
     for (const auto &b : std::as_const(mMcpServerButtons)) {
         b->setChecked(false);
@@ -362,6 +385,7 @@ void TextAutoGenerateToolsWidget::setActivatedTools(const QList<QByteArray> &lst
     }
     if (mCategoryWidget) {
         mCategoryWidget->setCheckedTools(localTools);
+        updateLocalToolsButton();
     }
     for (const auto b : std::as_const(mMcpServerButtons)) {
         updateMcpServerButton(TextAutoGenerateMcpToolsManager::serverIdentifier(b->property(button_property).toByteArray()));
@@ -373,7 +397,7 @@ void TextAutoGenerateToolsWidget::setActivatedTools(const QList<QByteArray> &lst
 
 void TextAutoGenerateToolsWidget::setDefaultActivatedTools()
 {
-    setActivatedTools(activatedMcpServers());
+    setActivatedTools(defaultActivatedTools());
 }
 
 #include "moc_textautogeneratetoolswidget.cpp"

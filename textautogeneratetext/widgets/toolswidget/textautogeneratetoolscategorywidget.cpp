@@ -96,7 +96,6 @@ void TextAutoGenerateToolsCategoryWidget::setTools(const QList<TextAutoGenerateT
     mTreeWidget->expandAll();
     mTreeWidget->resizeColumnToContents(0);
     mUpdating = false;
-    Q_EMIT checkedToolsChanged();
 }
 
 QList<QTreeWidgetItem *> TextAutoGenerateToolsCategoryWidget::toolItems() const
@@ -139,7 +138,6 @@ void TextAutoGenerateToolsCategoryWidget::setCheckedTools(const QList<QByteArray
         item->setCheckState(0, identifiers.contains(item->data(0, identifierRole).toByteArray()) ? Qt::Checked : Qt::Unchecked);
     }
     mUpdating = false;
-    Q_EMIT checkedToolsChanged();
 }
 
 #include "moc_textautogeneratetoolscategorywidget.cpp"

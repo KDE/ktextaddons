@@ -111,6 +111,8 @@ void TextAutoGenerateToolsCategoryWidgetTest::shouldShowPartiallyCheckedCategory
     w.setTools(tools());
     auto mTreeWidget = w.findChild<QTreeWidget *>(u"mTreeWidget"_s);
 
+    QSignalSpy spy(&w, &TextAutoGenerateText::TextAutoGenerateToolsCategoryWidget::checkedToolsChanged);
+
     // WHEN
     w.setCheckedTools({"writefile", "weather"});
 
@@ -119,6 +121,8 @@ void TextAutoGenerateToolsCategoryWidgetTest::shouldShowPartiallyCheckedCategory
     QCOMPARE(mTreeWidget->topLevelItem(1)->checkState(0), Qt::Checked);
     QCOMPARE(mTreeWidget->topLevelItem(2)->checkState(0), Qt::Unchecked);
     QCOMPARE(w.checkedTools(), (QList<QByteArray>{"writefile", "weather"}));
+    // Only changes made by user are signaled
+    QVERIFY(spy.isEmpty());
 
     // WHEN
     mTreeWidget->topLevelItem(0)->child(0)->setCheckState(0, Qt::Checked);
