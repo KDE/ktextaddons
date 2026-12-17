@@ -202,6 +202,8 @@ target_sources(
         common/textautogeneratetoolshowmetadatawidget.cpp
         toolswidget/textautogeneratetoolswidget.h
         toolswidget/textautogeneratetoolswidget.cpp
+        toolswidget/textautogeneratetoolscategorywidget.h
+        toolswidget/textautogeneratetoolscategorywidget.cpp
         toolswidget/textautogeneratetoolpluginconfirmationhandler.h
         toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp
         debug/textautogenerateshowdebugdialog.cpp

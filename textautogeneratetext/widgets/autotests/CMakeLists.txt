@@ -72,6 +72,7 @@ target_include_directories(
         ${CMAKE_CURRENT_SOURCE_DIR}/../../core/autotests
 )
 add_textautogenerate_widgets_unittest(textautogeneratetoolpluginconfigurewidgettest.cpp)
+add_textautogenerate_widgets_unittest(textautogeneratetoolscategorywidgettest.cpp)
 add_textautogenerate_widgets_unittest(textautogeneratetoolpluginshowmetadatadialogtest.cpp)
 add_textautogenerate_widgets_unittest(textautogeneratetoolshowmetadatawidgettest.cpp)
 add_textautogenerate_widgets_unittest(textautogeneratetextlineeditattachmentwidgettest.cpp)

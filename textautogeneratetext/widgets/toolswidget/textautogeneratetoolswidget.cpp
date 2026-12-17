@@ -9,12 +9,14 @@
 #include "core/textautogeneratemanager.h"
 #include "core/tools/textautogeneratetexttoolpluginmanager.h"
 #include "textautogeneratetextwidget_debug.h"
+#include "textautogeneratetoolscategorywidget.h"
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
 #include <QLabel>
 #include <QMenu>
 #include <QToolButton>
+#include <QWidgetAction>
 #include <TextAddonsWidgets/TextAddonsWidgetFlowLayout>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
@@ -45,20 +47,35 @@ TextAutoGenerateToolsWidget::TextAutoGenerateToolsWidget(TextAutoGenerateText::T
     mainLayout->setHorizontalSpacing(0);
 
     const QList<TextAutoGenerateTextToolPluginManager::PluginToolInfo> lst = TextAutoGenerateTextToolPluginManager::self()->activePluginTools();
-    mListButton.reserve(lst.count());
-    for (const auto &info : lst) {
-        auto b = new QToolButton(this);
-        b->setToolTip(info.description);
-        b->setText(info.displayName);
-        b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-        b->setAutoRaise(true);
-        if (!info.iconName.isEmpty()) {
-            b->setIcon(QIcon::fromTheme(info.iconName));
+    if (!lst.isEmpty()) {
+        mLocalToolsButton = new QToolButton(this);
+        mLocalToolsButton->setObjectName(u"mLocalToolsButton"_s);
+        mLocalToolsButton->setToolTip(i18nc("@info:tooltip", "Tools provided by plugins"));
+        mLocalToolsButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        mLocalToolsButton->setAutoRaise(true);
+        mLocalToolsButton->setCheckable(true);
+        // Menu allows to select tools by category
+        auto menu = new QMenu(mLocalToolsButton);
+        mCategoryWidget = new TextAutoGenerateToolsCategoryWidget(menu);
+        mCategoryWidget->setObjectName(u"mCategoryWidget"_s);
+        mCategoryWidget->setTools(lst);
+        auto widgetAction = new QWidgetAction(menu);
+        widgetAction->setDefaultWidget(mCategoryWidget);
+        menu->addAction(widgetAction);
+        mLocalToolsButton->setMenu(menu);
+        mLocalToolsButton->setPopupMode(QToolButton::MenuButtonPopup);
+
+        QList<QByteArray> identifiers;
+        identifiers.reserve(lst.count());
+        for (const auto &info : lst) {
+            identifiers.append(info.identifier);
         }
-        b->setProperty(button_property, info.identifier);
-        b->setCheckable(true);
-        mainLayout->addWidget(b);
-        mListButton.append(b);
+        connect(mLocalToolsButton, &QToolButton::clicked, this, [this, identifiers](bool checked) {
+            mCategoryWidget->setCheckedTools(checked ? identifiers : QList<QByteArray>());
+        });
+        connect(mCategoryWidget, &TextAutoGenerateToolsCategoryWidget::checkedToolsChanged, this, &TextAutoGenerateToolsWidget::updateLocalToolsButton);
+        mainLayout->addWidget(mLocalToolsButton);
+        updateLocalToolsButton();
     }
     if (mManager) {
         createMcpServerButtons();
@@ -115,7 +132,6 @@ void TextAutoGenerateToolsWidget::createMcpServerButtons()
         if (b->isChecked()) {
             checkedServers.append(b->property(button_property).toByteArray());
         }
-        mListButton.removeAll(b);
         delete b;
     }
     mMcpServerButtons.clear();
@@ -161,7 +177,6 @@ void TextAutoGenerateToolsWidget::createMcpServerButtons()
             }
         });
         layout()->addWidget(b);
-        mListButton.append(b);
         mMcpServerButtons.append(b);
         b->setChecked(checkedServers.contains(b->property(button_property).toByteArray()));
     }
@@ -277,11 +292,20 @@ void TextAutoGenerateToolsWidget::slotMcpToolToggled(QToolButton *button, const 
 
 TextAutoGenerateToolsWidget::~TextAutoGenerateToolsWidget() = default;
 
+void TextAutoGenerateToolsWidget::updateLocalToolsButton()
+{
+    const qsizetype count = mCategoryWidget->checkedTools().count();
+    mLocalToolsButton->setChecked(count > 0);
+    mLocalToolsButton->setText(count > 0 ? i18nc("@action:button", "Local Tools (%1)", count) : i18nc("@action:button", "Local Tools"));
+}
+
 QList<QByteArray> TextAutoGenerateToolsWidget::generateListOfActiveTools() const
 {
     QList<QByteArray> activeTools;
-    activeTools.reserve(mListButton.count());
-    for (const auto b : std::as_const(mListButton)) {
+    if (mCategoryWidget) {
+        activeTools = mCategoryWidget->checkedTools();
+    }
+    for (const auto b : std::as_const(mMcpServerButtons)) {
         if (b->isChecked()) {
             const QByteArray identifier = b->property(button_property).toByteArray();
             const QByteArray serverIdentifier = TextAutoGenerateMcpToolsManager::serverIdentifier(identifier);
@@ -299,7 +323,10 @@ QList<QByteArray> TextAutoGenerateToolsWidget::generateListOfActiveTools() const
 
 void TextAutoGenerateToolsWidget::disableTools()
 {
-    for (const auto &b : std::as_const(mListButton)) {
+    if (mCategoryWidget) {
+        mCategoryWidget->setCheckedTools({});
+    }
+    for (const auto &b : std::as_const(mMcpServerButtons)) {
         b->setChecked(false);
     }
 }
@@ -309,15 +336,21 @@ void TextAutoGenerateToolsWidget::setActivatedTools(const QList<QByteArray> &lst
     disableTools();
     mMcpSelectedTools.clear();
     bool foundTools = false;
+    QList<QByteArray> localTools;
     for (const auto &b : lst) {
+        if (mCategoryWidget && mCategoryWidget->hasTool(b)) {
+            localTools.append(b);
+            foundTools = true;
+            continue;
+        }
         // One tool of MCP server: select server button
         const QString mcpToolName = TextAutoGenerateMcpToolsManager::toolName(b);
         const QByteArray identifier =
             mcpToolName.isEmpty() ? b : TextAutoGenerateMcpToolsManager::toolIdentifier(TextAutoGenerateMcpToolsManager::serverIdentifier(b));
-        const auto it = std::find_if(mListButton.constBegin(), mListButton.constEnd(), [identifier](QToolButton *button) {
+        const auto it = std::find_if(mMcpServerButtons.constBegin(), mMcpServerButtons.constEnd(), [identifier](QToolButton *button) {
             return button->property(button_property).toByteArray() == identifier;
         });
-        if (it != mListButton.cend()) {
+        if (it != mMcpServerButtons.cend()) {
             if (!mcpToolName.isEmpty()) {
                 mMcpSelectedTools[TextAutoGenerateMcpToolsManager::serverIdentifier(b)].append(mcpToolName);
             }
@@ -326,6 +359,9 @@ void TextAutoGenerateToolsWidget::setActivatedTools(const QList<QByteArray> &lst
         } else {
             qCWarning(TEXTAUTOGENERATETEXT_WIDGET_LOG) << "Impossible to find button: " << b;
         }
+    }
+    if (mCategoryWidget) {
+        mCategoryWidget->setCheckedTools(localTools);
     }
     for (const auto b : std::as_const(mMcpServerButtons)) {
         updateMcpServerButton(TextAutoGenerateMcpToolsManager::serverIdentifier(b->property(button_property).toByteArray()));

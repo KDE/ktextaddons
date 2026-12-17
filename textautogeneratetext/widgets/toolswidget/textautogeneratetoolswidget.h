@@ -12,6 +12,7 @@ class QToolButton;
 namespace TextAutoGenerateText
 {
 class TextAutoGenerateManager;
+class TextAutoGenerateToolsCategoryWidget;
 class TEXTAUTOGENERATETEXT_TESTS_EXPORT TextAutoGenerateToolsWidget : public QWidget
 {
     Q_OBJECT
@@ -27,12 +28,14 @@ public:
 private:
     [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QList<QByteArray> activatedMcpServers() const;
     TEXTAUTOGENERATETEXT_NO_EXPORT void disableTools();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void updateLocalToolsButton();
     TEXTAUTOGENERATETEXT_NO_EXPORT void createMcpServerButtons();
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateMcpServerButton(const QByteArray &serverIdentifier);
     TEXTAUTOGENERATETEXT_NO_EXPORT void fillMcpToolsMenu(QToolButton *button, const QByteArray &serverIdentifier, const QString &status);
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotMcpToolToggled(QToolButton *button, const QByteArray &serverIdentifier);
     TEXTAUTOGENERATETEXT_NO_EXPORT void changeMcpServerActivated(const QByteArray &serverIdentifier, bool state);
-    QList<QToolButton *> mListButton;
+    QToolButton *mLocalToolsButton = nullptr;
+    TextAutoGenerateToolsCategoryWidget *mCategoryWidget = nullptr;
     // One button by MCP server
     QList<QToolButton *> mMcpServerButtons;
     // Tools selected by MCP server, all tools are used when server is not in list
