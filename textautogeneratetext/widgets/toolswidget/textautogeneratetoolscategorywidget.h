@@ -32,6 +32,11 @@ public:
      */
     void setCheckedTools(const QList<QByteArray> &identifiers);
 
+    /*!
+     * \brief checkedToolsName
+     * \return
+     */
+    [[nodiscard]] QList<QString> checkedToolsName() const;
 Q_SIGNALS:
     /*!
      * Emitted when the user checks or unchecks a tool.

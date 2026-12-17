@@ -130,6 +130,18 @@ QList<QByteArray> TextAutoGenerateToolsCategoryWidget::checkedTools() const
     return identifiers;
 }
 
+QList<QString> TextAutoGenerateToolsCategoryWidget::checkedToolsName() const
+{
+    QStringList names;
+    const auto items = toolItems();
+    for (const QTreeWidgetItem *item : items) {
+        if (item->checkState(0) == Qt::Checked) {
+            names.append(item->text(0));
+        }
+    }
+    return names;
+}
+
 void TextAutoGenerateToolsCategoryWidget::setCheckedTools(const QList<QByteArray> &identifiers)
 {
     mUpdating = true;
