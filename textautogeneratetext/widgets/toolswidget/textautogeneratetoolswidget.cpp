@@ -321,7 +321,14 @@ void TextAutoGenerateToolsWidget::updateLocalToolsButton()
     mLocalToolsButton->setText(count > 0 ? i18nc("@action:button", "Local Tools (%1)", count) : i18nc("@action:button", "Local Tools"));
     if (count > 0) {
         const QStringList names = mCategoryWidget->checkedToolsName();
-        mLocalToolsButton->setToolTip(i18nc("@info:tooltip", "Tools:\n%1", names.join(u"<br />"_s)));
+        QString listtool = u"<ul>"_s;
+        for (const auto &name : names) {
+            listtool.append(u"<li>%1</li>"_s.arg(name));
+        }
+        listtool += u"</ul>"_s;
+        QString toolTip = u"<qt><b>"_s + i18nc("@info:tooltip", "Tools:") + u"</b>"_s;
+        toolTip += listtool + u"</qt>"_s;
+        mLocalToolsButton->setToolTip(toolTip);
     } else {
         mLocalToolsButton->setToolTip({});
     }
