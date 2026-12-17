@@ -67,6 +67,18 @@ public:
     Q_ENUM(TextToolRisk)
 
     /*!
+     * \enum TextAutoGenerateText::TextAutoGenerateTextToolPlugin::TextToolCategory
+     * \brief Describes the category of a tool.
+     *
+     * \value Unknown
+     *        The tool defines no category.
+     */
+    enum class TextToolCategory : uint8_t {
+        Unknown = 0,
+    };
+    Q_ENUM(TextToolCategory)
+
+    /*!
      */
     explicit TextAutoGenerateTextToolPlugin(QObject *parent = nullptr);
     /*!
@@ -152,6 +164,14 @@ public:
      * Reimplement it to show something more readable, for example the command that will be run.
      */
     [[nodiscard]] virtual QString confirmationDetails(const QList<TextAutoGenerateText::TextAutoGenerateReply::ToolCallArgument> &arguments) const;
+
+    /*!
+     * \brief Returns the category of the tool.
+     *
+     * The default implementation returns TextToolCategory::Unknown.
+     * Reimplement it in tools that define a category.
+     */
+    [[nodiscard]] virtual TextToolCategory toolCategory() const;
 
 protected:
     /*!

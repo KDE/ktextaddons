@@ -104,6 +104,8 @@ void TextAutoGenerateTextToolPluginTest::shouldHaveDefaultValues()
     QVERIFY(w.enabled());
     QVERIFY(!w.isValid());
     QVERIFY(w.required().isEmpty());
+    QCOMPARE(w.toolCategory(), TextAutoGenerateText::TextAutoGenerateTextToolPlugin::TextToolCategory::Unknown);
+    QCOMPARE(w.risk(), TextAutoGenerateText::TextAutoGenerateTextToolPlugin::TextToolRisk::ReadOnly);
 }
 
 void TextAutoGenerateTextToolPluginTest::shouldGenerateMetadata()

@@ -148,4 +148,9 @@ QString TextAutoGenerateTextToolPlugin::confirmationDetails(const QList<TextAuto
     return argumentsList.join(u'\n');
 }
 
+TextAutoGenerateTextToolPlugin::TextToolCategory TextAutoGenerateTextToolPlugin::toolCategory() const
+{
+    return TextToolCategory::Unknown;
+}
+
 #include "moc_textautogeneratetexttoolplugin.cpp"
