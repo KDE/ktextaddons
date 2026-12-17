@@ -71,10 +71,22 @@ public:
      * \brief Describes the category of a tool.
      *
      * \value Unknown
-     *        The tool defines no category.
+     *        The tool defines no category or fits no other category.
+     * \value File
+     *        The tool works on files.
+     * \value System
+     *        The tool interacts with the operating system.
+     * \value Web
+     *        The tool accesses the web.
+     * \value Pim
+     *        The tool accesses KDE PIM data.
      */
     enum class TextToolCategory : uint8_t {
         Unknown = 0,
+        File,
+        System,
+        Web,
+        Pim,
     };
     Q_ENUM(TextToolCategory)
 
