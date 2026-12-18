@@ -40,6 +40,7 @@ QVariant TextAutoGenerateTextPromptModel::data(const QModelIndex &index, int rol
             return QIcon::fromTheme(iconName);
         }
         break;
+    case Qt::ToolTipRole:
     case Description:
         return prompt.description();
     case PromptText:
