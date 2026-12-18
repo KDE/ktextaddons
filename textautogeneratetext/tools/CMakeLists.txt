@@ -3,5 +3,6 @@
 
 # We don't need it in release mode
 if(BUILD_TESTING)
-    add_subdirectory(example)
+    # Laurent now we have a lot of tools in kaichat/kaichat-addons etc.
+    #add_subdirectory(example)
 endif()
