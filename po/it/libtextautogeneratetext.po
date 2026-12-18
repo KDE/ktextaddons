@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 18:58+0000\n"
+"POT-Creation-Date: 2026-12-17 19:08+0000\n"
 "PO-Revision-Date: 2026-11-28 13:21+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -97,7 +97,7 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:64
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:243
 #, kde-format
 msgid "Error: %1"
 msgstr "Errore: %1"
@@ -321,39 +321,39 @@ msgstr "<br><b>Token di richiesta:</b> %1"
 msgid "<br><b>Completion Token:</b> %1"
 msgstr "<br><b>Token di completamento:</b> %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:223
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:224
 #, kde-format
 msgid "MCP tool: %1 (%2)"
 msgstr "Strumento MCP: %1 (%2)"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:225
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:226
 #, kde-format
 msgid "MCP server: %1"
 msgstr "Server MCP: %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:249
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:250
 #, kde-format
 msgid "Tool Plugins:"
 msgstr "Estensioni strumenti:"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:255
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
 #, kde-format
 msgid "Tool identifier: %1"
 msgstr "Identificatore strumento: %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "On"
 msgstr "Acceso"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "Off"
 msgstr "Spento"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "Activate: %1"
@@ -4206,19 +4206,19 @@ msgid "Enable this server to load the list of its tools."
 msgstr "Consenti a questo server di caricare l'elenco dei suoi strumenti."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:188
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:225
 #, kde-format
 msgid "Not connected"
 msgstr "Non connesso"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:191
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:228
 #, kde-format
 msgid "Connecting…"
 msgstr "Connessione…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:202
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:239
 #, kde-format
 msgid "Loading tools…"
 msgstr "Caricamento degli strumenti…"
@@ -4874,33 +4874,91 @@ msgctxt "@action:button"
 msgid "Always Allow This Tool"
 msgstr "Consenti sempre questo server"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:25
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Files"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "System"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Web"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "PIM"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Other"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tools:"
 msgstr "Strumenti:"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:53
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Tools provided by plugins"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
 msgid "No tools found"
 msgstr "Nessuno strumento trovato"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
 msgid "No allowed tools"
 msgstr "Nessuno strumento consentito"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:199
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:236
 #, kde-format
 msgid "1 tool"
 msgid_plural "%1 tools"
 msgstr[0] "1 strumento"
 msgstr[1] "%1 strumenti"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:209
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:246
 #, kde-format
 msgid "Tools of MCP server \"%1\" (%2)"
 msgstr "Strumenti del server MCP «%1» (%2)"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#, kde-format
+msgctxt "@action:button"
+msgid "Local Tools (%1)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox"
+#| msgid "All Tools"
+msgctxt "@action:button"
+msgid "Local Tools"
+msgstr "Tutti gli strumenti"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Tools:"
+msgctxt "@info:tooltip"
+msgid "Tools:"
+msgstr "Strumenti:"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:550
 #, kde-format

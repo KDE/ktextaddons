@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 12:08+0000\n"
-"PO-Revision-Date: 2026-12-10 09:19+0400\n"
+"PO-Revision-Date: 2026-12-17 11:00+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -40,10 +40,9 @@ msgid "Unsupported protocol version: %1"
 msgstr "إصدار ميفاق غير مدعوم: %1"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
-#, fuzzy, kde-format
-#| msgid "Unsupported protocol version: %1"
+#, kde-format
 msgid "Server does not support protocol version %1."
-msgstr "إصدار ميفاق غير مدعوم: %1"
+msgstr "لا يدعم الخادم إصدار الميفاق %1."
 
 #: core/client/mcpserver.cpp:115
 #, kde-format
@@ -67,38 +66,38 @@ msgstr "دفق HTTP قابل للبث"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Url where server listens."
-msgstr ""
+msgstr "العنوان الذي يستمع عليه الخادم."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:24
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools and exit."
-msgstr ""
+msgstr "اعرض أدوات MCP المدعومة واخرج."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:26
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools with their arguments and exit."
-msgstr ""
+msgstr "اعرض أدوات MCP المدعومة مع وسائطها واخرج."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:28
 #, kde-format
 msgctxt "@info:shell"
 msgid "Show the description and arguments of the given MCP tool and exit."
-msgstr ""
+msgstr "اعرض وصف أداة MCP المعطاة ووسائطها واخرج."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:31
 #, kde-format
 msgctxt "@info:shell"
 msgid "Replace an existing instance."
-msgstr ""
+msgstr "استبدل نسخة موجودة."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:40
 #, kde-format
 msgctxt "@info:shell"
 msgid ""
 "Disable the stateless MCP protocol (2026-07-28): clients must open a session."
-msgstr ""
+msgstr "عطّل ميفاق MCP عديم الحالة (2026-07-28): يجب على العملاء فتح جلسة."
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
@@ -147,7 +146,7 @@ msgstr "بدء الخادم على %1"
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1070
 #, kde-format
 msgid "Client didn't answer input requests of tool %1"
-msgstr ""
+msgstr "لم يجب العميل على طلبات الإدخال للأداة %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
@@ -172,7 +171,7 @@ msgstr "توقف الخادم"
 #: core/server/mcpprotocolserverutils.cpp:234
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "لم يُعثر على الأداة \"%1\"."
 
 #: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format

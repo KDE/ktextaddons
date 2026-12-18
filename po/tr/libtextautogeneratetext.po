@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 18:58+0000\n"
-"PO-Revision-Date: 2026-12-11 17:25+0300\n"
+"POT-Creation-Date: 2026-12-17 19:08+0000\n"
+"PO-Revision-Date: 2026-12-17 21:30+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -96,7 +96,7 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:64
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:243
 #, kde-format
 msgid "Error: %1"
 msgstr "Hata: %1"
@@ -105,7 +105,7 @@ msgstr "Hata: %1"
 #, kde-format
 msgctxt "%1: tool name, %2: status message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -185,10 +185,9 @@ msgid "Unknown"
 msgstr "Bilinmeyen"
 
 #: core/models/textautogeneratemessagesmodel.cpp:88
-#, fuzzy, kde-format
-#| msgid "Tool identifier: %1"
+#, kde-format
 msgid "Tool in progress: %1"
-msgstr "Araç tanımlayıcısı: %1"
+msgstr "Araç sürmekte: %1"
 
 #: core/models/textautogeneratemessagesmodel.cpp:96
 #, kde-format
@@ -320,39 +319,39 @@ msgstr "<br><b>İstem jetonu:</b> %1"
 msgid "<br><b>Completion Token:</b> %1"
 msgstr "<br><b>Tamamlama jetonu:</b> %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:223
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:224
 #, kde-format
 msgid "MCP tool: %1 (%2)"
 msgstr "MCP aracı: %1 (%2)"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:225
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:226
 #, kde-format
 msgid "MCP server: %1"
 msgstr "MCP sunucusu: %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:249
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:250
 #, kde-format
 msgid "Tool Plugins:"
 msgstr "Araç eklentileri:"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:255
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
 #, kde-format
 msgid "Tool identifier: %1"
 msgstr "Araç tanımlayıcısı: %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "On"
 msgstr "Açık"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "Off"
 msgstr "Kapalı"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "Activate: %1"
@@ -4159,19 +4158,19 @@ msgid "Enable this server to load the list of its tools."
 msgstr "Araçlarının listesini yüklemek için bu sunucuyu etkinleştirin."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:188
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:225
 #, kde-format
 msgid "Not connected"
 msgstr "Bağlı değil"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:191
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:228
 #, kde-format
 msgid "Connecting…"
 msgstr "Bağlanıyor…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:202
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:239
 #, kde-format
 msgid "Loading tools…"
 msgstr "Araçlar yükleniyor…"
@@ -4806,54 +4805,110 @@ msgstr "Hata"
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
-msgstr ""
+msgstr "“%1” aracı, bilgisayarınızda bir komut çalıştırmak istiyor."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
-msgstr ""
+msgstr "Komut Çalıştır"
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
 #, kde-format
 msgid "The tool \"%1\" wants to modify data on your computer."
-msgstr ""
+msgstr "“%1” aracı, bilgisayarınızdaki verilerde değişiklik yapmak istiyor."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Always Allow This Server"
+#, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
-msgstr "Bu Sunucuya Daima İzin Ver"
+msgstr "Bu Araca Daima İzin Ver"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:25
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Files"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "System"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Web"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "PIM"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Other"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tools:"
 msgstr "Araçlar:"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:53
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Tools provided by plugins"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
 msgid "No tools found"
 msgstr "Bulunan araç yok"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
 msgid "No allowed tools"
 msgstr "İzin verilen araç yok"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:199
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:236
 #, kde-format
 msgid "1 tool"
 msgid_plural "%1 tools"
 msgstr[0] "1 araç"
 msgstr[1] "%1 araç"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:209
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:246
 #, kde-format
 msgid "Tools of MCP server \"%1\" (%2)"
 msgstr "“%1” MCP sunucusunun araçları (%2)"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#, kde-format
+msgctxt "@action:button"
+msgid "Local Tools (%1)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox"
+#| msgid "All Tools"
+msgctxt "@action:button"
+msgid "Local Tools"
+msgstr "Tüm Araçlar"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Tools:"
+msgctxt "@info:tooltip"
+msgid "Tools:"
+msgstr "Araçlar:"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:550
 #, kde-format
@@ -4898,20 +4953,18 @@ msgid "Block Code copied."
 msgstr "Kod bloku kopyalandı."
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:48
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "Used 1 tool:"
 msgid_plural "Used %1 tools:"
-msgstr[0] "1 araç"
-msgstr[1] "%1 araç"
+msgstr[0] "1 araç kullanıldı:"
+msgstr[1] "%1 araç kullanıldı:"
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
 #, kde-format
 msgid "Used 1 tool: %2"
 msgid_plural "Used %1 tools: %2"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 araç kullanıldı: %2"
+msgstr[1] "%1 araç kullanıldı: %2"
 
 #: widgets/view/images/textautogenerateshowimagedialog.cpp:32
 #, kde-format
@@ -5045,30 +5098,25 @@ msgid "No Messages Found."
 msgstr "Bulunan ileti yok"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp:25
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@title:window"
 msgid "Tools Used"
-msgstr "Araçlar"
+msgstr "Kullanılan Araçlar"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:69
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@label"
 msgid "Tool:"
-msgstr "Araçlar:"
+msgstr "Araç:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:73
 #, kde-format
 msgctxt "@label"
 msgid "Id:"
-msgstr ""
+msgstr "Kimlik:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:83
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgctxt "@label"
 msgid "Arguments:"
 msgstr "Argümanlar:"
@@ -5078,20 +5126,20 @@ msgstr "Argümanlar:"
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Sonuç:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:151
 #, kde-format
 msgctxt "@label"
 msgid "Result (%1 character):"
 msgid_plural "Result (%1 characters):"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Sonuç (%1 karakter):"
+msgstr[1] "Sonuç (%1 karakter):"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:155
 #, kde-format
 msgid "No result yet."
-msgstr ""
+msgstr "Henüz bir sonuç yok."
 
 #~ msgid "Calling tool \"%1\": %2"
 #~ msgstr "“%1” aracı aranıyor: %2"

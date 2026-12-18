@@ -42,7 +42,7 @@ msgstr "不支持的协议版本：%1"
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
 msgid "Server does not support protocol version %1."
-msgstr ""
+msgstr "服务器不支持协议版本 %1。"
 
 #: core/client/mcpserver.cpp:115
 #, kde-format

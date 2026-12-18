@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 18:58+0000\n"
+"POT-Creation-Date: 2026-12-17 19:08+0000\n"
 "PO-Revision-Date: 2026-09-28 21:07+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -105,7 +105,7 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:64
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:206
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:243
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Error"
@@ -333,39 +333,39 @@ msgstr "<br><b>Eskaeraren tokena:</b> %1"
 msgid "<br><b>Completion Token:</b> %1"
 msgstr "<br><b>Osatzearen tokena:</b> %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:223
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:224
 #, kde-format
 msgid "MCP tool: %1 (%2)"
 msgstr ""
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:225
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:226
 #, kde-format
 msgid "MCP server: %1"
 msgstr ""
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:249
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:250
 #, kde-format
 msgid "Tool Plugins:"
 msgstr "Tresna-pluginak:"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:255
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
 #, kde-format
 msgid "Tool identifier: %1"
 msgstr "Tresnaren identifikatzailea: %1"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "On"
 msgstr "Aktibatuta"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "Off"
 msgstr "Desaktibatuta"
 
-#: core/tools/textautogeneratetexttoolpluginmanager.cpp:256
+#: core/tools/textautogeneratetexttoolpluginmanager.cpp:257
 #: widgets/plugintext/textautogenerateplugintextmanager.cpp:124
 #, kde-format
 msgid "Activate: %1"
@@ -4025,7 +4025,7 @@ msgid "Enable this server to load the list of its tools."
 msgstr ""
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:188
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:225
 #, fuzzy, kde-format
 #| msgctxt "@info:placeholder"
 #| msgid "No tag selected"
@@ -4033,13 +4033,13 @@ msgid "Not connected"
 msgstr "Ez da etiketarik hautatu"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:191
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:228
 #, kde-format
 msgid "Connecting…"
 msgstr ""
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:202
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:239
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip"
 #| msgid "Show internal tools…"
@@ -4716,36 +4716,93 @@ msgctxt "@action:button"
 msgid "Always Allow This Tool"
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:38
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:25
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Files"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "System"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Web"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "PIM"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
+#, kde-format
+msgctxt "@item:inlistbox tool category"
+msgid "Other"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Tools:"
 msgstr "Tresnak:"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:53
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Tools provided by plugins"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, fuzzy, kde-format
 #| msgid "No plugin found."
 msgid "No tools found"
 msgstr "Ez da pluginik aurkitu."
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:197
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip"
 #| msgid "Allow to select tools"
 msgid "No allowed tools"
 msgstr "Tresnak hautatzeko aukera ematen du"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:199
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:236
 #, kde-format
 msgid "1 tool"
 msgid_plural "%1 tools"
 msgstr[0] ""
 msgstr[1] ""
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:209
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:246
 #, kde-format
 msgid "Tools of MCP server \"%1\" (%2)"
 msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#, kde-format
+msgctxt "@action:button"
+msgid "Local Tools (%1)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#, fuzzy, kde-format
+#| msgid "Tools"
+msgctxt "@action:button"
+msgid "Local Tools"
+msgstr "Tresnak"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Tools:"
+msgctxt "@info:tooltip"
+msgid "Tools:"
+msgstr "Tresnak:"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:550
 #, kde-format
