@@ -37,6 +37,15 @@ target_sources(
         translation.h
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        libbergamot
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 generate_export_header(libbergamot BASE_NAME libbergamot)
 
 ecm_qt_declare_logging_category(libbergamot HEADER libbergamot_debug.h IDENTIFIER TRANSLATOR_LIBBERGAMOT_LOG

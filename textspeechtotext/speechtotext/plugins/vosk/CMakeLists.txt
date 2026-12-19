@@ -36,6 +36,15 @@ target_sources(
         voskenginelanguagetreeview.cpp
 )
 
+if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
+    set_target_properties(
+        voskspeechtotext
+        PROPERTIES
+            UNITY_BUILD
+                ON
+    )
+endif()
+
 generate_export_header(voskspeechtotext BASE_NAME libvoskspeechtotext)
 
 ecm_qt_declare_logging_category(voskspeechtotext HEADER libvoskspeechtotext_debug.h IDENTIFIER  LIBVOSKSPEECHTOTEXT_LOG
