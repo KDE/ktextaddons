@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 19:08+0000\n"
-"PO-Revision-Date: 2026-12-17 16:18+0100\n"
+"PO-Revision-Date: 2026-12-18 22:05+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -4874,31 +4874,31 @@ msgstr "Permitir siempre para esta herramienta"
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Files"
-msgstr ""
+msgstr "Archivos"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Web"
-msgstr ""
+msgstr "Web"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "PIM"
-msgstr ""
+msgstr "PIM"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Other"
-msgstr ""
+msgstr "Otra"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
@@ -4910,7 +4910,7 @@ msgstr "Herramientas:"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by plugins"
-msgstr ""
+msgstr "Herramientas proporcionadas por complementos"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
@@ -4938,20 +4938,16 @@ msgstr "Herramientas del servidor MCP «%1» (%2)"
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools (%1)"
-msgstr ""
+msgstr "Herramientas locales (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "All Tools"
+#, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
-msgstr "Todas las herramientas"
+msgstr "Herramientas locales"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "Herramientas:"

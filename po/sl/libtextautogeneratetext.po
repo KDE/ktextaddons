@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 19:08+0000\n"
-"PO-Revision-Date: 2026-12-16 10:07+0100\n"
+"PO-Revision-Date: 2026-12-18 08:45+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -4822,31 +4822,31 @@ msgstr "Vedno dovoli to orodje"
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Files"
-msgstr ""
+msgstr "Datoteke"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "System"
-msgstr ""
+msgstr "Sistem"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Web"
-msgstr ""
+msgstr "Splet"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "PIM"
-msgstr ""
+msgstr "Upravljalni osebnih podatkov"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Other"
-msgstr ""
+msgstr "Ostalo"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
@@ -4858,7 +4858,7 @@ msgstr "Orodja:"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by plugins"
-msgstr ""
+msgstr "Orodja, ki jih zagotavljajo vtičniki"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
@@ -4888,20 +4888,16 @@ msgstr "Orodja strežnika MCP \"%1\" (%2)"
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools (%1)"
-msgstr ""
+msgstr "Lokalna orodja (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "All Tools"
+#, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
-msgstr "Vsa orodja"
+msgstr "Lokalna orodja"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "Orodja:"
@@ -4952,10 +4948,10 @@ msgstr "Blok kode skopiran."
 #, kde-format
 msgid "Used 1 tool:"
 msgid_plural "Used %1 tools:"
-msgstr[0] "Uporabljeno %1 orodij"
-msgstr[1] "Uporabljeno %1 orodje"
-msgstr[2] "Uporabljeni %1 orodji"
-msgstr[3] "Uporabljena %1 orodja"
+msgstr[0] "Uporabljeno %1 orodij:"
+msgstr[1] "Uporabljeno %1 orodje:"
+msgstr[2] "Uporabljeni %1 orodji:"
+msgstr[3] "Uporabljena %1 orodja:"
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
 #, kde-format

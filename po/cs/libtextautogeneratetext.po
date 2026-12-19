@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 19:08+0000\n"
-"PO-Revision-Date: 2026-12-13 22:52+0100\n"
+"PO-Revision-Date: 2026-12-18 10:37+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -106,7 +106,7 @@ msgstr "Chyba: %1"
 #, kde-format
 msgctxt "%1: tool name, %2: status message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -186,10 +186,9 @@ msgid "Unknown"
 msgstr "Neznámý"
 
 #: core/models/textautogeneratemessagesmodel.cpp:88
-#, fuzzy, kde-format
-#| msgid "Tool identifier: %1"
+#, kde-format
 msgid "Tool in progress: %1"
-msgstr "Identifikátor nástroje: %1"
+msgstr "Nástroj se zpracovává: %1"
 
 #: core/models/textautogeneratemessagesmodel.cpp:96
 #, kde-format
@@ -4830,56 +4829,54 @@ msgstr "Chyba"
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
-msgstr ""
+msgstr "Nástroj \"%1\" se pokouší spustit příkaz na vašem počítači."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
-msgstr ""
+msgstr "Spustit příkaz"
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
 #, kde-format
 msgid "The tool \"%1\" wants to modify data on your computer."
-msgstr ""
+msgstr "Nástroj \"%1\" se pokouší změnit data ve vašem počítači."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Always Allow This Server"
+#, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
-msgstr "Vždy povolit tento server"
+msgstr "Tento nástroj vždy povolit"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:25
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Files"
-msgstr ""
+msgstr "Soubory"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "System"
-msgstr ""
+msgstr "Systém"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Web"
-msgstr ""
+msgstr "Web"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "PIM"
-msgstr ""
+msgstr "PIM"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Other"
-msgstr ""
+msgstr "Jiné"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
@@ -4891,7 +4888,7 @@ msgstr "Nástroje:"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by plugins"
-msgstr ""
+msgstr "Nástroje poskytované moduly"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
@@ -4920,20 +4917,16 @@ msgstr "Nástroje MCP serveru \"%1\" (%2)"
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools (%1)"
-msgstr ""
+msgstr "Místní nástroje (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "All Tools"
+#, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
-msgstr "Všechny nástroje"
+msgstr "Místní nástroje"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "Nástroje:"
@@ -4981,22 +4974,20 @@ msgid "Block Code copied."
 msgstr "Kód bloku byl zkopírován."
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:48
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "Used 1 tool:"
 msgid_plural "Used %1 tools:"
-msgstr[0] "1 nástroj"
-msgstr[1] "%1 nástroje"
-msgstr[2] "%1 nástrojů"
+msgstr[0] "Použit 1 nástroj:"
+msgstr[1] "Použity %1 nástroje:"
+msgstr[2] "Použito %1 nástrojů:"
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
 #, kde-format
 msgid "Used 1 tool: %2"
 msgid_plural "Used %1 tools: %2"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Použit 1 nástroj: %2"
+msgstr[1] "Použity %1 nástroje: %2"
+msgstr[2] "Použito %1 nástrojů: %2"
 
 #: widgets/view/images/textautogenerateshowimagedialog.cpp:32
 #, kde-format
@@ -5130,30 +5121,25 @@ msgid "No Messages Found."
 msgstr "Nenalezena žádná zpráva."
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp:25
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@title:window"
 msgid "Tools Used"
-msgstr "Nástroje"
+msgstr "Použité nástroje"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:69
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@label"
 msgid "Tool:"
-msgstr "Nástroje:"
+msgstr "Nástroj:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:73
 #, kde-format
 msgctxt "@label"
 msgid "Id:"
-msgstr ""
+msgstr "ID:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:83
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgctxt "@label"
 msgid "Arguments:"
 msgstr "Argumenty:"
@@ -5163,21 +5149,21 @@ msgstr "Argumenty:"
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Výsledek:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:151
 #, kde-format
 msgctxt "@label"
 msgid "Result (%1 character):"
 msgid_plural "Result (%1 characters):"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Výsledek (1 znak)"
+msgstr[1] "Výsledek (%1 znaky)"
+msgstr[2] "Výsledek (%1 znaků)"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:155
 #, kde-format
 msgid "No result yet."
-msgstr ""
+msgstr "Žádný výsledek."
 
 #~ msgid "Calling tool \"%1\": %2"
 #~ msgstr "Spouštění nástroje \"%1\": %2"
