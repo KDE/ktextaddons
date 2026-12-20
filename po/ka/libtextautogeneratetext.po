@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 19:08+0000\n"
-"PO-Revision-Date: 2026-12-16 14:30+0100\n"
+"PO-Revision-Date: 2026-12-19 06:10+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -4810,31 +4810,31 @@ msgstr "ამ ხელსაწყოს ყოველთვის დაშ
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Files"
-msgstr ""
+msgstr "ფაილები"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "System"
-msgstr ""
+msgstr "სისტემა"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Web"
-msgstr ""
+msgstr "ვები"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "PIM"
-msgstr ""
+msgstr "PIM"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Other"
-msgstr ""
+msgstr "სხვა"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
@@ -4846,7 +4846,7 @@ msgstr "ხელსაწყოები:"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by plugins"
-msgstr ""
+msgstr "დამატებების მიერ მოწოდებული ხელსაწყოები"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
@@ -4874,20 +4874,16 @@ msgstr "MCP სერვერის \"%1\" ხელსაწყოები (%
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools (%1)"
-msgstr ""
+msgstr "ლოკალური ხელსაწყოები (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "All Tools"
+#, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
-msgstr "ყველა ხელსაწყო"
+msgstr "ლოკალური ხელსაწყოები"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "ხელსაწყოები:"

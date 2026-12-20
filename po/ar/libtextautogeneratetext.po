@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 19:08+0000\n"
-"PO-Revision-Date: 2026-12-10 10:11+0400\n"
+"PO-Revision-Date: 2026-12-19 08:29+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -105,7 +105,7 @@ msgstr "خطأ: %1"
 #, kde-format
 msgctxt "%1: tool name, %2: status message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -185,10 +185,9 @@ msgid "Unknown"
 msgstr "مجهول"
 
 #: core/models/textautogeneratemessagesmodel.cpp:88
-#, fuzzy, kde-format
-#| msgid "Tool identifier: %1"
+#, kde-format
 msgid "Tool in progress: %1"
-msgstr "معرف الأداة: %1"
+msgstr "الأداة قيد التنفيذ: %1"
 
 #: core/models/textautogeneratemessagesmodel.cpp:96
 #, kde-format
@@ -4644,56 +4643,54 @@ msgstr "خطأ"
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
-msgstr ""
+msgstr "تريد الأداة \"%1\" تشغيل أمر على حاسوبك."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
-msgstr ""
+msgstr "تشغيل أمر"
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
 #, kde-format
 msgid "The tool \"%1\" wants to modify data on your computer."
-msgstr ""
+msgstr "تريد الأداة \"%1\" تعديل بيانات على حاسوبك."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Always Allow This Server"
+#, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
-msgstr "اسمح لهذا الخادم دائمًا"
+msgstr "السماح لهذه الأداة دائمًا"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:25
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Files"
-msgstr ""
+msgstr "الملفات"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "System"
-msgstr ""
+msgstr "النظام"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Web"
-msgstr ""
+msgstr "الويب"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "PIM"
-msgstr ""
+msgstr "إدارة المعلومات الشخصية"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Other"
-msgstr ""
+msgstr "أخرى"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
@@ -4705,7 +4702,7 @@ msgstr "أدوات:"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by plugins"
-msgstr ""
+msgstr "أدوات توفرها الملحقات"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
@@ -4737,23 +4734,19 @@ msgstr "أدوات خادم MCP «%1» (%2)"
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools (%1)"
-msgstr ""
+msgstr "الأدوات المحلية (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "All Tools"
+#, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
-msgstr "كل الأدوات"
+msgstr "الأدوات المحلية"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
-msgstr "أدوات:"
+msgstr "الأدوات:"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:550
 #, kde-format
@@ -4798,28 +4791,26 @@ msgid "Block Code copied."
 msgstr "نُسخت كتلة الشفرة."
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:48
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "Used 1 tool:"
 msgid_plural "Used %1 tools:"
-msgstr[0] "لا توجد أداة"
-msgstr[1] "أداة واحدة"
-msgstr[2] "أداتان اثنتان"
-msgstr[3] "%1 أدوات"
-msgstr[4] "%1 أداة"
-msgstr[5] "%1 أداة"
+msgstr[0] "لم تُستخدم أدوات:"
+msgstr[1] "استُخدمت أداة واحدة:"
+msgstr[2] "استُخدمت أداتان:"
+msgstr[3] "استُخدمت %1 أدوات:"
+msgstr[4] "استُخدمت %1 أداة:"
+msgstr[5] "استُخدمت %1 أداة:"
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
 #, kde-format
 msgid "Used 1 tool: %2"
 msgid_plural "Used %1 tools: %2"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لم تُستخدم أدوات: %2"
+msgstr[1] "استُخدمت أداة واحدة: %2"
+msgstr[2] "استُخدمت أداتان: %2"
+msgstr[3] "استُخدمت %1 أدوات: %2"
+msgstr[4] "استُخدمت %1 أداة: %2"
+msgstr[5] "استُخدمت %1 أداة: %2"
 
 #: widgets/view/images/textautogenerateshowimagedialog.cpp:32
 #, kde-format
@@ -4953,57 +4944,52 @@ msgid "No Messages Found."
 msgstr "لم يعثر على رسائل"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp:25
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@title:window"
 msgid "Tools Used"
-msgstr "أدوات"
+msgstr "الأدوات المستخدمة"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:69
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@label"
 msgid "Tool:"
-msgstr "أدوات:"
+msgstr "الأداة:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:73
 #, kde-format
 msgctxt "@label"
 msgid "Id:"
-msgstr ""
+msgstr "المعرّف:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:83
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgctxt "@label"
 msgid "Arguments:"
-msgstr "المعاملات:"
+msgstr "الوسائط:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:142
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:154
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "النتيجة:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:151
 #, kde-format
 msgctxt "@label"
 msgid "Result (%1 character):"
 msgid_plural "Result (%1 characters):"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "النتيجة (0 حرف):"
+msgstr[1] "النتيجة (حرف واحد):"
+msgstr[2] "النتيجة (حرفان):"
+msgstr[3] "النتيجة (%1 أحرف):"
+msgstr[4] "النتيجة (%1 حرفًا):"
+msgstr[5] "النتيجة (%1 حرف):"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:155
 #, kde-format
 msgid "No result yet."
-msgstr ""
+msgstr "لا نتيجة بعد."
 
 #, fuzzy
 #~| msgid "Calling tool \"%1\"…"
