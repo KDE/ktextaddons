@@ -173,3 +173,5 @@ void TextAutoGenerateToolExchangeTest::shouldReturnFullDetailsWithoutId()
     QVERIFY(detailsList.at(1).arguments.contains(u"Rome"_s));
     QCOMPARE(detailsList.at(1).result, u"Rainy"_s);
 }
+
+#include "moc_textautogeneratetoolexchangetest.cpp"

@@ -250,3 +250,5 @@ void TextAutoGenerateTextToolPluginConfirmationTest::shouldNotCallCallbackWhenCo
     pendingAnswer(TextAutoGenerateTextToolPluginConfirmation::ToolConfirmation::Allow);
     QVERIFY(!called);
 }
+
+#include "moc_textautogeneratetexttoolpluginconfirmationtest.cpp"

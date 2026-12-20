@@ -152,3 +152,5 @@ QDebug operator<<(QDebug d, const TextAutoGenerateTextMcpProtocolWidgets::MCPSer
     d.space() << "mExecName: " << t.execName();
     return d;
 }
+
+#include "moc_mcpserverconfigurationmodulewidget.cpp"
