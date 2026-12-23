@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 19:08+0000\n"
-"PO-Revision-Date: 2026-11-28 13:21+0100\n"
+"PO-Revision-Date: 2026-12-19 07:59+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: core/jobs/textautogenerateaskjob.cpp:40
 #, kde-format
@@ -106,7 +106,7 @@ msgstr "Errore: %1"
 #, kde-format
 msgctxt "%1: tool name, %2: status message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:81
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:93
@@ -186,10 +186,9 @@ msgid "Unknown"
 msgstr "Sconosciuto"
 
 #: core/models/textautogeneratemessagesmodel.cpp:88
-#, fuzzy, kde-format
-#| msgid "Tool identifier: %1"
+#, kde-format
 msgid "Tool in progress: %1"
-msgstr "Identificatore strumento: %1"
+msgstr "Strumento in avanzamento: %1"
 
 #: core/models/textautogeneratemessagesmodel.cpp:96
 #, kde-format
@@ -550,8 +549,8 @@ msgstr "Modelli linguistici di grandi dimensioni Kimi di Moonshot AI"
 #, kde-format
 msgid "Alibaba Cloud Qwen large language models via DashScope"
 msgstr ""
-"Modelli linguistici di grandi dimensioni di Mistral AIModelli linguistici di "
-"grandi dimensioni Alibaba Cloud Qwen tramite DashScope"
+"Modelli linguistici di grandi dimensioni Qwen di Alibaba Cloud tramite "
+"DashScope"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:276
 #, kde-format
@@ -1795,8 +1794,8 @@ msgid ""
 "Hermes 3 is the latest version of the flagship Hermes series of LLMs by Nous "
 "Research"
 msgstr ""
-"Hermes 3 è l'ultima versione della serie di punta Hermes di LLM di "
-"NousResearch"
+"Hermes 3 è l'ultima versione della serie di punta Hermes di LLM di Nous "
+"Research"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:133
 #, kde-format
@@ -2702,7 +2701,7 @@ msgstr ""
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:293
 #, kde-format
 msgid "Advanced agentic, reasoning and coding capabilities.."
-msgstr "Capacità avanzate di agentività, ragionamento e codifica."
+msgstr "Capacità avanzate agentiche, di ragionamento e di codifica."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:295
 #, kde-format
@@ -3017,7 +3016,7 @@ msgid ""
 "preservation than previous Qwen models."
 msgstr ""
 "Qwen3.6 offre miglioramenti sostanziali nella codifica e nella conservazione "
-"del pensiero agentivo rispetto ai precedenti modelli di Qwen."
+"del pensiero agentico rispetto ai precedenti modelli di Qwen."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:353
 #, kde-format
@@ -4853,56 +4852,54 @@ msgstr "Errore"
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
-msgstr ""
+msgstr "Lo strumento «%1» vuole eseguire un comando sul tuo computer."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
-msgstr ""
+msgstr "Esegui comando"
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
 #, kde-format
 msgid "The tool \"%1\" wants to modify data on your computer."
-msgstr ""
+msgstr "Lo strumento «%1» vuole modificare i dati sul tuo computer."
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Always Allow This Server"
+#, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
-msgstr "Consenti sempre questo server"
+msgstr "Consenti sempre questo strumento"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:25
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Files"
-msgstr ""
+msgstr "File"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Web"
-msgstr ""
+msgstr "Web"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "PIM"
-msgstr ""
+msgstr "PIM"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Other"
-msgstr ""
+msgstr "Altro"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
@@ -4914,7 +4911,7 @@ msgstr "Strumenti:"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by plugins"
-msgstr ""
+msgstr "Strumenti forniti dai estensioni"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
@@ -4942,20 +4939,16 @@ msgstr "Strumenti del server MCP «%1» (%2)"
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools (%1)"
-msgstr ""
+msgstr "Strumenti locali (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "All Tools"
+#, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
-msgstr "Tutti gli strumenti"
+msgstr "Strumenti locali"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "Strumenti:"
@@ -5003,20 +4996,18 @@ msgid "Block Code copied."
 msgstr "Blocco di codice copiato."
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:48
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "Used 1 tool:"
 msgid_plural "Used %1 tools:"
-msgstr[0] "1 strumento"
-msgstr[1] "%1 strumenti"
+msgstr[0] "Utilizzato 1 strumento:"
+msgstr[1] "Utilizzati %1 strumenti:"
 
 #: widgets/view/delegate/textautogeneratetoolexchangedelegatehelper.cpp:50
 #, kde-format
 msgid "Used 1 tool: %2"
 msgid_plural "Used %1 tools: %2"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Utilizzato 1 strumento: %2"
+msgstr[1] "Utilizzati %1 strumenti: %2"
 
 #: widgets/view/images/textautogenerateshowimagedialog.cpp:32
 #, kde-format
@@ -5150,30 +5141,25 @@ msgid "No Messages Found."
 msgstr "Nessun messaggio trovato."
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailsdialog.cpp:25
-#, fuzzy, kde-format
-#| msgid "Tools"
+#, kde-format
 msgctxt "@title:window"
 msgid "Tools Used"
-msgstr "Strumenti"
+msgstr "Strumenti utilizzati"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:69
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@label"
 msgid "Tool:"
-msgstr "Strumenti:"
+msgstr "Strumento:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:73
 #, kde-format
 msgctxt "@label"
 msgid "Id:"
-msgstr ""
+msgstr "Id:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:83
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgctxt "@label"
 msgid "Arguments:"
 msgstr "Argomenti:"
@@ -5183,20 +5169,20 @@ msgstr "Argomenti:"
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Risultato:"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:151
 #, kde-format
 msgctxt "@label"
 msgid "Result (%1 character):"
 msgid_plural "Result (%1 characters):"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Risultato (%1 carattere):"
+msgstr[1] "Risultato (%1 caratteri):"
 
 #: widgets/view/toolexchange/textautogeneratetoolexchangedetailswidget.cpp:155
 #, kde-format
 msgid "No result yet."
-msgstr ""
+msgstr "Ancora nessun risultato."
 
 #, fuzzy
 #~| msgid "Calling tool \"%1\"…"

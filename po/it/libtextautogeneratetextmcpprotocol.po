@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 12:08+0000\n"
-"PO-Revision-Date: 2026-12-07 13:13+0100\n"
+"PO-Revision-Date: 2026-12-14 10:16+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
@@ -39,10 +39,9 @@ msgid "Unsupported protocol version: %1"
 msgstr "Versione del protocollo non supportata: %1"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
-#, fuzzy, kde-format
-#| msgid "Unsupported protocol version: %1"
+#, kde-format
 msgid "Server does not support protocol version %1."
-msgstr "Versione del protocollo non supportata: %1"
+msgstr "Il server non supporta la versione del protocollo %1."
 
 #: core/client/mcpserver.cpp:115
 #, kde-format
@@ -66,31 +65,34 @@ msgstr "Streamable HTTP"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Url where server listens."
-msgstr ""
+msgstr "URL su cui il server è in ascolto."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:24
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools and exit."
-msgstr ""
+msgstr "Elenca gli strumenti MCP supportati ed esci."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:26
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools with their arguments and exit."
 msgstr ""
+"Elenca gli strumenti MCP supportati, insieme ai relativi argomenti, ed esci."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:28
 #, kde-format
 msgctxt "@info:shell"
 msgid "Show the description and arguments of the given MCP tool and exit."
 msgstr ""
+"Mostra la descrizione e gli argomenti dello strumento MCP specificato ed "
+"esci."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:31
 #, kde-format
 msgctxt "@info:shell"
 msgid "Replace an existing instance."
-msgstr ""
+msgstr "Sostituisci un'istanza esistente."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:40
 #, kde-format
@@ -98,6 +100,8 @@ msgctxt "@info:shell"
 msgid ""
 "Disable the stateless MCP protocol (2026-07-28): clients must open a session."
 msgstr ""
+"Disabilitare il protocollo MCP stateless (28-07-2026): i client devono "
+"aprire una sessione."
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
@@ -146,7 +150,7 @@ msgstr "Avvio del server su %1"
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1070
 #, kde-format
 msgid "Client didn't answer input requests of tool %1"
-msgstr ""
+msgstr "Il client non ha risposto alle richieste di input dello strumento %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
@@ -171,7 +175,7 @@ msgstr "Server fermato"
 #: core/server/mcpprotocolserverutils.cpp:234
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "Strumento «%1» non trovato."
 
 #: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format
