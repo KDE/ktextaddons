@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 09:18+0000\n"
-"PO-Revision-Date: 2026-11-06 14:16+0100\n"
+"PO-Revision-Date: 2026-12-19 07:59+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: core/jobs/textautogenerateaskjob.cpp:40
 #, kde-format
@@ -548,8 +548,8 @@ msgstr "Modelli linguistici di grandi dimensioni Kimi di Moonshot AI"
 #, kde-format
 msgid "Alibaba Cloud Qwen large language models via DashScope"
 msgstr ""
-"Modelli linguistici di grandi dimensioni di Mistral AIModelli linguistici di "
-"grandi dimensioni Alibaba Cloud Qwen tramite DashScope"
+"Modelli linguistici di grandi dimensioni Qwen di Alibaba Cloud tramite "
+"DashScope"
 
 #: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:276
 #, kde-format
@@ -1787,8 +1787,8 @@ msgid ""
 "Hermes 3 is the latest version of the flagship Hermes series of LLMs by Nous "
 "Research"
 msgstr ""
-"Hermes 3 è l'ultima versione della serie di punta Hermes di LLM di "
-"NousResearch"
+"Hermes 3 è l'ultima versione della serie di punta Hermes di LLM di Nous "
+"Research"
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:133
 #, kde-format
@@ -2694,7 +2694,7 @@ msgstr ""
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:293
 #, kde-format
 msgid "Advanced agentic, reasoning and coding capabilities.."
-msgstr "Capacità avanzate di agentività, ragionamento e codifica."
+msgstr "Capacità avanzate agentiche, di ragionamento e di codifica."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:295
 #, kde-format
@@ -3009,7 +3009,7 @@ msgid ""
 "preservation than previous Qwen models."
 msgstr ""
 "Qwen3.6 offre miglioramenti sostanziali nella codifica e nella conservazione "
-"del pensiero agentivo rispetto ai precedenti modelli di Qwen."
+"del pensiero agentico rispetto ai precedenti modelli di Qwen."
 
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:398
 #: plugins/ollamacommon/ollamacommonmodelutils.cpp:402
