@@ -73,7 +73,7 @@ void TextAutoGenerateStackWidget::slotConfigureInstances()
 {
     TextAutoGenerateTextInstancesManagerDialog dlg(mManager, this);
     if (dlg.exec()) {
-        if (mManager->textAutoGenerateTextInstancesManager()->isEmpty()) {
+        if (!mManager->textAutoGeneratePlugin()) {
             mStackedWidget->setCurrentWidget(mTextAutoGenerateNotInstanceFoundWidget);
         } else {
             mStackedWidget->setCurrentWidget(mTextAutoGenerateWidget);

@@ -56,9 +56,13 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
     mAttachFile->setAutoRaise(true);
 
     connect(mAttachFile, &QToolButton::clicked, this, [this]() {
-        const bool hasVisionSupport = mManager->textAutoGeneratePlugin()->hasVisionSupport();
-        const bool hasOcrSupport = mManager->textAutoGeneratePlugin()->hasOcrSupport();
-        const bool hasAudioSupport = mManager->textAutoGeneratePlugin()->hasAudioSupport();
+        const auto *plugin = mManager->textAutoGeneratePlugin();
+        if (!plugin) {
+            return;
+        }
+        const bool hasVisionSupport = plugin->hasVisionSupport();
+        const bool hasOcrSupport = plugin->hasOcrSupport();
+        const bool hasAudioSupport = plugin->hasAudioSupport();
         QStringList filterFiles;
         if (hasVisionSupport || hasOcrSupport) {
             filterFiles << i18n("Image file %1", u"(*.png *.xpm *.jpg *.gif)"_s); // TODO add more
@@ -225,14 +229,14 @@ QList<QByteArray> TextAutoGenerateTextLineEditWidget::activatedTools() const
 
 void TextAutoGenerateTextLineEditWidget::slotCurrentModelChanged()
 {
-    const bool hasToolsSupport = mManager->textAutoGeneratePlugin()->hasToolsSupport();
+    const auto *plugin = mManager->textAutoGeneratePlugin();
+    const bool hasToolsSupport = plugin && plugin->hasToolsSupport();
     mConfigureTools->setEnabled(hasToolsSupport);
     if (!hasToolsSupport) {
         mConfigureTools->setChecked(false);
         mTextAutoGenerateToolsWidget->setHidden(true);
     }
-    updateAttachmentButton(mManager->textAutoGeneratePlugin()->hasVisionSupport() || mManager->textAutoGeneratePlugin()->hasOcrSupport()
-                           || mManager->textAutoGeneratePlugin()->hasAudioSupport());
+    updateAttachmentButton(plugin && (plugin->hasVisionSupport() || plugin->hasOcrSupport() || plugin->hasAudioSupport()));
 }
 
 #include "moc_textautogeneratetextlineeditwidget.cpp"
