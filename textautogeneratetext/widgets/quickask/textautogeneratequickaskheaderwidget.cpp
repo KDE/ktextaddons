@@ -92,8 +92,8 @@ TextAutoGenerateQuickAskHeaderWidget::TextAutoGenerateQuickAskHeaderWidget(TextA
             updateEngineModelName(mManager->generateEngineDisplayName());
         });
         connect(mModelComboBox, &TextAutoGenerateTextModelComboBox::activated, this, [this]() {
-            if (mManager) {
-                mManager->textAutoGeneratePlugin()->setCurrentModel(mModelComboBox->currentModel());
+            if (auto *plugin = mManager->textAutoGeneratePlugin()) {
+                plugin->setCurrentModel(mModelComboBox->currentModel());
             }
         });
         connect(mSaveQuickAskButton, &QToolButton::clicked, this, [this]() {

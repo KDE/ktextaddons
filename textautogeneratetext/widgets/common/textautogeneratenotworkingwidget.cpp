@@ -48,7 +48,10 @@ TextAutoGenerateNotWorkingWidget::~TextAutoGenerateNotWorkingWidget() = default;
 
 void TextAutoGenerateNotWorkingWidget::setMessageError(const QString &str)
 {
-    const TextAutoGenerateTextPlugin::ActivateInstanceActionInfo activateInstanceInfo = mManager->textAutoGeneratePlugin()->activateInstanceAction();
+    TextAutoGenerateTextPlugin::ActivateInstanceActionInfo activateInstanceInfo;
+    if (auto *plugin = mManager->textAutoGeneratePlugin()) {
+        activateInstanceInfo = plugin->activateInstanceAction();
+    }
     mMessageWidget->setMessageInfo(activateInstanceInfo.action, activateInstanceInfo.text.isEmpty() ? str : activateInstanceInfo.text);
     mMessageWidget->animatedShow();
 }

@@ -85,7 +85,9 @@ TextAutoGenerateHeaderWidget::TextAutoGenerateHeaderWidget(TextAutoGenerateText:
             updateEngineName(mManager->generateEngineDisplayName());
         });
         connect(mModelComboBox, &TextAutoGenerateTextModelComboBox::activated, this, [this]() {
-            mManager->textAutoGeneratePlugin()->setCurrentModel(mModelComboBox->currentModel());
+            if (auto *plugin = mManager->textAutoGeneratePlugin()) {
+                plugin->setCurrentModel(mModelComboBox->currentModel());
+            }
             // qDebug() << " mManager->textAutoGeneratePlugin()->hasToolsSupport() " << mManager->textAutoGeneratePlugin()->hasToolsSupport();
             // qDebug() << " mManager->textAutoGeneratePlugin()->hasVisionSupport() " << mManager->textAutoGeneratePlugin()->hasVisionSupport();
         });

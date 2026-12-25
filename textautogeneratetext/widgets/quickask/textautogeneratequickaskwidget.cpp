@@ -130,7 +130,7 @@ void TextAutoGenerateQuickAskWidget::ask(const TextAutoGenerateText::TextAutoGen
 
 void TextAutoGenerateQuickAskWidget::updateCurrentPage()
 {
-    if (mManager->textAutoGenerateTextInstancesManager()->isEmpty()) {
+    if (!mManager->textAutoGeneratePlugin()) {
         mStackedWidget->setCurrentWidget(mTextAutoGenerateNotInstanceFoundWidget);
     } else {
         mStackedWidget->setCurrentWidget(mTextAutoGenerateQuickAskViewWidget);
@@ -147,7 +147,9 @@ void TextAutoGenerateQuickAskWidget::slotConfigureInstances()
 
 void TextAutoGenerateQuickAskWidget::slotCancelRequest(const QByteArray &uuid)
 {
-    mManager->textAutoGeneratePlugin()->cancelRequest(uuid);
+    if (auto *plugin = mManager->textAutoGeneratePlugin()) {
+        plugin->cancelRequest(uuid);
+    }
 }
 
 void TextAutoGenerateQuickAskWidget::slotRefreshAnswer(const QByteArray &chatId,
@@ -155,6 +157,10 @@ void TextAutoGenerateQuickAskWidget::slotRefreshAnswer(const QByteArray &chatId,
                                                        const QList<QByteArray> &tools,
                                                        const QList<TextAutoGenerateText::TextAutoGenerateAttachmentUtils::AttachmentElementInfo> &att)
 {
+    auto *plugin = mManager->textAutoGeneratePlugin();
+    if (!plugin) {
+        return;
+    }
     const QByteArray uuid = index.data(TextAutoGenerateMessagesModel::UuidRole).toByteArray();
     const QString messageStr = index.data(TextAutoGenerateMessagesModel::OriginalMessageRole).toString();
     const TextAutoGenerateText::TextAutoGenerateTextPlugin::EditSendInfo info = {.message = messageStr,
@@ -162,7 +168,7 @@ void TextAutoGenerateQuickAskWidget::slotRefreshAnswer(const QByteArray &chatId,
                                                                                  .chatId = chatId,
                                                                                  .tools = tools,
                                                                                  .attachmentInfoList = att};
-    mManager->textAutoGeneratePlugin()->editMessage(info);
+    plugin->editMessage(info);
 }
 
 void TextAutoGenerateQuickAskWidget::loadEngine()
@@ -188,6 +194,11 @@ void TextAutoGenerateQuickAskWidget::slotAutogenerateFailed(const QString &str)
 
 void TextAutoGenerateQuickAskWidget::slotInitializeDone()
 {
+    if (!mManager->textAutoGeneratePlugin()) {
+        // pluginsInitializedDone() is also emitted when no instance is configured yet.
+        // Keep the pending messages.
+        return;
+    }
     mPluginWasInitialized = true;
     for (const auto &info : std::as_const(mAskMessageList)) {
         slotEditingFinished(info, {});
@@ -201,6 +212,10 @@ void TextAutoGenerateQuickAskWidget::slotEditingFinished2(
     const QList<QByteArray> &lstTools,
     const QList<TextAutoGenerateText::TextAutoGenerateAttachmentUtils::AttachmentElementInfo> &attachmentInfoList)
 {
+    auto *plugin = mManager->textAutoGeneratePlugin();
+    if (!plugin) {
+        return;
+    }
     const QByteArray chatId = quickAskChatId();
 
     if (messageUuid.isEmpty()) {
@@ -209,20 +224,24 @@ void TextAutoGenerateQuickAskWidget::slotEditingFinished2(
                                                                                          .chatId = chatId,
                                                                                          .tools = lstTools,
                                                                                          .attachmentInfoList = attachmentInfoList};
-        mManager->textAutoGeneratePlugin()->sendMessage(sendInfo);
+        plugin->sendMessage(sendInfo);
     } else {
         const TextAutoGenerateText::TextAutoGenerateTextPlugin::EditSendInfo sendInfo = {.message = str,
                                                                                          .messageUuid = messageUuid,
                                                                                          .chatId = chatId,
                                                                                          .tools = lstTools,
                                                                                          .attachmentInfoList = attachmentInfoList};
-        mManager->textAutoGeneratePlugin()->editMessage(sendInfo);
+        plugin->editMessage(sendInfo);
     }
 }
 
 void TextAutoGenerateQuickAskWidget::slotEditingFinished(const TextAutoGenerateText::TextAutoGenerateManager::AskMessageInfo &info,
                                                          const QByteArray &messageUuid)
 {
+    auto *plugin = mManager->textAutoGeneratePlugin();
+    if (!plugin) {
+        return;
+    }
     const QByteArray chatId = quickAskChatId();
 
     if (messageUuid.isEmpty()) {
@@ -232,7 +251,7 @@ void TextAutoGenerateQuickAskWidget::slotEditingFinished(const TextAutoGenerateT
             .chatId = chatId,
             .tools = info.tools,
             .attachmentInfoList = TextAutoGenerateAttachmentUtils::createAttachmentElementInfoFromFileList(info.attachments)};
-        mManager->textAutoGeneratePlugin()->sendMessage(sendInfo);
+        plugin->sendMessage(sendInfo);
     } else {
         const TextAutoGenerateText::TextAutoGenerateTextPlugin::EditSendInfo sendInfo = {
             .message = info.message,
@@ -240,7 +259,7 @@ void TextAutoGenerateQuickAskWidget::slotEditingFinished(const TextAutoGenerateT
             .chatId = chatId,
             .tools = info.tools,
             .attachmentInfoList = TextAutoGenerateAttachmentUtils::createAttachmentElementInfoFromFileList(info.attachments)};
-        mManager->textAutoGeneratePlugin()->editMessage(sendInfo);
+        plugin->editMessage(sendInfo);
     }
 }
 

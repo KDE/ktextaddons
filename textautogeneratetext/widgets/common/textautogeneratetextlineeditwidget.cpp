@@ -58,9 +58,13 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
     mAttachFile->setAutoRaise(true);
 
     connect(mAttachFile, &QToolButton::clicked, this, [this]() {
-        const bool hasVisionSupport = mManager->textAutoGeneratePlugin()->hasVisionSupport();
-        const bool hasOcrSupport = mManager->textAutoGeneratePlugin()->hasOcrSupport();
-        const bool hasAudioSupport = mManager->textAutoGeneratePlugin()->hasAudioSupport();
+        const auto *plugin = mManager->textAutoGeneratePlugin();
+        if (!plugin) {
+            return;
+        }
+        const bool hasVisionSupport = plugin->hasVisionSupport();
+        const bool hasOcrSupport = plugin->hasOcrSupport();
+        const bool hasAudioSupport = plugin->hasAudioSupport();
         QStringList filterFiles;
         if (hasVisionSupport || hasOcrSupport) {
             filterFiles << i18n("Image file %1", u"(*.png *.xpm *.jpg *.gif)"_s); // TODO add more
@@ -92,7 +96,9 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
     mainLayout->addWidget(mThinkingLevel, 0, Qt::AlignTop);
     mThinkingLevel->setThinkingLevels({});
     connect(mThinkingLevel, &TextAutoGenerateTextThinkingLevelComboBox::activated, this, [this]() {
-        mManager->textAutoGeneratePlugin()->setThinkingLevel(mThinkingLevel->thinkingLevel());
+        if (auto *plugin = mManager->textAutoGeneratePlugin()) {
+            plugin->setThinkingLevel(mThinkingLevel->thinkingLevel());
+        }
     });
 
     mSendMessage->setObjectName(u"mSendMessage"_s);
@@ -252,18 +258,14 @@ void TextAutoGenerateTextLineEditWidget::prepareMessage(const QString &str, cons
 
 void TextAutoGenerateTextLineEditWidget::slotCurrentModelChanged()
 {
-    // pluginsInitializedDone() is also emitted when no instance is configured yet
-    if (!mManager->textAutoGeneratePlugin()) {
-        return;
-    }
-    const bool hasToolsSupport = mManager->textAutoGeneratePlugin()->hasToolsSupport();
+    const auto *plugin = mManager->textAutoGeneratePlugin();
+    const bool hasToolsSupport = plugin && plugin->hasToolsSupport();
     mConfigureTools->setEnabled(hasToolsSupport);
     if (!hasToolsSupport) {
         mConfigureTools->setChecked(false);
         mTextAutoGenerateToolsWidget->setHidden(true);
     }
-    updateAttachmentButton(mManager->textAutoGeneratePlugin()->hasVisionSupport() || mManager->textAutoGeneratePlugin()->hasOcrSupport()
-                           || mManager->textAutoGeneratePlugin()->hasAudioSupport());
+    updateAttachmentButton(plugin && (plugin->hasVisionSupport() || plugin->hasOcrSupport() || plugin->hasAudioSupport()));
     updateThinkingLevels();
 }
 

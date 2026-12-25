@@ -233,20 +233,25 @@ void TextAutoGenerateWidget::slotEditingFinished(const QString &str,
                                                  const QList<QByteArray> &lstTools,
                                                  const QList<TextAutoGenerateText::TextAutoGenerateAttachmentUtils::AttachmentElementInfo> &attachmentInfoList)
 {
+    auto *plugin = mManager->textAutoGeneratePlugin();
+    if (!plugin) {
+        mTextAutoGenerateResultWidget->editingFinished(uuid);
+        return;
+    }
     if (uuid.isEmpty()) {
         const TextAutoGenerateText::TextAutoGenerateTextPlugin::EditSendInfo info = {.message = str,
                                                                                      .messageUuid = {},
                                                                                      .chatId = mManager->currentChatId(),
                                                                                      .tools = lstTools,
                                                                                      .attachmentInfoList = attachmentInfoList};
-        mManager->textAutoGeneratePlugin()->sendMessage(info);
+        plugin->sendMessage(info);
     } else {
         const TextAutoGenerateText::TextAutoGenerateTextPlugin::EditSendInfo info = {.message = str,
                                                                                      .messageUuid = uuid,
                                                                                      .chatId = mManager->currentChatId(),
                                                                                      .tools = lstTools,
                                                                                      .attachmentInfoList = attachmentInfoList};
-        mManager->textAutoGeneratePlugin()->editMessage(info);
+        plugin->editMessage(info);
     }
     mTextAutoGenerateResultWidget->editingFinished(uuid);
 }
@@ -276,7 +281,9 @@ void TextAutoGenerateWidget::slotEditMessage(const QModelIndex &index, const QLi
 
 void TextAutoGenerateWidget::slotCancelRequest(const QByteArray &uuid)
 {
-    mManager->textAutoGeneratePlugin()->cancelRequest(uuid);
+    if (auto *plugin = mManager->textAutoGeneratePlugin()) {
+        plugin->cancelRequest(uuid);
+    }
 }
 
 void TextAutoGenerateWidget::slotRefreshAnswer(const QByteArray &chatId,
@@ -284,6 +291,10 @@ void TextAutoGenerateWidget::slotRefreshAnswer(const QByteArray &chatId,
                                                const QList<QByteArray> &tools,
                                                const QList<TextAutoGenerateText::TextAutoGenerateAttachmentUtils::AttachmentElementInfo> &att)
 {
+    auto *plugin = mManager->textAutoGeneratePlugin();
+    if (!plugin) {
+        return;
+    }
     const QByteArray uuid = indexAnswer.data(TextAutoGenerateMessagesModel::UuidRole).toByteArray();
     const QString messageStr = indexAnswer.data(TextAutoGenerateMessagesModel::OriginalMessageRole).toString();
     const TextAutoGenerateText::TextAutoGenerateTextPlugin::EditSendInfo info = {.message = messageStr,
@@ -292,7 +303,7 @@ void TextAutoGenerateWidget::slotRefreshAnswer(const QByteArray &chatId,
                                                                                  .tools = tools,
                                                                                  .attachmentInfoList = att};
 
-    mManager->textAutoGeneratePlugin()->editMessage(info);
+    plugin->editMessage(info);
 }
 
 void TextAutoGenerateWidget::slotInitializeDone()
