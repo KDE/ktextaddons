@@ -77,8 +77,8 @@ void TextAutoGenerateStackWidget::slotConfigureInstances()
             mStackedWidget->setCurrentWidget(mTextAutoGenerateNotInstanceFoundWidget);
         } else {
             mStackedWidget->setCurrentWidget(mTextAutoGenerateWidget);
-            mManager->checkEngineStatus();
         }
+        mManager->loadEngine();
     }
 }
 

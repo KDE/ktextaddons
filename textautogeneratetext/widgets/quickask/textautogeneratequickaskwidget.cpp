@@ -75,6 +75,7 @@ TextAutoGenerateQuickAskWidget::TextAutoGenerateQuickAskWidget(TextAutoGenerateT
 
     connect(mTextAutoGenerateQuickAskViewWidget, &TextAutoGenerateQuickAskViewWidget::configureChanged, this, [this]() {
         updateCurrentPage();
+        mManager->loadEngine();
     });
     connect(mTextAutoGenerateQuickAskViewWidget,
             &TextAutoGenerateQuickAskViewWidget::refreshAnswerRequested,
@@ -142,6 +143,7 @@ void TextAutoGenerateQuickAskWidget::slotConfigureInstances()
     TextAutoGenerateTextInstancesManagerDialog dlg(mManager, this);
     if (dlg.exec()) {
         updateCurrentPage();
+        mManager->loadEngine();
     }
 }
 
