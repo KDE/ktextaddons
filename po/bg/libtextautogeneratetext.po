@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 19:08+0000\n"
-"PO-Revision-Date: 2026-12-16 21:35+0100\n"
+"PO-Revision-Date: 2026-12-24 20:34+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: core/jobs/textautogenerateaskjob.cpp:40
 #, kde-format
@@ -4817,31 +4817,31 @@ msgstr "Винаги да се позволява този инструмент"
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Files"
-msgstr ""
+msgstr "Файлове"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Web"
-msgstr ""
+msgstr "Уеб"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:31
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "PIM"
-msgstr ""
+msgstr "Управление на лични данни"
 
 #: widgets/toolswidget/textautogeneratetoolscategorywidget.cpp:35
 #, kde-format
 msgctxt "@item:inlistbox tool category"
 msgid "Other"
-msgstr ""
+msgstr "Други"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
 #, kde-format
@@ -4853,7 +4853,7 @@ msgstr "Инструменти:"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by plugins"
-msgstr ""
+msgstr "Инструменти, предоставени от приставки"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
 #, kde-format
@@ -4881,20 +4881,16 @@ msgstr "Инструменти на MCP сървър \"%1\" (%2)"
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools (%1)"
-msgstr ""
+msgstr "Локални инструменти (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "All Tools"
+#, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
-msgstr "Всички инструменти"
+msgstr "Локални инструменти"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Tools:"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "Инструменти:"
