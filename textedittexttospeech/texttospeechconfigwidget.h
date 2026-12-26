@@ -89,5 +89,6 @@ private:
     KMessageWidget *const mMessageErrorWidget;
     TextToSpeechKokoroInstallMessageWidget *const mKokoroInstallMessageWidget;
     QPushButton *const mConfigureEngineButton;
+    bool mInitializeInProgress = false;
 };
 }

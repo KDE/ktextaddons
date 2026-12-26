@@ -106,4 +106,32 @@ void TextToSpeechConfigWidgetTest::shouldEmitConfigChangedWhenChangeConfigValue(
     QCOMPARE(spy.count(), 2);
 }
 
+void TextToSpeechConfigWidgetTest::shouldNotEmitConfigChangedDuringInitialization()
+{
+    // GIVEN
+    TextEditTextToSpeech::TextToSpeechConfigWidget textToSpeechConfigWidget;
+    QSignalSpy spy(&textToSpeechConfigWidget, &TextEditTextToSpeech::TextToSpeechConfigWidget::configChanged);
+
+    // WHEN
+    textToSpeechConfigWidget.initializeSettings();
+    // The engines and the settings are loaded from the event loop
+    auto availableEngine = textToSpeechConfigWidget.findChild<QComboBox *>(u"engine"_s);
+    QVERIFY(availableEngine);
+    QTest::qWait(100);
+    if (availableEngine->count() == 0) {
+        QSKIP("No text to speech engine available");
+    }
+
+    // THEN
+    QCOMPARE(spy.count(), 0);
+
+    // WHEN
+    auto volume = textToSpeechConfigWidget.findChild<TextEditTextToSpeech::TextToSpeechSliderWidget *>(u"volume"_s);
+    QVERIFY(volume);
+    volume->setValue(volume->value() == 5 ? 6 : 5);
+
+    // THEN
+    QCOMPARE(spy.count(), 1);
+}
+
 #include "moc_texttospeechconfigwidgettest.cpp"
