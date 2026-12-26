@@ -21,6 +21,7 @@ public:
 private Q_SLOTS:
     void shouldHaveDefaultValue();
     void shouldEmitConfigChangedWhenChangeConfigValue();
+    void shouldNotEmitConfigChangedDuringInitialization();
 
 private:
     void addInterface(TextEditTextToSpeech::TextToSpeechConfigWidget *widget);

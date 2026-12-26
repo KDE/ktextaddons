@@ -26,6 +26,7 @@
 #include <QHBoxLayout>
 #include <QPointer>
 #include <QPushButton>
+#include <QScopedValueRollback>
 #include <QSignalBlocker>
 #include <QTimer>
 
@@ -127,6 +128,7 @@ void TextToSpeechConfigWidget::slotTextChanged(QTextToSpeech::State state)
 
 void TextToSpeechConfigWidget::initializeSettings()
 {
+    const QScopedValueRollback<bool> guard(mInitializeInProgress, true);
     slotAvailableEngineChanged();
 }
 
@@ -140,7 +142,9 @@ void TextToSpeechConfigWidget::slotAvailableEngineChanged()
 
 void TextToSpeechConfigWidget::valueChanged()
 {
-    Q_EMIT configChanged(true);
+    if (!mInitializeInProgress) {
+        Q_EMIT configChanged(true);
+    }
 }
 
 void TextToSpeechConfigWidget::updateLocale()
@@ -156,6 +160,7 @@ void TextToSpeechConfigWidget::updateLocale()
 
 void TextToSpeechConfigWidget::readConfig()
 {
+    const QScopedValueRollback<bool> guard(mInitializeInProgress, true);
     const TextEditTextToSpeech::TextToSpeechUtil::TextToSpeechSettings settings = TextEditTextToSpeech::TextToSpeechUtil::loadSettings();
     mRate->setValue(settings.rate);
     mPitch->setValue(settings.pitch);
@@ -193,6 +198,7 @@ void TextToSpeechConfigWidget::slotLocalesAndVoices()
 
 void TextToSpeechConfigWidget::slotUpdateSettings()
 {
+    const QScopedValueRollback<bool> guard(mInitializeInProgress, true);
     updateAvailableEngine();
     slotLocalesAndVoices();
     readConfig();
@@ -215,6 +221,7 @@ void TextToSpeechConfigWidget::setTextToSpeechConfigInterface(TextToSpeechConfig
         connect(mTextToSpeechConfigInterface, &TextToSpeechConfigInterface::engineErrorOccurred, this, &TextToSpeechConfigWidget::slotEngineErrorOccurred);
     }
 
+    const QScopedValueRollback<bool> guard(mInitializeInProgress, true);
     slotLocalesAndVoices();
 }
 
@@ -313,6 +320,8 @@ void TextToSpeechConfigWidget::checkKokoroEngine(const QString &newEngineName)
         mKokoroInstallMessageWidget->animatedHide();
         mTestButton->setEnabled(true);
         mTextToSpeechConfigInterface->setEngine(newEngineName);
+        // The engine change itself was already notified.
+        const QScopedValueRollback<bool> guard(mInitializeInProgress, true);
         slotLocalesAndVoices();
     });
     connect(job, &TextEditTextToSpeech::TextToSpeechKokoroCheckJob::needToInstallPackages, this, [this](const QStringList &missing) {
