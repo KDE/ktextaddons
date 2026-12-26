@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 19:08+0000\n"
+"POT-Creation-Date: 2026-12-25 17:31+0000\n"
 "PO-Revision-Date: 2025-02-21 19:27\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -3592,34 +3592,34 @@ msgctxt "@info:tooltip"
 msgid "Attach File"
 msgstr "附加文件"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:66
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:70
 #, kde-format
 msgid "Image file %1"
 msgstr "图像文件 %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:69
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:73
 #, kde-format
 msgid "Audio file %1"
 msgstr "音频文件 %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:71
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:75
 #, kde-format
 msgid "Text file %1"
 msgstr "文本文件 %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:72
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:76
 #, kde-format
 msgctxt "@title:window"
 msgid "Select File"
 msgstr "选择文件"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:100
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:106
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Send"
 msgstr "发送"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:158
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:164
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Allow to select tools"
@@ -4520,12 +4520,12 @@ msgstr "搜索"
 msgid "No plugin found."
 msgstr "没有找到插件。"
 
-#: widgets/textautogeneratewidget.cpp:257
+#: widgets/textautogeneratewidget.cpp:262
 #, kde-format
 msgid "Error reported: %1"
 msgstr "报告的错误：%1"
 
-#: widgets/textautogeneratewidget.cpp:257
+#: widgets/textautogeneratewidget.cpp:262
 #, kde-format
 msgctxt "@title:window"
 msgid "Error"

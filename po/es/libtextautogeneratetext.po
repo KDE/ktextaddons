@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 19:08+0000\n"
+"POT-Creation-Date: 2026-12-25 17:31+0000\n"
 "PO-Revision-Date: 2026-12-18 22:05+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -3900,34 +3900,34 @@ msgctxt "@info:tooltip"
 msgid "Attach File"
 msgstr "Adjuntar archivo"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:66
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:70
 #, kde-format
 msgid "Image file %1"
 msgstr "Archivo de imagen %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:69
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:73
 #, kde-format
 msgid "Audio file %1"
 msgstr "Archivo de sonido %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:71
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:75
 #, kde-format
 msgid "Text file %1"
 msgstr "Archivo de texto %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:72
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:76
 #, kde-format
 msgctxt "@title:window"
 msgid "Select File"
 msgstr "Seleccionar archivo"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:100
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:106
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Send"
 msgstr "Enviar"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:158
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:164
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Allow to select tools"
@@ -4837,12 +4837,12 @@ msgstr "Buscar"
 msgid "No plugin found."
 msgstr "No se ha encontrado ningún complemento."
 
-#: widgets/textautogeneratewidget.cpp:257
+#: widgets/textautogeneratewidget.cpp:262
 #, kde-format
 msgid "Error reported: %1"
 msgstr "Error notificado: %1"
 
-#: widgets/textautogeneratewidget.cpp:257
+#: widgets/textautogeneratewidget.cpp:262
 #, kde-format
 msgctxt "@title:window"
 msgid "Error"
