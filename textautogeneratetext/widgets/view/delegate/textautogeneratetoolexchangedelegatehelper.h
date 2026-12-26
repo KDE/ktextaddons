@@ -38,6 +38,12 @@ public:
                                         const QStyleOptionViewItem &option,
                                         const QModelIndex &index);
 
+    /*
+     * Returns true if clicking at \a pos does something.
+     */
+    [[nodiscard]] bool
+    isClickable(const TextAutoGenerateText::TextAutoGenerateMessage &message, QPoint pos, QRect toolExchangeRect, const QStyleOptionViewItem &option) const;
+
 Q_SIGNALS:
     /*
      * Emitted to show full details of tools of message \a index, starting with tool \a toolIndex.
@@ -53,6 +59,8 @@ private:
         QRect detailsIconRect;
         QStringList toolLines;
         QList<QRect> toolLineRects;
+
+        [[nodiscard]] bool isClickable(QPoint pos) const;
     };
     [[nodiscard]] TextAutoGenerateToolExchangeDelegateHelper::ToolExchangeLayout
     layoutToolExchange(const TextAutoGenerateText::TextAutoGenerateMessage &message, const QStyleOptionViewItem &option, QRect toolExchangeRect) const;

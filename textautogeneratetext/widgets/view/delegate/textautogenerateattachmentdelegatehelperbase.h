@@ -34,6 +34,11 @@ public:
                                   const QStyleOptionViewItem &option,
                                   const QModelIndex &index);
 
+    /*
+     * Returns true if clicking on \a msgAttach does something.
+     */
+    [[nodiscard]] virtual bool isClickable(const TextAutoGenerateText::TextAutoGenerateAttachment &msgAttach) const;
+
 protected:
     [[nodiscard]] virtual QPoint adaptMousePosition(const QPoint &pos,
                                                     const TextAutoGenerateText::TextAutoGenerateAttachment &msgAttach,

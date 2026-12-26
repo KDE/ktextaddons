@@ -37,6 +37,8 @@ public:
                                         const QStyleOptionViewItem &option,
                                         const QModelIndex &index) override;
 
+    [[nodiscard]] bool isClickable(const TextAutoGenerateText::TextAutoGenerateAttachment &msgAttach) const override;
+
 protected:
     [[nodiscard]] QPoint adaptMousePosition(const QPoint &pos,
                                             const TextAutoGenerateText::TextAutoGenerateAttachment &msgAttach,

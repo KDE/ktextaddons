@@ -12,6 +12,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QStyle>
+#include <algorithm>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
@@ -120,6 +121,21 @@ QSize TextAutoGenerateToolExchangeDelegateHelper::sizeHint(const TextAutoGenerat
     return {maxWidth, lines * option.fontMetrics.height()};
 }
 
+bool TextAutoGenerateToolExchangeDelegateHelper::ToolExchangeLayout::isClickable(QPoint pos) const
+{
+    return headerRect.contains(pos) || std::any_of(toolLineRects.cbegin(), toolLineRects.cend(), [pos](QRect rect) {
+               return rect.contains(pos);
+           });
+}
+
+bool TextAutoGenerateToolExchangeDelegateHelper::isClickable(const TextAutoGenerateText::TextAutoGenerateMessage &message,
+                                                             QPoint pos,
+                                                             QRect toolExchangeRect,
+                                                             const QStyleOptionViewItem &option) const
+{
+    return toolExchangeRect.contains(pos) && layoutToolExchange(message, option, toolExchangeRect).isClickable(pos);
+}
+
 bool TextAutoGenerateToolExchangeDelegateHelper::handleMouseEvent(const TextAutoGenerateText::TextAutoGenerateMessage &message,
                                                                   QMouseEvent *mouseEvent,
                                                                   QRect toolExchangeRect,
@@ -131,6 +147,9 @@ bool TextAutoGenerateToolExchangeDelegateHelper::handleMouseEvent(const TextAuto
     }
     const ToolExchangeLayout layout = layoutToolExchange(message, option, toolExchangeRect);
     const QPoint pos = mouseEvent->pos();
+    if (!layout.isClickable(pos)) {
+        return false;
+    }
     if (layout.detailsIconRect.contains(pos)) {
         Q_EMIT showToolExchangeDetails(index, 0);
         return true;
@@ -140,9 +159,6 @@ bool TextAutoGenerateToolExchangeDelegateHelper::handleMouseEvent(const TextAuto
             Q_EMIT showToolExchangeDetails(index, i);
             return true;
         }
-    }
-    if (!layout.headerRect.contains(pos)) {
-        return false;
     }
     auto model = const_cast<QAbstractItemModel *>(index.model());
     model->setData(index, !message.toolExchangeExpanded(), TextAutoGenerateMessagesModel::ToolExchangeExpandedRole);

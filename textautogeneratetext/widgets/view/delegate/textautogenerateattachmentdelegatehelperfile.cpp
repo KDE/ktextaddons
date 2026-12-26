@@ -65,9 +65,9 @@ bool TextAutoGenerateAttachmentDelegateHelperFile::handleMouseEvent(const TextAu
     case QEvent::MouseButtonRelease: {
         // const FileLayout layout = doLayout(msgAttach, option, attachmentsRect.width());
         if (const QPoint pos = mouseEvent->pos(); attachmentsRect.contains(pos)) {
-            if (const auto attachmentId = msgAttach.attachmentId(); !attachmentId.isEmpty()) {
+            if (isClickable(msgAttach)) {
                 qDebug() << " Click on file " << msgAttach;
-                handleDownloadClicked(const_cast<QWidget *>(option.widget), attachmentId);
+                handleDownloadClicked(const_cast<QWidget *>(option.widget), msgAttach.attachmentId());
                 return true;
             }
             qDebug() << " Click on file " << msgAttach;
@@ -78,6 +78,11 @@ bool TextAutoGenerateAttachmentDelegateHelperFile::handleMouseEvent(const TextAu
         break;
     }
     return TextAutoGenerateAttachmentDelegateHelperBase::handleMouseEvent(msgAttach, mouseEvent, attachmentsRect, option, index);
+}
+
+bool TextAutoGenerateAttachmentDelegateHelperFile::isClickable(const TextAutoGenerateAttachment &msgAttach) const
+{
+    return !msgAttach.attachmentId().isEmpty();
 }
 
 QPoint TextAutoGenerateAttachmentDelegateHelperFile::adaptMousePosition(const QPoint &pos,

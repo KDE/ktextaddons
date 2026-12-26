@@ -24,4 +24,9 @@ bool TextAutoGenerateAttachmentDelegateHelperBase::handleMouseEvent([[maybe_unus
     return false;
 }
 
+bool TextAutoGenerateAttachmentDelegateHelperBase::isClickable([[maybe_unused]] const TextAutoGenerateAttachment &msgAttach) const
+{
+    return false;
+}
+
 #include "moc_textautogenerateattachmentdelegatehelperbase.cpp"

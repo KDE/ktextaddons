@@ -155,6 +155,8 @@ void TextAutoGenerateListView::slotRefreshRequested(const QModelIndex &index)
 
 void TextAutoGenerateListView::handleMouseEvent(QMouseEvent *event)
 {
+    const bool isHovering = event->type() == QEvent::MouseMove && event->buttons() == Qt::NoButton;
+    Qt::CursorShape shape = Qt::ArrowCursor;
     if (const QPersistentModelIndex index = indexAt(event->pos()); index.isValid()) {
         // When the cursor hovers another message, hide/show the reaction icon accordingly
         if (mCurrentIndex != index) {
@@ -171,6 +173,12 @@ void TextAutoGenerateListView::handleMouseEvent(QMouseEvent *event)
         if (mouseEvent(event, options, mCurrentIndex)) {
             update(mCurrentIndex);
         }
+        if (isHovering) {
+            shape = static_cast<TextAutoGenerateListViewDelegate *>(mDelegate)->cursorShapeAt(event->pos(), options, mCurrentIndex);
+        }
+    }
+    if (isHovering && viewport()->cursor().shape() != shape) {
+        viewport()->setCursor(shape);
     }
 }
 
