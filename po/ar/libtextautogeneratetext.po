@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 09:18+0000\n"
+"POT-Creation-Date: 2026-12-25 15:39+0000\n"
 "PO-Revision-Date: 2026-12-10 10:11+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -3120,34 +3120,34 @@ msgctxt "@info:tooltip"
 msgid "Attach File"
 msgstr "أرفق ملفًّا"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:64
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:68
 #, kde-format
 msgid "Image file %1"
 msgstr "ملف صورة %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:67
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:71
 #, kde-format
 msgid "Audio file %1"
 msgstr "ملف صوتي %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:69
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:73
 #, kde-format
 msgid "Text file %1"
 msgstr "ملف نصي %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:70
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:74
 #, kde-format
 msgctxt "@title:window"
 msgid "Select File"
 msgstr "اختر ملفًّا"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:91
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:95
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Send"
 msgstr "أرسل"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:143
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:147
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Allow to select tools"
@@ -4009,12 +4009,12 @@ msgstr "ابحث"
 msgid "No plugin found."
 msgstr "لم يعثر على ملحق."
 
-#: widgets/textautogeneratewidget.cpp:254
+#: widgets/textautogeneratewidget.cpp:259
 #, kde-format
 msgid "Error reported: %1"
 msgstr "أُبلغ عن خطأ: %1"
 
-#: widgets/textautogeneratewidget.cpp:254
+#: widgets/textautogeneratewidget.cpp:259
 #, kde-format
 msgctxt "@title:window"
 msgid "Error"
