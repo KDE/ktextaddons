@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-13 06:36+0000\n"
+"POT-Creation-Date: 2026-12-26 08:41+0000\n"
 "PO-Revision-Date: 2026-10-22 19:51+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -58,7 +58,7 @@ msgid "Kokoro is not usable. Please reinstall it."
 msgstr "Kokoro ei ole käytettävissä. Asenna se uudelleen."
 
 #: kokoroinstall/texttospeechkokorocheckjob.cpp:54
-#: texttospeechconfigwidget.cpp:319
+#: texttospeechconfigwidget.cpp:328
 #, kde-format
 msgid "Kokoro is not installed. Missing: %1"
 msgstr "Kokoroa ei ole asennettu. Puuttuu: %1"
@@ -220,52 +220,52 @@ msgstr "Puhesyntetisaattoriasetukset"
 msgid "Morning, this is the test for testing settings."
 msgstr "Huomenta, tämä on testi asetusten kokeilemiseksi."
 
-#: texttospeechconfigwidget.cpp:43
+#: texttospeechconfigwidget.cpp:44
 #, kde-format
 msgid "Test"
 msgstr "Testi"
 
-#: texttospeechconfigwidget.cpp:46
+#: texttospeechconfigwidget.cpp:47
 #, kde-format
 msgid "Configure…"
 msgstr "Asetukset…"
 
-#: texttospeechconfigwidget.cpp:63
+#: texttospeechconfigwidget.cpp:64
 #, kde-format
 msgid "Volume:"
 msgstr "Äänenvoimakkuus:"
 
-#: texttospeechconfigwidget.cpp:67
+#: texttospeechconfigwidget.cpp:68
 #, kde-format
 msgid "Rate:"
 msgstr "Nopeus:"
 
-#: texttospeechconfigwidget.cpp:73
+#: texttospeechconfigwidget.cpp:74
 #, kde-format
 msgid "Pitch:"
 msgstr "Äänenkorkeus:"
 
-#: texttospeechconfigwidget.cpp:91
+#: texttospeechconfigwidget.cpp:92
 #, kde-format
 msgid "Engine:"
 msgstr "Moottori:"
 
-#: texttospeechconfigwidget.cpp:95
+#: texttospeechconfigwidget.cpp:96
 #, kde-format
 msgid "Language:"
 msgstr "Kieli:"
 
-#: texttospeechconfigwidget.cpp:99
+#: texttospeechconfigwidget.cpp:100
 #, kde-format
 msgid "Voice:"
 msgstr "Ääni:"
 
-#: texttospeechconfigwidget.cpp:119
+#: texttospeechconfigwidget.cpp:120
 #, kde-format
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: texttospeechconfigwidget.cpp:324
+#: texttospeechconfigwidget.cpp:333
 #, kde-format
 msgid "Kokoro installation is broken. Please verify with your sysadmin."
 msgstr "Kokoro-asennus on rikki. Tarkista järjestelmänvalvojalta."
