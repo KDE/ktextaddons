@@ -138,7 +138,7 @@ TextAutoGenerateText::TextAutoGenerateReply *GenericNetworkManager::getChatCompl
     QJsonObject data;
     data["model"_L1] = request.model();
     data["messages"_L1] = request.messages();
-    data["temperature"_L1] = mGenericNetworkSettings->temperature();
+    data["temperature"_L1] = temperature(request.model());
     data["stream"_L1] = true;
     addThinking(data, request.model(), ApiType::ChatCompletions);
     QJsonObject streamOptions;
@@ -182,6 +182,11 @@ TextAutoGenerateText::TextAutoGenerateReply *GenericNetworkManager::getCompletio
     return getChatCompletion(request);
 }
 
+double GenericNetworkManager::temperature(const QString &model) const
+{
+    return GenericNetworkServerInfo::temperature(pluginNetworkType(), model, mGenericNetworkSettings->temperature());
+}
+
 TextAutoGenerateText::TextAutoGenerateReply *GenericNetworkManager::getResponses(const TextAutoGenerateText::TextAutoGenerateTextRequest &request)
 {
     if (mApiKey.isEmpty()) {
@@ -195,9 +200,10 @@ TextAutoGenerateText::TextAutoGenerateReply *GenericNetworkManager::getResponses
     QJsonObject data;
     data["model"_L1] = request.model();
     data["input"_L1] = request.messages();
-    data["temperature"_L1] = mGenericNetworkSettings->temperature();
+    data["temperature"_L1] = temperature(request.model());
     data["stream"_L1] = true;
     addThinking(data, request.model(), ApiType::Responses);
+    qDebug() << " data " << data;
     QJsonObject streamOptions;
     streamOptions["include_usage"_L1] = true;
     data["stream_options"_L1] = streamOptions;

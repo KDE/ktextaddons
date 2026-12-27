@@ -549,6 +549,45 @@ GenericNetworkManager::Limitations GenericNetworkServerInfo::limitations(Generic
     return limits;
 }
 
+double GenericNetworkServerInfo::temperature(GenericNetworkManager::PluginNetworkType type, const QString &identifier, double temperature)
+{
+    switch (type) {
+    case GenericNetworkManager::PluginNetworkType::Unknown:
+        qCWarning(AUTOGENERATETEXT_GENERICNETWORK_LOG) << "PluginNetworkType is unknown. It's a bug";
+        return temperature;
+    case GenericNetworkManager::PluginNetworkType::MistralAI: {
+        if (identifier.startsWith("mistral-5-nano"_L1) || identifier.startsWith("mistral-5-0-nano"_L1) || identifier.startsWith("mistral-5-flash"_L1)
+            || identifier.startsWith("mistral-5-0-flash"_L1)) {
+            return 1.0;
+        }
+        return temperature;
+    }
+    case GenericNetworkManager::PluginNetworkType::LlamaApi:
+    case GenericNetworkManager::PluginNetworkType::OpenAI:
+    case GenericNetworkManager::PluginNetworkType::GroqAI:
+    case GenericNetworkManager::PluginNetworkType::VeniceAI:
+    case GenericNetworkManager::PluginNetworkType::KimiAI:
+    case GenericNetworkManager::PluginNetworkType::NovitaAI:
+    case GenericNetworkManager::PluginNetworkType::DeepSeek:
+    case GenericNetworkManager::PluginNetworkType::ChatGPT:
+    case GenericNetworkManager::PluginNetworkType::KlusterAI:
+    case GenericNetworkManager::PluginNetworkType::CerebrasAI:
+    case GenericNetworkManager::PluginNetworkType::Anthropic:
+    case GenericNetworkManager::PluginNetworkType::Gemini:
+    case GenericNetworkManager::PluginNetworkType::GrokAI:
+    case GenericNetworkManager::PluginNetworkType::Qwen:
+    case GenericNetworkManager::PluginNetworkType::DeepInfra:
+    case GenericNetworkManager::PluginNetworkType::CompactifAI:
+    case GenericNetworkManager::PluginNetworkType::OpenRouterAI:
+    case GenericNetworkManager::PluginNetworkType::OrcaRouterAI:
+    case GenericNetworkManager::PluginNetworkType::SarvamAI:
+    case GenericNetworkManager::PluginNetworkType::AtlasCloud:
+    case GenericNetworkManager::PluginNetworkType::OpenAIGeneric:
+        return temperature;
+    }
+    return temperature;
+}
+
 QList<GenericNetworkServerInfo::ThinkingLevel> GenericNetworkServerInfo::thinkingLevelList(GenericNetworkManager::PluginNetworkType type,
                                                                                            const QString &identifier)
 {

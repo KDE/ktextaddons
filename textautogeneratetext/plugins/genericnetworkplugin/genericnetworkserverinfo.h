@@ -55,4 +55,6 @@ public:
                              const QString &level,
                              GenericNetworkManager::PluginNetworkType type,
                              GenericNetworkManager::ApiType api = GenericNetworkManager::ApiType::ChatCompletions);
+
+    [[nodiscard]] static double temperature(GenericNetworkManager::PluginNetworkType type, const QString &identifier, double temperature);
 };

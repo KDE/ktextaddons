@@ -97,6 +97,7 @@ public:
     [[nodiscard]] bool hasCustomUrl() const;
 
 private:
+    [[nodiscard]] TEXTAUTOGENERATEGENERICNETWORK_NO_EXPORT double temperature(const QString &model) const;
     TEXTAUTOGENERATEGENERICNETWORK_NO_EXPORT void addThinking(QJsonObject &data, const QString &model, ApiType api) const;
     [[nodiscard]] TEXTAUTOGENERATEGENERICNETWORK_NO_EXPORT QString chatPath() const;
     [[nodiscard]] TEXTAUTOGENERATEGENERICNETWORK_NO_EXPORT QList<GenericNetworkModelAvailableInfo> fallbackModels() const;
