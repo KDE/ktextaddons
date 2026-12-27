@@ -46,9 +46,12 @@ typedef enum {
     CMARK_NODE_PARAGRAPH,
     CMARK_NODE_HEADING,
     CMARK_NODE_THEMATIC_BREAK,
+    CMARK_NODE_TABLE,
+    CMARK_NODE_TABLE_ROW,
+    CMARK_NODE_TABLE_CELL,
 
     CMARK_NODE_FIRST_BLOCK = CMARK_NODE_DOCUMENT,
-    CMARK_NODE_LAST_BLOCK = CMARK_NODE_THEMATIC_BREAK,
+    CMARK_NODE_LAST_BLOCK = CMARK_NODE_TABLE_CELL,
 
     /* Inline */
     CMARK_NODE_TEXT,
@@ -295,6 +298,11 @@ CMARK_RC_EXPORT const char *cmark_node_get_literal(cmark_node *node);
  * 0 on failure.
  */
 CMARK_RC_EXPORT int cmark_node_set_literal(cmark_node *node, const char *content);
+
+/** Sets the CSS style of the table 'node', used by the HTML renderer.
+ * Returns 1 on success, 0 on failure.
+ */
+CMARK_RC_EXPORT int cmark_node_set_table_style(cmark_node *node, const char *style);
 
 /** Returns the heading level of 'node', or 0 if 'node' is not a heading.
  */
@@ -634,6 +642,10 @@ char *cmark_render_latex(cmark_node *root, int options, int width);
 /** Convert straight quotes to curly, `---` to em dashes, `--` to en dashes.
  */
 #define CMARK_OPT_SMART (1 << 10)
+
+/** Parse GFM tables.
+ */
+#define CMARK_OPT_TABLE (1 << 11)
 
 /**
  * ## Version information

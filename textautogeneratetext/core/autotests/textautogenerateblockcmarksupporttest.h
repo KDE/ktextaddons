@@ -17,4 +17,7 @@ public:
 private Q_SLOTS:
     void shouldHighlightLiteralSearchText();
     void shouldNotHighlightWithoutSearchText();
+    void shouldHighlightSearchTextInTable();
+    void shouldKeepGreaterThanSign();
+    void shouldKeepGreaterThanSign_data();
 };

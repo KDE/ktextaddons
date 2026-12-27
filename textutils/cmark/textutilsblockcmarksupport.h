@@ -88,6 +88,16 @@ public:
      */
     void setAllowInsertText(bool newAllowInsertText);
 
+    /*!
+     * \brief Returns whether markdown tables are converted to HTML tables. Disabled by default.
+     */
+    [[nodiscard]] bool allowTables() const;
+    /*!
+     * \brief Sets whether markdown tables are converted to HTML tables
+     * \param newAllowTables true to convert tables, false to keep them as text
+     */
+    void setAllowTables(bool newAllowTables);
+
 protected:
     /*!
      */
@@ -101,5 +111,8 @@ protected:
     /*!
      */
     bool mAllowInsertText = false;
+
+private:
+    bool mAllowTables = false;
 };
 }

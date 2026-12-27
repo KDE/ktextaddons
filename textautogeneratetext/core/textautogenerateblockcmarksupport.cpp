@@ -15,7 +15,11 @@
 
 using namespace TextAutoGenerateText;
 using namespace Qt::Literals::StringLiterals;
-TextAutoGenerateBlockCMarkSupport::TextAutoGenerateBlockCMarkSupport() = default;
+TextAutoGenerateBlockCMarkSupport::TextAutoGenerateBlockCMarkSupport()
+{
+    setAllowTables(true);
+}
+
 TextAutoGenerateBlockCMarkSupport::~TextAutoGenerateBlockCMarkSupport() = default;
 
 namespace
@@ -77,51 +81,6 @@ QString generateRichTextCMark(const QString &str,
     }
 
     return newStr;
-}
-
-template<typename InRegionCallback, typename OutsideRegionCallback, typename NewLineCallBack>
-void iterateOverEndLineRegions(const QString &str,
-                               const QString &regionMarker,
-                               InRegionCallback &&inRegion,
-                               OutsideRegionCallback &&outsideRegion,
-                               NewLineCallBack &&newLine)
-{
-    // We have quote text if text start with > or we have "\n>"
-    if (str.startsWith(regionMarker) || str.contains(u'\n' + regionMarker)) {
-        int startFrom = 0;
-        const auto markerSize = regionMarker.size();
-        bool hasCode = false;
-        while (true) {
-            const int startIndex = TextUtils::TextUtilsBlockCMarkSupport::findNonEscaped(str, regionMarker, startFrom);
-            if (startIndex == -1) {
-                break;
-            }
-
-            const int endIndex = TextUtils::TextUtilsBlockCMarkSupport::findNewLineOrEndLine(str, u"\n"_s, startIndex + markerSize);
-            if (endIndex == -1) {
-                break;
-            }
-            QStringView codeBlock = QStringView(str).mid(startIndex + markerSize, endIndex - startIndex).trimmed();
-            if (codeBlock.endsWith(regionMarker)) {
-                codeBlock.chop(regionMarker.size());
-            }
-            if (hasCode) {
-                newLine();
-            }
-            const QStringView midCode = QStringView(str).mid(startFrom, startIndex - startFrom);
-            outsideRegion(midCode.toString());
-            startFrom = endIndex + markerSize;
-
-            inRegion(codeBlock.toString());
-            if (!codeBlock.isEmpty()) {
-                hasCode = true;
-            }
-        }
-        const QString afterstr = str.mid(startFrom);
-        outsideRegion(afterstr);
-    } else {
-        outsideRegion(str);
-    }
 }
 
 template<typename InRegionCallback, typename OutsideRegionCallback>
@@ -234,29 +193,11 @@ QString TextAutoGenerateBlockCMarkSupport::addHighlighter(const QString &str,
                                                      exp);
         richTextStream << htmlChunk;
     };
-    auto addInlineQuoteCodeChunk = [&](const QString &chunk) {
-        const auto htmlChunk = generateRichTextCMark(chunk,
-                                                     numberOfTextSearched,
-                                                     hightLightStringIndex,
-                                                     userHighlightForegroundColor,
-                                                     userHighlightBackgroundColor,
-                                                     userHighlightStringIndexBackgroundColor,
-                                                     exp);
-        richTextStream << "<code style='background-color:"_L1 << codeBackgroundColorName << "'>"_L1 << htmlChunk << "</code>"_L1;
-    };
-
-    auto addInlineQuoteCodeNewLineChunk = [&]() {
-        richTextStream << "<br />"_L1;
-    };
-
-    auto addInlineQuoteChunk = [&](const QString &chunk) {
-        iterateOverEndLineRegions(chunk, u">"_s, addInlineQuoteCodeChunk, addTextChunk, addInlineQuoteCodeNewLineChunk);
-    };
     auto addNonCodeChunk = [&](const QString &chunk) {
         if (chunk.isEmpty()) {
             return;
         }
-        iterateOverRegionsCmark(chunk, u"`"_s, addInlineCodeChunk, addInlineQuoteChunk);
+        iterateOverRegionsCmark(chunk, u"`"_s, addInlineCodeChunk, addTextChunk);
     };
 
     iterateOverRegionsCmark(str, u"```"_s, addCodeChunk, addNonCodeChunk);

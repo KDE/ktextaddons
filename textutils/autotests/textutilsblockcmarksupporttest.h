@@ -18,4 +18,7 @@ public:
 private Q_SLOTS:
     void shouldConvertTextAroundLinks();
     void shouldConvertTextAroundLinks_data();
+    void shouldConvertTables();
+    void shouldConvertTables_data();
+    void shouldKeepTablesAsTextByDefault();
 };

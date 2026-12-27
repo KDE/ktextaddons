@@ -265,6 +265,24 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event
         }
         break;
 
+    case CMARK_NODE_TABLE:
+        if (!entering) {
+            BLANKLINE();
+        }
+        break;
+
+    case CMARK_NODE_TABLE_ROW:
+        if (!entering) {
+            CR();
+        }
+        break;
+
+    case CMARK_NODE_TABLE_CELL:
+        if (!entering && node->next) {
+            LIT(" | ");
+        }
+        break;
+
     default:
         assert(false);
         break;

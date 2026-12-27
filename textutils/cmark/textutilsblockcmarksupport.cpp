@@ -6,6 +6,7 @@
 
 #include "textutilsblockcmarksupport.h"
 #include "cmark-rc.h"
+#include "colors/textutilscolorsandmessageviewstyle.h"
 #include "texttohtml/textutilstexttohtml.h"
 #include "textutils_cmark_debug.h"
 #include <QRegularExpression>
@@ -77,6 +78,16 @@ bool TextUtilsBlockCMarkSupport::allowInsertText() const
 void TextUtilsBlockCMarkSupport::setAllowInsertText(bool newAllowInsertText)
 {
     mAllowInsertText = newAllowInsertText;
+}
+
+bool TextUtilsBlockCMarkSupport::allowTables() const
+{
+    return mAllowTables;
+}
+
+void TextUtilsBlockCMarkSupport::setAllowTables(bool newAllowTables)
+{
+    mAllowTables = newAllowTables;
 }
 
 QString TextUtilsBlockCMarkSupport::convertTextWithUrl(const QString &str)
@@ -177,7 +188,7 @@ QString TextUtilsBlockCMarkSupport::convertMessageText(const QString &str,
 {
     int blockCodeIndex = 1;
     const QByteArray ba = str.toUtf8();
-    cmark_node *doc = cmark_parse_document(ba.constData(), ba.length(), CMARK_OPT_DEFAULT);
+    cmark_node *doc = cmark_parse_document(ba.constData(), ba.length(), mAllowTables ? CMARK_OPT_TABLE : CMARK_OPT_DEFAULT);
     cmark_iter *iter = cmark_iter_new(doc);
     cmark_mem *allocator = cmark_get_default_mem_allocator();
 #ifdef DEBUG_CMARK_RC
@@ -254,6 +265,15 @@ QString TextUtilsBlockCMarkSupport::convertMessageText(const QString &str,
 
                 cmark_node_replace(node, htmlInline);
                 cmark_node_free(node);
+            }
+            break;
+        }
+        case CMARK_NODE_TABLE: {
+            isALink = false;
+            if (event == CMARK_EVENT_ENTER) {
+                const QColor borderColor = TextUtilsColorsAndMessageViewStyle::self().schemeView().foreground(KColorScheme::InactiveText).color();
+                const QString style = u"border-collapse: collapse; border-style: solid; border-color: %1"_s.arg(borderColor.name());
+                cmark_node_set_table_style(node, style.toUtf8().constData());
             }
             break;
         }

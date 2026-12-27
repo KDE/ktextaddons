@@ -7,6 +7,7 @@
 #include "textutilsblockcmarksupporttest.h"
 
 #include "cmark/textutilsblockcmarksupport.h"
+#include "colors/textutilscolorsandmessageviewstyle.h"
 #include <QTest>
 
 using namespace Qt::Literals::StringLiterals;
@@ -78,6 +79,84 @@ void TextUtilsBlockCMarkSupportTest::shouldConvertTextAroundLinks()
     MarkingBlockCMarkSupport support;
     int numberOfTextSearched = 0;
     QCOMPARE(support.convertMessageText(input, "uuid"_ba, {}, numberOfTextSearched, -1), output);
+}
+
+void TextUtilsBlockCMarkSupportTest::shouldConvertTables_data()
+{
+    QTest::addColumn<QString>("input");
+    QTest::addColumn<QString>("output");
+
+    const QColor borderColor = TextUtils::TextUtilsColorsAndMessageViewStyle::self().schemeView().foreground(KColorScheme::InactiveText).color();
+    const QString begin =
+        u"<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\" style=\"border-collapse: collapse; border-style: solid; border-color: %1\">\n"_s.arg(
+            borderColor.name());
+    const QString end = u"</table>\n"_s;
+    const QString header = u"<tr><th>{a}</th><th>{b}</th></tr>\n"_s;
+
+    QTest::newRow("simple") << u"| a | b |\n|---|---|\n| c | d |"_s << begin + header + u"<tr><td>{c}</td><td>{d}</td></tr>\n"_s + end;
+    QTest::newRow("header-only") << u"| a | b |\n|---|---|"_s << begin + header + end;
+    QTest::newRow("no-outer-pipes") << u"a | b\n--- | ---\nc | d"_s << begin + header + u"<tr><td>{c}</td><td>{d}</td></tr>\n"_s + end;
+    QTest::newRow("crlf") << u"| a | b |\r\n|---|---|\r\n| c | d |\r\n"_s << begin + header + u"<tr><td>{c}</td><td>{d}</td></tr>\n"_s + end;
+    QTest::newRow("alignment") << u"| a | b | c | d |\n|:--|:-:|--:|---|\n| 1 | 2 | 3 | 4 |"_s
+                               << begin + u"<tr><th align=\"left\">{a}</th><th align=\"center\">{b}</th><th align=\"right\">{c}</th><th>{d}</th></tr>\n"_s
+            + u"<tr><td align=\"left\">{1}</td><td align=\"center\">{2}</td><td align=\"right\">{3}</td><td>{4}</td></tr>\n"_s + end;
+    QTest::newRow("escaped-pipe") << u"| a | b |\n|---|---|\n| c \\| d | `e \\| f` |"_s
+                                  << begin + header + u"<tr><td>{c | d}</td><td>{`e | f`}</td></tr>\n"_s + end;
+    QTest::newRow("inlines") << u"| a | b |\n|---|---|\n| **c** ~d~ | [e](http://kde.org) f |"_s
+                             << begin + header + u"<tr><td><strong>{c}</strong>{ }<s>{d}</s></td><td><a href=\"http://kde.org\">e</a>{ f}</td></tr>\n"_s + end;
+    QTest::newRow("cells-looking-like-blocks") << u"| a | b |\n|---|---|\n| - | # c |"_s << begin + header + u"<tr><td>{-}</td><td>{# c}</td></tr>\n"_s + end;
+    QTest::newRow("empty-cell") << u"| a | b |\n|---|---|\n|  | d |"_s << begin + header + u"<tr><td></td><td>{d}</td></tr>\n"_s + end;
+    QTest::newRow("missing-and-extra-cells") << u"| a | b |\n|---|---|\n| c |\n| d | e | f |"_s
+                                             << begin + header + u"<tr><td>{c}</td></tr>\n<tr><td>{d}</td><td>{e}</td></tr>\n"_s + end;
+    QTest::newRow("between-paragraphs") << u"before\n\n| a | b |\n|---|---|\n\nafter"_s
+                                        << u"<p>{before}</p>\n"_s + begin + header + end + u"<p>{after}</p>\n"_s;
+    QTest::newRow("after-text") << u"before\n| a | b |\n|---|---|\n| c | d |"_s
+                                << u"<p>{before}</p>\n"_s + begin + header + u"<tr><td>{c}</td><td>{d}</td></tr>\n"_s + end;
+    QTest::newRow("after-several-lines") << u"x | y\n**before**\n| a | b |\n|---|---|\n\nafter"_s
+                                         << u"<p>{x | y}<br />\n<strong>{before}</strong></p>\n"_s + begin + header + end + u"<p>{after}</p>\n"_s;
+    QTest::newRow("after-text-in-list") << u"- c\n  | a | b |\n  |---|---|\n- d"_s
+                                        << u"<ul>\n<li>{c}\n"_s + begin + header + end + u"</li>\n<li>{d}</li>\n</ul>\n"_s;
+    QTest::newRow("after-text-in-quote") << u"> c\n> | a | b |\n> |---|---|"_s << u"<blockquote>\n<p>{c}</p>\n"_s + begin + header + end + u"</blockquote>\n"_s;
+    QTest::newRow("before-thematic-break") << u"| a | b |\n|---|---|\n| c | d |\n---\nafter"_s
+                                           << begin + header + u"<tr><td>{c}</td><td>{d}</td></tr>\n"_s + end + u"<hr />\n<p>{after}</p>\n"_s;
+    QTest::newRow("before-equal-signs") << u"| a | b |\n|---|---|\n==="_s << begin + header + u"<tr><td>{===}</td></tr>\n"_s + end;
+    QTest::newRow("setext-heading") << u"a | b\n---"_s << u"<h2>{a | b}</h2>\n"_s;
+    QTest::newRow("in-quote") << u"> | a | b |\n> |---|---|"_s << u"<blockquote>\n"_s + begin + header + end + u"</blockquote>\n"_s;
+    QTest::newRow("in-list") << u"- c\n\n  | a | b |\n  |---|---|"_s << u"<ul>\n<li>\n<p>{c}</p>\n"_s + begin + header + end + u"</li>\n</ul>\n"_s;
+    QTest::newRow("in-code-block") << u"```\n| a | b |\n|---|---|\n```"_s << u"<p>{```| a | b |\n|---|---|\n```}</p>\n"_s;
+    QTest::newRow("column-count-mismatch") << u"| a | b |\n|---|"_s << u"<p>{| a | b |}<br />\n{|---|}</p>\n"_s;
+    QTest::newRow("invalid-delimiter") << u"| a | b |\n|---|-x-|"_s << u"<p>{| a | b |}<br />\n{|---|-x-|}</p>\n"_s;
+    QTest::newRow("pipes-in-text") << u"a | b\nc | d"_s << u"<p>{a | b}<br />\n{c | d}</p>\n"_s;
+}
+
+void TextUtilsBlockCMarkSupportTest::shouldConvertTables()
+{
+    // GIVEN
+    QFETCH(QString, input);
+    QFETCH(QString, output);
+    MarkingBlockCMarkSupport support;
+    support.setAllowTables(true);
+    int numberOfTextSearched = 0;
+
+    // WHEN
+    const QString result = support.convertMessageText(input, "uuid"_ba, {}, numberOfTextSearched, -1);
+
+    // THEN
+    QCOMPARE(result, output);
+}
+
+void TextUtilsBlockCMarkSupportTest::shouldKeepTablesAsTextByDefault()
+{
+    // GIVEN
+    MarkingBlockCMarkSupport support;
+    int numberOfTextSearched = 0;
+
+    // WHEN
+    const QString result = support.convertMessageText(u"| a |\n|---|"_s, "uuid"_ba, {}, numberOfTextSearched, -1);
+
+    // THEN
+    QVERIFY(!support.allowTables());
+    QCOMPARE(result, u"<p>{| a |}<br />\n{|---|}</p>\n"_s);
 }
 
 #include "moc_textutilsblockcmarksupporttest.cpp"

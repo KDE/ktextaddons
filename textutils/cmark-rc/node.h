@@ -46,11 +46,24 @@ typedef struct {
     unsigned char *on_exit;
 } cmark_custom;
 
+typedef enum {
+    CMARK_TABLE_ALIGN_NONE,
+    CMARK_TABLE_ALIGN_LEFT,
+    CMARK_TABLE_ALIGN_CENTER,
+    CMARK_TABLE_ALIGN_RIGHT
+} cmark_table_align;
+
+typedef struct {
+    cmark_table_align align;
+    bool header;
+} cmark_table_cell;
+
 enum cmark_node__internal_flags {
     CMARK_NODE__OPEN = (1 << 0),
     CMARK_NODE__LAST_LINE_BLANK = (1 << 1),
     CMARK_NODE__LAST_LINE_CHECKED = (1 << 2),
     CMARK_NODE__LIST_LAST_LINE_BLANK = (1 << 3),
+    CMARK_NODE__HAS_TABLE = (1 << 4),
 };
 
 struct cmark_node {
@@ -80,6 +93,7 @@ struct cmark_node {
         cmark_heading heading;
         cmark_link link;
         cmark_custom custom;
+        cmark_table_cell table_cell;
         int html_block_type;
     } as;
 };

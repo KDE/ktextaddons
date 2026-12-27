@@ -62,6 +62,7 @@ add_library(
     render.c
     scanners.c
     scanners.re
+    table.c
     utf8.c
     xml.c
 )

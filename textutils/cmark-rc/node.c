@@ -72,16 +72,23 @@ static bool S_can_contain(cmark_node *node, cmark_node *child)
     case CMARK_NODE_DOCUMENT:
     case CMARK_NODE_BLOCK_QUOTE:
     case CMARK_NODE_ITEM:
-        return cmark_node_is_block(child) && child->type != CMARK_NODE_ITEM;
+        return cmark_node_is_block(child) && child->type != CMARK_NODE_ITEM && child->type != CMARK_NODE_TABLE_ROW && child->type != CMARK_NODE_TABLE_CELL;
 
     case CMARK_NODE_LIST:
         return child->type == CMARK_NODE_ITEM;
+
+    case CMARK_NODE_TABLE:
+        return child->type == CMARK_NODE_TABLE_ROW;
+
+    case CMARK_NODE_TABLE_ROW:
+        return child->type == CMARK_NODE_TABLE_CELL;
 
     case CMARK_NODE_CUSTOM_BLOCK:
         return true;
 
     case CMARK_NODE_PARAGRAPH:
     case CMARK_NODE_HEADING:
+    case CMARK_NODE_TABLE_CELL:
     case CMARK_NODE_EMPH:
     case CMARK_NODE_STRONG:
     case CMARK_NODE_STRIKE:
@@ -144,6 +151,7 @@ static void S_free_nodes(cmark_node *e)
         case CMARK_NODE_HTML_INLINE:
         case CMARK_NODE_CODE:
         case CMARK_NODE_HTML_BLOCK:
+        case CMARK_NODE_TABLE:
             mem->free(e->data);
             break;
         case CMARK_NODE_LINK:
@@ -215,6 +223,12 @@ const char *cmark_node_get_type_string(cmark_node *node)
         return "heading";
     case CMARK_NODE_THEMATIC_BREAK:
         return "thematic_break";
+    case CMARK_NODE_TABLE:
+        return "table";
+    case CMARK_NODE_TABLE_ROW:
+        return "table_row";
+    case CMARK_NODE_TABLE_CELL:
+        return "table_cell";
     case CMARK_NODE_TEXT:
         return "text";
     case CMARK_NODE_SOFTBREAK:
@@ -366,6 +380,15 @@ int cmark_node_set_literal(cmark_node *node, const char *content)
     }
 
     return 0;
+}
+
+int cmark_node_set_table_style(cmark_node *node, const char *style)
+{
+    if (node == NULL || node->type != CMARK_NODE_TABLE) {
+        return 0;
+    }
+    node->len = cmark_set_cstr(node->mem, &node->data, style);
+    return 1;
 }
 
 int cmark_node_get_heading_level(cmark_node *node)

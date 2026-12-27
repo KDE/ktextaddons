@@ -121,6 +121,49 @@ static bool has_same_type_ancestor(cmark_node *node)
     return false;
 }
 
+static void render_table_delimiter_row(cmark_renderer *renderer, cmark_node *header)
+{
+    LIT("|");
+    for (cmark_node *cell = header->first_child; cell; cell = cell->next) {
+        switch (cell->as.table_cell.align) {
+        case CMARK_TABLE_ALIGN_LEFT:
+            LIT(" :-- |");
+            break;
+        case CMARK_TABLE_ALIGN_CENTER:
+            LIT(" :-: |");
+            break;
+        case CMARK_TABLE_ALIGN_RIGHT:
+            LIT(" --: |");
+            break;
+        case CMARK_TABLE_ALIGN_NONE:
+            LIT(" --- |");
+            break;
+        }
+    }
+    CR();
+}
+
+// A pipe ends the cell even in code, URLs and HTML, so escape the rendered cell as a whole.
+static void escape_table_cell(cmark_renderer *renderer)
+{
+    cmark_strbuf *buffer = renderer->buffer;
+    const bufsize_t start = renderer->table_cell_start;
+    const bufsize_t len = buffer->size - start;
+    if (len == 0 || memchr(buffer->ptr + start, '|', len) == NULL) {
+        return;
+    }
+    unsigned char *cell = (unsigned char *)renderer->mem->realloc(NULL, len);
+    memcpy(cell, buffer->ptr + start, len);
+    cmark_strbuf_truncate(buffer, start);
+    for (bufsize_t i = 0; i < len; i++) {
+        if (cell[i] == '|') {
+            cmark_strbuf_putc(buffer, '\\');
+        }
+        cmark_strbuf_putc(buffer, cell[i]);
+    }
+    renderer->mem->free(cell);
+}
+
 static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event_type ev_type, int options)
 {
     cmark_node *tmp;
@@ -384,6 +427,34 @@ static int S_render_node(cmark_renderer *renderer, cmark_node *node, cmark_event
                 LIT("\"");
             }
             LIT(")");
+        }
+        break;
+
+    case CMARK_NODE_TABLE:
+        renderer->no_linebreaks = entering;
+        if (!entering) {
+            BLANKLINE();
+        }
+        break;
+
+    case CMARK_NODE_TABLE_ROW:
+        if (entering) {
+            LIT("|");
+        } else {
+            CR();
+            if (node->prev == NULL) {
+                render_table_delimiter_row(renderer, node);
+            }
+        }
+        break;
+
+    case CMARK_NODE_TABLE_CELL:
+        if (entering) {
+            LIT(" ");
+            renderer->table_cell_start = renderer->buffer->size;
+        } else {
+            escape_table_cell(renderer);
+            LIT(" |");
         }
         break;
 

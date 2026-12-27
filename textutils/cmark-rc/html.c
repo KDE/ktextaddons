@@ -222,6 +222,49 @@ static int S_render_node(cmark_node *node, cmark_event_type ev_type, struct rend
         }
         break;
 
+    case CMARK_NODE_TABLE:
+        cr(html);
+        if (entering) {
+            // QTextDocument draws no border without these attributes
+            cmark_strbuf_puts(html, "<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\"");
+            if (node->data) {
+                cmark_strbuf_puts(html, " style=\"");
+                escape_html(html, node->data, node->len);
+                cmark_strbuf_putc(html, '"');
+            }
+            S_render_sourcepos(node, html, options);
+            cmark_strbuf_puts(html, ">\n");
+        } else {
+            cmark_strbuf_puts(html, "</table>\n");
+        }
+        break;
+
+    case CMARK_NODE_TABLE_ROW:
+        cmark_strbuf_puts(html, entering ? "<tr>" : "</tr>\n");
+        break;
+
+    case CMARK_NODE_TABLE_CELL:
+        if (entering) {
+            cmark_strbuf_puts(html, node->as.table_cell.header ? "<th" : "<td");
+            switch (node->as.table_cell.align) {
+            case CMARK_TABLE_ALIGN_LEFT:
+                cmark_strbuf_puts(html, " align=\"left\"");
+                break;
+            case CMARK_TABLE_ALIGN_CENTER:
+                cmark_strbuf_puts(html, " align=\"center\"");
+                break;
+            case CMARK_TABLE_ALIGN_RIGHT:
+                cmark_strbuf_puts(html, " align=\"right\"");
+                break;
+            case CMARK_TABLE_ALIGN_NONE:
+                break;
+            }
+            cmark_strbuf_putc(html, '>');
+        } else {
+            cmark_strbuf_puts(html, node->as.table_cell.header ? "</th>" : "</td>");
+        }
+        break;
+
     case CMARK_NODE_TEXT:
         escape_html(html, node->data, node->len);
         break;

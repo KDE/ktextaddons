@@ -21,6 +21,7 @@
 #include "parser.h"
 #include "references.h"
 #include "scanners.h"
+#include "table.h"
 #include "utf8.h"
 
 #define CODE_INDENT 4
@@ -184,7 +185,7 @@ static inline bool accepts_lines(cmark_node_type block_type)
 
 static inline bool contains_inlines(cmark_node_type block_type)
 {
-    return (block_type == CMARK_NODE_PARAGRAPH || block_type == CMARK_NODE_HEADING);
+    return (block_type == CMARK_NODE_PARAGRAPH || block_type == CMARK_NODE_HEADING || block_type == CMARK_NODE_TABLE_CELL);
 }
 
 static void add_line(cmark_chunk *ch, cmark_parser *parser)
@@ -477,6 +478,24 @@ static void process_inlines(cmark_mem *mem, cmark_node *root, cmark_reference_ma
     cmark_iter_free(iter);
 }
 
+// Runs once the blocks are known, so a line that can't interrupt a paragraph
+// ("2. x", an indented or a lazy line) is a table row, unlike in GFM.
+static void process_tables(cmark_mem *mem, cmark_node *root)
+{
+    cmark_iter *iter = cmark_iter_new(root);
+    cmark_event_type ev_type;
+
+    while ((ev_type = cmark_iter_next(iter)) != CMARK_EVENT_DONE) {
+        cmark_node *cur = cmark_iter_get_node(iter);
+        // On exit the iterator already points past the paragraph, so it can be freed.
+        if (ev_type == CMARK_EVENT_EXIT && S_type(cur) == CMARK_NODE_PARAGRAPH) {
+            cmark_extract_table_from_paragraph(mem, cur);
+        }
+    }
+
+    cmark_iter_free(iter);
+}
+
 // Attempts to parse a list item marker (bullet or enumerated).
 // On success, returns length of the marker, and populates
 // data with the details.  On failure, returns 0.
@@ -588,6 +607,9 @@ static cmark_node *finalize_document(cmark_parser *parser)
     else
         parser->refmap->max_ref_size = 100000;
 
+    if (parser->options & CMARK_OPT_TABLE) {
+        process_tables(parser->mem, parser->root);
+    }
     process_inlines(parser->mem, parser->root, parser->refmap, parser->options);
 
     cmark_strbuf_free(&parser->content);
@@ -1021,6 +1043,19 @@ done:
     return container;
 }
 
+// Returns whether the open 'paragraph' contains a table.
+static bool has_table(cmark_parser *parser, cmark_node *paragraph)
+{
+    if (!(parser->options & CMARK_OPT_TABLE)) {
+        return false;
+    }
+    // Remembered, so that a long table isn't scanned again for each line
+    if (!(paragraph->flags & CMARK_NODE__HAS_TABLE) && cmark_contains_table(parser->mem, &parser->content)) {
+        paragraph->flags |= CMARK_NODE__HAS_TABLE;
+    }
+    return paragraph->flags & CMARK_NODE__HAS_TABLE;
+}
+
 static void open_new_blocks(cmark_parser *parser, cmark_node **container, cmark_chunk *input, bool all_matched)
 {
     bool indented;
@@ -1083,7 +1118,8 @@ static void open_new_blocks(cmark_parser *parser, cmark_node **container, cmark_
             (*container)->as.html_block_type = matched;
             // note, we don't adjust parser->offset because the tag is part of the
             // text
-        } else if (!indented && cont_type == CMARK_NODE_PARAGRAPH && (lev = scan_setext_heading_line(input, parser->first_nonspace))) {
+        } else if (!indented && cont_type == CMARK_NODE_PARAGRAPH && (lev = scan_setext_heading_line(input, parser->first_nonspace))
+                   && !has_table(parser, *container)) {
             // finalize paragraph, resolving reference links
             has_content = resolve_reference_link_definitions(parser);
 
