@@ -33,4 +33,6 @@ private Q_SLOTS:
     void shouldGenerateThinkingResponsesJson_data();
     void shouldGenerateThinkingResponsesJson();
     void shouldCheckThinkingLevelSupported();
+    void shouldReturnTemperature_data();
+    void shouldReturnTemperature();
 };

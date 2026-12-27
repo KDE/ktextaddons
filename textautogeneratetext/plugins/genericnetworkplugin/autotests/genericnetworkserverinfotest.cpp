@@ -389,4 +389,29 @@ void GenericNetworkServerInfoTest::shouldCheckThinkingLevelSupported()
     QVERIFY(!GenericNetworkServerInfo::isThinkingLevelSupported(Type::OpenAI, u"gpt-5.1"_s, QString()));
 }
 
+void GenericNetworkServerInfoTest::shouldReturnTemperature_data()
+{
+    using Type = GenericNetworkManager::PluginNetworkType;
+    QTest::addColumn<GenericNetworkManager::PluginNetworkType>("type");
+    QTest::addColumn<QString>("identifier");
+    QTest::addColumn<double>("expected");
+
+    QTest::newRow("mistral-5-nano") << Type::MistralAI << u"mistral-5-nano"_s << 1.0;
+    QTest::newRow("mistral-5-0-nano") << Type::MistralAI << u"mistral-5-0-nano"_s << 1.0;
+    QTest::newRow("mistral-5-flash") << Type::MistralAI << u"mistral-5-flash"_s << 1.0;
+    QTest::newRow("mistral-5-0-flash") << Type::MistralAI << u"mistral-5-0-flash"_s << 1.0;
+    QTest::newRow("mistral-large") << Type::MistralAI << u"mistral-large-latest"_s << 0.3;
+    QTest::newRow("mistral-empty") << Type::MistralAI << QString() << 0.3;
+    QTest::newRow("other-provider") << Type::OpenAIGeneric << u"mistral-5-nano"_s << 0.3;
+    QTest::newRow("unknown") << Type::Unknown << u"mistral-5-nano"_s << 0.3;
+}
+
+void GenericNetworkServerInfoTest::shouldReturnTemperature()
+{
+    QFETCH(GenericNetworkManager::PluginNetworkType, type);
+    QFETCH(QString, identifier);
+    QFETCH(double, expected);
+    QCOMPARE(GenericNetworkServerInfo::temperature(type, identifier, 0.3), expected);
+}
+
 #include "moc_genericnetworkserverinfotest.cpp"
