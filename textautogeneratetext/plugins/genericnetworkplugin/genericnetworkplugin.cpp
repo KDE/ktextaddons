@@ -40,6 +40,7 @@ GenericNetworkPlugin::GenericNetworkPlugin(TextAutoGenerateText::TextAutoGenerat
                     setReady(true);
                 }
             });
+    connect(mGenericManager, &GenericNetworkManager::errorOccurred, this, &GenericNetworkPlugin::errorOccurred);
     connect(this, &GenericNetworkPlugin::loadApiKeyDone, this, [this]() {
         if (this->manager()->textAutoGenerateTextInstancesManager()->isCurrentInstance(instanceUuid())) {
             mGenericManager->loadModels();

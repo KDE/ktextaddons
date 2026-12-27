@@ -17,6 +17,7 @@ public:
 
 private:
     TEXTAUTOGENERATEGENERICNETWORK_NO_EXPORT void accumulateStreamedToken(const QJsonDocument &tok);
+    TEXTAUTOGENERATEGENERICNETWORK_NO_EXPORT void accumulateContentChunks(const QJsonArray &chunks);
 
     // Streamed tokens are folded into the response as they arrive, so that readResponse() stays O(1)
     // instead of re-parsing every token received so far each time contentAdded() is emitted.

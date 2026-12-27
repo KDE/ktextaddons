@@ -166,6 +166,8 @@ TextAutoGenerateText::TextAutoGenerateReply *GenericNetworkManager::getChatCompl
         TextAutoGenerateText::TextAutoGenerateEngineAccessManager::self()->networkManager()->post(req, QJsonDocument(data).toJson(QJsonDocument::Compact)),
         GenericNetworkReply::RequestTypes::StreamingChat,
         this};
+    // Queued: the error is shown in a modal dialog, the reply must be able to finish first
+    connect(reply, &GenericNetworkReply::errorOccurred, this, &GenericNetworkManager::errorOccurred, Qt::QueuedConnection);
     connect(reply, &GenericNetworkReply::finished, this, [this, reply] {
         const auto response = reply->readResponse();
         qCDebug(AUTOGENERATETEXT_GENERICNETWORK_LOG) << "response  " << response;
@@ -221,6 +223,8 @@ TextAutoGenerateText::TextAutoGenerateReply *GenericNetworkManager::getResponses
         TextAutoGenerateText::TextAutoGenerateEngineAccessManager::self()->networkManager()->post(req, QJsonDocument(data).toJson(QJsonDocument::Compact)),
         GenericNetworkReply::RequestTypes::StreamingResponses,
         this};
+    // Queued: the error is shown in a modal dialog, the reply must be able to finish first
+    connect(reply, &GenericNetworkReply::errorOccurred, this, &GenericNetworkManager::errorOccurred, Qt::QueuedConnection);
     connect(reply, &GenericNetworkReply::finished, this, [this, reply] {
         const auto response = reply->readResponse();
         qCDebug(AUTOGENERATETEXT_GENERICNETWORK_LOG) << "response  " << response;

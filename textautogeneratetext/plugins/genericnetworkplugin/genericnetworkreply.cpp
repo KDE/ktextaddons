@@ -11,6 +11,25 @@
 #include <QNetworkReply>
 
 using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+[[nodiscard]] QString serverErrorMessage(const QByteArray &body)
+{
+    const QJsonDocument doc = QJsonDocument::fromJson(body);
+    // Gemini wraps the error object in an array
+    const QJsonObject obj = doc.isArray() ? doc.array().at(0).toObject() : doc.object();
+    // OpenAI: {"error":{"message":"..."}}, Mistral: {"message":"..."} or {"detail":[...]}
+    const QJsonValue error = obj["error"_L1];
+    for (const QJsonValue &value : {error.toObject().value("message"_L1), error, obj["message"_L1], obj["detail"_L1]}) {
+        if (value.isString() && !value.toString().isEmpty()) {
+            return value.toString();
+        }
+    }
+    return QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+}
+}
+
 GenericNetworkReply::GenericNetworkReply(QNetworkReply *netReply, RequestTypes requestType, QObject *parent)
     : TextAutoGenerateText::TextAutoGenerateReply{netReply, requestType, parent}
 {
@@ -20,9 +39,21 @@ GenericNetworkReply::GenericNetworkReply(QNetworkReply *netReply, RequestTypes r
     });
     connect(mReply, &QNetworkReply::finished, mReply, [this] {
         qCDebug(AUTOGENERATETEXT_GENERICNETWORK_LOG) << "GenericNetworkReply response finished";
+        if (const auto e = mReply->error(); e != QNetworkReply::NoError && e != QNetworkReply::OperationCanceledError) {
+            QString message = mReply->errorString();
+            if (const QString serverError = serverErrorMessage(mReply->readAll()); !serverError.isEmpty()) {
+                message = u"%1 (%2)"_s.arg(serverError, message);
+            }
+            qCWarning(AUTOGENERATETEXT_GENERICNETWORK_LOG) << "Server error:" << message;
+            Q_EMIT errorOccurred(e, message);
+        }
         Q_EMIT finished();
     });
     connect(mReply, &QNetworkReply::downloadProgress, mReply, [this](qint64 received, qint64 /*total*/) {
+        if (mReply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() >= 400) {
+            // Keep the error body for the finished handler
+            return;
+        }
         QByteArray data = mReply->read(received - mReceivedSize);
         data.replace("data: ", "");
         mIncompleteTokens += data;
@@ -107,7 +138,11 @@ void GenericNetworkReply::accumulateStreamedToken(const QJsonDocument &tok)
         const QJsonObject firstObject = choicesArray.at(0).toObject();
         const QJsonObject deltaObject = firstObject["delta"_L1].toObject();
         if (const QJsonValue contentValue = deltaObject.value("content"_L1); !contentValue.isUndefined()) {
-            mStreamedResponse.response += contentValue.toString();
+            if (contentValue.isArray()) {
+                accumulateContentChunks(contentValue.toArray());
+            } else {
+                mStreamedResponse.response += contentValue.toString();
+            }
         }
         if (const QJsonValue toolCallsValue = deltaObject.value("tool_calls"_L1); !toolCallsValue.isUndefined()) {
             const QJsonArray toolCallResponse = toolCallsValue.toArray();
@@ -125,6 +160,23 @@ void GenericNetworkReply::accumulateStreamedToken(const QJsonDocument &tok)
     replyInfo.completionTokens = usage["completion_tokens"_L1].toVariant().toULongLong();
     replyInfo.promptTokens = usage["prompt_tokens"_L1].toVariant().toULongLong();
     mStreamedResponse.replyInfo = replyInfo;
+}
+
+void GenericNetworkReply::accumulateContentChunks(const QJsonArray &chunks)
+{
+    // [{"type":"thinking","thinking":[{"type":"text","text":"..."}]},{"type":"text","text":"..."}]
+    for (const auto &value : chunks) {
+        const QJsonObject chunk = value.toObject();
+        const QString type = chunk["type"_L1].toString();
+        if (type == "text"_L1) {
+            mStreamedResponse.response += chunk["text"_L1].toString();
+        } else if (type == "thinking"_L1) {
+            const QJsonArray thinkingChunks = chunk["thinking"_L1].toArray();
+            for (const auto &thinking : thinkingChunks) {
+                mStreamedResponse.thinking += thinking.toObject()["text"_L1].toString();
+            }
+        }
+    }
 }
 
 #include "moc_genericnetworkreply.cpp"
