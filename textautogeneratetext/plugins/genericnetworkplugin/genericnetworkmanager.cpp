@@ -203,7 +203,6 @@ TextAutoGenerateText::TextAutoGenerateReply *GenericNetworkManager::getResponses
     data["temperature"_L1] = temperature(request.model());
     data["stream"_L1] = true;
     addThinking(data, request.model(), ApiType::Responses);
-    qDebug() << " data " << data;
     QJsonObject streamOptions;
     streamOptions["include_usage"_L1] = true;
     data["stream_options"_L1] = streamOptions;
