@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-26 08:41+0000\n"
 "PO-Revision-Date: 2023-02-26 18:47+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -60,7 +60,7 @@ msgid "Kokoro is not usable. Please reinstall it."
 msgstr ""
 
 #: kokoroinstall/texttospeechkokorocheckjob.cpp:54
-#: texttospeechconfigwidget.cpp:319
+#: texttospeechconfigwidget.cpp:328
 #, kde-format
 msgid "Kokoro is not installed. Missing: %1"
 msgstr ""
@@ -222,52 +222,52 @@ msgstr "Set opp talesyntese"
 msgid "Morning, this is the test for testing settings."
 msgstr "God morgon! Dette er testen for å testa innstillingar."
 
-#: texttospeechconfigwidget.cpp:43
+#: texttospeechconfigwidget.cpp:44
 #, kde-format
 msgid "Test"
 msgstr "Test"
 
-#: texttospeechconfigwidget.cpp:46
+#: texttospeechconfigwidget.cpp:47
 #, fuzzy, kde-format
 msgid "Configure…"
 msgstr "Set opp …"
 
-#: texttospeechconfigwidget.cpp:63
+#: texttospeechconfigwidget.cpp:64
 #, kde-format
 msgid "Volume:"
 msgstr "Lydstyrke:"
 
-#: texttospeechconfigwidget.cpp:67
+#: texttospeechconfigwidget.cpp:68
 #, kde-format
 msgid "Rate:"
 msgstr "Fart:"
 
-#: texttospeechconfigwidget.cpp:73
+#: texttospeechconfigwidget.cpp:74
 #, kde-format
 msgid "Pitch:"
 msgstr "Tonehøgd:"
 
-#: texttospeechconfigwidget.cpp:91
+#: texttospeechconfigwidget.cpp:92
 #, kde-format
 msgid "Engine:"
 msgstr "Motor:"
 
-#: texttospeechconfigwidget.cpp:95
+#: texttospeechconfigwidget.cpp:96
 #, kde-format
 msgid "Language:"
 msgstr "Språk:"
 
-#: texttospeechconfigwidget.cpp:99
+#: texttospeechconfigwidget.cpp:100
 #, kde-format
 msgid "Voice:"
 msgstr "Stemme:"
 
-#: texttospeechconfigwidget.cpp:119
+#: texttospeechconfigwidget.cpp:120
 #, kde-format
 msgid "%1: %2"
 msgstr ""
 
-#: texttospeechconfigwidget.cpp:324
+#: texttospeechconfigwidget.cpp:333
 #, kde-format
 msgid "Kokoro installation is broken. Please verify with your sysadmin."
 msgstr ""

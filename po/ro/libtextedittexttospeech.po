@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-26 08:41+0000\n"
 "PO-Revision-Date: 2026-04-13 13:36+0100\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: Romanian <kde-i18n-ro@kde.org>\n"
@@ -59,7 +59,7 @@ msgid "Kokoro is not usable. Please reinstall it."
 msgstr ""
 
 #: kokoroinstall/texttospeechkokorocheckjob.cpp:54
-#: texttospeechconfigwidget.cpp:319
+#: texttospeechconfigwidget.cpp:328
 #, kde-format
 msgid "Kokoro is not installed. Missing: %1"
 msgstr ""
@@ -221,54 +221,54 @@ msgstr "Configurează text-în-vorbire"
 msgid "Morning, this is the test for testing settings."
 msgstr "'Neața, acesta e testul pentru testarea configurărilor."
 
-#: texttospeechconfigwidget.cpp:43
+#: texttospeechconfigwidget.cpp:44
 #, kde-format
 msgid "Test"
 msgstr "Testează"
 
-#: texttospeechconfigwidget.cpp:46
+#: texttospeechconfigwidget.cpp:47
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip"
 #| msgid "Configure…"
 msgid "Configure…"
 msgstr "Configurează…"
 
-#: texttospeechconfigwidget.cpp:63
+#: texttospeechconfigwidget.cpp:64
 #, kde-format
 msgid "Volume:"
 msgstr "Volum:"
 
-#: texttospeechconfigwidget.cpp:67
+#: texttospeechconfigwidget.cpp:68
 #, kde-format
 msgid "Rate:"
 msgstr "Rată:"
 
-#: texttospeechconfigwidget.cpp:73
+#: texttospeechconfigwidget.cpp:74
 #, kde-format
 msgid "Pitch:"
 msgstr "Tonalitate:"
 
-#: texttospeechconfigwidget.cpp:91
+#: texttospeechconfigwidget.cpp:92
 #, kde-format
 msgid "Engine:"
 msgstr "Motor:"
 
-#: texttospeechconfigwidget.cpp:95
+#: texttospeechconfigwidget.cpp:96
 #, kde-format
 msgid "Language:"
 msgstr "Limbă:"
 
-#: texttospeechconfigwidget.cpp:99
+#: texttospeechconfigwidget.cpp:100
 #, kde-format
 msgid "Voice:"
 msgstr "Voce:"
 
-#: texttospeechconfigwidget.cpp:119
+#: texttospeechconfigwidget.cpp:120
 #, kde-format
 msgid "%1: %2"
 msgstr ""
 
-#: texttospeechconfigwidget.cpp:324
+#: texttospeechconfigwidget.cpp:333
 #, kde-format
 msgid "Kokoro installation is broken. Please verify with your sysadmin."
 msgstr ""
