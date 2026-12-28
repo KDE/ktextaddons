@@ -11,7 +11,11 @@
 #include "textautogenerateollama_export.h"
 #include <QObject>
 #include <TextAutoGenerateText/TextAutoGenerateReply>
-#include <TextAutoGenerateText/TextAutoGenerateTextRequest>
+
+namespace TextAutoGenerateText
+{
+class TextAutoGenerateTextRequest;
+}
 class QDebug;
 class OllamaCommonReply;
 class OllamaSettings;

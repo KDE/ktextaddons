@@ -14,6 +14,7 @@
 #include "lmstudiosettings.h"
 #include "lmstudiostartprocessjob.h"
 #include "modelsmanager/lmstudiomodelinstalledinfo.h"
+#include "textautogeneratetextrequest.h"
 
 #include <KLocalizedString>
 

@@ -5,7 +5,6 @@
 */
 
 #pragma once
-#include "core/models/textautogeneratechatsmodel.h"
 #include "textautogeneratetextcore_export.h"
 #include <QAbstractProxyModel>
 #include <QPointer>

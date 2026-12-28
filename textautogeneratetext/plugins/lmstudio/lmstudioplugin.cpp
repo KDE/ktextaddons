@@ -15,6 +15,7 @@
 #include "lmstudiosettings.h"
 #include "misc/executableutils.h"
 #include "plugincommonsaveloadpassword.h"
+#include "textautogeneratetextrequest.h"
 #include <KLocalizedString>
 #include <QDesktopServices>
 #include <QHostAddress>

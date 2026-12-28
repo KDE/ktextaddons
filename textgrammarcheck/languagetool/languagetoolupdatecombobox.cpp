@@ -5,6 +5,7 @@
 */
 
 #include "languagetoolupdatecombobox.h"
+#include "languageinfo.h"
 #include "languagetoolcombobox.h"
 #include "languagetoolgetlistoflanguagejob.h"
 #include "languagetoollistoflanguagesparser.h"

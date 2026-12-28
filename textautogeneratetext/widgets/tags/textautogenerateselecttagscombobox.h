@@ -7,10 +7,10 @@
 #pragma once
 #include "textautogeneratetext_private_export.h"
 #include <QComboBox>
-#include <TextAutoGenerateText/TextAutoGenerateTag>
 class QStandardItemModel;
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTag;
 /**
  * @brief The TextAutoGenerateSelectTagsComboBox class
  *

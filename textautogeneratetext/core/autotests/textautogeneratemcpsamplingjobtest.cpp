@@ -6,6 +6,7 @@
 #include "textautogeneratemcpsamplingjobtest.h"
 #include "core/mcp/textautogeneratemcpsamplingjob.h"
 #include "core/textautogeneratetextplugin.h"
+#include "textautogeneratetextrequest.h"
 #include <QJsonObject>
 #include <QPointer>
 #include <QSignalSpy>

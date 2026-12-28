@@ -6,9 +6,9 @@
 #pragma once
 #include "textautogeneratetext_private_export.h"
 #include <QDialog>
-#include <TextAutoGenerateText/TextAutoGenerateTag>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTag;
 class TextAutoGenerateManageTagsWidget;
 /**
  * @brief The TextAutoGenerateManageTagsDialog class

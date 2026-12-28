@@ -8,7 +8,6 @@ SPDX-FileCopyrightText: 2020-2026 Laurent Montel <montel@kde.org>
 
 #include "emoticoncategory.h"
 #include "textemoticonscore_export.h"
-#include "unicodeemoticon.h"
 #include <QObject>
 #include <memory>
 
@@ -16,6 +15,7 @@ class UnicodeEmoticonManagerTest;
 
 namespace TextEmoticonsCore
 {
+class UnicodeEmoticon;
 class UnicodeEmoticonManagerPrivate;
 /*!
  * \class TextEmoticonsCore::UnicodeEmoticonManager

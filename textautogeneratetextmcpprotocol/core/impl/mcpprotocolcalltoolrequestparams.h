@@ -10,7 +10,6 @@
 #include <QString>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRequestMeta>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolTaskMetadata>
-#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <optional>
 class QDebug;
 namespace TextAutoGenerateTextMcpProtocolCore

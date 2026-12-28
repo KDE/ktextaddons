@@ -7,9 +7,9 @@
 
 #include "textautogeneratetextcore_export.h"
 #include <QObject>
-#include <TextAutoGenerateText/TextAutoGenerateProject>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateProject;
 class TextAutoGenerateProjectsModel;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateProjectsManager

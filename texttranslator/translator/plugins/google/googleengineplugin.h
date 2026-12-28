@@ -7,7 +7,6 @@
 #pragma once
 
 #include <TextTranslator/TranslatorEnginePlugin>
-#include <TextTranslator/TranslatorUtil>
 class QNetworkReply;
 class GoogleEnginePlugin : public TextTranslator::TranslatorEnginePlugin
 {

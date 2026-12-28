@@ -22,11 +22,14 @@
 #include "core/tools/textautogeneratetoolcalljob.h"
 #include "textautogeneratechatsettings.h"
 #include "textautogenerateengineloader.h"
+#include "textautogeneratesearchmessage.h"
 #include "textautogeneratetextclient.h"
 #include "textautogeneratetextcore_debug.h"
 #include "textautogeneratetextglobalconfig.h"
 #include "textautogeneratetextinstancesmanager.h"
 #include "textautogeneratetextplugin.h"
+#include <TextAutoGenerateText/TextAutoGenerateProject>
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
 
 #if HAVE_KTEXTADDONS_TEXTAUTOGENERATE_DBUS_SUPPORT

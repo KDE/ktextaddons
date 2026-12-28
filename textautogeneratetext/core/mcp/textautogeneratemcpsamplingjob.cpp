@@ -6,6 +6,7 @@
 #include "textautogeneratemcpsamplingjob.h"
 #include "core/textautogeneratetextplugin.h"
 #include "textautogeneratetextcore_debug.h"
+#include "textautogeneratetextrequest.h"
 #include <KLocalizedString>
 #include <QJsonObject>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolCreateMessageResult>

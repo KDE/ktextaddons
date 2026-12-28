@@ -6,6 +6,7 @@
 #include "ollamamodelinstalledinfowidget.h"
 #include "autogeneratetext_ollama_debug.h"
 #include "ollamacommonnetworkurlbutton.h"
+#include "ollamamodelinstalledinfo.h"
 #include <KLocalizedString>
 #include <QGroupBox>
 #include <QLabel>

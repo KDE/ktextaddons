@@ -9,6 +9,7 @@
 #include <QLineEdit>
 #include <QSignalSpy>
 #include <QTest>
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 QTEST_MAIN(TextAutoGenerateSelectTagsComboBoxTest)
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;

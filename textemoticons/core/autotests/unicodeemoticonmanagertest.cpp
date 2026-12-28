@@ -7,6 +7,7 @@
 #include "unicodeemoticonmanagertest.h"
 #include "unicodeemoticonmanager.h"
 #include <QTest>
+#include <TextEmoticonsCore/UnicodeEmoticon>
 using namespace Qt::Literals::StringLiterals;
 QTEST_GUILESS_MAIN(UnicodeEmoticonManagerTest)
 

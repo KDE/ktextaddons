@@ -6,20 +6,20 @@
 
 #pragma once
 #include "textautogeneratetextcore_export.h"
-#include <KConfigGroup>
 #include <QJsonArray>
 #include <QMultiHash>
 #include <QObject>
 #include <TextAutoGenerateText/TextAutoGenerateAttachmentUtils>
 #include <TextAutoGenerateText/TextAutoGenerateMessage>
 #include <TextAutoGenerateText/TextAutoGenerateReply>
-#include <TextAutoGenerateText/TextAutoGenerateTextRequest>
 #include <memory>
+class KConfigGroup;
 class QDebug;
 class QAction;
 class QJsonObject;
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTextRequest;
 class TextAutoGenerateTextPluginPrivate;
 class TextAutoGenerateManager;
 class TextAutoGenerateTextInstance;

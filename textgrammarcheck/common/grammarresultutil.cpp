@@ -5,6 +5,8 @@
 */
 
 #include "grammarresultutil.h"
+#include "grammaraction.h"
+#include "grammarerror.h"
 #include "textgrammarcheck_debug.h"
 
 #include <KLocalizedString>

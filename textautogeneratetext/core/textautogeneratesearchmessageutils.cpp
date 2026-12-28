@@ -5,6 +5,7 @@
 */
 
 #include "textautogeneratesearchmessageutils.h"
+#include "textautogeneratemessage.h"
 
 #include <KLocalizedString>
 using namespace TextAutoGenerateText;

@@ -9,9 +9,12 @@
 #include "ollamacommonmodelavailableinfo.h"
 #include "textautogenerateollamaonline_export.h"
 #include <QObject>
-#include <TextAutoGenerateText/TextAutoGenerateManagerBase>
-#include <TextAutoGenerateText/TextAutoGenerateReply>
-#include <TextAutoGenerateText/TextAutoGenerateTextRequest>
+
+namespace TextAutoGenerateText
+{
+class TextAutoGenerateTextRequest;
+class TextAutoGenerateReply;
+}
 class OllamaOnlineSettings;
 class TEXTAUTOGENERATEOLLAMAONLINE_EXPORT OllamaOnlineManager : public OllamaCommonManager
 {

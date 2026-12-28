@@ -6,8 +6,11 @@
 #pragma once
 
 #include "textautogeneratetextcore_export.h"
+#include <QByteArray>
+#include <QList>
+#include <QObject>
 #include <QSharedPointer>
-#include <TextAutoGenerateText/TextAutoGenerateMessage>
+#include <QString>
 class QDebug;
 class QJsonObject;
 namespace TextAutoGenerateText

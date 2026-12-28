@@ -5,6 +5,8 @@
 */
 
 #include "grammarresultutiltest.h"
+#include <TextGrammarCheck/GrammarAction>
+#include <TextGrammarCheck/GrammarError>
 
 #include "common/grammarresultutil.h"
 #include <QTest>

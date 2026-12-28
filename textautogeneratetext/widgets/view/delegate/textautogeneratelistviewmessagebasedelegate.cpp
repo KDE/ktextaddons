@@ -7,6 +7,7 @@
 #include "textautogenerateattachmentdelegatehelperfile.h"
 #include "textautogenerateattachmentdelegatehelperimage.h"
 #include "textautogeneratetextwidget_debug.h"
+#include <TextAutoGenerateText/TextAutoGenerateAttachment>
 
 using namespace TextAutoGenerateText;
 TextAutoGenerateListViewMessageBaseDelegate::TextAutoGenerateListViewMessageBaseDelegate(TextAutoGenerateText::TextAutoGenerateManager *manager,

@@ -11,6 +11,7 @@
 #include <KLocalizedString>
 #include <QActionGroup>
 #include <QPointer>
+#include <TextAutoGenerateText/TextAutoGenerateProject>
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 

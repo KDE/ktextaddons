@@ -6,7 +6,11 @@
 #pragma once
 #include "textautogeneratetextmcpprotocolwidgets_export.h"
 #include <QWidget>
-#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
+
+namespace TextAutoGenerateTextMcpProtocolCore
+{
+class McpProtocolSettings;
+}
 class QLineEdit;
 class QCheckBox;
 namespace TextAutoGenerateTextMcpProtocolWidgets

@@ -6,8 +6,10 @@
 
 #pragma once
 #include "textautogeneratetextcore_export.h"
-#include <QSqlDatabase>
 #include <QString>
+
+class QSqlDatabase;
+
 namespace TextAutoGenerateText
 {
 /*!

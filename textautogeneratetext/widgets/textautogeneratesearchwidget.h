@@ -7,9 +7,9 @@
 #pragma once
 #include "textautogeneratetext_private_export.h"
 #include <QWidget>
-#include <TextAutoGenerateText/TextAutoGenerateSearchMessage>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateSearchMessage;
 class TextAutoGenerateSearchListView;
 class TextAutoGenerateManager;
 class TextAutoGenerateSearchLineEdit;

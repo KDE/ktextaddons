@@ -11,6 +11,7 @@
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerUtils>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
 
 using namespace Qt::Literals::StringLiterals;
 namespace

@@ -14,6 +14,7 @@
 #include "ollamacommonutils.h"
 #include "ollamasettings.h"
 #include "ollamastartprocessjob.h"
+#include "textautogeneratetextrequest.h"
 #include <TextAutoGenerateText/TextAutoGenerateTextToolPluginManager>
 
 #include <KLocalizedString>

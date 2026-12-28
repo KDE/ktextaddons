@@ -5,10 +5,10 @@
 */
 
 #pragma once
-#include "bergamotenginesettingswidget.h"
 #include "bergamotengineutils.h"
 #include "libbergamot_export.h"
 #include <QWidget>
+class BergamotEngineSettingsWidget;
 class QTabWidget;
 class BergamotEngineLanguageWidget;
 /*!

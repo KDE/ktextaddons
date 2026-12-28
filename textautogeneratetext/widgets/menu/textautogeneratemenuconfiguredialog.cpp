@@ -5,6 +5,7 @@
 */
 
 #include "textautogeneratemenuconfiguredialog.h"
+#include "textautogeneratemenutextinfo.h"
 
 #include "textautogeneratemenuconfigurewidget.h"
 #include <KLocalizedString>

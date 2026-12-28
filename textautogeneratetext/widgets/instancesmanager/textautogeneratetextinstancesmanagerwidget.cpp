@@ -6,6 +6,7 @@
 
 #include "textautogeneratetextinstancesmanagerwidget.h"
 #include "core/textautogeneratetextutils.h"
+#include "textautogeneratetextinstance.h"
 
 #include "core/models/textautogeneratetextinstancemodel.h"
 #include "core/textautogenerateengineloader.h"

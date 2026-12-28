@@ -13,6 +13,7 @@
 #include <KMessageBox>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <TextGrammarCheck/GrammarError>
 
 using namespace TextGrammarCheck;
 GrammalecteResultWidget::GrammalecteResultWidget(QWidget *parent)

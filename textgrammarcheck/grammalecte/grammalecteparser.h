@@ -8,10 +8,10 @@
 
 #include "textgrammarcheckprivate_export.h"
 #include <QList>
-#include <TextGrammarCheck/GrammarError>
 class QJsonObject;
 namespace TextGrammarCheck
 {
+class GrammarError;
 class TEXTGRAMMARCHECK_TESTS_EXPORT GrammalecteParser
 {
 public:

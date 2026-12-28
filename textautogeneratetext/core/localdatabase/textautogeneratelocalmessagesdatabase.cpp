@@ -5,6 +5,8 @@
 */
 
 #include "textautogeneratelocalmessagesdatabase.h"
+#include <TextAutoGenerateText/TextAutoGenerateMessage>
+#include <TextAutoGenerateText/TextAutoGenerateSearchMessage>
 
 #include "core/textautogeneratesearchmessageutils.h"
 #include "textautogeneratelocaldatabaseutils.h"

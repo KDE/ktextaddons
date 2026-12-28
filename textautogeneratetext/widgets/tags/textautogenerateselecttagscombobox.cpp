@@ -12,6 +12,7 @@
 #include <QMouseEvent>
 #include <QPixmap>
 #include <QStandardItemModel>
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;

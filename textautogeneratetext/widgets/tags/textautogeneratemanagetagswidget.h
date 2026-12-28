@@ -7,12 +7,12 @@
 #pragma once
 #include "textautogeneratetext_private_export.h"
 #include <QWidget>
-#include <TextAutoGenerateText/TextAutoGenerateTag>
 class QListView;
 class QModelIndex;
 class QToolButton;
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTag;
 class TextAutoGenerateTagsModel;
 /**
  * @brief The TextAutoGenerateManageTagsWidget class

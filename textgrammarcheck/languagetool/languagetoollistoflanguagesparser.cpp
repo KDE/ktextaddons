@@ -5,6 +5,7 @@
 */
 
 #include "languagetoollistoflanguagesparser.h"
+#include "languageinfo.h"
 
 #include <QJsonArray>
 #include <QJsonObject>

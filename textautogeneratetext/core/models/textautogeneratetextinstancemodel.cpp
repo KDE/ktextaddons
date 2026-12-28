@@ -6,6 +6,7 @@
 #include "textautogeneratetextinstancemodel.h"
 #include "core/textautogeneratetextplugin.h"
 #include "textautogeneratetextcore_debug.h"
+#include "textautogeneratetextinstance.h"
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;

@@ -18,9 +18,7 @@
 #include <QObject>
 #include <QSet>
 #include <QStringList>
-#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolDiscoverResult>
-#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolImplementation>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolInitializeResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRoot>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
@@ -31,6 +29,8 @@
 class QTimer;
 namespace TextAutoGenerateTextMcpProtocolCore
 {
+class McpProtocolImplementation;
+class McpProtocolClientCapabilities;
 class McpProtocolClient;
 class McpProtocolCompleteRequestParams;
 class McpProtocolCreateMessageRequest;

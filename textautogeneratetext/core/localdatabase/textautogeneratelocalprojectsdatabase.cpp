@@ -5,6 +5,7 @@
 */
 
 #include "textautogeneratelocalprojectsdatabase.h"
+#include <TextAutoGenerateText/TextAutoGenerateProject>
 
 #include "textautogeneratelocaldatabaseutils.h"
 #include "textautogeneratetextcore_database_debug.h"

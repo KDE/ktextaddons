@@ -5,6 +5,7 @@
 */
 
 #include "unicodeemoticonmanager.h"
+#include "unicodeemoticon.h"
 
 #include "textemoticonscore_debug.h"
 #include "unicodeemoticonparser.h"

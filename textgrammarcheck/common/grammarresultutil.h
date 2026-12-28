@@ -5,13 +5,13 @@
 */
 
 #pragma once
-#include "grammaraction.h"
-#include "grammarerror.h"
 #include "textgrammarcheck_export.h"
 
 #include <QTextFormat>
 namespace TextGrammarCheck
 {
+class GrammarError;
+class GrammarAction;
 namespace GrammarResultUtil
 {
 enum TextInfo {

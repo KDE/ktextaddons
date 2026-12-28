@@ -8,7 +8,6 @@
 #include "textautogeneratetextcore_export.h"
 #include <QByteArray>
 #include <QObject>
-#include <TextAutoGenerateText/TextAutoGenerateReply>
 #include <TextAutoGenerateText/TextAutoGenerateTextToolBaseJob>
 #include <TextAutoGenerateText/TextAutoGenerateTextToolPlugin>
 #include <TextAutoGenerateText/TextAutoGenerateTextToolPluginProperty>

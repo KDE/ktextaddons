@@ -5,12 +5,12 @@
 */
 
 #pragma once
-#include "textautogeneratemenutextinfo.h"
 #include "textautogeneratetext_private_export.h"
 
 #include <QListView>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateMenuTextInfo;
 class TextAutoGenerateMenuModel;
 class TEXTAUTOGENERATETEXT_TESTS_EXPORT TextAutoGenerateMenuListView : public QListView
 {

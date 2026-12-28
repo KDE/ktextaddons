@@ -6,12 +6,12 @@
 
 #pragma once
 
-#include "grammarerror.h"
 #include "textgrammarcheck_export.h"
 #include <QWidget>
 class QHBoxLayout;
 namespace TextGrammarCheck
 {
+class GrammarError;
 class GrammarAction;
 class GrammarResultTextEdit;
 /*!

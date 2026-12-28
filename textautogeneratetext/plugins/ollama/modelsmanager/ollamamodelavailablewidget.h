@@ -4,9 +4,9 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #pragma once
-#include "ollamacommonmodelavailableinfo.h"
 #include "textautogenerateollama_private_export.h"
 #include <QWidget>
+class OllamaCommonModelAvailableInfo;
 class OllamaModelAvailableSearchWidget;
 class OllamaModelAvailableInfoWidget;
 class PluginCommonModelInstalledInfosSortProxyModel;

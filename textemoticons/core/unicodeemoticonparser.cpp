@@ -6,6 +6,7 @@
 
 #include "unicodeemoticonparser.h"
 #include "textemoticonscore_debug.h"
+#include "unicodeemoticon.h"
 #include <QJsonArray>
 #include <QJsonObject>
 

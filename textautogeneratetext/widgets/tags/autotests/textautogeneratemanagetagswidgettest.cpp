@@ -11,6 +11,7 @@
 #include <QTest>
 #include <QToolButton>
 #include <QVBoxLayout>
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 QTEST_MAIN(TextAutoGenerateManageTagsWidgetTest)
 using namespace Qt::Literals::StringLiterals;
 namespace

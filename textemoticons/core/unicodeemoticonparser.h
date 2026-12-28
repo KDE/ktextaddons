@@ -7,11 +7,11 @@
 #pragma once
 
 #include "textemoticonscore_export.h"
-#include "unicodeemoticon.h"
 #include <QList>
 class QJsonObject;
 namespace TextEmoticonsCore
 {
+class UnicodeEmoticon;
 /*!
  * \class TextEmoticonsCore::UnicodeEmoticonParser
  * \inmodule TextEmoticonsCore

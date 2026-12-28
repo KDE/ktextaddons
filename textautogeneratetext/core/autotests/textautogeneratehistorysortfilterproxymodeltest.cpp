@@ -12,6 +12,7 @@
 #include <QMimeData>
 #include <QSignalSpy>
 #include <QTest>
+#include <TextAutoGenerateText/TextAutoGenerateProject>
 #include <algorithm>
 QTEST_GUILESS_MAIN(TextAutoGenerateHistorySortFilterProxyModelTest)
 using namespace Qt::Literals::StringLiterals;

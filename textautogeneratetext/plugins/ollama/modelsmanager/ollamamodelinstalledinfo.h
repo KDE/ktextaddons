@@ -7,7 +7,6 @@
 #include "plugins/plugincommon/plugincommonmodelinstalledinfo.h"
 #include "textautogenerateollama_private_export.h"
 #include <QString>
-#include <TextAutoGenerateText/TextAutoGenerateManager>
 class QDebug;
 class QJsonObject;
 class TEXTAUTOGENERATEOLLAMA_TESTS_EXPORT OllamaModelInstalledInfo : public PluginCommonModelInstalledInfo

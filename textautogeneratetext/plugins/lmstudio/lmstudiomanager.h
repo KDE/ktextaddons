@@ -11,8 +11,12 @@
 #include <QObject>
 #include <TextAutoGenerateText/TextAutoGenerateManager>
 #include <TextAutoGenerateText/TextAutoGenerateManagerBase>
-#include <TextAutoGenerateText/TextAutoGenerateReply>
-#include <TextAutoGenerateText/TextAutoGenerateTextRequest>
+
+namespace TextAutoGenerateText
+{
+class TextAutoGenerateTextRequest;
+class TextAutoGenerateReply;
+}
 class QDebug;
 class LMStudioSettings;
 class LMStudioStartProcessJob;

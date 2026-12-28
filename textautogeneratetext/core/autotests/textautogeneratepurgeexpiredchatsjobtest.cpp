@@ -10,6 +10,7 @@
 #include "core/textautogeneratemanager.h"
 #include <QStandardPaths>
 #include <QTest>
+#include <TextAutoGenerateText/TextAutoGenerateMessage>
 QTEST_GUILESS_MAIN(TextAutoGeneratePurgeExpiredChatsJobTest)
 
 using namespace Qt::Literals::StringLiterals;

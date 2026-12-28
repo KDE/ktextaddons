@@ -13,7 +13,6 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientCapabilities>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolImplementation>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolPlugin>
-#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerCapabilities>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolTool>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
@@ -25,6 +24,7 @@
 class QJsonObject;
 namespace TextAutoGenerateTextMcpProtocolCore
 {
+class McpProtocolServerCapabilities;
 class McpProtocolCreateMessageRequestParams;
 class McpProtocolCreateMessageResult;
 class McpProtocolElicitResult;

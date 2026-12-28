@@ -9,6 +9,7 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+#include <TextAutoGenerateText/TextAutoGenerateProject>
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 namespace

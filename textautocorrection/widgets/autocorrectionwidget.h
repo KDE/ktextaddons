@@ -8,7 +8,11 @@
 
 #include "textautocorrectionwidgets_export.h"
 #include <QWidget>
-#include <TextAutoCorrectionCore/AutoCorrection>
+
+namespace TextAutoCorrectionCore
+{
+class AutoCorrection;
+}
 
 class QTreeWidgetItem;
 

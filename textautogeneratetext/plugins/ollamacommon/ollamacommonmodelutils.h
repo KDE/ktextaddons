@@ -4,11 +4,12 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #pragma once
-#include "ollamacommonmodelavailableinfo.h"
 #include "ollamacommonsettings.h"
 #include "textautogenerateollamacommon_export.h"
 #include <QString>
 #include <TextAutoGenerateText/TextAutoGenerateManagerBase>
+
+class OllamaCommonModelAvailableInfo;
 
 namespace OllamaCommonModelUtils
 {

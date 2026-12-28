@@ -7,9 +7,10 @@
 
 #include "textaddonswidgets_export.h"
 
-#include <KAboutData>
 #include <QDialog>
 #include <QList>
+
+class KAboutRelease;
 
 namespace TextAddonsWidgets
 {

@@ -6,12 +6,12 @@
 #pragma once
 #include "textautogeneratetextcore_export.h"
 #include <TextAutoGenerateText/TextAutoGenerateLocalDatabaseAbstract>
-#include <TextAutoGenerateText/TextAutoGenerateProject>
 #include <memory>
 class QSqlTableModel;
 
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateProject;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateLocalProjectsDatabase
  * \brief The TextAutoGenerateLocalProjectsDatabase class

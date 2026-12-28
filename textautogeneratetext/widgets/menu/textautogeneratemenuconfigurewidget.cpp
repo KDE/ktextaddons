@@ -4,6 +4,7 @@
    SPDX-License-Identifier: LGPL-2.0-or-later
 */
 #include "textautogeneratemenuconfigurewidget.h"
+#include "textautogeneratemenutextinfo.h"
 
 #include "textautogeneratemenulistview.h"
 #include <QVBoxLayout>

@@ -5,6 +5,7 @@
 */
 
 #include "languagetoolresultwidget.h"
+#include <TextGrammarCheck/GrammarError>
 
 #include "common/grammarresulttextedit.h"
 #include "languagetoolcombobox.h"

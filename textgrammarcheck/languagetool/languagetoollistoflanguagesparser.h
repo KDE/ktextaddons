@@ -6,12 +6,12 @@
 
 #pragma once
 
-#include "languageinfo.h"
 #include "textgrammarcheckprivate_export.h"
 #include <QList>
 class QJsonArray;
 namespace TextGrammarCheck
 {
+class LanguageInfo;
 class TEXTGRAMMARCHECK_TESTS_EXPORT LanguageToolListOfLanguagesParser
 {
 public:

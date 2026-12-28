@@ -7,15 +7,15 @@
 #include "textautogeneratetextcore_export.h"
 #include <QSet>
 #include <QString>
-#include <TextAutoGenerateText/TextAutoGenerateChat>
 #include <TextAutoGenerateText/TextAutoGenerateChatSettings>
-#include <TextAutoGenerateText/TextAutoGenerateMessage>
-#include <TextAutoGenerateText/TextAutoGenerateProject>
-#include <TextAutoGenerateText/TextAutoGenerateSearchMessage>
-#include <TextAutoGenerateText/TextAutoGenerateTag>
 #include <memory>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTag;
+class TextAutoGenerateSearchMessage;
+class TextAutoGenerateProject;
+class TextAutoGenerateMessage;
+class TextAutoGenerateChat;
 class TextAutoGenerateLocalChatsDatabase;
 class TextAutoGenerateLocalMessagesDatabase;
 class TextAutoGenerateLocalChatPendingTypedInfoDatabase;

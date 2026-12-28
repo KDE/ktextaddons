@@ -9,7 +9,6 @@
 #include "bergamotengineutils.h"
 
 #include <TextTranslator/TranslatorEnginePlugin>
-#include <TextTranslator/TranslatorUtil>
 class BergamotMarianInterface;
 class BergamotEnginePlugin : public TextTranslator::TranslatorEnginePlugin
 {

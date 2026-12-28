@@ -8,9 +8,9 @@
 
 #include "textaddonscore_export.h"
 
-#include <KPluginMetaData>
-
 #include <QStringList>
+
+class KPluginMetaData;
 
 namespace TextAddonsCore
 {

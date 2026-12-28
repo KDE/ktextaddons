@@ -9,7 +9,6 @@
 #include "textautogeneratelmstudio_export.h"
 #include <QJsonDocument>
 #include <TextAutoGenerateText/TextAutoGenerateReply>
-#include <TextAutoGenerateText/TextAutoGenerateTextReplyInfo>
 
 class QNetworkReply;
 

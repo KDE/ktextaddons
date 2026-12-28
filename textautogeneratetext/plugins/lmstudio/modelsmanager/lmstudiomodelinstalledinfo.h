@@ -8,7 +8,6 @@
 #include "plugins/plugincommon/plugincommonmodelinstalledinfo.h"
 #include "textautogeneratelmstudio_export.h"
 #include <QString>
-#include <TextAutoGenerateText/TextAutoGenerateManager>
 class QDebug;
 class QJsonObject;
 class TEXTAUTOGENERATELMSTUDIO_EXPORT LMStudioModelInstalledInfo : public PluginCommonModelInstalledInfo

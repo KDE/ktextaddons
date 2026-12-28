@@ -6,10 +6,10 @@
 #pragma once
 #include "textautogeneratetext_private_export.h"
 #include <QDialog>
-#include <TextAutoGenerateText/TextAutoGenerateTag>
 class QPushButton;
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTag;
 class TextAutoGenerateTagWidget;
 /**
  * @brief The TextAutoGenerateTagDialog class

@@ -5,6 +5,7 @@
 */
 
 #include "languagetoolwidget.h"
+#include <TextGrammarCheck/GrammarError>
 
 #include "languagetool/languagetoolconfigdialog.h"
 #include "languagetool/languagetoolgetlistoflanguagejob.h"

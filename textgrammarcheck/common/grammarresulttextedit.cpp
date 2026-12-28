@@ -5,6 +5,7 @@
 */
 
 #include "grammarresulttextedit.h"
+#include "grammaraction.h"
 
 #include "grammarresultutil.h"
 #include "textgrammarcheck_debug.h"

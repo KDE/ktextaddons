@@ -4,6 +4,7 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "textautogeneratelocaltagsdatabasetest.h"
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 
 #include "core/localdatabase/textautogeneratelocaltagsdatabase.h"
 #include <QSqlRecord>

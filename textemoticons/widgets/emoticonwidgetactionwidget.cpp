@@ -10,6 +10,7 @@
 #include <QIcon>
 #include <QToolButton>
 #include <TextEmoticonsCore/EmojiModelManager>
+#include <TextEmoticonsCore/UnicodeEmoticon>
 #include <TextEmoticonsCore/UnicodeEmoticonManager>
 
 #include <algorithm>

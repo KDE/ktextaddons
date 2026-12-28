@@ -10,6 +10,7 @@
 #include <QJsonObject>
 #include <QStandardPaths>
 #include <QTest>
+#include <TextGrammarCheck/GrammarError>
 QTEST_MAIN(GrammalecteParserTest)
 using namespace Qt::Literals::StringLiterals;
 GrammalecteParserTest::GrammalecteParserTest(QObject *parent)

@@ -15,6 +15,7 @@
 #include "ollamaconfiguredialog.h"
 #include "ollamamanager.h"
 #include "ollamasettings.h"
+#include "textautogeneratetextrequest.h"
 #include <KLocalizedString>
 #include <QAction>
 #include <QDesktopServices>

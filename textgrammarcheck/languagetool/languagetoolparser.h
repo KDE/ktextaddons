@@ -7,10 +7,13 @@
 #pragma once
 
 #include "textgrammarcheckprivate_export.h"
+#include <QList>
 
-#include "common/grammarerror.h"
+class QJsonObject;
+
 namespace TextGrammarCheck
 {
+class GrammarError;
 class TEXTGRAMMARCHECK_TESTS_EXPORT LanguageToolParser
 {
 public:

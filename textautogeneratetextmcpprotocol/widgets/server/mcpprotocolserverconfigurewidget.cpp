@@ -11,6 +11,7 @@
 #include <QFormLayout>
 #include <QLineEdit>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolServerUtils>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolWidgets;
 McpProtocolServerConfigureWidget::McpProtocolServerConfigureWidget(QWidget *parent)

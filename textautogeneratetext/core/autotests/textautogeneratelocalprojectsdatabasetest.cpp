@@ -4,6 +4,7 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "textautogeneratelocalprojectsdatabasetest.h"
+#include <TextAutoGenerateText/TextAutoGenerateProject>
 
 #include "core/localdatabase/textautogeneratelocalprojectsdatabase.h"
 #include <QSqlRecord>

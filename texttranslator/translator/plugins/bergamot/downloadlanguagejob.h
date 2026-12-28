@@ -6,9 +6,9 @@
 
 #pragma once
 #include "libbergamot_private_export.h"
-#include <QCryptographicHash>
 #include <QObject>
 #include <QUrl>
+class QCryptographicHash;
 class QTemporaryFile;
 class LIBBERGAMOT_TESTS_EXPORT DownloadLanguageJob : public QObject
 {

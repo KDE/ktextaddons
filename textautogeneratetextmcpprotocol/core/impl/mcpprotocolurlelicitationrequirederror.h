@@ -7,7 +7,6 @@
 #include "textautogeneratetextmcpprotocolcore_export.h"
 #include <QList>
 #include <QString>
-#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestURLParams>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolError>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolUtils>
 #include <optional>
@@ -15,6 +14,7 @@ class QJsonObject;
 class QDebug;
 namespace TextAutoGenerateTextMcpProtocolCore
 {
+class McpProtocolElicitRequestURLParams;
 /*!
  * \class TextAutoGenerateTextMcpProtocolCore::McpProtocolURLElicitationRequiredError
  * \inmodule TextAutoGenerateTextMcpProtocolCore

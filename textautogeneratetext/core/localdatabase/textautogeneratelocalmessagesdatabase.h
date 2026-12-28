@@ -7,12 +7,12 @@
 
 #include <TextAutoGenerateText/TextAutoGenerateLocalDatabaseAbstract>
 #include <TextAutoGenerateText/TextAutoGenerateMessage>
-#include <TextAutoGenerateText/TextAutoGenerateSearchMessage>
 #include <memory>
 class QSqlTableModel;
 
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateSearchMessage;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateLocalMessagesDatabase
  * \inmodule TextAutoGenerateTextCore

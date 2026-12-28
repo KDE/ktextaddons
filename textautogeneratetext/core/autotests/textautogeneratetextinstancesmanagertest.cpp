@@ -7,6 +7,7 @@
 #include "core/textautogeneratemanager.h"
 #include "core/textautogeneratetextinstancesmanager.h"
 #include "core/textautogeneratetextplugin.h"
+#include "textautogeneratetextinstance.h"
 #include <QStandardPaths>
 #include <QTest>
 QTEST_GUILESS_MAIN(TextAutoGenerateTextInstancesManagerTest)

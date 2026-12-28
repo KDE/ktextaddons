@@ -5,13 +5,13 @@
 */
 #pragma once
 #include "textautogeneratetextcore_export.h"
-#include <TextAutoGenerateText/TextAutoGenerateChat>
 #include <TextAutoGenerateText/TextAutoGenerateLocalDatabaseAbstract>
 #include <memory>
 class QSqlTableModel;
 
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateChat;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateLocalChatsDatabase
  * \inmodule TextAutoGenerateTextCore

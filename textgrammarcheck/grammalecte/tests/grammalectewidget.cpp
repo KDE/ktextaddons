@@ -5,6 +5,7 @@
 */
 
 #include "grammalectewidget.h"
+#include <TextGrammarCheck/GrammarError>
 
 #include "grammalecte/grammalecteconfigdialog.h"
 #include "grammalecte/grammalecteresultjob.h"

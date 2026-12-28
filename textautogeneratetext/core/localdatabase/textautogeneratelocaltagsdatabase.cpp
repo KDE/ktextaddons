@@ -5,6 +5,7 @@
 */
 
 #include "textautogeneratelocaltagsdatabase.h"
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 
 #include "textautogeneratelocaldatabaseutils.h"
 #include "textautogeneratetextcore_database_debug.h"

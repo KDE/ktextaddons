@@ -10,7 +10,6 @@
 #include <QNetworkReply>
 #include <QObject>
 #include <QString>
-#include <TextTranslator/TranslatorUtil>
 #include <memory>
 
 namespace TextTranslator

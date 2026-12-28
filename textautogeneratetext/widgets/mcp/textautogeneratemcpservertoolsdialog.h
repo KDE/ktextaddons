@@ -8,7 +8,11 @@
 
 #include "textautogeneratetext_private_export.h"
 #include <QDialog>
-#include <TextAutoGenerateTextMcpProtocolCore/McpServer>
+
+namespace TextAutoGenerateTextMcpProtocolCore
+{
+class McpServer;
+}
 
 namespace TextAutoGenerateText
 {

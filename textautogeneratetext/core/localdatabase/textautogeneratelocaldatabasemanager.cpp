@@ -5,6 +5,11 @@
 */
 #include "textautogeneratelocaldatabasemanager.h"
 #include "textautogeneratetextcore_database_debug.h"
+#include <TextAutoGenerateText/TextAutoGenerateChat>
+#include <TextAutoGenerateText/TextAutoGenerateMessage>
+#include <TextAutoGenerateText/TextAutoGenerateProject>
+#include <TextAutoGenerateText/TextAutoGenerateSearchMessage>
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 
 #include "textautogeneratelocalchatpendingtypedinfodatabase.h"
 #include "textautogeneratelocalchatsdatabase.h"

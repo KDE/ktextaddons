@@ -5,6 +5,7 @@
 */
 
 #include "autocorrectionwidget.h"
+#include <TextAutoCorrectionCore/AutoCorrection>
 
 #include "autocorrectionutils.h"
 

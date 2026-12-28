@@ -11,6 +11,7 @@
 #include <KLocalizedString>
 #include <QPixmap>
 #include <QPointer>
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
 

@@ -8,11 +8,7 @@
 #include "textautogeneratetextcore_export.h"
 #include <QObject>
 #include <TextAutoGenerateText/TextAutoGenerateChat>
-#include <TextAutoGenerateText/TextAutoGenerateMessage>
-#include <TextAutoGenerateText/TextAutoGenerateProject>
 #include <TextAutoGenerateText/TextAutoGenerateReply>
-#include <TextAutoGenerateText/TextAutoGenerateSearchMessage>
-#include <TextAutoGenerateText/TextAutoGenerateTag>
 #include <TextAutoGenerateText/TextAutoGenerateTextToolPlugin>
 #include <memory>
 
@@ -23,6 +19,11 @@ class McpServerManager;
 
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateTag;
+class TextAutoGenerateSearchMessage;
+class TextAutoGenerateProject;
+class TextAutoGenerateMessage;
+class TextAutoGenerateAnswerInfo;
 class TextAutoGenerateToolCallJob;
 class TextAutoGenerateMcpToolsManager;
 class TextAutoGenerateTextToolPluginConfirmation;

@@ -15,6 +15,7 @@
 #include "ollamacommonmodelutils.h"
 #include "ollamacommonreply.h"
 #include "plugincommonsaveloadpassword.h"
+#include "textautogeneratetextrequest.h"
 #include <KLocalizedString>
 using namespace Qt::Literals::StringLiterals;
 OllamaCloudPlugin::OllamaCloudPlugin(TextAutoGenerateText::TextAutoGenerateManager *manager,

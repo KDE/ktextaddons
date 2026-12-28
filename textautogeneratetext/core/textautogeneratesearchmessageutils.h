@@ -6,9 +6,9 @@
 #pragma once
 #include "textautogeneratetextcore_private_export.h"
 #include <QString>
-#include <TextAutoGenerateText/TextAutoGenerateMessage>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateMessage;
 namespace TextAutoGenerateSearchMessageUtils
 {
 [[nodiscard]] TEXTAUTOGENERATETEXTCORE_TESTS_EXPORT QString generatePreview(const QString &str);

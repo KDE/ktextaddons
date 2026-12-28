@@ -6,9 +6,9 @@
 #pragma once
 #include "textautogeneratetext_private_export.h"
 #include <QDialog>
-#include <TextAutoGenerateText/TextAutoGenerateProject>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateProject;
 class TextAutoGenerateManageProjectsWidget;
 /**
  * @brief The TextAutoGenerateManageProjectsDialog class

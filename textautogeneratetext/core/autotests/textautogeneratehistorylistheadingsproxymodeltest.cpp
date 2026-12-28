@@ -5,6 +5,7 @@
 */
 
 #include "textautogeneratehistorylistheadingsproxymodeltest.h"
+#include "core/models/textautogeneratechatsmodel.h"
 #include "core/models/textautogeneratehistorylistheadingsproxymodel.h"
 #include "core/models/textautogenerateprojectsmodel.h"
 #include "core/textautogenerateprojectsmanager.h"

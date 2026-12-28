@@ -12,6 +12,7 @@
 #include "ollamacloudsettings.h"
 #include "ollamacommonreply.h"
 #include "ollamacommonutils.h"
+#include "textautogeneratetextrequest.h"
 
 #include <KLocalizedString>
 

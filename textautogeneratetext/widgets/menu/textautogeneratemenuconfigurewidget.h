@@ -5,11 +5,11 @@
 */
 #pragma once
 #include "textautogeneratetext_export.h"
-#include <TextAutoGenerateText/TextAutoGenerateMenuTextInfo>
 
 #include <QWidget>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateMenuTextInfo;
 class TextAutoGenerateMenuListView;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateMenuConfigureWidget

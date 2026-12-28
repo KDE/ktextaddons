@@ -6,6 +6,7 @@
 
 #include "pluginutil.h"
 #include <KConfigGroup>
+#include <KPluginMetaData>
 #include <KSharedConfig>
 
 using namespace Qt::Literals::StringLiterals;

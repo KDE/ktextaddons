@@ -6,9 +6,9 @@
 #pragma once
 #include "textautogeneratebaselistview.h"
 #include "textautogeneratetext_private_export.h"
-#include <TextAutoGenerateText/TextAutoGenerateSearchMessage>
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateSearchMessage;
 class TextAutoGenerateManager;
 class TextAutoGenerateSearchMessagesModel;
 class TEXTAUTOGENERATETEXT_TESTS_EXPORT TextAutoGenerateSearchListView : public TextAutoGenerateBaseListView

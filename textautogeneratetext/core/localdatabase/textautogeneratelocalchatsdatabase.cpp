@@ -5,6 +5,7 @@
 */
 
 #include "textautogeneratelocalchatsdatabase.h"
+#include <TextAutoGenerateText/TextAutoGenerateChat>
 
 #include "textautogeneratelocaldatabaseutils.h"
 #include "textautogeneratetextcore_database_debug.h"

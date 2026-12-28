@@ -4,9 +4,10 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #pragma once
-#include "ollamamodelinstalledinfo.h"
 #include "textautogenerateollama_private_export.h"
 #include <QWidget>
+#include <TextAutoGenerateText/TextAutoGenerateManager>
+class OllamaModelInstalledInfo;
 class QLabel;
 class QVBoxLayout;
 class OllamaCommonNetworkUrlButton;

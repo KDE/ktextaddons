@@ -10,6 +10,7 @@
 #include <QFormLayout>
 #include <QLineEdit>
 #include <QTest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolSettings>
 QTEST_MAIN(McpProtocolServerConfigureWidgetTest)
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateTextMcpProtocolWidgets;

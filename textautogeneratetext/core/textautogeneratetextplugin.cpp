@@ -13,6 +13,7 @@
 #include "core/textautogeneratetextinstance.h"
 #include "core/tools/textautogeneratetoolcalljob.h"
 #include "textautogeneratetextcore_debug.h"
+#include "textautogeneratetextrequest.h"
 #include <KLocalizedString>
 
 #include <QDateTime>

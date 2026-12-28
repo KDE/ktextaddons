@@ -10,6 +10,7 @@
 #include <QDialogButtonBox>
 #include <QTest>
 #include <QVBoxLayout>
+#include <TextAutoGenerateText/TextAutoGenerateTag>
 QTEST_MAIN(TextAutoGenerateManageTagsDialogTest)
 using namespace Qt::Literals::StringLiterals;
 TextAutoGenerateManageTagsDialogTest::TextAutoGenerateManageTagsDialogTest(QObject *parent)

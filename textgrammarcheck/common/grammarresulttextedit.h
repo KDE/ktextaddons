@@ -6,11 +6,11 @@
 
 #pragma once
 
-#include "grammarerror.h"
 #include "textgrammarcheck_export.h"
 #include <QTextEdit>
 namespace TextGrammarCheck
 {
+class GrammarError;
 class GrammarAction;
 /*!
  * \class TextGrammarCheck::GrammarResultTextEdit

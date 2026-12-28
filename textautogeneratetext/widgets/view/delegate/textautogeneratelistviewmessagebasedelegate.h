@@ -5,11 +5,11 @@
 */
 #pragma once
 #include "textautogeneratetext_export.h"
-#include <TextAutoGenerateText/TextAutoGenerateAttachment>
 #include <TextAutoGenerateText/TextAutoGenerateListViewBaseDelegate>
 
 namespace TextAutoGenerateText
 {
+class TextAutoGenerateAttachment;
 class TextAutoGenerateAttachmentDelegateHelperImage;
 class TextAutoGenerateAttachmentDelegateHelperFile;
 class TextAutoGenerateAttachmentDelegateHelperBase;
