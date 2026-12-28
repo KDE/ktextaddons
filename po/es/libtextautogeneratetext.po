@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 15:32+0000\n"
+"POT-Creation-Date: 2026-12-27 13:23+0000\n"
 "PO-Revision-Date: 2026-12-18 22:05+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -584,49 +584,49 @@ msgstr "API de OpenAI (personalizada)"
 msgid "DeepSeek large language models"
 msgstr "Modelos de lenguaje extensos de DeepSeek"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:640
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:679
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Disabled"
 msgstr "Desactivado"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:642
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:681
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Enabled"
 msgstr "Activado"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:644
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:683
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Minimal"
 msgstr "Mínimo"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:646
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:685
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Low"
 msgstr "Bajo"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:648
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:687
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Medium"
 msgstr "Medio"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:650
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:689
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "High"
 msgstr "Alto"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:652
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:691
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Extra High"
 msgstr "Muy alto"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:690
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:729
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Model default"

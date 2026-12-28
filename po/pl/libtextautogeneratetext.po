@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 15:32+0000\n"
+"POT-Creation-Date: 2026-12-27 13:23+0000\n"
 "PO-Revision-Date: 2026-01-18 16:08+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -604,50 +604,50 @@ msgstr ""
 msgid "DeepSeek large language models"
 msgstr "Duże modele językowe Mistral AI"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:640
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:679
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Disabled"
 msgstr ""
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:642
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:681
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Enabled"
 msgstr ""
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:644
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:683
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Minimal"
 msgstr ""
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:646
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:685
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Low"
 msgstr ""
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:648
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:687
 #, fuzzy, kde-format
 #| msgid "Medium"
 msgctxt "@item:inlistbox thinking level"
 msgid "Medium"
 msgstr "Średni"
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:650
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:689
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "High"
 msgstr ""
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:652
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:691
 #, kde-format
 msgctxt "@item:inlistbox thinking level"
 msgid "Extra High"
 msgstr ""
 
-#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:690
+#: plugins/genericnetworkplugin/genericnetworkserverinfo.cpp:729
 #, fuzzy, kde-format
 #| msgid "Modelfile"
 msgctxt "@item:inlistbox thinking level"
