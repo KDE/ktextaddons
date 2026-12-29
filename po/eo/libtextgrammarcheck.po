@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 12:36+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2024-08-02 22:29+0200\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: Esperanto <kde-i18n-doc@kde.org>\n"
@@ -18,32 +18,32 @@ msgstr ""
 "X-Generator: translate-po (https://github.com/zcribe/translate-po)\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: common/grammarresulttextedit.cpp:37
+#: common/grammarresulttextedit.cpp:38
 #, kde-format
 msgid "Any text to check."
 msgstr "Ajna teksto por kontroli."
 
-#: common/grammarresulttextedit.cpp:87
+#: common/grammarresulttextedit.cpp:88
 #, kde-format
 msgid "Replacement"
 msgstr "Anstataŭaĵo"
 
-#: common/grammarresulttextedit.cpp:95
+#: common/grammarresulttextedit.cpp:96
 #, kde-format
 msgid "Online Grammar Information"
 msgstr "Retaj Gramatikaj Informoj"
 
-#: common/grammarresulttextedit.cpp:108
+#: common/grammarresulttextedit.cpp:109
 #, kde-format
 msgid "Check Again"
 msgstr "Kontroli Denove"
 
-#: common/grammarresulttextedit.cpp:111
+#: common/grammarresulttextedit.cpp:112
 #, kde-format
 msgid "Configure…"
 msgstr "Agordi…"
 
-#: common/grammarresultutil.cpp:46
+#: common/grammarresultutil.cpp:48
 #, kde-format
 msgid "See on: %1"
 msgstr "Vidi en: %1"
@@ -122,28 +122,28 @@ msgstr ""
 "Grammalecte troviĝas ĉe <a href=\"https://grammalecte.net/#download\">here</"
 "a>. Elŝutu ĝin kaj malpaku ĝin."
 
-#: grammalecte/grammalecteresultwidget.cpp:56
+#: grammalecte/grammalecteresultwidget.cpp:57
 #, kde-format
 msgid "Python path is missing."
 msgstr "Python-vojo mankas."
 
-#: grammalecte/grammalecteresultwidget.cpp:60
+#: grammalecte/grammalecteresultwidget.cpp:61
 #, kde-format
 msgid "Grammalecte path not found."
 msgstr "Gramalecte-vojo ne trovita."
 
-#: grammalecte/grammalecteresultwidget.cpp:67
+#: grammalecte/grammalecteresultwidget.cpp:68
 #, fuzzy, kde-format
 #| msgid "Grammalecte program file not found."
 msgid "Python program file not found."
 msgstr "Programdosiero de Grammalecte ne trovita."
 
-#: grammalecte/grammalecteresultwidget.cpp:71
+#: grammalecte/grammalecteresultwidget.cpp:72
 #, kde-format
 msgid "Grammalecte cli file not found."
 msgstr "Grammalecte cli-dosiero ne trovita."
 
-#: grammalecte/grammalecteresultwidget.cpp:75
+#: grammalecte/grammalecteresultwidget.cpp:76
 #, kde-format
 msgctxt "@title:window"
 msgid "Grammalecte error"
@@ -339,24 +339,24 @@ msgstr "Refreŝigi"
 msgid "Url is empty."
 msgstr ""
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, kde-format
 msgid "An error was reported: %1"
 msgstr "Eraro estis raportita: %1"
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, kde-format
 msgctxt "@title:window"
 msgid "Failed to check grammar."
 msgstr "Malsukcesis kontroli la gramatikon."
 
-#: languagetool/languagetoolresultwidget.cpp:80
+#: languagetool/languagetoolresultwidget.cpp:81
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Check"
 msgstr "Kontroli"
 
-#: languagetool/languagetoolupdatecombobox.cpp:76
+#: languagetool/languagetoolupdatecombobox.cpp:77
 #, kde-format
 msgid ""
 "An error occurred attempting to load the list of available languages:\n"
@@ -365,7 +365,7 @@ msgstr ""
 "Eraro okazis provante ŝargi la liston de disponeblaj lingvoj:\n"
 "%1"
 
-#: languagetool/languagetoolupdatecombobox.cpp:77
+#: languagetool/languagetoolupdatecombobox.cpp:78
 #, kde-format
 msgctxt "@title:window"
 msgid "List of Languages"

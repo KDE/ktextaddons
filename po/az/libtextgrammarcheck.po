@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 12:36+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2022-10-18 12:22+0400\n"
 "Last-Translator: Kheyyam <xxmn77@gmail.com>\n"
 "Language-Team: Azerbaijani <kde-i18n-doc@kde.org>\n"
@@ -17,33 +17,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 22.08.2\n"
 
-#: common/grammarresulttextedit.cpp:37
+#: common/grammarresulttextedit.cpp:38
 #, kde-format
 msgid "Any text to check."
 msgstr "Yoxlamaq üçün mətn."
 
-#: common/grammarresulttextedit.cpp:87
+#: common/grammarresulttextedit.cpp:88
 #, kde-format
 msgid "Replacement"
 msgstr "Əvəzləmə"
 
-#: common/grammarresulttextedit.cpp:95
+#: common/grammarresulttextedit.cpp:96
 #, kde-format
 msgid "Online Grammar Information"
 msgstr "Onlayn qrammatik yoxlama məlumatı"
 
-#: common/grammarresulttextedit.cpp:108
+#: common/grammarresulttextedit.cpp:109
 #, kde-format
 msgid "Check Again"
 msgstr "Yenidən yoxlayın"
 
-#: common/grammarresulttextedit.cpp:111
+#: common/grammarresulttextedit.cpp:112
 #, fuzzy, kde-format
 #| msgid "Configure..."
 msgid "Configure…"
 msgstr "Tənzimləyin..."
 
-#: common/grammarresultutil.cpp:46
+#: common/grammarresultutil.cpp:48
 #, kde-format
 msgid "See on: %1"
 msgstr "Burada baxın: %1"
@@ -125,28 +125,28 @@ msgid ""
 "a>. Download it and extract it."
 msgstr ""
 
-#: grammalecte/grammalecteresultwidget.cpp:56
+#: grammalecte/grammalecteresultwidget.cpp:57
 #, kde-format
 msgid "Python path is missing."
 msgstr "Python yolu çatışmır."
 
-#: grammalecte/grammalecteresultwidget.cpp:60
+#: grammalecte/grammalecteresultwidget.cpp:61
 #, kde-format
 msgid "Grammalecte path not found."
 msgstr "Grammalecte yolu tapılmadı."
 
-#: grammalecte/grammalecteresultwidget.cpp:67
+#: grammalecte/grammalecteresultwidget.cpp:68
 #, fuzzy, kde-format
 #| msgid "Grammalecte program file not found."
 msgid "Python program file not found."
 msgstr "Grammalecte proqram faylı tapılmadı."
 
-#: grammalecte/grammalecteresultwidget.cpp:71
+#: grammalecte/grammalecteresultwidget.cpp:72
 #, kde-format
 msgid "Grammalecte cli file not found."
 msgstr "Grammalecte interfeys faylı tapılmadı."
 
-#: grammalecte/grammalecteresultwidget.cpp:75
+#: grammalecte/grammalecteresultwidget.cpp:76
 #, fuzzy, kde-format
 #| msgid "Grammalecte error"
 msgctxt "@title:window"
@@ -348,26 +348,26 @@ msgstr "Təzələyin"
 msgid "Url is empty."
 msgstr ""
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, kde-format
 msgid "An error was reported: %1"
 msgstr "Xəta bildirildi: %1"
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, fuzzy, kde-format
 #| msgid "Failed to check grammar."
 msgctxt "@title:window"
 msgid "Failed to check grammar."
 msgstr "Qrammatikanı yoxlamaq mümkün olmadı."
 
-#: languagetool/languagetoolresultwidget.cpp:80
+#: languagetool/languagetoolresultwidget.cpp:81
 #, fuzzy, kde-format
 #| msgid "Check"
 msgctxt "@info:tooltip"
 msgid "Check"
 msgstr "Yoxla"
 
-#: languagetool/languagetoolupdatecombobox.cpp:76
+#: languagetool/languagetoolupdatecombobox.cpp:77
 #, kde-format
 msgid ""
 "An error occurred attempting to load the list of available languages:\n"
@@ -376,7 +376,7 @@ msgstr ""
 "Əlçatan dillər siyahısını yükləməyə cəhd edərkən xəta baş verdi:\n"
 "%1"
 
-#: languagetool/languagetoolupdatecombobox.cpp:77
+#: languagetool/languagetoolupdatecombobox.cpp:78
 #, fuzzy, kde-format
 #| msgid "List of Languages"
 msgctxt "@title:window"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetextmcpprotocol\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2026-12-12 19:29+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -444,7 +444,7 @@ msgstr "Carpetas permitidas:"
 
 #: widgets/client/addmcpsseserverwidget.cpp:28
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:28
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:31
 #, kde-format
 msgctxt "@label:textbox"
 msgid "URL:"
@@ -770,7 +770,7 @@ msgid "Ask confirmation before running tools which modify data"
 msgstr ""
 "Solicitar confirmación antes de ejecutar herramientas que modifican datos"
 
-#: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
+#: widgets/server/mcpprotocolserverconfiguredialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Server Configuration"
@@ -821,13 +821,13 @@ msgctxt "@action:button"
 msgid "Generate"
 msgstr "Generar"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:19
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:20
 #, kde-format
 msgctxt "@option:check"
 msgid "Require authentication token"
 msgstr "Requiere token de autenticación"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:29
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -836,7 +836,7 @@ msgstr ""
 "El servidor escucha solo en una dirección IP local, como "
 "http://127.0.0.1:8765/mcp"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:35
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:36
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""

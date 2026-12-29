@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 12:36+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2024-08-03 11:50+0200\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: Polish <kde-i18n-doc@kde.org>\n"
@@ -17,32 +17,32 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: common/grammarresulttextedit.cpp:37
+#: common/grammarresulttextedit.cpp:38
 #, kde-format
 msgid "Any text to check."
 msgstr "Dowolny tekst do sprawdzenia."
 
-#: common/grammarresulttextedit.cpp:87
+#: common/grammarresulttextedit.cpp:88
 #, kde-format
 msgid "Replacement"
 msgstr "Zastąpienie"
 
-#: common/grammarresulttextedit.cpp:95
+#: common/grammarresulttextedit.cpp:96
 #, kde-format
 msgid "Online Grammar Information"
 msgstr "Dane o gramatyce z sieci"
 
-#: common/grammarresulttextedit.cpp:108
+#: common/grammarresulttextedit.cpp:109
 #, kde-format
 msgid "Check Again"
 msgstr "Sprawdź ponownie"
 
-#: common/grammarresulttextedit.cpp:111
+#: common/grammarresulttextedit.cpp:112
 #, kde-format
 msgid "Configure…"
 msgstr "Ustawienia…"
 
-#: common/grammarresultutil.cpp:46
+#: common/grammarresultutil.cpp:48
 #, kde-format
 msgid "See on: %1"
 msgstr "Zobacz na: %1"
@@ -119,28 +119,28 @@ msgstr ""
 "Grammalecte można znaleźć <a href=\"https://grammalecte.net/#download"
 "\">tutaj</a>. Pobierz i wypakuj go."
 
-#: grammalecte/grammalecteresultwidget.cpp:56
+#: grammalecte/grammalecteresultwidget.cpp:57
 #, kde-format
 msgid "Python path is missing."
 msgstr "Brakuje ścieżki do Pythona."
 
-#: grammalecte/grammalecteresultwidget.cpp:60
+#: grammalecte/grammalecteresultwidget.cpp:61
 #, kde-format
 msgid "Grammalecte path not found."
 msgstr "Nie znaleziono ścieżki do Grammalecte."
 
-#: grammalecte/grammalecteresultwidget.cpp:67
+#: grammalecte/grammalecteresultwidget.cpp:68
 #, fuzzy, kde-format
 #| msgid "Grammalecte program file not found."
 msgid "Python program file not found."
 msgstr "Nie znaleziono pliku programu Grammalecte."
 
-#: grammalecte/grammalecteresultwidget.cpp:71
+#: grammalecte/grammalecteresultwidget.cpp:72
 #, kde-format
 msgid "Grammalecte cli file not found."
 msgstr "Nie znaleziono pliku cli Grammalecte."
 
-#: grammalecte/grammalecteresultwidget.cpp:75
+#: grammalecte/grammalecteresultwidget.cpp:76
 #, kde-format
 msgctxt "@title:window"
 msgid "Grammalecte error"
@@ -336,24 +336,24 @@ msgstr "Odśwież"
 msgid "Url is empty."
 msgstr ""
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, kde-format
 msgid "An error was reported: %1"
 msgstr "Zgłoszono błąd: %1"
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, kde-format
 msgctxt "@title:window"
 msgid "Failed to check grammar."
 msgstr "Nie udało się sprawdzić gramatyki."
 
-#: languagetool/languagetoolresultwidget.cpp:80
+#: languagetool/languagetoolresultwidget.cpp:81
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Check"
 msgstr "Sprawdź"
 
-#: languagetool/languagetoolupdatecombobox.cpp:76
+#: languagetool/languagetoolupdatecombobox.cpp:77
 #, kde-format
 msgid ""
 "An error occurred attempting to load the list of available languages:\n"
@@ -362,7 +362,7 @@ msgstr ""
 "Wystąpił błąd przy próbie wczytania wykazu dostępnych języków:\n"
 "%1"
 
-#: languagetool/languagetoolupdatecombobox.cpp:77
+#: languagetool/languagetoolupdatecombobox.cpp:78
 #, kde-format
 msgctxt "@title:window"
 msgid "List of Languages"

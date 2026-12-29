@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2026-12-17 11:00+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -436,7 +436,7 @@ msgstr "المجلدات المسموحة:"
 
 #: widgets/client/addmcpsseserverwidget.cpp:28
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:28
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:31
 #, kde-format
 msgctxt "@label:textbox"
 msgid "URL:"
@@ -758,7 +758,7 @@ msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
 msgstr "اطلب تأكيدًا قبل تشغيل الأدوات التي تعدّل البيانات"
 
-#: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
+#: widgets/server/mcpprotocolserverconfiguredialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Server Configuration"
@@ -809,20 +809,20 @@ msgctxt "@action:button"
 msgid "Generate"
 msgstr "ولّد"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:19
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:20
 #, kde-format
 msgctxt "@option:check"
 msgid "Require authentication token"
 msgstr "اطلب رمز استيثاق"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:29
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Server listens only on a local IP address, e.g. http://127.0.0.1:8765/mcp"
 msgstr "يستمع الخادم على عنوان IP محلي فقط، مثل http://127.0.0.1:8765/mcp"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:35
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:36
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""

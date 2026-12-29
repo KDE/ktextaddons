@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2026-12-12 18:05+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -439,7 +439,7 @@ msgstr "Toegestane mappen:"
 
 #: widgets/client/addmcpsseserverwidget.cpp:28
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:28
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:31
 #, kde-format
 msgctxt "@label:textbox"
 msgid "URL:"
@@ -767,7 +767,7 @@ msgstr ""
 "Vraag om bevestiging voordat hulpmiddelen worden uitgevoerd die gegevens "
 "wijzigen"
 
-#: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
+#: widgets/server/mcpprotocolserverconfiguredialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Server Configuration"
@@ -818,13 +818,13 @@ msgctxt "@action:button"
 msgid "Generate"
 msgstr "Genereren"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:19
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:20
 #, kde-format
 msgctxt "@option:check"
 msgid "Require authentication token"
 msgstr "Authenticatietoken vereisen"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:29
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -833,7 +833,7 @@ msgstr ""
 "Server luistert alleen naar een lokaal IP-adres, bijv. http://127.0.0.1:8765/"
 "mcp"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:35
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:36
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-15 12:36+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2026-11-19 22:30+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -19,32 +19,32 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 26.08.3\n"
 
-#: common/grammarresulttextedit.cpp:37
+#: common/grammarresulttextedit.cpp:38
 #, kde-format
 msgid "Any text to check."
 msgstr "Всякакъв текст за проверка"
 
-#: common/grammarresulttextedit.cpp:87
+#: common/grammarresulttextedit.cpp:88
 #, kde-format
 msgid "Replacement"
 msgstr "Заместване"
 
-#: common/grammarresulttextedit.cpp:95
+#: common/grammarresulttextedit.cpp:96
 #, kde-format
 msgid "Online Grammar Information"
 msgstr "Онлайн информация за граматика"
 
-#: common/grammarresulttextedit.cpp:108
+#: common/grammarresulttextedit.cpp:109
 #, kde-format
 msgid "Check Again"
 msgstr "Повторна проверка"
 
-#: common/grammarresulttextedit.cpp:111
+#: common/grammarresulttextedit.cpp:112
 #, kde-format
 msgid "Configure…"
 msgstr "Конфигуриране…"
 
-#: common/grammarresultutil.cpp:46
+#: common/grammarresultutil.cpp:48
 #, kde-format
 msgid "See on: %1"
 msgstr "Виж на: %1"
@@ -123,27 +123,27 @@ msgstr ""
 "Grammalecte може да се намери <a href=\"https://grammalecte.net/#download"
 "\">тук</a>. Изтеглете го и го разархивирайте."
 
-#: grammalecte/grammalecteresultwidget.cpp:56
+#: grammalecte/grammalecteresultwidget.cpp:57
 #, kde-format
 msgid "Python path is missing."
 msgstr "Пътят до Python липсва."
 
-#: grammalecte/grammalecteresultwidget.cpp:60
+#: grammalecte/grammalecteresultwidget.cpp:61
 #, kde-format
 msgid "Grammalecte path not found."
 msgstr "Пътят до Grammalecte не е намерен."
 
-#: grammalecte/grammalecteresultwidget.cpp:67
+#: grammalecte/grammalecteresultwidget.cpp:68
 #, kde-format
 msgid "Python program file not found."
 msgstr "Програмният файл на Python не е намерен."
 
-#: grammalecte/grammalecteresultwidget.cpp:71
+#: grammalecte/grammalecteresultwidget.cpp:72
 #, kde-format
 msgid "Grammalecte cli file not found."
 msgstr "Файлът на командния ред  на  Grammalecte не е намерен."
 
-#: grammalecte/grammalecteresultwidget.cpp:75
+#: grammalecte/grammalecteresultwidget.cpp:76
 #, kde-format
 msgctxt "@title:window"
 msgid "Grammalecte error"
@@ -339,24 +339,24 @@ msgstr "Обновяване"
 msgid "Url is empty."
 msgstr "URL адресът е празен."
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, kde-format
 msgid "An error was reported: %1"
 msgstr "Съобщение за грешка:%1"
 
-#: languagetool/languagetoolresultwidget.cpp:64
+#: languagetool/languagetoolresultwidget.cpp:65
 #, kde-format
 msgctxt "@title:window"
 msgid "Failed to check grammar."
 msgstr "Проверката на граматиката неуспешна."
 
-#: languagetool/languagetoolresultwidget.cpp:80
+#: languagetool/languagetoolresultwidget.cpp:81
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Check"
 msgstr "Проверка"
 
-#: languagetool/languagetoolupdatecombobox.cpp:76
+#: languagetool/languagetoolupdatecombobox.cpp:77
 #, kde-format
 msgid ""
 "An error occurred attempting to load the list of available languages:\n"
@@ -365,7 +365,7 @@ msgstr ""
 "Възникна грешка при опит за зареждане на списъка с наличните езици:\n"
 "%1"
 
-#: languagetool/languagetoolupdatecombobox.cpp:77
+#: languagetool/languagetoolupdatecombobox.cpp:78
 #, kde-format
 msgctxt "@title:window"
 msgid "List of Languages"

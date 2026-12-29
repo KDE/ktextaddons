@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 13:23+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2026-12-18 15:25+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -60,22 +60,22 @@ msgstr "Не вдалося відкрити файл для читання: %1"
 msgid "Impossible to import file."
 msgstr "Неможливо імпортувати файл."
 
-#: core/mcp/textautogeneratemcpsamplingjob.cpp:96
+#: core/mcp/textautogeneratemcpsamplingjob.cpp:97
 #, kde-format
 msgid "No LLM available."
 msgstr "Немає доступною ВММ."
 
-#: core/mcp/textautogeneratemcpsamplingjob.cpp:101
+#: core/mcp/textautogeneratemcpsamplingjob.cpp:102
 #, kde-format
 msgid "Sampling request contains unsupported content."
 msgstr "У запиті з вибіркою містяться непідтримувані дані."
 
-#: core/mcp/textautogeneratemcpsamplingjob.cpp:110
+#: core/mcp/textautogeneratemcpsamplingjob.cpp:111
 #, kde-format
 msgid "LLM doesn't support sampling requests."
 msgstr "У ВММ не передбачено підтримки запитів з вибіркою."
 
-#: core/mcp/textautogeneratemcpsamplingjob.cpp:125
+#: core/mcp/textautogeneratemcpsamplingjob.cpp:126
 #, kde-format
 msgid "LLM returned an empty answer."
 msgstr "ВММ повернула порожню відповідь."
@@ -201,73 +201,73 @@ msgstr "<b>Рушій:</b> %1<br><b>Модель:</b> %2<br><b>Назва екз
 msgid "<br><b>Tools:</b> %1"
 msgstr "<br><b>Інструменти:</b> %1"
 
-#: core/textautogeneratemanager.cpp:166
+#: core/textautogeneratemanager.cpp:169
 #, kde-format
 msgid "Tools"
 msgstr "Інструменти"
 
-#: core/textautogeneratemanager.cpp:168
+#: core/textautogeneratemanager.cpp:171
 #, kde-format
 msgid "Small"
 msgstr "Малий"
 
-#: core/textautogeneratemanager.cpp:170
+#: core/textautogeneratemanager.cpp:173
 #, kde-format
 msgid "Medium"
 msgstr "Середній"
 
-#: core/textautogeneratemanager.cpp:172
+#: core/textautogeneratemanager.cpp:175
 #, kde-format
 msgid "Big"
 msgstr "Великий"
 
-#: core/textautogeneratemanager.cpp:174
+#: core/textautogeneratemanager.cpp:177
 #, kde-format
 msgid "Huge"
 msgstr "Величезний"
 
-#: core/textautogeneratemanager.cpp:176
+#: core/textautogeneratemanager.cpp:179
 #, kde-format
 msgid "Multilingual"
 msgstr "Багатомовний"
 
-#: core/textautogeneratemanager.cpp:178
+#: core/textautogeneratemanager.cpp:181
 #: widgets/promptswidget/textautogeneratepromptcategorycombobox.cpp:20
 #, kde-format
 msgid "Code"
 msgstr "Програмування"
 
-#: core/textautogeneratemanager.cpp:180
+#: core/textautogeneratemanager.cpp:183
 #, kde-format
 msgid "Math"
 msgstr "Математика"
 
-#: core/textautogeneratemanager.cpp:182
+#: core/textautogeneratemanager.cpp:185
 #, kde-format
 msgid "Vision"
 msgstr "Бачення"
 
-#: core/textautogeneratemanager.cpp:184
+#: core/textautogeneratemanager.cpp:187
 #, kde-format
 msgid "Embedding"
 msgstr "Вкладення"
 
-#: core/textautogeneratemanager.cpp:186
+#: core/textautogeneratemanager.cpp:189
 #, kde-format
 msgid "Reasoning"
 msgstr "Аналіз"
 
-#: core/textautogeneratemanager.cpp:188
+#: core/textautogeneratemanager.cpp:191
 #, kde-format
 msgid "Cloud"
 msgstr "Хмара"
 
-#: core/textautogeneratemanager.cpp:190
+#: core/textautogeneratemanager.cpp:193
 #, kde-format
 msgid "Thinking"
 msgstr "Обдумування"
 
-#: core/textautogeneratesearchmessageutils.cpp:35
+#: core/textautogeneratesearchmessageutils.cpp:36
 #, kde-format
 msgid "Go to message"
 msgstr "Перейти до повідомлення"
@@ -281,12 +281,12 @@ msgstr ""
 "Ви є штучним інтелектом — помічником. Будьте корисним, професійним і "
 "люб'язним. Не надавайте неперевірених відомостей."
 
-#: core/textautogeneratetextplugin.cpp:415
+#: core/textautogeneratetextplugin.cpp:416
 #, kde-format
 msgid "Local"
 msgstr "Локальний"
 
-#: core/textautogeneratetextplugin.cpp:417
+#: core/textautogeneratetextplugin.cpp:418
 #, kde-format
 msgid "Network"
 msgstr "Мережевий"
@@ -395,10 +395,10 @@ msgid "Available Models"
 msgstr "Доступні моделі"
 
 #: plugins/genericnetworkplugin/genericnetworkmanager.cpp:61
-#: plugins/lmstudio/lmstudiomanager.cpp:126
-#: plugins/ollama/ollamamanager.cpp:165
-#: plugins/ollamacloud/ollamacloudmanager.cpp:66
-#: plugins/ollamaonline/ollamaonlinemanager.cpp:67
+#: plugins/lmstudio/lmstudiomanager.cpp:127
+#: plugins/ollama/ollamamanager.cpp:166
+#: plugins/ollamacloud/ollamacloudmanager.cpp:67
+#: plugins/ollamaonline/ollamaonlinemanager.cpp:68
 #, kde-format
 msgid "Failed to connect to interface at %1: %2"
 msgstr "Не вдалося встановити з'єднання з інтерфейсом на %1: %2"
@@ -636,7 +636,7 @@ msgid "LLamaCpp"
 msgstr "LLamaCpp"
 
 #: plugins/llamacpp/llamacppplugin.cpp:226
-#: plugins/lmstudio/lmstudioplugin.cpp:218
+#: plugins/lmstudio/lmstudioplugin.cpp:219
 #, kde-format
 msgid ""
 "LMStudio not found on system. Ask to your administrator system to install it."
@@ -645,27 +645,27 @@ msgstr ""
 "його."
 
 #: plugins/llamacpp/llamacppplugin.cpp:228
-#: plugins/lmstudio/lmstudioplugin.cpp:220
+#: plugins/lmstudio/lmstudioplugin.cpp:221
 #, kde-format
 msgid "LMStudio not found on system. Please install it."
 msgstr "У системі не виявлено LMStudio. Будь ласка, встановіть його."
 
 #: plugins/llamacpp/llamacppplugin.cpp:229
-#: plugins/lmstudio/lmstudioplugin.cpp:221
+#: plugins/lmstudio/lmstudioplugin.cpp:222
 #, kde-format
 msgctxt "@action"
 msgid "Download LMStudio"
 msgstr "Отримати LMStudio"
 
 #: plugins/llamacpp/llamacppplugin.cpp:235
-#: plugins/lmstudio/lmstudioplugin.cpp:227
+#: plugins/lmstudio/lmstudioplugin.cpp:228
 #, kde-format
 msgctxt "@action"
 msgid "Start LMStudio"
 msgstr "Запустити LMStudio"
 
 #: plugins/lmstudio/lmstudioclient.cpp:27
-#: plugins/lmstudio/lmstudioplugin.cpp:88
+#: plugins/lmstudio/lmstudioplugin.cpp:89
 #, kde-format
 msgid "LMStudio"
 msgstr "LMStudio"
@@ -726,7 +726,7 @@ msgid "Manage Ollama Models"
 msgstr "Керування моделями Ollama"
 
 #: plugins/ollama/modelsmanager/ollamamodelavailableinfowidget.cpp:59
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:103
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:104
 #: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:59
 #, kde-format
 msgid "Languages Supported"
@@ -827,32 +827,32 @@ msgctxt "@info:tooltip"
 msgid "Download"
 msgstr "Отримати"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:30
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:31
 #, kde-format
 msgid "Family:"
 msgstr "Сімейство:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:40
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:41
 #, kde-format
 msgid "Parameter Size:"
 msgstr "Параметричний розмір:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:50
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:51
 #, kde-format
 msgid "Quantization Level:"
 msgstr "Рівень квантизації:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:60
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:61
 #, kde-format
 msgid "Modified At:"
 msgstr "Дата зміни:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:95
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:96
 #, kde-format
 msgid "Parent Model:"
 msgstr "Батьківська модель:"
 
-#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:126
+#: plugins/ollama/modelsmanager/ollamamodelinstalledinfowidget.cpp:127
 #: plugins/ollamacommon/ollamacommonmodelavailableinfowidget.cpp:82
 #, kde-format
 msgid "Features Supported"
@@ -981,12 +981,12 @@ msgctxt "@title:window"
 msgid "Ollama Log"
 msgstr "Журнал Ollama"
 
-#: plugins/ollama/ollamaplugin.cpp:87
+#: plugins/ollama/ollamaplugin.cpp:88
 #, kde-format
 msgid "Ollama"
 msgstr "Ollama"
 
-#: plugins/ollama/ollamaplugin.cpp:233
+#: plugins/ollama/ollamaplugin.cpp:234
 #, kde-format
 msgid ""
 "Ollama not found on system. Ask to your administrator system to install it."
@@ -994,18 +994,18 @@ msgstr ""
 "У системі не знайдено Ollama. Попросіть адміністратора системи встановити "
 "його."
 
-#: plugins/ollama/ollamaplugin.cpp:235
+#: plugins/ollama/ollamaplugin.cpp:236
 #, kde-format
 msgid "Ollama not found on system. Please install it."
 msgstr "У системі не виявлено Ollama. Будь ласка, встановіть його."
 
-#: plugins/ollama/ollamaplugin.cpp:236
+#: plugins/ollama/ollamaplugin.cpp:237
 #, kde-format
 msgctxt "@action"
 msgid "Download Ollama"
 msgstr "Отримати Ollama"
 
-#: plugins/ollama/ollamaplugin.cpp:242
+#: plugins/ollama/ollamaplugin.cpp:243
 #, kde-format
 msgctxt "@action"
 msgid "Start Ollama"
@@ -1040,7 +1040,7 @@ msgstr "Налаштовування Ollama Cloud"
 msgid "Api Key:"
 msgstr "Ключ API:"
 
-#: plugins/ollamacloud/ollamacloudplugin.cpp:90
+#: plugins/ollamacloud/ollamacloudplugin.cpp:91
 #, kde-format
 msgid "Ollama Cloud"
 msgstr "Ollama Cloud"
@@ -3823,7 +3823,7 @@ msgstr "Налаштувати Ollama Online"
 msgid "Server Url:"
 msgstr "Адреса сервера:"
 
-#: plugins/ollamaonline/ollamaonlineplugin.cpp:91
+#: plugins/ollamaonline/ollamaonlineplugin.cpp:92
 #, kde-format
 msgid "Ollama Online"
 msgstr "Інтерактивна Ollama"
@@ -4082,7 +4082,7 @@ msgctxt "@title"
 msgid "Remove Instance"
 msgstr "Вилучення екземпляра"
 
-#: widgets/instancesmanager/textautogeneratetextinstancesmanagerwidget.cpp:47
+#: widgets/instancesmanager/textautogeneratetextinstancesmanagerwidget.cpp:48
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:55
 #: widgets/textautogeneratesearchwidget.cpp:30
 #, kde-format
@@ -4090,7 +4090,7 @@ msgctxt "@info:placeholder"
 msgid "Search…"
 msgstr "Шукати…"
 
-#: widgets/instancesmanager/textautogeneratetextinstancesmanagerwidget.cpp:54
+#: widgets/instancesmanager/textautogeneratetextinstancesmanagerwidget.cpp:55
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add Instance…"
@@ -4327,7 +4327,7 @@ msgstr ""
 "Користувач:\n"
 "%1"
 
-#: widgets/menu/textautogeneratemenuconfiguredialog.cpp:24
+#: widgets/menu/textautogeneratemenuconfiguredialog.cpp:25
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure AI text plugins"
@@ -4418,7 +4418,7 @@ msgstr "Текстові додатки:"
 msgid "Text identifier: %1"
 msgstr "Текстовий ідентифікатор: %1"
 
-#: widgets/projects/textautogeneratemanageprojectsdialog.cpp:22
+#: widgets/projects/textautogeneratemanageprojectsdialog.cpp:23
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Projects"
@@ -4469,19 +4469,19 @@ msgctxt "@title:window"
 msgid "Modify Project"
 msgstr "Зміна проєкту"
 
-#: widgets/projects/textautogenerateprojectsmenu.cpp:23
+#: widgets/projects/textautogenerateprojectsmenu.cpp:24
 #, kde-format
 msgctxt "@title:menu"
 msgid "Project"
 msgstr "Проєкт"
 
-#: widgets/projects/textautogenerateprojectsmenu.cpp:50
+#: widgets/projects/textautogenerateprojectsmenu.cpp:51
 #, kde-format
 msgctxt "@action"
 msgid "No Project"
 msgstr "Немає проєкту"
 
-#: widgets/projects/textautogenerateprojectsmenu.cpp:76
+#: widgets/projects/textautogenerateprojectsmenu.cpp:77
 #, kde-format
 msgctxt "@action"
 msgid "Manage Projects…"
@@ -4681,7 +4681,7 @@ msgctxt "@info:tooltip"
 msgid "Save Discussion in Database"
 msgstr "Зберегти обговорення до бази даних"
 
-#: widgets/tags/textautogeneratemanagetagsdialog.cpp:22
+#: widgets/tags/textautogeneratemanagetagsdialog.cpp:23
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Tags"
@@ -4716,7 +4716,7 @@ msgctxt "@title:window"
 msgid "Remove Tag"
 msgstr "Вилучення мітки"
 
-#: widgets/tags/textautogenerateselecttagscombobox.cpp:118
+#: widgets/tags/textautogenerateselecttagscombobox.cpp:119
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No tag selected"
@@ -4734,13 +4734,13 @@ msgctxt "@title:window"
 msgid "Modify Tag"
 msgstr "Зміна мітки"
 
-#: widgets/tags/textautogeneratetagsmenu.cpp:35
+#: widgets/tags/textautogeneratetagsmenu.cpp:36
 #, kde-format
 msgctxt "@title:menu"
 msgid "Tags"
 msgstr "Мітки"
 
-#: widgets/tags/textautogeneratetagsmenu.cpp:73
+#: widgets/tags/textautogeneratetagsmenu.cpp:74
 #, kde-format
 msgctxt "@action"
 msgid "Manage Tags…"

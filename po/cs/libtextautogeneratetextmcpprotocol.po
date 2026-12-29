@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2026-12-13 22:52+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -438,7 +438,7 @@ msgstr "Povolené složky:"
 
 #: widgets/client/addmcpsseserverwidget.cpp:28
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:28
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:31
 #, kde-format
 msgctxt "@label:textbox"
 msgid "URL:"
@@ -762,7 +762,7 @@ msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
 msgstr "Zeptat se na potvrzení před spuštěním nástrojů, které mění data"
 
-#: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
+#: widgets/server/mcpprotocolserverconfiguredialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Server Configuration"
@@ -813,13 +813,13 @@ msgctxt "@action:button"
 msgid "Generate"
 msgstr "Vygenerovat"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:19
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:20
 #, kde-format
 msgctxt "@option:check"
 msgid "Require authentication token"
 msgstr "Vyžadovat ověřovací token"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:29
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -827,7 +827,7 @@ msgid ""
 msgstr ""
 "Server naslouchá pouze na lokální IP adrese, např. http://127.0.0.1:8765/mcp"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:35
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:36
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""

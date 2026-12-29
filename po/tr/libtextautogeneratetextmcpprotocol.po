@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 12:08+0000\n"
+"POT-Creation-Date: 2026-12-28 21:45+0000\n"
 "PO-Revision-Date: 2026-12-12 17:15+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -434,7 +434,7 @@ msgstr "İzin verilen klasörler:"
 
 #: widgets/client/addmcpsseserverwidget.cpp:28
 #: widgets/client/addmcpstreamablehttpserverwidget.cpp:28
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:31
 #, kde-format
 msgctxt "@label:textbox"
 msgid "URL:"
@@ -758,7 +758,7 @@ msgctxt "@option:check"
 msgid "Ask confirmation before running tools which modify data"
 msgstr "Veride değişiklik yapan araçları çalıştırmadan önce onay iste"
 
-#: widgets/server/mcpprotocolserverconfiguredialog.cpp:25
+#: widgets/server/mcpprotocolserverconfiguredialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Server Configuration"
@@ -809,13 +809,13 @@ msgctxt "@action:button"
 msgid "Generate"
 msgstr "Üret"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:19
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:20
 #, kde-format
 msgctxt "@option:check"
 msgid "Require authentication token"
 msgstr "Kimlik doğrulama jetonu gerektir"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:29
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:30
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -824,7 +824,7 @@ msgstr ""
 "Sunucu, yalnızca yerel bir IP adresi üzerinde dinleme yapar; örneğin, "
 "http://127.0.0.1:8765/mcp"
 
-#: widgets/server/mcpprotocolserverconfigurewidget.cpp:35
+#: widgets/server/mcpprotocolserverconfigurewidget.cpp:36
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
