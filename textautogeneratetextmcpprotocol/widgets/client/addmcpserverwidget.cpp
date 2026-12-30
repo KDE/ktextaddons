@@ -91,6 +91,7 @@ void AddMcpServerWidget::setServerInfo(const TextAutoGenerateTextMcpProtocolCore
     mAddMcpServerRootsWidget->setRoots(server.settings().roots());
     mSelectTypeComboBox->setType(serverType);
     mIconName->setIcon(server.iconName());
+    mSelectTypeComboBox->setEnabled(server.configModule().isEmpty());
     updateWidget(serverType);
     checkValidSettings();
 }

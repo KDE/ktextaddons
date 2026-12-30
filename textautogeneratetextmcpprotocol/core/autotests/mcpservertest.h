@@ -21,4 +21,5 @@ private Q_SLOTS:
     void verifyConvertServerTypeFromString();
     void shouldFilterTools();
     void shouldLoadSaveAllowedTools();
+    void shouldLoadSaveConfigModule();
 };

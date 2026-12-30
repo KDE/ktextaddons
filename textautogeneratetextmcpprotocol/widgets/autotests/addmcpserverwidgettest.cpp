@@ -27,6 +27,7 @@ void AddMcpServerWidgetTest::shouldHaveDefaultValues()
 
     auto mSelectTypeComboBox = w.findChild<TextAutoGenerateTextMcpProtocolWidgets::SelectTypeComboBox *>(u"mSelectTypeComboBox"_s);
     QVERIFY(mSelectTypeComboBox);
+    QVERIFY(mSelectTypeComboBox->isEnabled());
 
     auto mAddMcpServerRootsWidget = w.findChild<TextAutoGenerateTextMcpProtocolWidgets::AddMcpServerRootsWidget *>(u"mAddMcpServerRootsWidget"_s);
     QVERIFY(mAddMcpServerRootsWidget);
@@ -55,6 +56,35 @@ void AddMcpServerWidgetTest::shouldSaveRoots()
 
     mAddMcpServerRootsWidget->setRoots({u"/tmp"_s});
     QCOMPARE(w.serverInfo().settings().roots(), QStringList({u"/tmp"_s}));
+}
+
+void AddMcpServerWidgetTest::shouldLockTypeWhenServerHasConfigModule()
+{
+    // GIVEN
+    TextAutoGenerateTextMcpProtocolWidgets::AddMcpServerWidget w;
+    auto mSelectTypeComboBox = w.findChild<TextAutoGenerateTextMcpProtocolWidgets::SelectTypeComboBox *>(u"mSelectTypeComboBox"_s);
+    TextAutoGenerateTextMcpProtocolCore::McpServer server;
+    server.setName(u"test"_s);
+    server.createUniqueIdentifier();
+    server.setTransportType(TextAutoGenerateTextMcpProtocolCore::McpProtocolPlugin::TransportType::StreamableHttp);
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolSettings settings;
+    settings.setServerUrl(QUrl(u"http://127.0.0.1:8765/mcp"_s));
+    server.setSettings(settings);
+    server.setConfigModule(u"plasma/kcms/kcm_foo"_s);
+
+    // WHEN
+    w.setServerInfo(server);
+
+    // THEN
+    QVERIFY(!mSelectTypeComboBox->isEnabled());
+    QCOMPARE(w.serverInfo().configModule(), u"plasma/kcms/kcm_foo"_s);
+
+    // WHEN
+    server.setConfigModule({});
+    w.setServerInfo(server);
+
+    // THEN
+    QVERIFY(mSelectTypeComboBox->isEnabled());
 }
 
 #include "moc_addmcpserverwidgettest.cpp"

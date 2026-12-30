@@ -96,6 +96,8 @@ McpInstalledServers::InstalledServer McpInstalledServers::loadDesktopFile(const 
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Unsupported X-KDE-MCP-Transport" << transport << "in" << fileName;
         return installed;
     }
+    const QString configModule = group.readEntry("X-KDE-MCP-ConfigModule", QString());
+    server.setConfigModule(configModule);
     server.createUniqueIdentifier();
     server.setName(name);
     server.setIconName(desktopFile.readIcon());

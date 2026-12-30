@@ -35,13 +35,14 @@ void McpInstalledServersTest::shouldLoadHttpServer()
     const QString path = dir.filePath(u"foo.mcpserver.desktop"_s);
     writeFile(path,
               "[Desktop Entry]\nType=Service\nName=KDE Workspace MCP\nComment=Control the Plasma workspace\nIcon=plasma\n"
-              "X-KDE-MCP-Transport=http\nX-KDE-MCP-Url=http://127.0.0.1:8765/mcp\n");
+              "X-KDE-MCP-Transport=http\nX-KDE-MCP-Url=http://127.0.0.1:8765/mcp\nX-KDE-MCP-ConfigModule=plasma/kcms/kcm_foo\n");
     const McpInstalledServers::InstalledServer installed = McpInstalledServers::loadDesktopFile(path);
     QVERIFY(installed.server.isValid());
     QCOMPARE(installed.server.name(), u"KDE Workspace MCP"_s);
     QCOMPARE(installed.server.iconName(), u"plasma"_s);
     QCOMPARE(installed.server.transportType(), McpProtocolPlugin::TransportType::StreamableHttp);
     QCOMPARE(installed.server.settings().serverUrl(), QUrl(u"http://127.0.0.1:8765/mcp"_s));
+    QCOMPARE(installed.server.configModule(), u"plasma/kcms/kcm_foo"_s);
     QCOMPARE(installed.comment, u"Control the Plasma workspace"_s);
     QCOMPARE(installed.fileName, path);
 }
@@ -56,6 +57,7 @@ void McpInstalledServersTest::shouldLoadStdioServer()
     QCOMPARE(installed.server.transportType(), McpProtocolPlugin::TransportType::Stdio);
     QCOMPARE(installed.server.settings().command(), u"foo-mcp"_s);
     QCOMPARE(installed.server.settings().arguments(), u"--bar"_s);
+    QVERIFY(installed.server.configModule().isEmpty());
 }
 
 void McpInstalledServersTest::shouldRejectInvalidFiles()

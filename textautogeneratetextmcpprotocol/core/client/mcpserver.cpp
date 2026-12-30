@@ -18,7 +18,8 @@ McpServer::~McpServer() = default;
 bool McpServer::operator==(const McpServer &other) const
 {
     return mEnabled == other.mEnabled && mName == other.mName && mIconName == other.mIconName && mIdentifier == other.mIdentifier
-        && mTransportType == other.mTransportType && mSettings == other.mSettings && mFilterTools == other.mFilterTools && mAllowedTools == other.mAllowedTools;
+        && mTransportType == other.mTransportType && mSettings == other.mSettings && mFilterTools == other.mFilterTools && mAllowedTools == other.mAllowedTools
+        && mConfigModule == other.mConfigModule;
 }
 
 void McpServer::createUniqueIdentifier()
@@ -65,7 +66,7 @@ void McpServer::load(const KConfigGroup &config)
     mTransportType = convertTransportTypeFromString(config.readEntry("TransportType", QString()));
     mFilterTools = config.readEntry("FilterTools", false);
     mAllowedTools = config.readEntry("AllowedTools", QStringList());
-
+    mConfigModule = config.readEntry("ConfigModule", QString());
     mSettings.load(config);
 }
 
@@ -78,6 +79,7 @@ void McpServer::save(KConfigGroup &config) const
     config.writeEntry(u"IconName"_s, mIconName);
     config.writeEntry(u"FilterTools"_s, mFilterTools);
     config.writeEntry(u"AllowedTools"_s, mAllowedTools);
+    config.writeEntry(u"ConfigModule"_s, mConfigModule);
     mSettings.save(config);
 }
 
@@ -177,6 +179,16 @@ bool McpServer::isToolAllowed(const QString &toolName) const
     return !mFilterTools || mAllowedTools.contains(toolName);
 }
 
+QString McpServer::configModule() const
+{
+    return mConfigModule;
+}
+
+void McpServer::setConfigModule(const QString &newConfigModule)
+{
+    mConfigModule = newConfigModule;
+}
+
 QString McpServer::convertTransportTypeToString(TextAutoGenerateTextMcpProtocolCore::McpProtocolPlugin::TransportType type)
 {
     switch (type) {
@@ -217,5 +229,6 @@ QDebug operator<<(QDebug d, const TextAutoGenerateTextMcpProtocolCore::McpServer
     d.space() << "settings:" << t.settings();
     d.space() << "filterTools:" << t.filterTools();
     d.space() << "allowedTools:" << t.allowedTools();
+    d.space() << "configModule:" << t.configModule();
     return d;
 }

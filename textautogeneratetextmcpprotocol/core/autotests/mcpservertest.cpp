@@ -28,6 +28,7 @@ void McpServerTest::shouldHaveDefaultValues()
     QVERIFY(!w.filterTools());
     QVERIFY(w.allowedTools().isEmpty());
     QVERIFY(!w.isValid());
+    QVERIFY(w.configModule().isEmpty());
 }
 
 void McpServerTest::shouldVerifyValidValue()
@@ -138,6 +139,10 @@ void McpServerTest::shouldCompareServers()
     second = first;
     second.setAllowedTools({u"tool"_s});
     QVERIFY(first != second);
+
+    second = first;
+    second.setConfigModule(u"plasma/kcms/kcm_foo"_s);
+    QVERIFY(first != second);
 }
 
 void McpServerTest::shouldFilterTools()
@@ -173,6 +178,27 @@ void McpServerTest::shouldLoadSaveAllowedTools()
     loaded.load(group);
     QVERIFY(loaded.filterTools());
     QCOMPARE(loaded.allowedTools(), server.allowedTools());
+}
+
+void McpServerTest::shouldLoadSaveConfigModule()
+{
+    // GIVEN
+    TextAutoGenerateTextMcpProtocolCore::McpServer server;
+    server.setName(u"foo"_s);
+    server.createUniqueIdentifier();
+    server.setTransportType(TextAutoGenerateTextMcpProtocolCore::McpProtocolPlugin::TransportType::StreamableHttp);
+    server.setConfigModule(u"plasma/kcms/kcm_foo"_s);
+    // Not backed by a file
+    KConfig config(QString(), KConfig::SimpleConfig);
+    KConfigGroup group(&config, u"Server"_s);
+
+    // WHEN
+    server.save(group);
+    TextAutoGenerateTextMcpProtocolCore::McpServer loaded;
+    loaded.load(group);
+
+    // THEN
+    QCOMPARE(loaded.configModule(), u"plasma/kcms/kcm_foo"_s);
 }
 
 #include "moc_mcpservertest.cpp"

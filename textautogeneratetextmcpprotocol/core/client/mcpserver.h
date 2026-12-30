@@ -177,6 +177,17 @@ public:
      */
     [[nodiscard]] bool isToolAllowed(const QString &toolName) const;
 
+    /*!
+     * \brief configModule
+     * \return
+     */
+    [[nodiscard]] QString configModule() const;
+    /*!
+     * \brief setConfigModule
+     * \param newConfigModule
+     */
+    void setConfigModule(const QString &newConfigModule);
+
 private:
     bool mEnabled = true;
     bool mFilterTools = false;
@@ -185,6 +196,7 @@ private:
     QIcon mIcon;
     QStringList mAllowedTools;
     QByteArray mIdentifier;
+    QString mConfigModule;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolPlugin::TransportType mTransportType =
         TextAutoGenerateTextMcpProtocolCore::McpProtocolPlugin::TransportType::Unknown;
     TextAutoGenerateTextMcpProtocolCore::McpProtocolSettings mSettings;
