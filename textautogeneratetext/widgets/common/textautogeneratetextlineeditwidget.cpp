@@ -13,16 +13,12 @@
 #include "widgets/common/textautogeneratetextlineeditattachmentwidget.h"
 #include "widgets/common/textautogeneratetextsendbutton.h"
 #include "widgets/common/textautogeneratetextthinkinglevelcombobox.h"
-#include "widgets/mcp/textautogeneratemcpelicitation.h"
-#include "widgets/mcp/textautogeneratemcpsampling.h"
-#include "widgets/mcp/textautogeneratemcptoolconfirmation.h"
-#include "widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.h"
+#include "widgets/common/textautogeneratetoolhandlers.h"
 #include "widgets/toolswidget/textautogeneratetoolswidget.h"
 #include <KLocalizedString>
 #include <QFileDialog>
 #include <QHBoxLayout>
 #include <QPainter>
-#include <QPointer>
 #include <QToolButton>
 #include <TextSpeechToText/SpeechToTextToolButtonWidget>
 
@@ -33,39 +29,12 @@ namespace
 constexpr int frameMargin = 6;
 constexpr int framePadding = 8;
 constexpr qreal frameRadius = 14;
-constexpr char handlersParentProperty[] = "_toolHandlersParent";
 
-void installToolHandlers(TextAutoGenerateManager *manager, QWidget *parent)
-{
-    // Quick Ask can share the manager of the main window: keep handlers while their parent exists
-    if (const auto currentParent = manager->property(handlersParentProperty).value<QPointer<QWidget>>()) {
-        QObject::connect(currentParent, &QObject::destroyed, parent, [manager = QPointer(manager), parent](const QObject *closedParent) {
-            if (manager) {
-                // QPointer isn't reset yet when a widget emits destroyed()
-                if (manager->property(handlersParentProperty).value<QPointer<QWidget>>() == closedParent) {
-                    manager->setProperty(handlersParentProperty, {});
-                }
-                installToolHandlers(manager, parent);
-            }
-        });
-        return;
-    }
-    manager->setProperty(handlersParentProperty, QVariant::fromValue(QPointer<QWidget>(parent)));
-    // Ask user before running tools of MCP servers
-    TextAutoGenerateMcpToolConfirmation::installConfirmationHandler(manager->textAutoGenerateMcpToolsManager(), parent);
-    // Ask user before running tool plugins which modify data or run commands
-    TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(manager->textAutoGenerateTextToolPluginConfirmation(), parent);
-    // Ask user to answer requests of MCP servers
-    TextAutoGenerateMcpElicitation::installElicitationHandler(manager->textAutoGenerateMcpToolsManager(), parent);
-    // Ask user before sending sampling requests of MCP servers to LLM
-    TextAutoGenerateMcpSampling::installSamplingHandler(manager->textAutoGenerateMcpToolsManager(), parent);
-}
-
-TextAutoGenerateToolsWidget *createToolsWidget(TextAutoGenerateManager *manager, QWidget *parent)
+TextAutoGenerateToolsWidget *createToolsWidget(TextAutoGenerateManager *manager, TextAutoGenerateTextLineEditWidget *parent)
 {
     if (manager) {
         // Must be defined before the tools widget connects to the MCP servers used by default
-        installToolHandlers(manager, parent);
+        TextAutoGenerateToolHandlers::addLineEdit(manager, parent);
     }
     return new TextAutoGenerateToolsWidget(manager, parent);
 }

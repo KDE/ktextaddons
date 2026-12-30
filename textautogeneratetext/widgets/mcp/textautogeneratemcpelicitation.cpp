@@ -7,22 +7,19 @@
 #include "core/mcp/textautogeneratemcptoolsmanager.h"
 #include "widgets/mcp/textautogenerateelicitationdialog.h"
 #include <QDesktopServices>
-#include <QPointer>
 #include <QUrl>
 #include <QWidget>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitRequestURLParams>
 
 using namespace TextAutoGenerateText;
 
-void TextAutoGenerateMcpElicitation::installElicitationHandler(TextAutoGenerateMcpToolsManager *toolsManager, QWidget *parent)
+void TextAutoGenerateMcpElicitation::installElicitationHandler(TextAutoGenerateMcpToolsManager *toolsManager,
+                                                               const std::function<QWidget *(const QByteArray &chatId)> &dialogParent)
 {
-    const QPointer<QWidget> parentWidget(parent);
     toolsManager->setElicitationHandler(
-        [parentWidget](const TextAutoGenerateMcpToolsManager::ElicitationInfo &info,
+        [dialogParent](const TextAutoGenerateMcpToolsManager::ElicitationInfo &info,
                        const std::function<void(const TextAutoGenerateTextMcpProtocolCore::McpProtocolElicitResult &)> &answer) {
-            // The parent can be disabled while the dialog is open, which would disable the dialog too
-            QWidget *const dialogParent = parentWidget ? parentWidget->window() : nullptr;
-            auto dlg = new TextAutoGenerateElicitationDialog(dialogParent);
+            auto dlg = new TextAutoGenerateElicitationDialog(dialogParent(info.chatId));
             dlg->setAttribute(Qt::WA_DeleteOnClose);
             dlg->setServerName(info.serverName);
             dlg->setRequest(info.request);

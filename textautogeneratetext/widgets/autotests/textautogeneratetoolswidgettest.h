@@ -26,6 +26,10 @@ private Q_SLOTS:
     void shouldDefineHandlersBeforeConnectingToDefaultServers_data();
     void shouldDefineHandlersBeforeConnectingToDefaultServers();
     void shouldShowConfirmationInExistingWindow();
+    void shouldShowQuestionInWindowOfChat_data();
+    void shouldShowQuestionInWindowOfChat();
+    void shouldShowQuestionOfHiddenChatInMainWindow();
+    void shouldShowQuestionOfSharedChatInQuickAsk();
     void shouldKeepQuestionEnabled_data();
     void shouldKeepQuestionEnabled();
     void shouldOnlySendToolsWithModelSupport_data();

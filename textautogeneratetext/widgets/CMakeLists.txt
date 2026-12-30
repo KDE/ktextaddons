@@ -71,6 +71,8 @@ target_sources(
         common/textautogeneratetextmodelcombobox.cpp
         common/textautogeneratetextthinkinglevelcombobox.h
         common/textautogeneratetextthinkinglevelcombobox.cpp
+        common/textautogeneratetoolhandlers.h
+        common/textautogeneratetoolhandlers.cpp
         common/textautogeneratetextlineeditwidget.h
         common/textautogeneratetextlineeditwidget.cpp
         common/textautogenerateshowmodelinfowidget.h

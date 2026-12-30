@@ -115,6 +115,28 @@ void askQuestion(Question question,
     }
 }
 
+// Rejects dialogs as soon as they are shown
+class DialogRejecter
+{
+public:
+    DialogRejecter()
+    {
+        QObject::connect(&mTimer, &QTimer::timeout, &mTimer, [this]() {
+            if (auto dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget())) {
+                parent = dialog->parentWidget();
+                dialog->reject();
+            }
+        });
+        mTimer.start(10);
+    }
+
+    // Parent of the last dialog
+    const QWidget *parent = nullptr;
+
+private:
+    QTimer mTimer;
+};
+
 class FakePlugin : public TextAutoGenerateText::TextAutoGenerateTextPlugin
 {
 public:
@@ -610,6 +632,72 @@ void TextAutoGenerateToolsWidgetTest::shouldShowConfirmationInExistingWindow()
 
     // THEN
     QCOMPARE(confirmationParent(), &secondQuickAsk);
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldShowQuestionInWindowOfChat_data()
+{
+    addQuestions();
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldShowQuestionInWindowOfChat()
+{
+    QFETCH(Question, question);
+
+    // GIVEN several windows sharing a manager
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"my server"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    const TextAutoGenerateText::TextAutoGenerateWidget mainWidget(&manager);
+    const TextAutoGenerateText::TextAutoGenerateQuickAskWidget quickAsk(&manager);
+    const TextAutoGenerateText::TextAutoGenerateQuickAskWidget secondQuickAsk(&manager);
+    manager.textAutoGenerateMcpToolsManager()->connectServer(server.identifier());
+    QTRY_COMPARE(manager.textAutoGenerateMcpToolsManager()->tools(server.identifier()).count(), 2);
+    QTRY_VERIFY(fakeServer.eventStream);
+    const QByteArray chatId = secondQuickAsk.findChild<TextAutoGenerateText::TextAutoGenerateTextLineEditWidget *>()->chatId();
+    QVERIFY(!chatId.isEmpty());
+    DialogRejecter rejecter;
+
+    // WHEN
+    askQuestion(question, manager, fakeServer, server.identifier(), chatId);
+
+    // THEN
+    QTRY_COMPARE(rejecter.parent, &secondQuickAsk);
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldShowQuestionOfHiddenChatInMainWindow()
+{
+    // GIVEN Quick Ask opened before the main window
+    const FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const TextAutoGenerateText::TextAutoGenerateQuickAskWidget quickAsk(&manager);
+    const TextAutoGenerateText::TextAutoGenerateWidget mainWidget(&manager);
+    DialogRejecter rejecter;
+
+    // WHEN
+    askQuestion(Question::ToolPlugin, manager, fakeServer, {}, "hidden-chat"_ba);
+
+    // THEN
+    QCOMPARE(rejecter.parent, &mainWidget);
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldShowQuestionOfSharedChatInQuickAsk()
+{
+    // GIVEN the chat of Quick Ask also shown in the main window
+    const FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const TextAutoGenerateText::TextAutoGenerateWidget mainWidget(&manager);
+    const TextAutoGenerateText::TextAutoGenerateQuickAskWidget quickAsk(&manager);
+    const QByteArray chatId = quickAsk.findChild<TextAutoGenerateText::TextAutoGenerateTextLineEditWidget *>()->chatId();
+    QVERIFY(!chatId.isEmpty());
+    manager.setCurrentChatId(chatId);
+    DialogRejecter rejecter;
+
+    // WHEN
+    askQuestion(Question::ToolPlugin, manager, fakeServer, {}, chatId);
+
+    // THEN
+    QCOMPARE(rejecter.parent, &quickAsk);
 }
 
 void TextAutoGenerateToolsWidgetTest::shouldKeepQuestionEnabled_data()

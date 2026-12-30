@@ -6,6 +6,8 @@
 #pragma once
 
 #include "textautogeneratetext_private_export.h"
+#include <QByteArray>
+#include <functional>
 class QWidget;
 namespace TextAutoGenerateText
 {
@@ -13,8 +15,10 @@ class TextAutoGenerateMcpToolsManager;
 namespace TextAutoGenerateMcpSampling
 {
 /*!
- * Ask user to confirm sampling requests of MCP servers before sending them to LLM (dialog parent: \a parent).
+ * Ask user to confirm sampling requests of MCP servers before sending them to LLM.
+ * \a dialogParent returns the parent of the dialog, its chatId is empty when the chat is unknown.
  */
-TEXTAUTOGENERATETEXT_TESTS_EXPORT void installSamplingHandler(TextAutoGenerateMcpToolsManager *toolsManager, QWidget *parent);
+TEXTAUTOGENERATETEXT_TESTS_EXPORT void installSamplingHandler(TextAutoGenerateMcpToolsManager *toolsManager,
+                                                              const std::function<QWidget *(const QByteArray &chatId)> &dialogParent);
 }
 }
