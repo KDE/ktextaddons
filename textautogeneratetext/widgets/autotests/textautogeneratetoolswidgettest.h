@@ -19,5 +19,14 @@ private Q_SLOTS:
     void shouldShowMcpServers();
     void shouldRestoreMcpServerSelection();
     void shouldSelectMcpTools();
+    void shouldReconnectModifiedMcpServer();
+    void shouldIgnoreToolsNotProvidedByServer();
+    void shouldIgnoreToolsOfServerWithoutTools();
+    void shouldKeepConfigureDialogEnabled();
+    void shouldOnlySendToolsWithModelSupport_data();
+    void shouldOnlySendToolsWithModelSupport();
+    void shouldSelectMcpGroup();
+    void shouldShowMcpServerError();
+    void shouldOnlySaveModifiedMcpServer();
     void shouldRestoreDefaultLocalTools();
 };

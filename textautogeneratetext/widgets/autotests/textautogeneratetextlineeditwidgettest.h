@@ -21,4 +21,5 @@ private Q_SLOTS:
     void shouldMoveFocusToEditor();
     void shouldIgnoreDoubleClick();
     void shouldShowAnswerAlreadyInProgress();
+    void shouldDisableToolsWithoutModelSupport();
 };

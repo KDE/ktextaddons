@@ -63,12 +63,6 @@ void TextAutoGenerateTextLineEditWidgetTest::shouldHaveDefaultValues()
     // QVERIFY(!mAttachFile->isEnabled());
     QVERIFY(!mAttachFile->toolTip().isEmpty());
 
-    auto mConfigureTools = w.findChild<QToolButton *>(u"mConfigureTools"_s);
-    QVERIFY(mConfigureTools);
-    QVERIFY(mConfigureTools->text().isEmpty());
-    QVERIFY(!mConfigureTools->toolTip().isEmpty());
-    QVERIFY(mConfigureTools->isCheckable());
-
     auto mThinkingLevel = w.findChild<TextAutoGenerateText::TextAutoGenerateTextThinkingLevelComboBox *>(u"mThinkingLevel"_s);
     QVERIFY(mThinkingLevel);
     QCOMPARE(mThinkingLevel->count(), 0);
@@ -306,6 +300,21 @@ void TextAutoGenerateTextLineEditWidgetTest::shouldShowAnswerAlreadyInProgress()
     auto mSendMessage = w.findChild<TextAutoGenerateText::TextAutoGenerateTextSendButton *>(u"mSendMessage"_s);
     QVERIFY(mSendMessage);
     QCOMPARE(mSendMessage->mode(), TextAutoGenerateText::TextAutoGenerateTextSendButton::Mode::Stop);
+}
+
+void TextAutoGenerateTextLineEditWidgetTest::shouldDisableToolsWithoutModelSupport()
+{
+    // GIVEN
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const TextAutoGenerateText::TextAutoGenerateTextLineEditWidget w(&manager);
+    auto mTextAutoGenerateToolsWidget = w.findChild<QWidget *>(u"mTextAutoGenerateToolsWidget"_s);
+    QVERIFY(mTextAutoGenerateToolsWidget);
+
+    // WHEN there is no plugin, so no support for tools
+    Q_EMIT manager.pluginsInitializedDone();
+
+    // THEN
+    QVERIFY(!mTextAutoGenerateToolsWidget->isEnabledTo(mTextAutoGenerateToolsWidget->parentWidget()));
 }
 
 #include "moc_textautogeneratetextlineeditwidgettest.cpp"

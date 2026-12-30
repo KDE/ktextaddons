@@ -67,6 +67,7 @@ private:
     TEXTAUTOGENERATETEXT_NO_EXPORT void sendMessage();
     TEXTAUTOGENERATETEXT_NO_EXPORT void moveFocusToEditor(const QWidget *from);
     [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QByteArray displayedChatId() const;
+    [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT bool hasToolsSupport() const;
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotCurrentModelChanged();
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateAttachmentButton(bool state);
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateThinkingLevels();
@@ -76,7 +77,6 @@ private:
     QWidget *const mButtonsWidget;
     TextAutoGenerateTextSendButton *const mSendMessage;
     QToolButton *const mAttachFile;
-    QToolButton *const mConfigureTools;
     TextAutoGenerateTextThinkingLevelComboBox *const mThinkingLevel;
     TextSpeechToText::SpeechToTextToolButtonWidget *const mSpeechToTextButton;
     TextAutoGenerateText::TextAutoGenerateManager *const mManager;
