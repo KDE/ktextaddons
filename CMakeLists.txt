@@ -6,7 +6,7 @@ project(KTextAddons VERSION ${KTEXTADDONS_CURRENT_VERSION})
 
 set(QT_REQUIRED_VERSION "6.10.0")
 set(KF_MIN_VERSION "6.31.0")
-set(QT6KEYCHAIN_LIB_VERSION "0.15.0")
+set(QT6KEYCHAIN_LIB_VERSION "0.16.0")
 include(FeatureSummary)
 find_package(ECM ${KF_MIN_VERSION} NO_MODULE)
 set_package_properties(
