@@ -27,4 +27,7 @@ private Q_SLOTS:
     void shouldCancelAnswerInProgress();
     void shouldCancelAnswerOfRemovedMessage();
     void shouldCancelAllAnswersInProgress();
+    void shouldStayInProgressUntilLastAnswer_data();
+    void shouldStayInProgressUntilLastAnswer();
+    void shouldNotDuplicateAnswerInProgress();
 };

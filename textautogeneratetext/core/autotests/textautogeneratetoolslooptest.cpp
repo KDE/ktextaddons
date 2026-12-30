@@ -345,6 +345,7 @@ void TextAutoGenerateToolsLoopTest::shouldNotSendRequestRemovedWhileConnecting()
     }
     // The end of another answer doesn't stop them
     manager.changeInProgress(chatId, "unknown"_ba, false);
+    QVERIFY(manager.chatInProgress(chatId));
     QVERIFY(!toolsManager->isReady(server.identifier()));
 
     // WHEN

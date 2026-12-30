@@ -732,7 +732,7 @@ private:
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void checkInitializedMessagesModel();
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void initializeMessagesModel(const QByteArray &chatId);
     [[nodiscard]] TEXTAUTOGENERATETEXTCORE_NO_EXPORT QByteArray addChat(const QString &title, TextAutoGenerateChat::Persistence persistence);
-    TEXTAUTOGENERATETEXTCORE_NO_EXPORT void changeChatInPogressStatus(const QByteArray &chatId, bool inProgress);
+    TEXTAUTOGENERATETEXTCORE_NO_EXPORT void updateChatInProgressStatus(const QByteArray &chatId);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT bool cancelAnswersFrom(const QByteArray &chatId, int firstRow);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void purgeExpiredChats();
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void slotPluginFinished(const TextAutoGenerateText::TextAutoGenerateTextToolPlugin::TextToolPluginInfo &info);

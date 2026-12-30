@@ -303,8 +303,20 @@ bool TextAutoGenerateManager::chatInProgress(const QByteArray &chatId) const
     return textAutoGenerateChatsModel()->chatInProgress(chatId);
 }
 
-void TextAutoGenerateManager::changeChatInPogressStatus(const QByteArray &chatId, bool inProgress)
+void TextAutoGenerateManager::updateChatInProgressStatus(const QByteArray &chatId)
 {
+    const auto messagesModel = messagesModelFromChatId(chatId);
+    if (!messagesModel) {
+        return;
+    }
+    // Several answers can be in progress
+    const QList<TextAutoGenerateMessage> messages = messagesModel->messages();
+    const bool inProgress = std::any_of(messages.cbegin(), messages.cend(), [](const TextAutoGenerateMessage &msg) {
+        return msg.inProgress();
+    });
+    if (textAutoGenerateChatsModel()->chatInProgress(chatId) == inProgress) {
+        return;
+    }
     textAutoGenerateChatsModel()->setChatInProgress(chatId, inProgress);
     Q_EMIT chatInProgressStatusChanged(chatId, inProgress);
     if (chatId == currentChatId()) {
@@ -379,7 +391,7 @@ void TextAutoGenerateManager::changeInProgress(const QByteArray &chatId, const Q
 {
     if (auto messagesModel = messagesModelFromChatId(chatId); messagesModel) {
         messagesModel->changeInProgress(uuid, inProgress);
-        changeChatInPogressStatus(chatId, inProgress);
+        updateChatInProgressStatus(chatId);
         if (!inProgress) {
             // TODO Q_EMIT answerGeneratedDone();
         }
@@ -498,8 +510,9 @@ void TextAutoGenerateManager::setSystemPrompt(const QString &newSystemPrompt)
 bool TextAutoGenerateManager::cancelRequest(const QByteArray &chatId, const QModelIndex &index)
 {
     if (auto messagesModel = messagesModelFromChatId(chatId); messagesModel) {
-        changeChatInPogressStatus(chatId, false);
-        return messagesModel->cancelRequest(index);
+        const bool canceled = messagesModel->cancelRequest(index);
+        updateChatInProgressStatus(chatId);
+        return canceled;
     }
     return false;
 }
@@ -516,15 +529,10 @@ bool TextAutoGenerateManager::cancelAnswersFrom(const QByteArray &chatId, int fi
         return false;
     }
     bool canceled = false;
-    bool stillInProgress = false;
     const QList<TextAutoGenerateMessage> messages = messagesModel->messages();
-    for (int row = 0; row < messages.count(); ++row) {
+    for (int row = firstRow; row < messages.count(); ++row) {
         const TextAutoGenerateMessage &message = messages.at(row);
         if (!message.inProgress()) {
-            continue;
-        }
-        if (row < firstRow) {
-            stillInProgress = true;
             continue;
         }
         if (messagesModel->cancelRequest(messagesModel->index(row, 0))) {
@@ -535,7 +543,7 @@ bool TextAutoGenerateManager::cancelAnswersFrom(const QByteArray &chatId, int fi
         }
     }
     if (canceled) {
-        changeChatInPogressStatus(chatId, stillInProgress);
+        updateChatInProgressStatus(chatId);
     }
     return canceled;
 }
@@ -560,6 +568,12 @@ void TextAutoGenerateManager::duplicateChat(const QByteArray &chatId, const QByt
     for (const auto &m : messages) {
         TextAutoGenerateMessage newMsg = m;
         newMsg.setUuid(TextAutoGenerateTextUtils::generateUUid());
+        // Actions in progress (answer, tool, speech, editing) belong to the original message
+        newMsg.setInProgress(false);
+        newMsg.setToolStatus({});
+        newMsg.setTextToSpeechInProgress(false);
+        newMsg.setEditingMode(false);
+        newMsg.setMouseHover(false);
         convertUuid.insert(m.uuid(), newMsg.uuid());
         newMessages.append(std::move(newMsg));
         if (m.uuid() == untilMessageUUid) {
