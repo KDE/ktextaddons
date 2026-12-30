@@ -16,7 +16,9 @@ void TextAutoGenerateMcpSampling::installSamplingHandler(TextAutoGenerateMcpTool
     const QPointer<QWidget> parentWidget(parent);
     toolsManager->setSamplingHandler(
         [parentWidget](const TextAutoGenerateMcpToolsManager::SamplingInfo &info, const std::function<void(bool accepted)> &answer) {
-            auto dlg = new TextAutoGenerateSamplingDialog(parentWidget);
+            // The parent can be disabled while the dialog is open, which would disable the dialog too
+            QWidget *const dialogParent = parentWidget ? parentWidget->window() : nullptr;
+            auto dlg = new TextAutoGenerateSamplingDialog(dialogParent);
             dlg->setAttribute(Qt::WA_DeleteOnClose);
             dlg->setServerName(info.serverName);
             dlg->setRequest(info.request);

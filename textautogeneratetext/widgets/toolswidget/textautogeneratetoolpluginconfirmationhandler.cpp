@@ -18,6 +18,8 @@ void TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(T
     const QPointer<QWidget> parentWidget(parent);
     confirmation->setConfirmationHandler([parentWidget](const TextAutoGenerateTextToolPluginConfirmation::ToolConfirmationInfo &info,
                                                         const std::function<void(TextAutoGenerateTextToolPluginConfirmation::ToolConfirmation)> &answer) {
+        // The parent can be disabled while the dialog is open, which would disable the dialog too
+        QWidget *const dialogParent = parentWidget ? parentWidget->window() : nullptr;
         const QString details = info.description + u"\n\n"_s + i18n("Arguments:\n%1", info.confirmationDetails);
         const KGuiItem allowItem(i18nc("@action:button", "Allow"), u"dialog-ok"_s);
         const KGuiItem denyItem(i18nc("@action:button", "Deny"), u"dialog-cancel"_s);
@@ -25,7 +27,7 @@ void TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(T
         if (info.risk == TextAutoGenerateTextToolPlugin::TextToolRisk::Execute) {
             // A command must be accepted each time: it's not possible to always allow it
             const QString text = i18n("The tool \"%1\" wants to run a command on your computer.", info.displayName);
-            const auto result = KMessageBox::warningTwoActions(parentWidget,
+            const auto result = KMessageBox::warningTwoActions(dialogParent,
                                                                text + u"\n\n"_s + details,
                                                                i18nc("@title:window", "Run Command"),
                                                                allowItem,
@@ -37,7 +39,7 @@ void TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(T
             return;
         }
         const QString text = i18n("The tool \"%1\" wants to modify data on your computer.", info.displayName);
-        const auto result = KMessageBox::questionTwoActionsCancel(parentWidget,
+        const auto result = KMessageBox::questionTwoActionsCancel(dialogParent,
                                                                   text + u"\n\n"_s + details,
                                                                   i18nc("@title:window", "Run Tool"),
                                                                   allowItem,

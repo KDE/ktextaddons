@@ -9,8 +9,11 @@
 #include "core/textautogeneratetextinstance.h"
 #include "core/textautogeneratetextinstancesmanager.h"
 #include "core/textautogeneratetextplugin.h"
+#include "core/tools/textautogeneratetexttoolplugin.h"
+#include "core/tools/textautogeneratetexttoolpluginconfirmation.h"
 #include "fakemcpserver.h"
 #include "widgets/common/textautogeneratetextlineeditwidget.h"
+#include "widgets/quickask/textautogeneratequickaskwidget.h"
 #include "widgets/textautogeneratewidget.h"
 #include "widgets/toolswidget/textautogeneratetoolswidget.h"
 #include <KConfigGroup>
@@ -27,10 +30,91 @@
 #include <QTreeWidget>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
+#include <memory>
 QTEST_MAIN(TextAutoGenerateToolsWidgetTest)
 using namespace Qt::Literals::StringLiterals;
 namespace
 {
+class FakeToolPlugin : public TextAutoGenerateText::TextAutoGenerateTextToolPlugin
+{
+public:
+    [[nodiscard]] QString displayName() const override
+    {
+        return u"fake"_s;
+    }
+    [[nodiscard]] QString description() const override
+    {
+        return u"fake"_s;
+    }
+    [[nodiscard]] int order() const override
+    {
+        return 0;
+    }
+    [[nodiscard]] TextAutoGenerateText::TextAutoGenerateTextToolPluginJob *callTool() override
+    {
+        return nullptr;
+    }
+    [[nodiscard]] TextToolRisk risk() const override
+    {
+        return TextToolRisk::Execute;
+    }
+};
+
+enum class Question {
+    ToolPlugin,
+    McpTool,
+    Elicitation,
+    Sampling,
+};
+
+void addQuestions()
+{
+    QTest::addColumn<Question>("question");
+
+    QTest::newRow("tool-plugin") << Question::ToolPlugin;
+    QTest::newRow("mcp-tool") << Question::McpTool;
+    QTest::newRow("elicitation") << Question::Elicitation;
+    QTest::newRow("sampling") << Question::Sampling;
+}
+
+// Makes a tool used by \a chatId ask something to the user
+void askQuestion(Question question,
+                 TextAutoGenerateText::TextAutoGenerateManager &manager,
+                 const FakeMcpServer &fakeServer,
+                 const QByteArray &serverIdentifier,
+                 const QByteArray &chatId)
+{
+    auto toolsManager = manager.textAutoGenerateMcpToolsManager();
+    const auto sendRequest = [&](const QString &method, const QJsonObject &params) {
+        if (!chatId.isEmpty()) {
+            toolsManager->addToolCallInProgress(serverIdentifier, chatId);
+        }
+        const QJsonObject request{{"jsonrpc"_L1, u"2.0"_s}, {"id"_L1, u"srv-1"_s}, {"method"_L1, method}, {"params"_L1, params}};
+        FakeMcpHttpServer::sendEvents(fakeServer.eventStream, FakeMcpHttpServer::jsonEvent(request));
+    };
+    switch (question) {
+    case Question::ToolPlugin: {
+        const FakeToolPlugin toolPlugin;
+        manager.textAutoGenerateTextToolPluginConfirmation()->confirmToolCall(chatId, &toolPlugin, {}, &manager, [](bool) { });
+        break;
+    }
+    case Question::McpTool:
+        toolsManager->confirmToolCall(chatId, toolsManager->tools(serverIdentifier).at(1), {}, &manager, [](bool) { });
+        break;
+    case Question::Elicitation:
+        sendRequest(u"elicitation/create"_s,
+                    {{"mode"_L1, u"form"_s},
+                     {"message"_L1, u"Name?"_s},
+                     {"requestedSchema"_L1, QJsonObject{{"type"_L1, u"object"_s}, {"properties"_L1, QJsonObject{}}}}});
+        break;
+    case Question::Sampling: {
+        const QJsonObject message{{"role"_L1, u"user"_s}, {"content"_L1, QJsonObject{{"type"_L1, u"text"_s}, {"text"_L1, u"Hello"_s}}}};
+        sendRequest(u"sampling/createMessage"_s, {{"messages"_L1, QJsonArray{message}}, {"maxTokens"_L1, 100}});
+        break;
+    }
+    }
+}
+
 class FakePlugin : public TextAutoGenerateText::TextAutoGenerateTextPlugin
 {
 public:
@@ -442,8 +526,18 @@ void TextAutoGenerateToolsWidgetTest::shouldOnlySendToolsWithModelSupport()
     QCOMPARE(w.activatedTools(), tools);
 }
 
+void TextAutoGenerateToolsWidgetTest::shouldDefineHandlersBeforeConnectingToDefaultServers_data()
+{
+    QTest::addColumn<bool>("quickAsk");
+
+    QTest::newRow("main") << false;
+    QTest::newRow("quick-ask") << true;
+}
+
 void TextAutoGenerateToolsWidgetTest::shouldDefineHandlersBeforeConnectingToDefaultServers()
 {
+    QFETCH(bool, quickAsk);
+
     // GIVEN
     FakeMcpServer fakeServer;
     TextAutoGenerateText::TextAutoGenerateManager manager;
@@ -453,7 +547,8 @@ void TextAutoGenerateToolsWidgetTest::shouldDefineHandlersBeforeConnectingToDefa
     group.writeEntry("tools_activated", QList<QByteArray>{TextAutoGenerateText::TextAutoGenerateMcpToolsManager::toolIdentifier(server.identifier())});
 
     // WHEN
-    const TextAutoGenerateText::TextAutoGenerateWidget w(&manager);
+    const std::unique_ptr<QWidget> w(quickAsk ? static_cast<QWidget *>(new TextAutoGenerateText::TextAutoGenerateQuickAskWidget(&manager))
+                                              : new TextAutoGenerateText::TextAutoGenerateWidget(&manager));
     group.deleteGroup();
     QTRY_VERIFY(!fakeServer.firstRequest(u"initialize"_s).isEmpty());
 
@@ -461,6 +556,102 @@ void TextAutoGenerateToolsWidgetTest::shouldDefineHandlersBeforeConnectingToDefa
     const QJsonObject capabilities = fakeServer.firstRequest(u"initialize"_s).value("params"_L1).toObject().value("capabilities"_L1).toObject();
     QVERIFY(capabilities.contains("elicitation"_L1));
     QVERIFY(capabilities.contains("sampling"_L1));
+    auto toolsManager = manager.textAutoGenerateMcpToolsManager();
+    QTRY_COMPARE(toolsManager->tools(server.identifier()).count(), 2);
+    // Only the second tool can modify data
+    QVERIFY(!toolsManager->needConfirmation(toolsManager->tools(server.identifier()).at(0)));
+    QVERIFY(toolsManager->needConfirmation(toolsManager->tools(server.identifier()).at(1)));
+    const FakeToolPlugin toolPlugin;
+    QVERIFY(manager.textAutoGenerateTextToolPluginConfirmation()->needConfirmation(&toolPlugin));
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldShowConfirmationInExistingWindow()
+{
+    // GIVEN Quick Ask sharing the manager of a main window
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"my server"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    auto toolsManager = manager.textAutoGenerateMcpToolsManager();
+    auto mainWidget = std::make_unique<TextAutoGenerateText::TextAutoGenerateWidget>(&manager);
+    auto quickAsk = std::make_unique<TextAutoGenerateText::TextAutoGenerateQuickAskWidget>(&manager);
+    const TextAutoGenerateText::TextAutoGenerateQuickAskWidget secondQuickAsk(&manager);
+    toolsManager->connectServer(server.identifier());
+    QTRY_COMPARE(toolsManager->tools(server.identifier()).count(), 2);
+    const auto tool = toolsManager->tools(server.identifier()).at(1);
+    const auto confirmationParent = [&]() {
+        const QWidget *parent = nullptr;
+        QTimer timer;
+        connect(&timer, &QTimer::timeout, this, [&parent]() {
+            if (auto dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget())) {
+                parent = dialog->parentWidget() ? dialog->parentWidget()->window() : nullptr;
+                dialog->reject();
+            }
+        });
+        timer.start(10);
+        bool accepted = true;
+        toolsManager->confirmToolCall({}, tool, {}, this, [&accepted](bool result) {
+            accepted = result;
+        });
+        return accepted ? nullptr : parent;
+    };
+
+    // THEN
+    QCOMPARE(confirmationParent(), mainWidget.get());
+
+    // WHEN
+    mainWidget.reset();
+
+    // THEN
+    QCOMPARE(confirmationParent(), quickAsk.get());
+
+    // WHEN
+    quickAsk.reset();
+
+    // THEN
+    QCOMPARE(confirmationParent(), &secondQuickAsk);
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldKeepQuestionEnabled_data()
+{
+    addQuestions();
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldKeepQuestionEnabled()
+{
+    QFETCH(Question, question);
+
+    // GIVEN
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"my server"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    const TextAutoGenerateText::TextAutoGenerateWidget w(&manager);
+    auto lineEdit = w.findChild<TextAutoGenerateText::TextAutoGenerateTextLineEditWidget *>();
+    QVERIFY(lineEdit);
+    lineEdit->setEnabled(true);
+    manager.textAutoGenerateMcpToolsManager()->connectServer(server.identifier());
+    QTRY_COMPARE(manager.textAutoGenerateMcpToolsManager()->tools(server.identifier()).count(), 2);
+    QTRY_VERIFY(fakeServer.eventStream);
+    bool dialogShown = false;
+    bool dialogEnabled = false;
+    QTimer timer;
+    connect(&timer, &QTimer::timeout, this, [&]() {
+        if (auto dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget())) {
+            // WHEN
+            lineEdit->setEnabled(false);
+
+            dialogShown = true;
+            dialogEnabled = dialog->isEnabled();
+            dialog->reject();
+        }
+    });
+    timer.start(10);
+    askQuestion(question, manager, fakeServer, server.identifier(), {});
+
+    // THEN
+    QTRY_VERIFY(dialogShown);
+    QVERIFY(dialogEnabled);
 }
 
 void TextAutoGenerateToolsWidgetTest::shouldSelectMcpGroup()

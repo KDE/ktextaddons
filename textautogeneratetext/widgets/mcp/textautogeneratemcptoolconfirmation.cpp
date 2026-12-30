@@ -19,10 +19,12 @@ void TextAutoGenerateMcpToolConfirmation::installConfirmationHandler(TextAutoGen
     const QPointer<QWidget> parentWidget(parent);
     toolsManager->setConfirmationHandler([parentWidget](const TextAutoGenerateMcpToolsManager::ToolConfirmationInfo &info,
                                                         const std::function<void(TextAutoGenerateMcpToolsManager::ToolConfirmation)> &answer) {
+        // The parent can be disabled while the dialog is open, which would disable the dialog too
+        QWidget *const dialogParent = parentWidget ? parentWidget->window() : nullptr;
         const QString arguments = QString::fromUtf8(QJsonDocument(info.arguments).toJson(QJsonDocument::Indented));
         const QString text = i18n("The MCP server \"%1\" wants to run the tool \"%2\".", info.serverName, info.tool.name);
         const QString details = info.tool.description + u"\n\n"_s + i18n("Arguments:\n%1", arguments);
-        const auto result = KMessageBox::questionTwoActionsCancel(parentWidget,
+        const auto result = KMessageBox::questionTwoActionsCancel(dialogParent,
                                                                   text + u"\n\n"_s + details,
                                                                   i18nc("@title:window", "Run Tool"),
                                                                   KGuiItem(i18nc("@action:button", "Allow"), u"dialog-ok"_s),

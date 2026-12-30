@@ -23,7 +23,11 @@ private Q_SLOTS:
     void shouldIgnoreToolsNotProvidedByServer();
     void shouldIgnoreToolsOfServerWithoutTools();
     void shouldKeepConfigureDialogEnabled();
+    void shouldDefineHandlersBeforeConnectingToDefaultServers_data();
     void shouldDefineHandlersBeforeConnectingToDefaultServers();
+    void shouldShowConfirmationInExistingWindow();
+    void shouldKeepQuestionEnabled_data();
+    void shouldKeepQuestionEnabled();
     void shouldOnlySendToolsWithModelSupport_data();
     void shouldOnlySendToolsWithModelSupport();
     void shouldSelectMcpGroup();

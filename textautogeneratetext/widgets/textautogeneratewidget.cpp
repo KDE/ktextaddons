@@ -13,13 +13,9 @@
 #include "widgets/common/textautogeneratepowersavermessagewidget.h"
 #include "widgets/common/textautogenerateresultwidget.h"
 #include "widgets/common/textautogeneratetextlineeditwidget.h"
-#include "widgets/mcp/textautogeneratemcpelicitation.h"
-#include "widgets/mcp/textautogeneratemcpsampling.h"
-#include "widgets/mcp/textautogeneratemcptoolconfirmation.h"
 #include "widgets/textautogenerateheaderwidget.h"
 #include "widgets/textautogeneratehistorywidget.h"
 #include "widgets/textautogeneratesearchdialog.h"
-#include "widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.h"
 
 #include <KConfigGroup>
 #include <KLocalizedString>
@@ -32,28 +28,10 @@
 
 using namespace TextAutoGenerateText;
 using namespace Qt::Literals::StringLiterals;
-namespace
-{
-TextAutoGenerateTextLineEditWidget *createLineEditWidget(TextAutoGenerateManager *manager, QWidget *parent)
-{
-    // The line edit connects to the MCP servers used by default: handlers must be defined before
-    if (manager) {
-        // Ask user before running tools of MCP servers
-        TextAutoGenerateMcpToolConfirmation::installConfirmationHandler(manager->textAutoGenerateMcpToolsManager(), parent);
-        // Ask user before running tool plugins which modify data or run commands
-        TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(manager->textAutoGenerateTextToolPluginConfirmation(), parent);
-        // Ask user to answer requests of MCP servers
-        TextAutoGenerateMcpElicitation::installElicitationHandler(manager->textAutoGenerateMcpToolsManager(), parent);
-        // Ask user before sending sampling requests of MCP servers to LLM
-        TextAutoGenerateMcpSampling::installSamplingHandler(manager->textAutoGenerateMcpToolsManager(), parent);
-    }
-    return new TextAutoGenerateTextLineEditWidget(manager, parent);
-}
-}
 TextAutoGenerateWidget::TextAutoGenerateWidget(TextAutoGenerateText::TextAutoGenerateManager *manager, QWidget *parent)
     : QWidget{parent}
     , mTextAutoGenerateResultWidget(new TextAutoGenerateResultWidget(manager, this))
-    , mTextAutoGenerateTextLineEditWidget(createLineEditWidget(manager, this))
+    , mTextAutoGenerateTextLineEditWidget(new TextAutoGenerateTextLineEditWidget(manager, this))
     , mSplitter(new QSplitter(this))
     , mHistoryWidget(new TextAutoGenerateHistoryWidget(manager, this))
     , mHeaderWidget(new TextAutoGenerateHeaderWidget(manager, this))
