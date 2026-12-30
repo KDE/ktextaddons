@@ -16,4 +16,9 @@ public:
 private Q_SLOTS:
     void shouldHaveDefaultValues();
     void shouldEnableButton();
+    void shouldStopAnswerInProgress();
+    void shouldNotFocusStopButton();
+    void shouldMoveFocusToEditor();
+    void shouldIgnoreDoubleClick();
+    void shouldShowAnswerAlreadyInProgress();
 };

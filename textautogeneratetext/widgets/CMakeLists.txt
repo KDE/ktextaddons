@@ -93,6 +93,8 @@ target_sources(
         common/textautogeneratetextlineeditattachmentwidget.cpp
         common/textautogeneratetextlineeditattachmentclickablewidget.h
         common/textautogeneratetextlineeditattachmentclickablewidget.cpp
+        common/textautogeneratetextsendbutton.h
+        common/textautogeneratetextsendbutton.cpp
         common/textautogeneratetextopenfilejob.h
         common/textautogeneratetextopenfilejob.cpp
         common/textautogeneratepowersavermessagewidget.h

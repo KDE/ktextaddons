@@ -167,7 +167,7 @@ TextAutoGenerateWidget::~TextAutoGenerateWidget()
 
 bool TextAutoGenerateWidget::lineEditWidgetEnabledState() const
 {
-    return !mManager->currentChatId().isEmpty() && !mManager->showArchived() && !mManager->chatInProgress(mManager->currentChatId());
+    return !mManager->currentChatId().isEmpty() && !mManager->showArchived();
 }
 
 void TextAutoGenerateWidget::keyPressedInLineEdit(QKeyEvent *ev)

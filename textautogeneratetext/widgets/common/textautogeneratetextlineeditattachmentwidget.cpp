@@ -16,6 +16,8 @@ TextAutoGenerateTextLineEditAttachmentWidget::TextAutoGenerateTextLineEditAttach
 {
     mMainLayout->setObjectName(u"mainLayout"_s);
     mMainLayout->setContentsMargins({});
+    // Otherwise the parent layout adds a spacing for an empty widget
+    hide();
 }
 
 TextAutoGenerateTextLineEditAttachmentWidget::~TextAutoGenerateTextLineEditAttachmentWidget() = default;
@@ -39,6 +41,7 @@ void TextAutoGenerateTextLineEditAttachmentWidget::addAttachment(const QString &
             &TextAutoGenerateTextLineEditAttachmentWidget::slotRemoveAttachment);
     mMainLayout->addWidget(clickableWidget);
     mMap.insert(fileName, clickableWidget);
+    show();
 }
 
 void TextAutoGenerateTextLineEditAttachmentWidget::slotRemoveAttachment(const QString &fileName)
@@ -49,6 +52,7 @@ void TextAutoGenerateTextLineEditAttachmentWidget::slotRemoveAttachment(const QS
             userWidget->deleteLater();
             delete mMainLayout->takeAt(index);
             mMap.remove(fileName);
+            setVisible(!mMap.isEmpty());
         }
     }
 }
@@ -68,6 +72,7 @@ void TextAutoGenerateTextLineEditAttachmentWidget::clear()
 {
     mMainLayout->clearAndDeleteWidgets();
     mMap.clear();
+    hide();
 }
 
 #include "moc_textautogeneratetextlineeditattachmentwidget.cpp"
