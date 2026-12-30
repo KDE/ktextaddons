@@ -32,10 +32,28 @@
 
 using namespace TextAutoGenerateText;
 using namespace Qt::Literals::StringLiterals;
+namespace
+{
+TextAutoGenerateTextLineEditWidget *createLineEditWidget(TextAutoGenerateManager *manager, QWidget *parent)
+{
+    // The line edit connects to the MCP servers used by default: handlers must be defined before
+    if (manager) {
+        // Ask user before running tools of MCP servers
+        TextAutoGenerateMcpToolConfirmation::installConfirmationHandler(manager->textAutoGenerateMcpToolsManager(), parent);
+        // Ask user before running tool plugins which modify data or run commands
+        TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(manager->textAutoGenerateTextToolPluginConfirmation(), parent);
+        // Ask user to answer requests of MCP servers
+        TextAutoGenerateMcpElicitation::installElicitationHandler(manager->textAutoGenerateMcpToolsManager(), parent);
+        // Ask user before sending sampling requests of MCP servers to LLM
+        TextAutoGenerateMcpSampling::installSamplingHandler(manager->textAutoGenerateMcpToolsManager(), parent);
+    }
+    return new TextAutoGenerateTextLineEditWidget(manager, parent);
+}
+}
 TextAutoGenerateWidget::TextAutoGenerateWidget(TextAutoGenerateText::TextAutoGenerateManager *manager, QWidget *parent)
     : QWidget{parent}
     , mTextAutoGenerateResultWidget(new TextAutoGenerateResultWidget(manager, this))
-    , mTextAutoGenerateTextLineEditWidget(new TextAutoGenerateTextLineEditWidget(manager, this))
+    , mTextAutoGenerateTextLineEditWidget(createLineEditWidget(manager, this))
     , mSplitter(new QSplitter(this))
     , mHistoryWidget(new TextAutoGenerateHistoryWidget(manager, this))
     , mHeaderWidget(new TextAutoGenerateHeaderWidget(manager, this))
@@ -148,16 +166,6 @@ TextAutoGenerateWidget::TextAutoGenerateWidget(TextAutoGenerateText::TextAutoGen
         });
     }
     readConfig();
-    if (mManager) {
-        // Ask user before running tools of MCP servers
-        TextAutoGenerateMcpToolConfirmation::installConfirmationHandler(mManager->textAutoGenerateMcpToolsManager(), this);
-        // Ask user before running tool plugins which modify data or run commands
-        TextAutoGenerateToolPluginConfirmationHandler::installConfirmationHandler(mManager->textAutoGenerateTextToolPluginConfirmation(), this);
-        // Ask user to answer requests of MCP servers
-        TextAutoGenerateMcpElicitation::installElicitationHandler(mManager->textAutoGenerateMcpToolsManager(), this);
-        // Ask user before sending sampling requests of MCP servers to LLM
-        TextAutoGenerateMcpSampling::installSamplingHandler(mManager->textAutoGenerateMcpToolsManager(), this);
-    }
 }
 
 TextAutoGenerateWidget::~TextAutoGenerateWidget()

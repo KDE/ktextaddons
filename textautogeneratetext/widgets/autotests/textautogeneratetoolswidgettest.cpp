@@ -11,6 +11,7 @@
 #include "core/textautogeneratetextplugin.h"
 #include "fakemcpserver.h"
 #include "widgets/common/textautogeneratetextlineeditwidget.h"
+#include "widgets/textautogeneratewidget.h"
 #include "widgets/toolswidget/textautogeneratetoolswidget.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
@@ -439,6 +440,27 @@ void TextAutoGenerateToolsWidgetTest::shouldOnlySendToolsWithModelSupport()
     QCOMPARE(editingFinishedSpy.count(), 1);
     QCOMPARE(editingFinishedSpy.at(0).at(2).value<QList<QByteArray>>(), toolsSupport ? tools : QList<QByteArray>{});
     QCOMPARE(w.activatedTools(), tools);
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldDefineHandlersBeforeConnectingToDefaultServers()
+{
+    // GIVEN
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"my server"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    KConfigGroup group(KSharedConfig::openConfig(), u"MCP Tools"_s);
+    group.writeEntry("tools_activated", QList<QByteArray>{TextAutoGenerateText::TextAutoGenerateMcpToolsManager::toolIdentifier(server.identifier())});
+
+    // WHEN
+    const TextAutoGenerateText::TextAutoGenerateWidget w(&manager);
+    group.deleteGroup();
+    QTRY_VERIFY(!fakeServer.firstRequest(u"initialize"_s).isEmpty());
+
+    // THEN
+    const QJsonObject capabilities = fakeServer.firstRequest(u"initialize"_s).value("params"_L1).toObject().value("capabilities"_L1).toObject();
+    QVERIFY(capabilities.contains("elicitation"_L1));
+    QVERIFY(capabilities.contains("sampling"_L1));
 }
 
 void TextAutoGenerateToolsWidgetTest::shouldSelectMcpGroup()
