@@ -180,7 +180,11 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
     }
 }
 
-TextAutoGenerateTextLineEditWidget::~TextAutoGenerateTextLineEditWidget() = default;
+TextAutoGenerateTextLineEditWidget::~TextAutoGenerateTextLineEditWidget()
+{
+    // Destroying the spell checking highlighter emits textChanged
+    disconnect(mTextAutoGenerateTextLineEdit, nullptr, this, nullptr);
+}
 
 void TextAutoGenerateTextLineEditWidget::updateAttachmentButton(bool state)
 {

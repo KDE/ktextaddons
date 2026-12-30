@@ -22,4 +22,5 @@ private Q_SLOTS:
     void shouldIgnoreDoubleClick();
     void shouldShowAnswerAlreadyInProgress();
     void shouldDisableToolsWithoutModelSupport();
+    void shouldNotCrashOnDestructionWithSpellChecking();
 };

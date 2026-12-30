@@ -317,4 +317,20 @@ void TextAutoGenerateTextLineEditWidgetTest::shouldDisableToolsWithoutModelSuppo
     QVERIFY(!mTextAutoGenerateToolsWidget->isEnabledTo(mTextAutoGenerateToolsWidget->parentWidget()));
 }
 
+void TextAutoGenerateTextLineEditWidgetTest::shouldNotCrashOnDestructionWithSpellChecking()
+{
+    // GIVEN
+    auto w = std::make_unique<TextAutoGenerateText::TextAutoGenerateTextLineEditWidget>(nullptr);
+    auto mTextAutoGenerateTextLineEdit = w->findChild<TextAutoGenerateText::TextAutoGenerateTextLineEdit *>(u"mTextAutoGenerateTextLineEdit"_s);
+    QVERIFY(mTextAutoGenerateTextLineEdit);
+    // The highlighter changes the document when it is destroyed
+    mTextAutoGenerateTextLineEdit->createHighlighter();
+    w->setText(u"   "_s);
+
+    // WHEN
+    w.reset();
+
+    // THEN no slot is called on the destroyed widget
+}
+
 #include "moc_textautogeneratetextlineeditwidgettest.cpp"
