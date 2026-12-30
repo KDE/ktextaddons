@@ -28,6 +28,7 @@ private Q_SLOTS:
     void shouldOnlySendToolsWithModelSupport();
     void shouldSelectMcpGroup();
     void shouldShowMcpServerError();
+    void shouldKeepSelectionWhenToolsCannotBeListed();
     void shouldOnlySaveModifiedMcpServer();
     void shouldRestoreDefaultLocalTools();
 };

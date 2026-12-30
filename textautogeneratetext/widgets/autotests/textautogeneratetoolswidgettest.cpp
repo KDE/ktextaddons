@@ -530,6 +530,28 @@ void TextAutoGenerateToolsWidgetTest::shouldShowMcpServerError()
     QCOMPARE(serverItem->child(0)->toolTip(0), serverItem->toolTip(1));
 }
 
+void TextAutoGenerateToolsWidgetTest::shouldKeepSelectionWhenToolsCannotBeListed()
+{
+    // GIVEN
+    FakeMcpServer fakeServer;
+    fakeServer.listToolsFails = true;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"my server"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    TextAutoGenerateText::TextAutoGenerateToolsWidget w(&manager);
+    const QByteArray weather = TextAutoGenerateText::TextAutoGenerateMcpToolsManager::toolIdentifier(server.identifier(), u"weather"_s);
+
+    // WHEN
+    w.setActivatedTools({weather});
+    QTRY_VERIFY(manager.textAutoGenerateMcpToolsManager()->isReady(server.identifier()));
+
+    // THEN
+    const QTreeWidgetItem *serverItem = mcpTreeWidget(w)->topLevelItem(0);
+    QCOMPARE(serverItem->checkState(0), Qt::PartiallyChecked);
+    QCOMPARE(serverItem->child(0)->text(0), u"Internal error"_s);
+    QCOMPARE(w.generateListOfActiveTools(), QList<QByteArray>{weather});
+}
+
 void TextAutoGenerateToolsWidgetTest::shouldOnlySaveModifiedMcpServer()
 {
     // GIVEN

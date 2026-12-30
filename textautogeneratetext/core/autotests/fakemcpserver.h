@@ -53,6 +53,11 @@ public:
                 result = QJsonObject{{"protocolVersion"_L1, u"2025-11-25"_s},
                                      {"capabilities"_L1, QJsonObject{{"tools"_L1, QJsonObject{{"listChanged"_L1, true}}}}},
                                      {"serverInfo"_L1, QJsonObject{{"name"_L1, u"fake"_s}, {"version"_L1, u"1"_s}}}};
+            } else if (method == "tools/list"_L1 && listToolsFails) {
+                const QJsonObject error{{"code"_L1, -32603}, {"message"_L1, u"Internal error"_s}};
+                const QJsonObject response{{"jsonrpc"_L1, u"2.0"_s}, {"id"_L1, obj.value("id"_L1)}, {"error"_L1, error}};
+                FakeMcpHttpServer::sendResponse(socket, 200, "application/json", QJsonDocument(response).toJson(QJsonDocument::Compact));
+                return;
             } else if (method == "tools/list"_L1) {
                 result = QJsonObject{{"tools"_L1, tools}};
             } else if (method == "tools/call"_L1) {
@@ -112,6 +117,7 @@ public:
 
     FakeMcpHttpServer server;
     QJsonArray tools{tool(u"weather"_s, true), tool(u"get time"_s, false, u"clock"_s, u"Clock"_s)};
+    bool listToolsFails = false;
     QPointer<QTcpSocket> eventStream;
     // Requests and notifications received from client
     // First received message of \a method (client probes server with "server/discover" before "initialize")

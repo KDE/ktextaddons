@@ -6,13 +6,16 @@
 #include "textautogeneratemcptoolsmanagertest.h"
 #include "core/mcp/textautogeneratemcptoolsmanager.h"
 #include "fakemcpserver.h"
+#include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QPointer>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTcpSocket>
+#include <QTemporaryDir>
 #include <QTest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpProtocolClientProtocolManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolElicitResult>
 #include <TextAutoGenerateTextMcpProtocolCore/McpProtocolRoot>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
@@ -108,6 +111,132 @@ void TextAutoGenerateMcpToolsManagerTest::shouldReportErrorForInvalidServer()
     manager.connectServer("unknown"_ba);
     QCOMPARE(manager.status("unknown"_ba), TextAutoGenerateMcpToolsManager::Status::Error);
     QVERIFY(!manager.errorString("unknown"_ba).isEmpty());
+}
+
+void TextAutoGenerateMcpToolsManagerTest::shouldReportErrorWhenToolsCannotBeListed()
+{
+    // GIVEN
+    FakeMcpServer fakeServer;
+    fakeServer.listToolsFails = true;
+    TextAutoGenerateTextMcpProtocolCore::McpServerManager serverManager;
+    const auto server = fakeServer.mcpServer(u"foo"_s);
+    serverManager.mcpServerModel()->addMcpServer(server);
+    TextAutoGenerateMcpToolsManager manager(&serverManager);
+
+    // WHEN
+    manager.connectServer(server.identifier());
+
+    // THEN
+    QTRY_COMPARE(manager.status(server.identifier()), TextAutoGenerateMcpToolsManager::Status::Error);
+    QCOMPARE(manager.errorString(server.identifier()), u"Internal error"_s);
+    QVERIFY(manager.isReady(server.identifier()));
+    // Session is closed
+    QTRY_COMPARE(fakeServer.server.requests("DELETE").count(), 1);
+
+    // WHEN
+    fakeServer.listToolsFails = false;
+    manager.connectServer(server.identifier());
+
+    // THEN
+    QTRY_COMPARE(manager.tools(server.identifier()).count(), 2);
+    QCOMPARE(manager.status(server.identifier()), TextAutoGenerateMcpToolsManager::Status::Connected);
+    QVERIFY(manager.errorString(server.identifier()).isEmpty());
+}
+
+void TextAutoGenerateMcpToolsManagerTest::shouldKeepToolsWhenRefreshFails_data()
+{
+    QTest::addColumn<QJsonArray>("tools");
+
+    QTest::newRow("tools") << QJsonArray{tool(u"foo"_s)};
+    QTest::newRow("no-tools") << QJsonArray{};
+}
+
+void TextAutoGenerateMcpToolsManagerTest::shouldKeepToolsWhenRefreshFails()
+{
+    QFETCH(QJsonArray, tools);
+
+    // GIVEN
+    FakeMcpServer fakeServer;
+    fakeServer.tools = tools;
+    TextAutoGenerateTextMcpProtocolCore::McpServerManager serverManager;
+    const auto server = fakeServer.mcpServer(u"foo"_s);
+    serverManager.mcpServerModel()->addMcpServer(server);
+    TextAutoGenerateMcpToolsManager manager(&serverManager);
+    manager.connectServer(server.identifier());
+    QTRY_VERIFY(manager.isReady(server.identifier()));
+    QTRY_VERIFY(fakeServer.eventStream);
+
+    // WHEN
+    fakeServer.listToolsFails = true;
+    QSignalSpy toolsChangedSpy(&manager, &TextAutoGenerateMcpToolsManager::toolsChanged);
+    const QJsonObject notification{{"jsonrpc"_L1, u"2.0"_s}, {"method"_L1, u"notifications/tools/list_changed"_s}};
+    FakeMcpHttpServer::sendEvents(fakeServer.eventStream, FakeMcpHttpServer::jsonEvent(notification));
+
+    // THEN
+    QTRY_COMPARE(toolsChangedSpy.count(), 1);
+    QCOMPARE(manager.status(server.identifier()), TextAutoGenerateMcpToolsManager::Status::Connected);
+    QCOMPARE(manager.tools(server.identifier()).count(), tools.count());
+}
+
+void TextAutoGenerateMcpToolsManagerTest::shouldDeleteFailedClientWhenRetrying()
+{
+    // GIVEN a server which can't be reached
+    FakeMcpServer fakeServer;
+    TextAutoGenerateTextMcpProtocolCore::McpServerManager serverManager;
+    auto server = fakeServer.mcpServer(u"foo"_s);
+    auto settings = server.settings();
+    settings.setServerUrl(QUrl(u"http://127.0.0.1:1/mcp"_s));
+    server.setSettings(settings);
+    serverManager.mcpServerModel()->addMcpServer(server);
+    TextAutoGenerateMcpToolsManager manager(&serverManager);
+    manager.connectServer(server.identifier());
+    QTRY_COMPARE(manager.status(server.identifier()), TextAutoGenerateMcpToolsManager::Status::Error);
+    const QPointer<QObject> failedClient(manager.client(server.identifier()));
+    QVERIFY(failedClient);
+
+    // WHEN
+    manager.connectServer(server.identifier());
+
+    // THEN
+    QCOMPARE(manager.status(server.identifier()), TextAutoGenerateMcpToolsManager::Status::Connecting);
+    QTRY_VERIFY(!failedClient);
+}
+
+void TextAutoGenerateMcpToolsManagerTest::shouldStopModifiedServerBeforeRestartingIt()
+{
+    const QString shell = QStandardPaths::findExecutable(u"sh"_s);
+    if (shell.isEmpty()) {
+        QSKIP("sh is needed to run a local server");
+    }
+
+    // GIVEN a local server which creates a file when it starts and another one when it stops
+    const QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    QFile script(dir.filePath(u"server.sh"_s));
+    QVERIFY(script.open(QIODevice::WriteOnly));
+    script.write("cd \"$(dirname \"$0\")\"\ntouch started\ncat > /dev/null\ntouch stopped\n");
+    script.close();
+    TextAutoGenerateTextMcpProtocolCore::McpProtocolSettings settings;
+    settings.setCommand(shell);
+    settings.setArguments(script.fileName());
+    TextAutoGenerateTextMcpProtocolCore::McpServer server;
+    server.setName(u"foo"_s);
+    server.createUniqueIdentifier();
+    server.setTransportType(TextAutoGenerateTextMcpProtocolCore::McpProtocolPlugin::TransportType::Stdio);
+    server.setSettings(settings);
+    TextAutoGenerateTextMcpProtocolCore::McpServerManager serverManager;
+    serverManager.mcpServerModel()->setMcpServers({server});
+    TextAutoGenerateMcpToolsManager manager(&serverManager);
+    manager.connectServer(server.identifier());
+    QTRY_VERIFY(QFile::exists(dir.filePath(u"started"_s)));
+
+    // WHEN
+    settings.setArguments(script.fileName() + u" modified"_s);
+    server.setSettings(settings);
+    serverManager.mcpServerModel()->setMcpServers({server});
+
+    // THEN
+    QVERIFY(QFile::exists(dir.filePath(u"stopped"_s)));
 }
 
 void TextAutoGenerateMcpToolsManagerTest::shouldDisconnectWhenServerIsDisabled()
