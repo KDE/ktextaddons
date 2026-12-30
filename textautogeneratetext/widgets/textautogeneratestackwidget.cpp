@@ -49,7 +49,9 @@ TextAutoGenerateStackWidget::TextAutoGenerateStackWidget(TextAutoGenerateText::T
         setBrokenEngine(true, msg);
     });
     connect(mTextAutoGenerateWidget, &TextAutoGenerateWidget::pluginInitialized, this, [this]() {
-        setBrokenEngine(false, {});
+        if (mManager->textAutoGeneratePlugin()) {
+            setBrokenEngine(false, {});
+        }
     });
     connect(mTextAutoGenerateNotWorkingWidget, &TextAutoGenerateNotWorkingWidget::ollamaStarted, this, [this]() {
         setBrokenEngine(false, {});
