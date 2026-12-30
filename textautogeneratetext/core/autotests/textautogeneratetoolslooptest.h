@@ -21,4 +21,6 @@ private Q_SLOTS:
     void shouldNotSendRequestCanceledWhileConnecting();
     void shouldNotSendRequestReplacedWhileConnecting_data();
     void shouldNotSendRequestReplacedWhileConnecting();
+    void shouldNotSendRequestRemovedWhileConnecting_data();
+    void shouldNotSendRequestRemovedWhileConnecting();
 };

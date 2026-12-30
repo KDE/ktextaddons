@@ -474,6 +474,10 @@ void TextAutoGenerateManager::forkDiscussionUntilMessage(const QByteArray &chatI
 void TextAutoGenerateManager::removeMessage(const QByteArray &chatId, const QByteArray &uuid)
 {
     if (auto messagesModel = messagesModelFromChatId(chatId); messagesModel) {
+        if (const QModelIndex index = messagesModel->indexForUuid(uuid); index.isValid()) {
+            // Next messages are removed too
+            cancelAnswersFrom(chatId, index.row());
+        }
         const QList<QByteArray> lst = messagesModel->removeDiscussion(uuid);
         for (const auto &b : lst) {
             mDatabaseManager->deleteMessage(chatId, QString::fromLatin1(b));
@@ -502,25 +506,38 @@ bool TextAutoGenerateManager::cancelRequest(const QByteArray &chatId, const QMod
 
 bool TextAutoGenerateManager::cancelRequest(const QByteArray &chatId)
 {
+    return cancelAnswersFrom(chatId, 0);
+}
+
+bool TextAutoGenerateManager::cancelAnswersFrom(const QByteArray &chatId, int firstRow)
+{
     auto messagesModel = messagesModelFromChatId(chatId);
     if (!messagesModel) {
         return false;
     }
+    bool canceled = false;
+    bool stillInProgress = false;
     const QList<TextAutoGenerateMessage> messages = messagesModel->messages();
-    const auto it = std::find_if(messages.crbegin(), messages.crend(), [](const TextAutoGenerateMessage &msg) {
-        return msg.inProgress();
-    });
-    if (it == messages.crend()) {
-        return false;
+    for (int row = 0; row < messages.count(); ++row) {
+        const TextAutoGenerateMessage &message = messages.at(row);
+        if (!message.inProgress()) {
+            continue;
+        }
+        if (row < firstRow) {
+            stillInProgress = true;
+            continue;
+        }
+        if (messagesModel->cancelRequest(messagesModel->index(row, 0))) {
+            canceled = true;
+        }
+        if (auto plugin = textAutoGeneratePlugin(); plugin) {
+            plugin->cancelRequest(message.uuid());
+        }
     }
-    const QByteArray uuid = it->uuid();
-    if (!cancelRequest(chatId, messagesModel->indexForUuid(uuid))) {
-        return false;
+    if (canceled) {
+        changeChatInPogressStatus(chatId, stillInProgress);
     }
-    if (auto plugin = textAutoGeneratePlugin(); plugin) {
-        plugin->cancelRequest(uuid);
-    }
-    return true;
+    return canceled;
 }
 
 void TextAutoGenerateManager::duplicateChat(const QByteArray &chatId, const QByteArray &untilMessageUUid)
@@ -570,6 +587,7 @@ void TextAutoGenerateManager::changeFavoriteHistory(const QByteArray &chatId, bo
 void TextAutoGenerateManager::removeDiscussion(const QByteArray &chatId)
 {
     if (!chatId.isEmpty()) {
+        cancelRequest(chatId);
         // Reset before removing it, so widgets can release its messages model while it still exists.
         if (chatId == mCurrentChatId) {
             resetCurrentChatId();

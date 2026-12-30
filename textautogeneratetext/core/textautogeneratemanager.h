@@ -241,7 +241,7 @@ public:
      */
     void changeInProgress(const QByteArray &chatId, const QByteArray &uuid, bool inProgress);
     /*!
-     * Removes a discussion (chat) from the database.
+     * Removes a discussion (chat) from the database, and cancels its answers in progress.
      * \param chatId The ID of the chat to remove
      */
     void removeDiscussion(const QByteArray &chatId);
@@ -253,7 +253,7 @@ public:
      */
     [[nodiscard]] bool cancelRequest(const QByteArray &chatId, const QModelIndex &index);
     /*!
-     * Cancels the answer in progress of a chat: request of plugin and tool calls are stopped.
+     * Cancels all answers in progress of a chat: requests of plugin and tool calls are stopped.
      * \param chatId The ID of the chat
      * \return true if an answer was in progress, false otherwise
      */
@@ -314,9 +314,9 @@ public:
     [[nodiscard]] TextAutoGenerateChatSettings *textAutoGenerateChatSettings() const;
 
     /*!
-     * Removes a message from a chat.
+     * Removes a message and all next ones from a chat, and cancels their answers in progress.
      * \param chatId The ID of the chat
-     * \param uuid The UUID of the message to remove
+     * \param uuid The UUID of the first message to remove
      */
     void removeMessage(const QByteArray &chatId, const QByteArray &uuid);
 
@@ -733,6 +733,7 @@ private:
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void initializeMessagesModel(const QByteArray &chatId);
     [[nodiscard]] TEXTAUTOGENERATETEXTCORE_NO_EXPORT QByteArray addChat(const QString &title, TextAutoGenerateChat::Persistence persistence);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void changeChatInPogressStatus(const QByteArray &chatId, bool inProgress);
+    TEXTAUTOGENERATETEXTCORE_NO_EXPORT bool cancelAnswersFrom(const QByteArray &chatId, int firstRow);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void purgeExpiredChats();
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void slotPluginFinished(const TextAutoGenerateText::TextAutoGenerateTextToolPlugin::TextToolPluginInfo &info);
     TextAutoGenerateChatsModel *const mTextAutoGenerateChatsModel;

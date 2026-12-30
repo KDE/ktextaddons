@@ -148,4 +148,58 @@ void TextAutoGenerateManagerTest::shouldCancelAnswerInProgress()
     w.removeDiscussion(chatId);
 }
 
+void TextAutoGenerateManagerTest::shouldCancelAnswerOfRemovedMessage()
+{
+    // GIVEN the first question was edited: its answer is in progress again
+    TextAutoGenerateText::TextAutoGenerateManager w;
+    const QByteArray chatId = w.createEphemeralChat();
+    for (const QByteArray &uuid : {"question1"_ba, "answer1"_ba, "question2"_ba, "answer2"_ba}) {
+        TextAutoGenerateText::TextAutoGenerateMessage message;
+        message.setUuid(uuid);
+        w.addMessage(chatId, message);
+    }
+    w.changeInProgress(chatId, "answer1"_ba, true);
+
+    // WHEN
+    w.removeMessage(chatId, "question2"_ba);
+
+    // THEN
+    QVERIFY(w.chatInProgress(chatId));
+
+    // WHEN
+    w.removeMessage(chatId, "question1"_ba);
+
+    // THEN
+    QVERIFY(!w.chatInProgress(chatId));
+}
+
+void TextAutoGenerateManagerTest::shouldCancelAllAnswersInProgress()
+{
+    // GIVEN
+    TextAutoGenerateText::TextAutoGenerateManager w;
+    const QByteArray chatId = w.createEphemeralChat();
+    for (const QByteArray &uuid : {"question1"_ba, "answer1"_ba, "question2"_ba, "answer2"_ba, "question3"_ba, "answer3"_ba}) {
+        TextAutoGenerateText::TextAutoGenerateMessage message;
+        message.setUuid(uuid);
+        w.addMessage(chatId, message);
+        if (uuid.startsWith("answer")) {
+            w.changeInProgress(chatId, uuid, true);
+        }
+    }
+
+    // WHEN
+    w.removeMessage(chatId, "question3"_ba);
+
+    // THEN the other answers are still in progress
+    QVERIFY(w.chatInProgress(chatId));
+
+    // WHEN
+    QVERIFY(w.cancelRequest(chatId));
+
+    // THEN
+    QVERIFY(!w.chatInProgress(chatId));
+    QVERIFY(!w.messagesModelFromChatId(chatId)->message("answer1"_ba).inProgress());
+    QVERIFY(!w.messagesModelFromChatId(chatId)->message("answer2"_ba).inProgress());
+}
+
 #include "moc_textautogeneratemanagertest.cpp"
