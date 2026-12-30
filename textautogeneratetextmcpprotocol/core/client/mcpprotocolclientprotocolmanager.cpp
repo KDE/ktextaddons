@@ -532,7 +532,7 @@ void McpProtocolClientProtocolManager::checkTimeouts()
         // Let caller know that request failed
         McpProtocolError mcpError;
         mcpError.setCode(-32001); // Request timeout
-        mcpError.setMessage(u"Request timed out"_s);
+        mcpError.setMessage(i18n("Request timed out."));
         if (isTaskRequest(type)) {
             // Task continues on server side: poll it again
             taskRequestFailed(pending.originalId, type, mcpError);
