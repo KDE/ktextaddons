@@ -294,4 +294,29 @@ void TextAutoGenerateManagerTest::shouldNotDuplicateAnswerInProgress()
     w.removeDiscussion(copyId);
 }
 
+void TextAutoGenerateManagerTest::shouldUpdateCodeBlockLinksOfDuplicatedMessage()
+{
+    // GIVEN
+    TextAutoGenerateText::TextAutoGenerateManager w;
+    w.setPluginWasInitialized(true);
+    const QByteArray chatId = w.createEphemeralChat();
+    TextAutoGenerateText::TextAutoGenerateMessage message;
+    message.setUuid("answer1"_ba);
+    message.setContent(u"```cpp\nint a;\n```\n"_s);
+    message.generateHtml();
+    QVERIFY(message.htmlGenerated().contains(u"copy:/answer1-"_s));
+    w.addMessage(chatId, message);
+
+    // WHEN
+    w.duplicateChat(chatId, {});
+
+    // THEN
+    const QByteArray copyId = w.currentChatId();
+    const TextAutoGenerateText::TextAutoGenerateMessage copy = w.messagesModelFromChatId(copyId)->messages().constFirst();
+    QVERIFY(copy.htmlGenerated().contains(u"copy:/%1-"_s.arg(QString::fromLatin1(copy.uuid()))));
+    QVERIFY(!copy.htmlGenerated().contains(u"copy:/answer1-"_s));
+
+    w.removeDiscussion(copyId);
+}
+
 #include "moc_textautogeneratemanagertest.cpp"

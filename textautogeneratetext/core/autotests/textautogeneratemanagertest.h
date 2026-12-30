@@ -30,4 +30,5 @@ private Q_SLOTS:
     void shouldStayInProgressUntilLastAnswer_data();
     void shouldStayInProgressUntilLastAnswer();
     void shouldNotDuplicateAnswerInProgress();
+    void shouldUpdateCodeBlockLinksOfDuplicatedMessage();
 };

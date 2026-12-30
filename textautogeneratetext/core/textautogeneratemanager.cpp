@@ -574,6 +574,8 @@ void TextAutoGenerateManager::duplicateChat(const QByteArray &chatId, const QByt
         newMsg.setTextToSpeechInProgress(false);
         newMsg.setEditingMode(false);
         newMsg.setMouseHover(false);
+        // Links of code blocks contain the uuid
+        newMsg.generateHtml();
         convertUuid.insert(m.uuid(), newMsg.uuid());
         newMessages.append(std::move(newMsg));
         if (m.uuid() == untilMessageUUid) {
