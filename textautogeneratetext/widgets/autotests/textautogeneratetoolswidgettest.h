@@ -30,6 +30,9 @@ private Q_SLOTS:
     void shouldShowQuestionInWindowOfChat();
     void shouldShowQuestionOfHiddenChatInMainWindow();
     void shouldShowQuestionOfSharedChatInQuickAsk();
+    void shouldAnswerServerWhenWindowIsDeleted_data();
+    void shouldAnswerServerWhenWindowIsDeleted();
+    void shouldSendAnswerOfLlmWhenSamplingIsAccepted();
     void shouldKeepQuestionEnabled_data();
     void shouldKeepQuestionEnabled();
     void shouldOnlySendToolsWithModelSupport_data();

@@ -6,6 +6,7 @@
 #include "textautogeneratetoolswidgettest.h"
 #include "core/mcp/textautogeneratemcptoolsmanager.h"
 #include "core/textautogeneratemanager.h"
+#include "core/textautogeneratereply.h"
 #include "core/textautogeneratetextinstance.h"
 #include "core/textautogeneratetextinstancesmanager.h"
 #include "core/textautogeneratetextplugin.h"
@@ -22,6 +23,7 @@
 #include <QDialog>
 #include <QHBoxLayout>
 #include <QMenu>
+#include <QPointer>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
@@ -30,6 +32,7 @@
 #include <QTreeWidget>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
+#include <algorithm>
 #include <memory>
 QTEST_MAIN(TextAutoGenerateToolsWidgetTest)
 using namespace Qt::Literals::StringLiterals;
@@ -115,6 +118,12 @@ void askQuestion(Question question,
     }
 }
 
+// Answer to the request sent by askQuestion()
+bool isAnswer(const QJsonObject &obj)
+{
+    return !obj.contains("method"_L1) && obj.value("id"_L1).toString() == u"srv-1"_s;
+}
+
 // Rejects dialogs as soon as they are shown
 class DialogRejecter
 {
@@ -137,12 +146,29 @@ private:
     QTimer mTimer;
 };
 
+class FakeReply : public TextAutoGenerateText::TextAutoGenerateReply
+{
+public:
+    FakeReply()
+        : TextAutoGenerateText::TextAutoGenerateReply(nullptr, RequestTypes::StreamingChat)
+    {
+    }
+
+    [[nodiscard]] Response readResponse() const override
+    {
+        Response response;
+        response.response = u"Hi"_s;
+        return response;
+    }
+};
+
 class FakePlugin : public TextAutoGenerateText::TextAutoGenerateTextPlugin
 {
 public:
     using TextAutoGenerateText::TextAutoGenerateTextPlugin::TextAutoGenerateTextPlugin;
 
     bool toolsSupport = false;
+    QPointer<FakeReply> reply;
 
     [[nodiscard]] QString translatedPluginName() const override
     {
@@ -192,6 +218,11 @@ public:
     }
     void setDisplayName(const QString &) override
     {
+    }
+    [[nodiscard]] TextAutoGenerateText::TextAutoGenerateReply *chatCompletion(const TextAutoGenerateText::TextAutoGenerateTextRequest &) override
+    {
+        reply = new FakeReply;
+        return reply;
     }
 
 protected:
@@ -698,6 +729,74 @@ void TextAutoGenerateToolsWidgetTest::shouldShowQuestionOfSharedChatInQuickAsk()
 
     // THEN
     QCOMPARE(rejecter.parent, &quickAsk);
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldAnswerServerWhenWindowIsDeleted_data()
+{
+    QTest::addColumn<Question>("question");
+
+    QTest::newRow("elicitation") << Question::Elicitation;
+    QTest::newRow("sampling") << Question::Sampling;
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldAnswerServerWhenWindowIsDeleted()
+{
+    QFETCH(Question, question);
+
+    // GIVEN
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"my server"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    auto quickAsk = std::make_unique<TextAutoGenerateText::TextAutoGenerateQuickAskWidget>(&manager);
+    manager.textAutoGenerateMcpToolsManager()->connectServer(server.identifier());
+    QTRY_VERIFY(fakeServer.eventStream);
+    askQuestion(question, manager, fakeServer, server.identifier(), {});
+    QTRY_VERIFY(QApplication::activeModalWidget());
+
+    // WHEN
+    quickAsk.reset();
+
+    // THEN
+    QTRY_VERIFY(std::any_of(fakeServer.receivedRequests.cbegin(), fakeServer.receivedRequests.cend(), isAnswer));
+    const QJsonObject answer = *std::find_if(fakeServer.receivedRequests.cbegin(), fakeServer.receivedRequests.cend(), isAnswer);
+    if (question == Question::Elicitation) {
+        QCOMPARE(answer.value("result"_L1).toObject().value("action"_L1).toString(), u"cancel"_s);
+    } else {
+        QCOMPARE(answer.value("error"_L1).toObject().value("message"_L1).toString(), u"User rejected sampling request"_s);
+    }
+}
+
+void TextAutoGenerateToolsWidgetTest::shouldSendAnswerOfLlmWhenSamplingIsAccepted()
+{
+    // GIVEN
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    FakePlugin plugin(nullptr, nullptr);
+    plugin.setReady(true);
+    manager.textAutoGenerateMcpToolsManager()->setPluginProvider([&plugin]() {
+        return &plugin;
+    });
+    const auto server = fakeServer.mcpServer(u"my server"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    const TextAutoGenerateText::TextAutoGenerateQuickAskWidget quickAsk(&manager);
+    manager.textAutoGenerateMcpToolsManager()->connectServer(server.identifier());
+    QTRY_VERIFY(fakeServer.eventStream);
+    askQuestion(Question::Sampling, manager, fakeServer, server.identifier(), {});
+    QTRY_VERIFY(QApplication::activeModalWidget());
+    const QPointer<QDialog> dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+    QVERIFY(dialog);
+
+    // WHEN the LLM answers after the dialog is deleted
+    dialog->accept();
+    QTRY_VERIFY(!dialog);
+    QVERIFY(plugin.reply);
+    Q_EMIT plugin.reply->finished();
+
+    // THEN
+    QTRY_VERIFY(std::any_of(fakeServer.receivedRequests.cbegin(), fakeServer.receivedRequests.cend(), isAnswer));
+    const QJsonObject answer = *std::find_if(fakeServer.receivedRequests.cbegin(), fakeServer.receivedRequests.cend(), isAnswer);
+    QCOMPARE(answer.value("result"_L1).toObject().value("content"_L1).toObject().value("text"_L1).toString(), u"Hi"_s);
 }
 
 void TextAutoGenerateToolsWidgetTest::shouldKeepQuestionEnabled_data()
