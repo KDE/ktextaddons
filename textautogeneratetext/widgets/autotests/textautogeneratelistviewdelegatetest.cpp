@@ -8,13 +8,16 @@
 #include "core/models/textautogeneratemessagesmodel.h"
 #include "core/textautogenerateattachments.h"
 #include "widgets/view/delegate/textautogeneratelistviewdelegate.h"
+#include <KColorScheme>
 #include <QAbstractTextDocumentLayout>
 #include <QJsonObject>
 #include <QListView>
 #include <QMouseEvent>
+#include <QPainter>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
+#include <TextUtils/TextUtilsColorsAndMessageViewStyle>
 
 QTEST_MAIN(TextAutoGenerateListViewDelegateTest);
 
@@ -245,6 +248,52 @@ void TextAutoGenerateListViewDelegateTest::shouldMeasureTextAgain()
     const auto shortShapes = test.shapes(400);
     QCOMPARE(shortShapes, TestView(createMessage(TextAutoGenerateMessage::Sender::Assistant, u"Short"_s)).shapes(400));
     QVERIFY(shortShapes != narrowShapes);
+}
+
+void TextAutoGenerateListViewDelegateTest::shouldShowMessageState()
+{
+    // GIVEN
+    TestView test(createMessage(TextAutoGenerateMessage::Sender::User, longText()));
+    const auto render = [&test](bool editing, bool textToSpeech) {
+        (void)test.model.setData(test.index(), editing, TextAutoGenerateMessagesModel::EditingRole);
+        (void)test.model.setData(test.index(), textToSpeech, TextAutoGenerateMessagesModel::TextToSpeechInProgressRole);
+        QStyleOptionViewItem option = test.option();
+        // The outline must stay visible in an inactive window
+        option.palette.setColor(QPalette::Inactive, QPalette::Highlight, Qt::white);
+        option.palette.setCurrentColorGroup(QPalette::Inactive);
+        QImage image(option.rect.size(), QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::white);
+        QPainter painter(&image);
+        test.delegate.paint(&painter, option, test.index());
+        return image;
+    };
+
+    // WHEN
+    const QImage normal = render(false, false);
+    const QImage editing = render(true, false);
+    const QImage textToSpeech = render(false, true);
+    const QImage both = render(true, true);
+
+    // THEN
+    QCOMPARE(render(false, false), normal);
+    QVERIFY(editing != normal);
+    QVERIFY(textToSpeech != normal);
+    QVERIFY(textToSpeech != editing);
+    // Both outlines are visible on the top edge
+    const auto hasColor = [](const QImage &image, const QColor &color) {
+        for (int y = 0; y < 20; ++y) {
+            if (image.pixelColor(image.width() / 2, y) == color) {
+                return true;
+            }
+        }
+        return false;
+    };
+    const QColor editingColor = test.option().palette.color(QPalette::Active, QPalette::Highlight);
+    const QColor textToSpeechColor = TextUtils::TextUtilsColorsAndMessageViewStyle::self().schemeView().foreground(KColorScheme::PositiveText).color();
+    QVERIFY(hasColor(editing, editingColor));
+    QVERIFY(hasColor(textToSpeech, textToSpeechColor));
+    QVERIFY(hasColor(both, editingColor));
+    QVERIFY(hasColor(both, textToSpeechColor));
 }
 
 #include "moc_textautogeneratelistviewdelegatetest.cpp"
