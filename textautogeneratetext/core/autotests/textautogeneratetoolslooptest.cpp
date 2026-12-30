@@ -4,16 +4,22 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "textautogeneratetoolslooptest.h"
+#include "core/mcp/textautogeneratemcptoolsmanager.h"
 #include "core/models/textautogeneratemessagesmodel.h"
 #include "core/textautogeneratemanager.h"
 #include "core/textautogeneratetextinstance.h"
+#include "core/textautogeneratetextinstancesmanager.h"
 #include "core/textautogeneratetextplugin.h"
 #include "core/tools/textautogeneratetexttoolinternal.h"
 #include "core/tools/textautogeneratetexttoolinternalinterface.h"
 #include "core/tools/textautogeneratetexttoolinternaljob.h"
+#include "fakemcpserver.h"
 #include <QJsonObject>
 #include <QStandardPaths>
 #include <QTest>
+#include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
+#include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
+#include <algorithm>
 using namespace Qt::Literals::StringLiterals;
 QTEST_GUILESS_MAIN(TextAutoGenerateToolsLoopTest)
 
@@ -226,6 +232,132 @@ void TextAutoGenerateToolsLoopTest::shouldStopAfterTooManyToolCalls()
     QCOMPARE(plugin.requests.count(), 11);
     // Result of last tool is shown
     QCOMPARE(lastMessage(manager, chatId).content(), u"echo Paris"_s);
+}
+
+void TextAutoGenerateToolsLoopTest::shouldNotSendRequestCanceledWhileConnecting()
+{
+    // GIVEN
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"foo"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    auto toolsManager = manager.textAutoGenerateMcpToolsManager();
+    const QByteArray chatId = manager.createEphemeralChat();
+    TextAutoGenerateText::TextAutoGenerateTextInstance instance;
+    FakeLlmPlugin plugin(&manager, &instance);
+    plugin.setReady(true);
+    const auto sendMessage = [&](const QString &message) {
+        plugin.sendMessage({.message = message,
+                            .messageUuid = {},
+                            .chatId = chatId,
+                            .tools = {TextAutoGenerateText::TextAutoGenerateMcpToolsManager::toolIdentifier(server.identifier())},
+                            .attachmentInfoList = {}});
+    };
+
+    // WHEN
+    sendMessage(u"canceled"_s);
+    QVERIFY(!toolsManager->isReady(server.identifier()));
+    plugin.cancelRequest(lastMessage(manager, chatId).uuid());
+    sendMessage(u"sent"_s);
+
+    // THEN
+    QTRY_VERIFY(!plugin.requests.isEmpty());
+    QVERIFY(toolsManager->isReady(server.identifier()));
+    QCOMPARE(plugin.requests.constFirst().message, u"sent"_s);
+    QVERIFY(std::none_of(plugin.requests.cbegin(), plugin.requests.cend(), [](const auto &info) {
+        return info.message == u"canceled"_s;
+    }));
+}
+
+void TextAutoGenerateToolsLoopTest::shouldNotSendRequestReplacedWhileConnecting_data()
+{
+    QTest::addColumn<bool>("useMcpTools");
+    QTest::newRow("with-mcp-tools") << true;
+    QTest::newRow("without-mcp-tools") << false;
+}
+
+void TextAutoGenerateToolsLoopTest::shouldNotSendRequestReplacedWhileConnecting()
+{
+    QFETCH(bool, useMcpTools);
+
+    // GIVEN
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"foo"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    auto toolsManager = manager.textAutoGenerateMcpToolsManager();
+    const QByteArray chatId = manager.createEphemeralChat();
+    TextAutoGenerateText::TextAutoGenerateTextInstance instance;
+    FakeLlmPlugin plugin(&manager, &instance);
+    plugin.setReady(true);
+    const QList<QByteArray> mcpTools{TextAutoGenerateText::TextAutoGenerateMcpToolsManager::toolIdentifier(server.identifier())};
+    plugin.sendMessage({.message = u"replaced"_s, .messageUuid = {}, .chatId = chatId, .tools = mcpTools, .attachmentInfoList = {}});
+    QVERIFY(plugin.requests.isEmpty());
+
+    // WHEN
+    plugin.editMessage({.message = u"sent"_s,
+                        .messageUuid = manager.messagesModelFromChatId(chatId)->messages().constFirst().uuid(),
+                        .chatId = chatId,
+                        .tools = useMcpTools ? mcpTools : QList<QByteArray>{},
+                        .attachmentInfoList = {}});
+
+    // THEN
+    QTRY_VERIFY(toolsManager->isReady(server.identifier()));
+    QTRY_VERIFY(!plugin.requests.isEmpty());
+    QVERIFY(std::all_of(plugin.requests.cbegin(), plugin.requests.cend(), [](const auto &info) {
+        return info.message == u"sent"_s;
+    }));
+}
+
+void TextAutoGenerateToolsLoopTest::shouldNotSendRequestRemovedWhileConnecting_data()
+{
+    QTest::addColumn<bool>("removeChat");
+    QTest::newRow("chat") << true;
+    QTest::newRow("message") << false;
+}
+
+void TextAutoGenerateToolsLoopTest::shouldNotSendRequestRemovedWhileConnecting()
+{
+    QFETCH(bool, removeChat);
+
+    // GIVEN
+    FakeMcpServer fakeServer;
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const auto server = fakeServer.mcpServer(u"foo"_s);
+    manager.textAutoGenerateTextMcpServerManager()->mcpServerModel()->setMcpServers({server});
+    auto toolsManager = manager.textAutoGenerateMcpToolsManager();
+    const QByteArray chatId = manager.createEphemeralChat();
+    auto instance = new TextAutoGenerateText::TextAutoGenerateTextInstance;
+    instance->setInstanceUuid("fake"_ba);
+    auto plugin = new FakeLlmPlugin(&manager, instance);
+    instance->setPlugin(plugin);
+    manager.textAutoGenerateTextInstancesManager()->addInstance(instance);
+    manager.textAutoGenerateTextInstancesManager()->setCurrentinstance("fake"_ba);
+    QCOMPARE(manager.textAutoGeneratePlugin(), plugin);
+    plugin->setReady(true);
+    // Two questions are waiting for the server
+    for (int i = 0; i < 2; ++i) {
+        plugin->sendMessage({.message = u"removed"_s,
+                             .messageUuid = {},
+                             .chatId = chatId,
+                             .tools = {TextAutoGenerateText::TextAutoGenerateMcpToolsManager::toolIdentifier(server.identifier())},
+                             .attachmentInfoList = {}});
+    }
+    // The end of another answer doesn't stop them
+    manager.changeInProgress(chatId, "unknown"_ba, false);
+    QVERIFY(manager.chatInProgress(chatId));
+    QVERIFY(!toolsManager->isReady(server.identifier()));
+
+    // WHEN
+    if (removeChat) {
+        manager.removeDiscussion(chatId);
+    } else {
+        manager.removeMessage(chatId, manager.messagesModelFromChatId(chatId)->messages().constFirst().uuid());
+    }
+    QTRY_VERIFY(toolsManager->isReady(server.identifier()));
+
+    // THEN
+    QVERIFY(plugin->requests.isEmpty());
 }
 
 #include "moc_textautogeneratetoolslooptest.cpp"

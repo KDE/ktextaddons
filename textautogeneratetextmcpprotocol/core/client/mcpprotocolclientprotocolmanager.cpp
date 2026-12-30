@@ -532,7 +532,7 @@ void McpProtocolClientProtocolManager::checkTimeouts()
         // Let caller know that request failed
         McpProtocolError mcpError;
         mcpError.setCode(-32001); // Request timeout
-        mcpError.setMessage(u"Request timed out"_s);
+        mcpError.setMessage(i18n("Request timed out."));
         if (isTaskRequest(type)) {
             // Task continues on server side: poll it again
             taskRequestFailed(pending.originalId, type, mcpError);
@@ -1360,7 +1360,7 @@ void McpProtocolClientProtocolManager::inputRequiredReceived(const QJsonObject &
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Too many input_required results for request" << originalId;
         McpProtocolError mcpError;
         mcpError.setCode(-32603); // JSON-RPC "Internal error"
-        mcpError.setMessage(u"Server asked input too many times"_s);
+        mcpError.setMessage(i18n("Server asked for input too many times."));
         McpProtocolJSONRPCErrorResponse response;
         response.setId(McpProtocolUtils::RequestId(originalId));
         response.setError(std::move(mcpError));
@@ -1538,7 +1538,7 @@ void McpProtocolClientProtocolManager::taskCreated(const QJsonObject &obj, Pendi
     const McpProtocolDetailedTask task = McpProtocolDetailedTask::fromJson(obj.value("result"_L1).toObject());
     if (!task.isValid()) {
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Invalid task created for request" << originalId;
-        Q_EMIT received(errorResponse(originalId, makeError(internalErrorCode, u"Invalid task result"_s)), pending.type);
+        Q_EMIT received(errorResponse(originalId, makeError(internalErrorCode, i18n("Invalid task result."))), pending.type);
         return;
     }
     qCDebug(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Request" << originalId << "continues as task" << task.taskId();
@@ -1582,14 +1582,14 @@ void McpProtocolClientProtocolManager::taskUpdated(qint64 originalId, const McpP
             finishTask(originalId, QJsonObject{{"jsonrpc"_L1, u"2.0"_s}, {"id"_L1, originalId}, {"result"_L1, *result}});
         } else {
             // CreateTaskResult doesn't contain result: it's returned by tasks/get
-            taskRequestFailed(originalId, MethodType::GetTask, makeError(internalErrorCode, u"Task completed without result"_s));
+            taskRequestFailed(originalId, MethodType::GetTask, makeError(internalErrorCode, i18n("Task completed without result.")));
         }
         return;
     case McpProtocolUtils::TaskStatus::Failed:
-        failTask(originalId, task.error().value_or(makeError(internalErrorCode, task.statusMessage().value_or(u"Task failed"_s))));
+        failTask(originalId, task.error().value_or(makeError(internalErrorCode, task.statusMessage().value_or(i18n("Task failed.")))));
         return;
     case McpProtocolUtils::TaskStatus::Cancelled:
-        failTask(originalId, makeError(internalErrorCode, task.statusMessage().value_or(u"Task was cancelled"_s)));
+        failTask(originalId, makeError(internalErrorCode, task.statusMessage().value_or(i18n("Task was cancelled."))));
         return;
     case McpProtocolUtils::TaskStatus::InputRequired:
         handleTaskInputRequests(originalId, task.inputRequests().value_or(QJsonObject()));
@@ -1659,7 +1659,7 @@ void McpProtocolClientProtocolManager::pollTask(qint64 originalId)
     if (it->ttlMs.has_value() && it->elapsed.elapsed() > *it->ttlMs) {
         // Specification: task can be considered unusable after its ttl
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "Task expired:" << it->taskId;
-        abortTask(originalId, makeError(internalErrorCode, u"Task expired"_s));
+        abortTask(originalId, makeError(internalErrorCode, i18n("Task expired.")));
         return;
     }
     McpProtocolGetTaskRequest::Params params;
@@ -1683,7 +1683,7 @@ void McpProtocolClientProtocolManager::sendTaskUpdate(qint64 originalId, const Q
     if (inputResponses.isEmpty()) {
         // Nothing can be answered (unsupported or rejected requests): task would wait forever
         qCWarning(TEXTAUTOGENERATEMCPPROTOCOLCORE_LOG) << "No answer for input requests of task" << it->taskId;
-        abortTask(originalId, makeError(internalErrorCode, u"Input requested by server was not provided"_s));
+        abortTask(originalId, makeError(internalErrorCode, i18n("Input requested by server was not provided.")));
         return;
     }
     McpProtocolUpdateTaskRequest::Params params;
@@ -1728,7 +1728,7 @@ void McpProtocolClientProtocolManager::taskResponseReceived(const QJsonObject &o
     // GetTaskResult: task fields are at top level of result
     const McpProtocolDetailedTask task = McpProtocolDetailedTask::fromJson(obj.value("result"_L1).toObject());
     if (!task.isValid()) {
-        taskRequestFailed(originalId, pending.type, makeError(internalErrorCode, u"Invalid tasks/get result"_s));
+        taskRequestFailed(originalId, pending.type, makeError(internalErrorCode, i18n("Invalid task result.")));
         return;
     }
     it->pollFailures = 0;

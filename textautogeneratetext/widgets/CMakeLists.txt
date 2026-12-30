@@ -71,6 +71,8 @@ target_sources(
         common/textautogeneratetextmodelcombobox.cpp
         common/textautogeneratetextthinkinglevelcombobox.h
         common/textautogeneratetextthinkinglevelcombobox.cpp
+        common/textautogeneratetoolhandlers.h
+        common/textautogeneratetoolhandlers.cpp
         common/textautogeneratetextlineeditwidget.h
         common/textautogeneratetextlineeditwidget.cpp
         common/textautogenerateshowmodelinfowidget.h
@@ -93,6 +95,8 @@ target_sources(
         common/textautogeneratetextlineeditattachmentwidget.cpp
         common/textautogeneratetextlineeditattachmentclickablewidget.h
         common/textautogeneratetextlineeditattachmentclickablewidget.cpp
+        common/textautogeneratetextsendbutton.h
+        common/textautogeneratetextsendbutton.cpp
         common/textautogeneratetextopenfilejob.h
         common/textautogeneratetextopenfilejob.cpp
         common/textautogeneratepowersavermessagewidget.h
@@ -202,6 +206,8 @@ target_sources(
         common/textautogeneratetoolshowmetadatawidget.cpp
         toolswidget/textautogeneratetoolswidget.h
         toolswidget/textautogeneratetoolswidget.cpp
+        toolswidget/textautogeneratemcpserverswidget.h
+        toolswidget/textautogeneratemcpserverswidget.cpp
         toolswidget/textautogeneratetoolscategorywidget.h
         toolswidget/textautogeneratetoolscategorywidget.cpp
         toolswidget/textautogeneratetoolpluginconfirmationhandler.h
@@ -278,6 +284,8 @@ target_sources(
         mcp/textautogeneratemcpsampling.cpp
         mcp/textautogeneratesamplingdialog.h
         mcp/textautogeneratesamplingdialog.cpp
+        mcp/textautogenerateconfiguremcpserversdialog.h
+        mcp/textautogenerateconfiguremcpserversdialog.cpp
         mcp/textautogeneratemcpservertoolswidget.h
         mcp/textautogeneratemcpservertoolswidget.cpp
         mcp/textautogeneratemcpservertoolsdialog.h

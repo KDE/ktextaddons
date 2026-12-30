@@ -19,6 +19,7 @@ class TextAutoGenerateTextLineEdit;
 class TextAutoGenerateManager;
 class TextAutoGenerateToolsWidget;
 class TextAutoGenerateTextLineEditAttachmentWidget;
+class TextAutoGenerateTextSendButton;
 class TextAutoGenerateTextThinkingLevelComboBox;
 /**
  * @brief The TextAutoGenerateTextLineEditWidget class
@@ -47,6 +48,10 @@ public:
 
     void prepareMessage(const QString &str, const QStringList &attachments, const QList<QByteArray> &tools);
 
+protected:
+    void paintEvent(QPaintEvent *event) override;
+    [[nodiscard]] bool eventFilter(QObject *watched, QEvent *event) override;
+
 Q_SIGNALS:
     void editingFinished(const QString &str,
                          const QByteArray &uuid,
@@ -57,19 +62,26 @@ Q_SIGNALS:
 private:
     TEXTAUTOGENERATETEXT_NO_EXPORT void clearLineEdit();
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateEnableState();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void updateInProgress();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void updateSendButton();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void sendMessage();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void moveFocusToEditor(const QWidget *from);
+    [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QByteArray displayedChatId() const;
+    [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT bool hasToolsSupport() const;
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotCurrentModelChanged();
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateAttachmentButton(bool state);
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateThinkingLevels();
     TextAutoGenerateTextLineEdit *const mTextAutoGenerateTextLineEdit;
     TextAutoGenerateToolsWidget *const mTextAutoGenerateToolsWidget;
     TextAutoGenerateTextLineEditAttachmentWidget *const mTextLineEditAttachmentWidget;
-    QToolButton *const mSendMessage;
+    QWidget *const mButtonsWidget;
+    TextAutoGenerateTextSendButton *const mSendMessage;
     QToolButton *const mAttachFile;
-    QToolButton *const mConfigureTools;
     TextAutoGenerateTextThinkingLevelComboBox *const mThinkingLevel;
     TextSpeechToText::SpeechToTextToolButtonWidget *const mSpeechToTextButton;
     TextAutoGenerateText::TextAutoGenerateManager *const mManager;
     QByteArray mUuid;
     QByteArray mChatId;
+    bool mInProgress = false;
 };
 }

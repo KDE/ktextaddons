@@ -392,9 +392,12 @@ private:
         // All tools of server, tools() returns allowed tools
         QList<McpTool> tools;
         qint64 listToolsRequestId = -1;
+        // Tools were received at least once since connection, the list can be empty
+        bool toolsReceived = false;
     };
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void slotServersChanged();
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void setStatus(const QByteArray &identifier, Status status, const QString &errorString = {});
+    TEXTAUTOGENERATETEXTCORE_NO_EXPORT void closeClient(ServerState &state, Qt::ConnectionType stopType);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void listTools(const QByteArray &identifier);
     TEXTAUTOGENERATETEXTCORE_NO_EXPORT void slotSamplingRequested(const QByteArray &identifier,
                                                                   const QString &serverName,

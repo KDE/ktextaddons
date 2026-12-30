@@ -25,6 +25,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
 #include <algorithm>
 #include <memory>
+#include <utility>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
@@ -109,8 +110,15 @@ void TextAutoGenerateMcpToolsManager::connectServer(const QByteArray &identifier
         setStatus(identifier, Status::Error, i18n("Server is invalid or disabled."));
         return;
     }
+    if (state.client) {
+        // Its connection failed or is finished
+        state.client->disconnect(this);
+        state.client->stopClient();
+        state.client->deleteLater();
+    }
     auto client = new McpProtocolClientProtocolManager(server, this);
     state.client = client;
+    state.toolsReceived = false;
     // Long tool calls can continue as tasks: client polls them until they end
     client->setTasksSupported(true);
     connect(client, &McpProtocolClientProtocolManager::initialized, this, [this, identifier]() {
@@ -226,6 +234,17 @@ void TextAutoGenerateMcpToolsManager::slotSamplingRequested(const QByteArray &id
     });
 }
 
+void TextAutoGenerateMcpToolsManager::closeClient(ServerState &state, Qt::ConnectionType stopType)
+{
+    if (auto client = std::exchange(state.client, nullptr)) {
+        client->disconnect(this);
+        QMetaObject::invokeMethod(client, &McpProtocolClientProtocolManager::stopClient, stopType);
+        // Let client send end of session (DELETE request) before deleting it.
+        // It's deleted with this manager if it's deleted before.
+        QTimer::singleShot(std::chrono::seconds(5), client, &QObject::deleteLater);
+    }
+}
+
 void TextAutoGenerateMcpToolsManager::disconnectServer(const QByteArray &identifier)
 {
     const auto it = mServers.find(identifier);
@@ -233,13 +252,8 @@ void TextAutoGenerateMcpToolsManager::disconnectServer(const QByteArray &identif
         return;
     }
     const bool hadTools = !it->tools.isEmpty();
-    if (auto client = it->client) {
-        client->disconnect(this);
-        client->stopClient();
-        // Let client send end of session (DELETE request) before deleting it.
-        // It's deleted with this manager if it's deleted before.
-        QTimer::singleShot(std::chrono::seconds(5), client, &QObject::deleteLater);
-    }
+    // A local server must be stopped before starting it again with its new settings
+    closeClient(*it, Qt::DirectConnection);
     mServers.erase(it);
     if (hadTools) {
         Q_EMIT toolsChanged(identifier);
@@ -275,11 +289,18 @@ void TextAutoGenerateMcpToolsManager::slotReceived(const QByteArray &identifier,
     if (!obj.contains("result"_L1)) {
         const auto response = TextAutoGenerateTextMcpProtocolCore::McpProtocolJSONRPCErrorResponse::fromJson(obj);
         qCWarning(TEXTAUTOGENERATETEXT_CORE_LOG) << "Impossible to list tools of" << identifier << response.error().message();
-        // Server is ready now: "Loading tools…" must be removed
-        Q_EMIT toolsChanged(identifier);
+        if (!it->toolsReceived) {
+            // connectServer() can try again. Stopped later: the client is emitting a signal
+            closeClient(*it, Qt::QueuedConnection);
+            setStatus(identifier, Status::Error, response.error().message());
+        } else {
+            // Server is ready now: "Loading tools…" must be removed
+            Q_EMIT toolsChanged(identifier);
+        }
         return;
     }
     const auto result = TextAutoGenerateTextMcpProtocolCore::McpProtocolListToolsResult::fromJson(obj.value("result"_L1).toObject());
+    it->toolsReceived = true;
     // Remove current tools first: their names must not be used to create new names
     it->tools.clear();
     const auto mcpTools = result.tools();

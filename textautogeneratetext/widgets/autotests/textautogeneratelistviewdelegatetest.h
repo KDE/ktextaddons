@@ -23,4 +23,5 @@ private Q_SLOTS:
     void shouldNotRelayoutTextWhenHovering_data();
     void shouldNotRelayoutTextWhenHovering();
     void shouldMeasureTextAgain();
+    void shouldShowMessageState();
 };

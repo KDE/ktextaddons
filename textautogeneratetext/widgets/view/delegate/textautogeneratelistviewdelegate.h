@@ -212,7 +212,8 @@ private:
     const QIcon mForkIcon;
     TextAutoGenerateToolExchangeDelegateHelper *const mHelperToolExchange;
 
-    QColor mEditingColorMode;
+    QColor mDateColor;
+    QColor mTextToSpeechColor;
 
     struct IndexBackgroundColor {
         QPersistentModelIndex index;

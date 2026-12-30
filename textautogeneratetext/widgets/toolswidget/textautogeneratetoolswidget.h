@@ -6,12 +6,13 @@
 #pragma once
 
 #include "textautogeneratetext_private_export.h"
-#include <QHash>
 #include <QWidget>
+class QAction;
 class QToolButton;
 namespace TextAutoGenerateText
 {
 class TextAutoGenerateManager;
+class TextAutoGenerateMcpServersWidget;
 class TextAutoGenerateToolsCategoryWidget;
 class TEXTAUTOGENERATETEXT_TESTS_EXPORT TextAutoGenerateToolsWidget : public QWidget
 {
@@ -29,20 +30,17 @@ private:
     [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QList<QByteArray> defaultActivatedTools() const;
     TEXTAUTOGENERATETEXT_NO_EXPORT void saveDefaultActivatedTools(const QList<QByteArray> &lst);
     TEXTAUTOGENERATETEXT_NO_EXPORT void saveLocalToolsActivated();
-    TEXTAUTOGENERATETEXT_NO_EXPORT void disableTools();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void saveMcpToolsActivated(const QByteArray &serverIdentifier);
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateLocalToolsButton();
-    TEXTAUTOGENERATETEXT_NO_EXPORT void createMcpServerButtons();
-    TEXTAUTOGENERATETEXT_NO_EXPORT void updateMcpServerButton(const QByteArray &serverIdentifier);
-    TEXTAUTOGENERATETEXT_NO_EXPORT void fillMcpToolsMenu(QToolButton *button, const QByteArray &serverIdentifier, const QString &status);
-    TEXTAUTOGENERATETEXT_NO_EXPORT void slotMcpToolToggled(QToolButton *button, const QByteArray &serverIdentifier);
-    TEXTAUTOGENERATETEXT_NO_EXPORT void changeMcpServerActivated(const QByteArray &serverIdentifier, bool state);
+    TEXTAUTOGENERATETEXT_NO_EXPORT void updateMcpServersButton();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void slotConfigureMcpServers();
+    [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QToolButton *createMenuButton(QWidget *menuWidget);
     QToolButton *mLocalToolsButton = nullptr;
     TextAutoGenerateToolsCategoryWidget *mCategoryWidget = nullptr;
-    // One button by MCP server
-    QList<QToolButton *> mMcpServerButtons;
-    // Tools selected by MCP server, all tools are used when server is not in list
-    QHash<QByteArray, QStringList> mMcpSelectedTools;
+    QToolButton *mMcpServersButton = nullptr;
+    TextAutoGenerateMcpServersWidget *mMcpServersWidget = nullptr;
+    QAction *mMcpServersAction = nullptr;
+    QAction *mNoMcpServerAction = nullptr;
     TextAutoGenerateText::TextAutoGenerateManager *const mManager;
-    bool mInitialized = false;
 };
 }

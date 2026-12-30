@@ -11,49 +11,75 @@
 #include "textautogeneratetextglobalconfig.h"
 #include "widgets/common/textautogeneratetextlineedit.h"
 #include "widgets/common/textautogeneratetextlineeditattachmentwidget.h"
+#include "widgets/common/textautogeneratetextsendbutton.h"
 #include "widgets/common/textautogeneratetextthinkinglevelcombobox.h"
+#include "widgets/common/textautogeneratetoolhandlers.h"
 #include "widgets/toolswidget/textautogeneratetoolswidget.h"
 #include <KLocalizedString>
 #include <QFileDialog>
 #include <QHBoxLayout>
+#include <QPainter>
 #include <QToolButton>
 #include <TextSpeechToText/SpeechToTextToolButtonWidget>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace TextAutoGenerateText;
+namespace
+{
+constexpr int frameMargin = 6;
+constexpr int framePadding = 8;
+constexpr qreal frameRadius = 14;
+
+TextAutoGenerateToolsWidget *createToolsWidget(TextAutoGenerateManager *manager, TextAutoGenerateTextLineEditWidget *parent)
+{
+    if (manager) {
+        // Must be defined before the tools widget connects to the MCP servers used by default
+        TextAutoGenerateToolHandlers::addLineEdit(manager, parent);
+    }
+    return new TextAutoGenerateToolsWidget(manager, parent);
+}
+}
 TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoGenerateText::TextAutoGenerateManager *manager, QWidget *parent)
     : QWidget{parent}
     , mTextAutoGenerateTextLineEdit(new TextAutoGenerateTextLineEdit(this))
-    , mTextAutoGenerateToolsWidget(new TextAutoGenerateToolsWidget(manager, this))
+    , mTextAutoGenerateToolsWidget(createToolsWidget(manager, this))
     , mTextLineEditAttachmentWidget(new TextAutoGenerateTextLineEditAttachmentWidget(this))
-    , mSendMessage(new QToolButton(this))
+    , mButtonsWidget(new QWidget(this))
+    , mSendMessage(new TextAutoGenerateTextSendButton(this))
     , mAttachFile(new QToolButton(this))
-    , mConfigureTools(new QToolButton(this))
     , mThinkingLevel(new TextAutoGenerateTextThinkingLevelComboBox(this))
     , mSpeechToTextButton(new TextSpeechToText::SpeechToTextToolButtonWidget(this))
     , mManager(manager)
 {
     auto topLayout = new QVBoxLayout(this);
     topLayout->setObjectName(u"topLayout"_s);
-    topLayout->setContentsMargins(QMargins{});
-    topLayout->setSpacing(0);
+    const int margin = frameMargin + framePadding;
+    topLayout->setContentsMargins(margin, margin, margin, margin);
 
     mTextLineEditAttachmentWidget->setObjectName(u"mTextLineEditAttachmentWidget"_s);
     topLayout->addWidget(mTextLineEditAttachmentWidget);
 
-    mTextAutoGenerateToolsWidget->setObjectName(u"mTextAutoGenerateToolsWidget"_s);
-    topLayout->addWidget(mTextAutoGenerateToolsWidget);
-    mTextAutoGenerateToolsWidget->setVisible(false);
+    mTextAutoGenerateTextLineEdit->setObjectName(u"mTextAutoGenerateTextLineEdit"_s);
+    mTextAutoGenerateTextLineEdit->setFrameShape(QFrame::NoFrame);
+    // The frame draws the background
+    mTextAutoGenerateTextLineEdit->viewport()->setAutoFillBackground(false);
+    mTextAutoGenerateTextLineEdit->installEventFilter(this);
+    topLayout->addWidget(mTextAutoGenerateTextLineEdit, 0, Qt::AlignTop);
 
-    auto mainLayout = new QHBoxLayout;
+    auto bottomLayout = new QHBoxLayout;
+    bottomLayout->setObjectName(u"bottomLayout"_s);
+    bottomLayout->setContentsMargins(QMargins{});
+    topLayout->addLayout(bottomLayout);
+
+    mButtonsWidget->setObjectName(u"mButtonsWidget"_s);
+    bottomLayout->addWidget(mButtonsWidget, 1);
+    auto mainLayout = new QHBoxLayout(mButtonsWidget);
     mainLayout->setObjectName(u"mainLayout"_s);
     mainLayout->setContentsMargins(QMargins{});
-    mainLayout->setSpacing(0);
-    topLayout->addLayout(mainLayout);
 
     mAttachFile->setObjectName(u"mAttachFile"_s);
     mAttachFile->setToolTip(i18nc("@info:tooltip", "Attach File"));
-    mainLayout->addWidget(mAttachFile, 0, Qt::AlignTop);
+    mainLayout->addWidget(mAttachFile);
     mAttachFile->setIcon(QIcon::fromTheme(u"mail-attachment-symbolic"_s));
     mAttachFile->setAutoRaise(true);
 
@@ -81,19 +107,11 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
         }
     });
 
-    mTextAutoGenerateTextLineEdit->setObjectName(u"mTextAutoGenerateTextLineEdit"_s);
-    mainLayout->addWidget(mTextAutoGenerateTextLineEdit, 0, Qt::AlignTop);
-    mTextAutoGenerateTextLineEdit->setProperty("_breeze_borders_sides", QVariant::fromValue(QFlags{Qt::TopEdge}));
-
-    mSpeechToTextButton->setObjectName(u"mSpeechToTextButton"_s);
-    mainLayout->addWidget(mSpeechToTextButton, 0, Qt::AlignTop);
-    mSpeechToTextButton->setVisible(TextAutogenerateTextGlobalConfig::self()->enableSpeechToText());
-    connect(mSpeechToTextButton, &TextSpeechToText::SpeechToTextToolButtonWidget::textAvailable, this, [this](const QString &text) {
-        mTextAutoGenerateTextLineEdit->insertPlainText(text);
-    });
+    mTextAutoGenerateToolsWidget->setObjectName(u"mTextAutoGenerateToolsWidget"_s);
+    mainLayout->addWidget(mTextAutoGenerateToolsWidget);
 
     mThinkingLevel->setObjectName(u"mThinkingLevel"_s);
-    mainLayout->addWidget(mThinkingLevel, 0, Qt::AlignTop);
+    mainLayout->addWidget(mThinkingLevel);
     mThinkingLevel->setThinkingLevels({});
     connect(mThinkingLevel, &TextAutoGenerateTextThinkingLevelComboBox::activated, this, [this]() {
         if (auto *plugin = mManager->textAutoGeneratePlugin()) {
@@ -101,40 +119,30 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
         }
     });
 
+    mainLayout->addStretch(1);
+
+    mSpeechToTextButton->setObjectName(u"mSpeechToTextButton"_s);
+    // Not in mButtonsWidget: recording can be stopped during an answer
+    bottomLayout->addWidget(mSpeechToTextButton);
+    mSpeechToTextButton->setVisible(TextAutogenerateTextGlobalConfig::self()->enableSpeechToText());
+    connect(mSpeechToTextButton, &TextSpeechToText::SpeechToTextToolButtonWidget::textAvailable, this, [this](const QString &text) {
+        mTextAutoGenerateTextLineEdit->insertPlainText(text);
+    });
+
     mSendMessage->setObjectName(u"mSendMessage"_s);
-    mainLayout->addWidget(mSendMessage, 0, Qt::AlignTop);
-    mSendMessage->setToolTip(i18nc("@info:tooltip", "Send"));
-    mSendMessage->setIcon(QIcon::fromTheme(u"document-send"_s));
-    mSendMessage->setAutoRaise(true);
+    bottomLayout->addWidget(mSendMessage);
 
-    connect(mTextAutoGenerateTextLineEdit, &TextAutoGenerateTextLineEdit::sendMessage, this, [this](const QString &msg) {
-        const QString str = msg.trimmed();
-        mSendMessage->setEnabled(!str.isEmpty());
-        if (!str.isEmpty()) {
-            Q_EMIT editingFinished(str,
-                                   mUuid,
-                                   mTextAutoGenerateToolsWidget->generateListOfActiveTools(),
-                                   mTextLineEditAttachmentWidget->attachmentElementInfoList());
-            clearLineEdit();
-        }
-    });
-    mSendMessage->setEnabled(false);
-
-    connect(mTextAutoGenerateTextLineEdit, &TextAutoGenerateTextLineEdit::textChanged, this, [this]() {
-        mSendMessage->setEnabled(!mTextAutoGenerateTextLineEdit->document()->isEmpty());
-    });
-
+    connect(mTextAutoGenerateTextLineEdit, &TextAutoGenerateTextLineEdit::sendMessage, this, &TextAutoGenerateTextLineEditWidget::sendMessage);
+    connect(mTextAutoGenerateTextLineEdit, &TextAutoGenerateTextLineEdit::textChanged, this, &TextAutoGenerateTextLineEditWidget::updateSendButton);
     connect(mSendMessage, &QToolButton::clicked, this, [this]() {
-        const QString str = mTextAutoGenerateTextLineEdit->text().trimmed();
-        if (str.isEmpty()) {
-            return;
+        mTextAutoGenerateTextLineEdit->setFocus();
+        if (mInProgress) {
+            mManager->cancelRequest(displayedChatId());
+        } else {
+            sendMessage();
         }
-        Q_EMIT editingFinished(str,
-                               mUuid,
-                               mTextAutoGenerateToolsWidget->generateListOfActiveTools(),
-                               mTextLineEditAttachmentWidget->attachmentElementInfoList());
-        clearLineEdit();
     });
+    updateSendButton();
     connect(mTextAutoGenerateTextLineEdit, &TextAutoGenerateTextLineEdit::keyPressed, this, &TextAutoGenerateTextLineEditWidget::keyPressed);
     if (mManager) {
         connect(mManager, &TextAutoGenerateText::TextAutoGenerateManager::showArchiveChanged, this, &TextAutoGenerateTextLineEditWidget::updateEnableState);
@@ -158,17 +166,8 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
         connect(mManager, &TextAutoGenerateManager::discussionListIsEmpty, this, [this](bool state) {
             setEnabled(!state);
         });
+        updateInProgress();
     }
-
-    mConfigureTools->setObjectName(u"mConfigureTools"_s);
-    mConfigureTools->setToolTip(i18nc("@info:tooltip", "Allow to select tools"));
-    mainLayout->addWidget(mConfigureTools, 0, Qt::AlignTop);
-    mConfigureTools->setIcon(QIcon::fromTheme(u"settings-configure"_s));
-    mConfigureTools->setAutoRaise(true);
-    mConfigureTools->setCheckable(true);
-    connect(mConfigureTools, &QToolButton::clicked, this, [this]() {
-        mTextAutoGenerateToolsWidget->setVisible(mConfigureTools->isChecked());
-    });
 }
 
 TextAutoGenerateTextLineEditWidget::~TextAutoGenerateTextLineEditWidget() = default;
@@ -178,14 +177,89 @@ void TextAutoGenerateTextLineEditWidget::updateAttachmentButton(bool state)
     mAttachFile->setEnabled(state);
 }
 
+QByteArray TextAutoGenerateTextLineEditWidget::displayedChatId() const
+{
+    return mChatId.isEmpty() ? mManager->currentChatId() : mChatId;
+}
+
+void TextAutoGenerateTextLineEditWidget::updateInProgress()
+{
+    const QByteArray chatId = displayedChatId();
+    mInProgress = !chatId.isEmpty() && mManager->chatInProgress(chatId);
+    if (mInProgress) {
+        // Otherwise disabling them can move the focus to the stop button
+        moveFocusToEditor(mTextLineEditAttachmentWidget);
+        moveFocusToEditor(mButtonsWidget);
+    }
+    // The next message can be typed during the answer, and the send button stops it
+    mTextLineEditAttachmentWidget->setEnabled(!mInProgress);
+    mButtonsWidget->setEnabled(!mInProgress);
+    updateSendButton();
+}
+
+void TextAutoGenerateTextLineEditWidget::moveFocusToEditor(const QWidget *from)
+{
+    const QWidget *focused = window()->focusWidget();
+    if (focused && (focused == from || from->isAncestorOf(focused))) {
+        mTextAutoGenerateTextLineEdit->setFocus();
+    }
+}
+
 void TextAutoGenerateTextLineEditWidget::updateEnableState()
 {
+    updateInProgress();
     // A widget bound to a given chat (quick ask) doesn't depend on the main window state
-    if (!mChatId.isEmpty()) {
-        setEnabled(!mManager->chatInProgress(mChatId));
+    setEnabled(!mChatId.isEmpty() || (!mManager->showArchived() && !mManager->textAutoGenerateChatsModel()->isEmpty()));
+}
+
+void TextAutoGenerateTextLineEditWidget::updateSendButton()
+{
+    mSendMessage->setMode(mInProgress ? TextAutoGenerateTextSendButton::Mode::Stop : TextAutoGenerateTextSendButton::Mode::Send);
+    const bool enabled = mInProgress || !mTextAutoGenerateTextLineEdit->text().trimmed().isEmpty();
+    if (!enabled) {
+        moveFocusToEditor(mSendMessage);
+    }
+    mSendMessage->setEnabled(enabled);
+}
+
+void TextAutoGenerateTextLineEditWidget::sendMessage()
+{
+    if (mInProgress) {
         return;
     }
-    setEnabled(!mManager->showArchived() && !mManager->chatInProgress(mManager->currentChatId()) && !mManager->textAutoGenerateChatsModel()->isEmpty());
+    const QString str = mTextAutoGenerateTextLineEdit->text().trimmed();
+    if (str.isEmpty()) {
+        return;
+    }
+    // The selected tools are kept for models which support them
+    const QList<QByteArray> tools = hasToolsSupport() ? mTextAutoGenerateToolsWidget->generateListOfActiveTools() : QList<QByteArray>{};
+    Q_EMIT editingFinished(str, mUuid, tools, mTextLineEditAttachmentWidget->attachmentElementInfoList());
+    clearLineEdit();
+}
+
+bool TextAutoGenerateTextLineEditWidget::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == mTextAutoGenerateTextLineEdit && (event->type() == QEvent::FocusIn || event->type() == QEvent::FocusOut)) {
+        update();
+    }
+    return QWidget::eventFilter(watched, event);
+}
+
+void TextAutoGenerateTextLineEditWidget::paintEvent([[maybe_unused]] QPaintEvent *event)
+{
+    QPainter painter(this);
+    painter.setRenderHint(QPainter::Antialiasing);
+    const bool focused = mTextAutoGenerateTextLineEdit->hasFocus();
+    QColor borderColor = palette().color(focused ? QPalette::Highlight : QPalette::Text);
+    if (!focused) {
+        borderColor.setAlpha(70);
+    }
+    const int penWidth = focused ? 2 : 1;
+    painter.setPen(QPen(borderColor, penWidth));
+    painter.setBrush(palette().base());
+    // The pen is centered on the outline
+    const qreal margin = frameMargin + penWidth / 2.0;
+    painter.drawRoundedRect(QRectF(rect()).adjusted(margin, margin, -margin, -margin), frameRadius, frameRadius);
 }
 
 void TextAutoGenerateTextLineEditWidget::clearLineEdit()
@@ -231,7 +305,6 @@ void TextAutoGenerateTextLineEditWidget::setChatId(const QByteArray &newChatId)
 void TextAutoGenerateTextLineEditWidget::setActivatedTools(const QList<QByteArray> &lst)
 {
     mTextAutoGenerateToolsWidget->setActivatedTools(lst);
-    mConfigureTools->setChecked(mTextAutoGenerateToolsWidget->isVisible());
 }
 
 void TextAutoGenerateTextLineEditWidget::setDefaultActivatedTools()
@@ -256,15 +329,16 @@ void TextAutoGenerateTextLineEditWidget::prepareMessage(const QString &str, cons
     }
 }
 
+bool TextAutoGenerateTextLineEditWidget::hasToolsSupport() const
+{
+    const auto *plugin = mManager ? mManager->textAutoGeneratePlugin() : nullptr;
+    return plugin && plugin->hasToolsSupport();
+}
+
 void TextAutoGenerateTextLineEditWidget::slotCurrentModelChanged()
 {
     const auto *plugin = mManager->textAutoGeneratePlugin();
-    const bool hasToolsSupport = plugin && plugin->hasToolsSupport();
-    mConfigureTools->setEnabled(hasToolsSupport);
-    if (!hasToolsSupport) {
-        mConfigureTools->setChecked(false);
-        mTextAutoGenerateToolsWidget->setHidden(true);
-    }
+    mTextAutoGenerateToolsWidget->setEnabled(hasToolsSupport());
     updateAttachmentButton(plugin && (plugin->hasVisionSupport() || plugin->hasOcrSupport() || plugin->hasAudioSupport()));
     updateThinkingLevels();
 }

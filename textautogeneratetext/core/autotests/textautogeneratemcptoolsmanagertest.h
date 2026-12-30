@@ -19,6 +19,11 @@ private Q_SLOTS:
     void shouldReplaceToolNames();
     void shouldConnectAndListTools();
     void shouldReportErrorForInvalidServer();
+    void shouldReportErrorWhenToolsCannotBeListed();
+    void shouldKeepToolsWhenRefreshFails_data();
+    void shouldKeepToolsWhenRefreshFails();
+    void shouldDeleteFailedClientWhenRetrying();
+    void shouldStopModifiedServerBeforeRestartingIt();
     void shouldDisconnectWhenServerIsDisabled();
     void shouldRefreshToolsWhenListChanged();
     void shouldFilterAllowedTools();

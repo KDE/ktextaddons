@@ -80,6 +80,7 @@ TextAutoGenerateQuickAskHeaderWidget::TextAutoGenerateQuickAskHeaderWidget(TextA
         connect(clearButton, &QToolButton::clicked, this, [this]() {
             if (!mChatId.isEmpty()) {
                 if (auto messageModel = mManager->messagesModelFromChatId(mChatId); messageModel) {
+                    mManager->cancelRequest(mChatId);
                     messageModel->resetConversation();
                 }
             }

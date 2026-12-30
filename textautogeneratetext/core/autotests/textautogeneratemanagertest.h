@@ -25,4 +25,10 @@ private Q_SLOTS:
     void shouldReturnIdentifierOfNewChat();
     void shouldNotCreateChatWhenHistoryIsKeptEmpty();
     void shouldCancelAnswerInProgress();
+    void shouldCancelAnswerOfRemovedMessage();
+    void shouldCancelAllAnswersInProgress();
+    void shouldStayInProgressUntilLastAnswer_data();
+    void shouldStayInProgressUntilLastAnswer();
+    void shouldNotDuplicateAnswerInProgress();
+    void shouldUpdateCodeBlockLinksOfDuplicatedMessage();
 };

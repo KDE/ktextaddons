@@ -5,6 +5,8 @@
 */
 #include "textautogeneratequickaskheaderwidgettest.h"
 
+#include "core/models/textautogeneratemessagesmodel.h"
+#include "core/textautogeneratemanager.h"
 #include "widgets/common/textautogeneratetextmodelcombobox.h"
 #include "widgets/quickask/textautogeneratequickaskheaderwidget.h"
 #include <QHBoxLayout>
@@ -69,6 +71,26 @@ void TextAutoGenerateQuickAskHeaderWidgetTest::shouldEmitConfigureRequested()
     auto toolButton = w.findChild<QToolButton *>(u"configureButton"_s);
     QTest::mouseClick(toolButton, Qt::LeftButton);
     QCOMPARE(spy.count(), 1);
+}
+
+void TextAutoGenerateQuickAskHeaderWidgetTest::shouldCancelAnswerWhenClearing()
+{
+    // GIVEN
+    TextAutoGenerateText::TextAutoGenerateManager manager;
+    const QByteArray chatId = manager.createEphemeralChat();
+    TextAutoGenerateText::TextAutoGenerateMessage message;
+    message.setUuid("answer"_ba);
+    manager.addMessage(chatId, message);
+    manager.changeInProgress(chatId, message.uuid(), true);
+    TextAutoGenerateText::TextAutoGenerateQuickAskHeaderWidget w(&manager);
+    w.setChatId(chatId);
+
+    // WHEN
+    w.findChild<QToolButton *>(u"clearButton"_s)->click();
+
+    // THEN
+    QVERIFY(!manager.chatInProgress(chatId));
+    QVERIFY(manager.messagesModelFromChatId(chatId)->messages().isEmpty());
 }
 
 #include "moc_textautogeneratequickaskheaderwidgettest.cpp"
