@@ -4,7 +4,6 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "quicksearchbar.h"
-#include <KLineEditEventHandler>
 #include <KLocalizedString>
 #include <QHBoxLayout>
 #include <QLineEdit>
@@ -25,7 +24,6 @@ QuickSearchBar::QuickSearchBar(QWidget *parent)
     mainLayout->addWidget(mSearchLineEdit);
     const auto shortcut = QKeySequence(Qt::CTRL | Qt::Key_Slash);
     mSearchLineEdit->setPlaceholderText(i18nc("@info:placeholder", "Search… (%1)", shortcut.toString(QKeySequence::NativeText)));
-    KLineEditEventHandler::catchReturnKey(mSearchLineEdit);
     mSearchLineEdit->setClearButtonEnabled(true);
     connect(mSearchLineEdit, &QLineEdit::textChanged, this, [this](const QString &str) {
         const bool searchTextIsEmpty = str.isEmpty();
