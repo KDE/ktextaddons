@@ -40,6 +40,9 @@ public:
     bool isReady = false;
     // Running tool calls by message uuid
     QHash<QByteArray, QPointer<TextAutoGenerateToolCallJob>> toolCallJobs;
+    // Requests waiting for MCP servers by message uuid. The id identifies the last request of a message
+    QHash<QByteArray, int> waitingRequests;
+    int lastWaitingRequestId = 0;
     TextAutoGenerateManager *const manager;
     TextAutoGenerateText::TextAutoGenerateTextInstance *const instance;
 };
@@ -149,9 +152,18 @@ void TextAutoGenerateTextPlugin::initializeProgress(const SendToAssistantInfo &i
     answerInfo.setInstanceName(d->instance->displayName());
     answerInfo.setTools(info.tools);
     d->manager->updateMessageInfo(info.chatId, info.messageUuid, answerInfo);
+    // This request replaces the one which is waiting for the same message
+    d->waitingRequests.remove(info.messageUuid);
     // Tools of MCP servers must be loaded before sending request
     if (const QList<QByteArray> mcpServers = TextAutoGenerateMcpToolsManager::serverIdentifiers(info.tools); !mcpServers.isEmpty()) {
-        d->manager->textAutoGenerateMcpToolsManager()->prepareServers(mcpServers, this, [this, info]() {
+        const int requestId = ++d->lastWaitingRequestId;
+        d->waitingRequests.insert(info.messageUuid, requestId);
+        d->manager->textAutoGenerateMcpToolsManager()->prepareServers(mcpServers, this, [this, info, requestId]() {
+            // Canceled, or replaced by another request for the same message
+            if (d->waitingRequests.value(info.messageUuid) != requestId) {
+                return;
+            }
+            d->waitingRequests.remove(info.messageUuid);
             sendToAssistant(info);
         });
         return;
@@ -366,6 +378,7 @@ void TextAutoGenerateTextPlugin::cancelToolCalls(const QByteArray &uuid)
 
 void TextAutoGenerateTextPlugin::clear()
 {
+    d->waitingRequests.clear();
     cancelToolCalls({});
     // cancel() emits finished() synchronously and its handler modifies mConnections:
     // take the connections and disconnect them before cancelling.
@@ -387,6 +400,7 @@ void TextAutoGenerateTextPlugin::cancelRequest(const QByteArray &uuid)
     if (uuid.isEmpty()) {
         clear();
     } else {
+        d->waitingRequests.remove(uuid);
         cancelToolCalls(uuid);
         QList<TextAutoGenerateText::TextAutoGenerateReply *> replies;
         for (auto it = mConnections.cbegin(), end = mConnections.cend(); it != end; ++it) {

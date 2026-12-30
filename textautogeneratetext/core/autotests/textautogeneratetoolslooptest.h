@@ -18,4 +18,7 @@ private Q_SLOTS:
     void shouldSendToolResultsToLLM();
     void shouldSendToolResultsInOllamaFormat();
     void shouldStopAfterTooManyToolCalls();
+    void shouldNotSendRequestCanceledWhileConnecting();
+    void shouldNotSendRequestReplacedWhileConnecting_data();
+    void shouldNotSendRequestReplacedWhileConnecting();
 };
