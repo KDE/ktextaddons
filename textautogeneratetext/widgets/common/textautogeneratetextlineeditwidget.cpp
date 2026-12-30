@@ -92,13 +92,23 @@ TextAutoGenerateTextLineEditWidget::TextAutoGenerateTextLineEditWidget(TextAutoG
         const bool hasOcrSupport = plugin->hasOcrSupport();
         const bool hasAudioSupport = plugin->hasAudioSupport();
         QStringList filterFiles;
+        QStringList filters;
         if (hasVisionSupport || hasOcrSupport) {
-            filterFiles << i18n("Image file %1", u"(*.png *.xpm *.jpg *.gif)"_s); // TODO add more
+            const QString filterType = u"*.png *.xpm *.jpg *.gif"_s;
+            filterFiles << i18n("Image file %1", u"(%1)"_s.arg(filterType)); // TODO add more
+            filters << filterType;
         }
         if (hasAudioSupport) {
-            filterFiles << i18n("Audio file %1", u"(*.mp4 *.avi)"_s); // TODO add more
+            const QString filterType = u"*.mp3 *.wav *.ogg *.flac *.m4a"_s;
+            filterFiles << i18n("Audio file %1", u"(%1)"_s.arg(filterType)); // TODO add more
+            filters << filterType;
         }
-        filterFiles << i18n("Text file %1", u"(*.txt *.md)"_s); // TODO add more
+        const QString filterType = u"*.txt *.md"_s;
+        filterFiles << i18n("Text file %1", u"(%1)"_s.arg(filterType)); // TODO add more
+        filters << filterType;
+        if (filters.count() > 1) {
+            filterFiles.prepend(i18n("All supported files %1", u"(%1)"_s.arg(filters.join(u' '))));
+        }
         const QStringList fileNames = QFileDialog::getOpenFileNames(this, i18nc("@title:window", "Select File"), {}, filterFiles.join(u";;"_s));
         if (!fileNames.isEmpty()) {
             for (const auto &f : fileNames) {
