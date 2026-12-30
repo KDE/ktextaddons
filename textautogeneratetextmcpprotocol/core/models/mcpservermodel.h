@@ -30,6 +30,7 @@ public:
         ServerType,
         IconName,
         Icon,
+        ConfigModule,
     };
     /*!
      * Constructs a new McpServerModel object.

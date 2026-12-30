@@ -69,6 +69,8 @@ QVariant McpServerModel::data(const QModelIndex &index, int role) const
         return server.iconName();
     case MCPServerRoles::Icon:
         return server.icon();
+    case MCPServerRoles::ConfigModule:
+        return server.configModule();
     default:
         break;
     }
