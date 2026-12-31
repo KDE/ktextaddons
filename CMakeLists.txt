@@ -166,6 +166,7 @@ find_package(
         ItemViews
         IconThemes
         Notifications
+        KCMUtils
 )
 
 option(BUILD_KIO_SUPPORT "Build with KIO support" ON)
