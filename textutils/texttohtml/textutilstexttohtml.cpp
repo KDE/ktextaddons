@@ -476,6 +476,57 @@ QString TextUtilsTextToHtmlHelper::highlightedText()
     return QString();
 }
 
+// Returns false for the characters which need escaping or whitespace handling, and
+// for those which can start a URL, a phone number or a highlighted text, or are the
+// '@' of an email address.
+static bool isPlainChar(QChar ch)
+{
+    switch (ch.unicode()) {
+    case u' ':
+    case u'\t':
+    case u'\n':
+    case u'&':
+    case u'"':
+    case u'<':
+    case u'>':
+    // see atUrl()
+    case u'f':
+    case u'h':
+    case u'i':
+    case u'm':
+    case u'n':
+    case u's':
+    case u't':
+    case u'v':
+    case u'w':
+    case u'x':
+    // see getEmailAddress()
+    case u'@':
+    // see getPhoneNumber()
+    case u'0':
+    case u'+':
+    // see highlightedText()
+    case u'*':
+    case u'_':
+    case u'/':
+    case u'-':
+        return false;
+    default:
+        return true;
+    }
+}
+
+// Returns true if the character at pos can be copied as is to the result.
+static bool isPlainCharAt(QStringView text, qsizetype pos)
+{
+    const QChar ch = text.at(pos);
+    if (isPlainChar(ch)) {
+        return true;
+    }
+    // atUrl() rejects a scheme inside a word
+    return ch >= u'a' && ch <= u'z' && pos > 0 && text.at(pos - 1).isLetterOrNumber();
+}
+
 QString TextUtilsTextToHtml::convertToHtml(const QString &plainText, const TextUtilsTextToHtml::Options &flags, int maxUrlLen, int maxAddressLen)
 {
     TextUtilsTextToHtmlHelper helper(plainText, 0, maxUrlLen, maxAddressLen);
@@ -492,6 +543,16 @@ QString TextUtilsTextToHtml::convertToHtml(const QString &plainText, const TextU
 
     for (helper.mPos = 0, x = 0; helper.mPos < text.length(); ++helper.mPos, ++x) {
         const QChar ch = text.at(helper.mPos);
+        if (isPlainCharAt(text, helper.mPos)) {
+            const int start = helper.mPos;
+            while (helper.mPos + 1 < text.length() && isPlainCharAt(text, helper.mPos + 1)) {
+                ++helper.mPos;
+            }
+            result += text.sliced(start, helper.mPos - start + 1);
+            x += helper.mPos - start;
+            startOfLine = false;
+            continue;
+        }
         if (flags & PreserveSpaces) {
             if (ch == QLatin1Char(' ')) {
                 if (helper.mPos + 1 < text.length()) {
