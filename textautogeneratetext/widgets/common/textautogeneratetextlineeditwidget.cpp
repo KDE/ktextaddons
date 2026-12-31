@@ -251,6 +251,19 @@ void TextAutoGenerateTextLineEditWidget::sendMessage()
     clearLineEdit();
 }
 
+void TextAutoGenerateTextLineEditWidget::sendPrompt(const QString &prompt)
+{
+    if (mInProgress || !isEnabled()) {
+        return;
+    }
+    const QString str = prompt.trimmed();
+    if (str.isEmpty()) {
+        return;
+    }
+    const QList<QByteArray> tools = hasToolsSupport() ? activatedTools() : QList<QByteArray>{};
+    Q_EMIT editingFinished(str, {}, tools, {});
+}
+
 bool TextAutoGenerateTextLineEditWidget::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == mTextAutoGenerateTextLineEdit && (event->type() == QEvent::FocusIn || event->type() == QEvent::FocusOut)) {

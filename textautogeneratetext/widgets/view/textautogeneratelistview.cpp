@@ -348,6 +348,9 @@ void TextAutoGenerateListView::setModel(QAbstractItemModel *newModel)
         connect(newModel, &QAbstractItemModel::rowsAboutToBeInserted, this, &TextAutoGenerateListView::checkIfAtBottom);
         connect(newModel, &QAbstractItemModel::rowsAboutToBeRemoved, this, &TextAutoGenerateListView::checkIfAtBottom);
         connect(newModel, &QAbstractItemModel::modelAboutToBeReset, this, &TextAutoGenerateListView::checkIfAtBottom);
+        connect(newModel, &QAbstractItemModel::rowsInserted, this, &TextAutoGenerateListView::slotModelContentChanged);
+        connect(newModel, &QAbstractItemModel::rowsRemoved, this, &TextAutoGenerateListView::slotModelContentChanged);
+        connect(newModel, &QAbstractItemModel::modelReset, this, &TextAutoGenerateListView::slotModelContentChanged);
         // Connect to rangeChanged rather than rowsInserted/rowsRemoved/modelReset.
         // This way it also catches the case of an item changing height (e.g. after async image loading)
         connect(verticalScrollBar(), &QScrollBar::rangeChanged, this, &TextAutoGenerateListView::maybeScrollToBottom, Qt::UniqueConnection);
@@ -376,6 +379,12 @@ void TextAutoGenerateListView::setModel(QAbstractItemModel *newModel)
                 &TextAutoGenerateListView::updateNextPreviousButtons);
         scrollToBottom();
     }
+    slotModelContentChanged();
+}
+
+void TextAutoGenerateListView::slotModelContentChanged()
+{
+    Q_EMIT modelEmptyChanged(model() && model()->rowCount() == 0);
 }
 
 void TextAutoGenerateListView::slotRefreshMessage(const QByteArray &currentIdentifier, const QByteArray &previousIdentifier, int index)

@@ -48,6 +48,12 @@ public:
 
     void prepareMessage(const QString &str, const QStringList &attachments, const QList<QByteArray> &tools);
 
+    /*!
+     * Sends \a prompt with the activated tools, without changing the text being typed.
+     * Nothing is sent when the widget is disabled or an answer is in progress.
+     */
+    void sendPrompt(const QString &prompt);
+
 protected:
     void paintEvent(QPaintEvent *event) override;
     [[nodiscard]] bool eventFilter(QObject *watched, QEvent *event) override;

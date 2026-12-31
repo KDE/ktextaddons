@@ -50,6 +50,11 @@ Q_SIGNALS:
                                 const QList<QByteArray> &tools,
                                 const QList<TextAutoGenerateText::TextAutoGenerateAttachmentUtils::AttachmentElementInfo> &attachmentInfoLis);
     void updateNextPreviousButtons(bool nextEnabled, bool previousEnabled);
+    /*!
+     * Emitted when the model or its number of messages changes.
+     * \a empty is false when there is no model.
+     */
+    void modelEmptyChanged(bool empty);
 
 private:
     TEXTAUTOGENERATETEXT_NO_EXPORT void handleMouseEvent(QMouseEvent *event) override;
@@ -68,6 +73,7 @@ private:
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotForkRequested(const QModelIndex &index);
     TEXTAUTOGENERATETEXT_NO_EXPORT void slotShowToolExchangeDetails(const QModelIndex &index, int toolIndex);
     TEXTAUTOGENERATETEXT_NO_EXPORT void updateCurrentModel();
+    TEXTAUTOGENERATETEXT_NO_EXPORT void slotModelContentChanged();
     [[nodiscard]] TEXTAUTOGENERATETEXT_NO_EXPORT QByteArray displayedChatId() const;
     QByteArray mMessageIdBeingEdited;
     QByteArray mChatId;

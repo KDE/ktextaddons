@@ -54,6 +54,10 @@ TextAutoGenerateQuickAskViewWidget::TextAutoGenerateQuickAskViewWidget(TextAutoG
             &TextAutoGenerateResultWidget::refreshAnswerRequested,
             this,
             &TextAutoGenerateQuickAskViewWidget::refreshAnswerRequested);
+    connect(mTextAutoGenerateResultWidget,
+            &TextAutoGenerateResultWidget::sendPrompt,
+            mTextAutoGenerateTextLineWidget,
+            &TextAutoGenerateTextLineEditWidget::sendPrompt);
 
     if (mManager) {
         connect(mManager, &TextAutoGenerateText::TextAutoGenerateManager::pluginsInitializedDone, this, [this]() {
