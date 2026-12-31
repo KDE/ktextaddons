@@ -305,7 +305,7 @@ QString TextUtilsTextToHtmlHelper::getUrl(bool *badurl)
             }
         }
         url.reserve(mMaxUrlLen); // avoid allocs
-        int start = mPos;
+        const int start = mPos;
         bool previousCharIsSpace = false;
         bool previousCharIsADoubleQuote = false;
         bool previousIsAnAnchor = false;
