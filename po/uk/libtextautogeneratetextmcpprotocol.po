@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 21:45+0000\n"
+"POT-Creation-Date: 2026-12-30 20:26+0000\n"
 "PO-Revision-Date: 2026-12-12 13:49+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -21,6 +21,12 @@ msgstr ""
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
 msgid "Initialize request timed out."
+msgstr "Перевищено час очікування на відповідь щодо запиту ініціалізації"
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:535
+#, fuzzy, kde-format
+#| msgid "Initialize request timed out."
+msgid "Request timed out."
 msgstr "Перевищено час очікування на відповідь щодо запиту ініціалізації"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
@@ -39,24 +45,61 @@ msgstr "Неможливо запустити клієнт."
 msgid "Unsupported protocol version: %1"
 msgstr "Непідтримувана версія протоколу: %1"
 
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1363
+#, kde-format
+msgid "Server asked for input too many times."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1541
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1731
+#, fuzzy, kde-format
+#| msgid "Invalid server settings."
+msgid "Invalid task result."
+msgstr "Некоректні параметри сервера."
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1585
+#, kde-format
+msgid "Task completed without result."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1589
+#, kde-format
+msgid "Task failed."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1592
+#, kde-format
+msgid "Task was cancelled."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1662
+#, kde-format
+msgid "Task expired."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1686
+#, kde-format
+msgid "Input requested by server was not provided."
+msgstr ""
+
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
 msgid "Server does not support protocol version %1."
 msgstr "На сервері не передбачено підтримки версії протоколу %1."
 
-#: core/client/mcpserver.cpp:115
+#: core/client/mcpserver.cpp:117
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSE"
 msgstr "SSE"
 
-#: core/client/mcpserver.cpp:117
+#: core/client/mcpserver.cpp:119
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Standard IO"
 msgstr "Стандартне введення-виведення"
 
-#: core/client/mcpserver.cpp:119
+#: core/client/mcpserver.cpp:121
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Streamable HTTP"

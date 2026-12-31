@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 21:45+0000\n"
+"POT-Creation-Date: 2026-12-30 21:33+0000\n"
 "PO-Revision-Date: 2026-09-30 21:14+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -94,7 +94,6 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:64
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:243
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Error"
@@ -124,7 +123,7 @@ msgstr ""
 msgid "Error: impossible to call tool \"%1\"."
 msgstr ""
 
-#: core/mcp/textautogeneratemcptoolsmanager.cpp:109
+#: core/mcp/textautogeneratemcptoolsmanager.cpp:110
 #, kde-format
 msgid "Server is invalid or disabled."
 msgstr ""
@@ -281,12 +280,12 @@ msgstr ""
 "Du är en AI-följeslagare. Var hjälpsam, professionell och artig. Ge inte "
 "felaktig information."
 
-#: core/textautogeneratetextplugin.cpp:416
+#: core/textautogeneratetextplugin.cpp:430
 #, kde-format
 msgid "Local"
 msgstr "Lokal"
 
-#: core/textautogeneratetextplugin.cpp:418
+#: core/textautogeneratetextplugin.cpp:432
 #, kde-format
 msgid "Network"
 msgstr "Nätverk"
@@ -808,7 +807,7 @@ msgid "Please enter model name as \"name:tag\""
 msgstr "Ange modellnamn som \"namn:etikett\""
 
 #: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:50
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:582
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:591
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel"
@@ -3691,50 +3690,44 @@ msgid "Enter a message"
 msgstr "Skriv in ett meddelande"
 
 #: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:83
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:569
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:578
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Remove"
 msgstr "Ta bort"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:55
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:81
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Attach File"
 msgstr "Bifoga fil"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:70
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:98
 #, kde-format
 msgid "Image file %1"
 msgstr "Bildfil %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:73
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:103
 #, kde-format
 msgid "Audio file %1"
 msgstr "Ljudfil %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:75
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:107
 #, kde-format
 msgid "Text file %1"
 msgstr "Textfil %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:76
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:110
+#, fuzzy, kde-format
+#| msgid "Audio file %1"
+msgid "All supported files %1"
+msgstr "Ljudfil %1"
+
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:112
 #, kde-format
 msgctxt "@title:window"
 msgid "Select File"
 msgstr "Välj fil"
-
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:106
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Send"
-msgstr "Skicka"
-
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:164
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Allow to select tools"
-msgstr "Tillåt val av verktyg"
 
 #: widgets/common/textautogeneratetextopenfilejob.cpp:78
 #, kde-format
@@ -3746,6 +3739,19 @@ msgstr "Omöjligt att öppna %1"
 msgctxt "@title:window"
 msgid "Error Opening File"
 msgstr "Fel när filen skulle öppnas"
+
+#: widgets/common/textautogeneratetextsendbutton.cpp:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Send"
+msgstr "Skicka"
+
+#: widgets/common/textautogeneratetextsendbutton.cpp:43
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:583
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Stop"
+msgstr "Stoppa"
 
 #: widgets/common/textautogeneratetextthinkinglevelcombobox.cpp:15
 #, kde-format
@@ -3910,6 +3916,14 @@ msgctxt "@info:tooltip"
 msgid "Add Instance…"
 msgstr "Lägg till instans…"
 
+#: widgets/mcp/textautogenerateconfiguremcpserversdialog.cpp:22
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Configure LMStudio"
+msgctxt "@title:window"
+msgid "Configure MCP Servers"
+msgstr "Anpassa LMStudio"
+
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:21
 #, kde-format
 msgctxt "@title:window"
@@ -4017,7 +4031,7 @@ msgid "Enable this server to load the list of its tools."
 msgstr ""
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:225
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:283
 #, fuzzy, kde-format
 #| msgctxt "@info:placeholder"
 #| msgid "No tag selected"
@@ -4025,26 +4039,26 @@ msgid "Not connected"
 msgstr "Ingen etikett markerad"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:228
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:286
 #, kde-format
 msgid "Connecting…"
 msgstr ""
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:239
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:291
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip"
 #| msgid "Show internal tools…"
 msgid "Loading tools…"
 msgstr "Visa interna verktyg…"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:23
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:22
 #, kde-format
 msgid "The MCP server \"%1\" wants to run the tool \"%2\"."
 msgstr ""
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:24
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:21
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:23
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:20
 #, fuzzy, kde-format
 #| msgctxt "@label:textbox"
 #| msgid "Arguments:"
@@ -4053,29 +4067,29 @@ msgid ""
 "%1"
 msgstr "Argument:"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:42
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:26
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:41
 #, fuzzy, kde-format
 #| msgid "Plugins Tool:"
 msgctxt "@title:window"
 msgid "Run Tool"
 msgstr "Insticksprogramverktyg:"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:22
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:21
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
 msgstr ""
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:29
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
 #, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Server"
 msgstr ""
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:30
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:23
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:29
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:22
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
@@ -4668,39 +4682,80 @@ msgctxt "@title:window"
 msgid "Search"
 msgstr "Sök"
 
-#: widgets/textautogeneratewidget.cpp:136
+#: widgets/textautogeneratewidget.cpp:132
 #, kde-format
 msgid "No plugin found."
 msgstr "Inga insticksprogram hittades."
 
-#: widgets/textautogeneratewidget.cpp:262
+#: widgets/textautogeneratewidget.cpp:248
 #, kde-format
 msgid "Error reported: %1"
 msgstr "Fel rapporterat: %1"
 
-#: widgets/textautogeneratewidget.cpp:262
+#: widgets/textautogeneratewidget.cpp:248
 #, kde-format
 msgctxt "@title:window"
 msgid "Error"
 msgstr "Fel"
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:294
+#, fuzzy, kde-format
+#| msgid "No plugin found."
+msgid "No tools found"
+msgstr "Inga insticksprogram hittades."
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:294
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Allow to select tools"
+msgid "No allowed tools"
+msgstr "Tillåt val av verktyg"
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:298
+#, kde-format
+msgid "1 tool"
+msgid_plural "%1 tools"
+msgstr[0] ""
+msgstr[1] ""
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:305
+#, kde-format
+msgid "%2 of 1 tool"
+msgid_plural "%2 of %1 tools"
+msgstr[0] ""
+msgstr[1] ""
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:313
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Error"
+msgctxt "@info:status"
+msgid "Error"
+msgstr "Fel"
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:459
+#, kde-format
+msgctxt "Name of MCP server (status)"
+msgid "%1 (%2)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:29
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:38
 #, kde-format
 msgid "The tool \"%1\" wants to modify data on your computer."
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
@@ -4736,57 +4791,40 @@ msgctxt "@item:inlistbox tool category"
 msgid "Other"
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:72
 #, kde-format
-msgctxt "@label:textbox"
-msgid "Tools:"
-msgstr "Verktyg:"
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:53
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Tools provided by plugins"
+msgctxt "@action:inmenu"
+msgid "No MCP Server Enabled"
 msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:76
 #, fuzzy, kde-format
-#| msgid "No plugin found."
-msgid "No tools found"
-msgstr "Inga insticksprogram hittades."
+#| msgctxt "@action:button"
+#| msgid "Configure…"
+msgctxt "@action:inmenu"
+msgid "Configure MCP Servers…"
+msgstr "Anpassa…"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Allow to select tools"
-msgid "No allowed tools"
-msgstr "Tillåt val av verktyg"
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:236
-#, kde-format
-msgid "1 tool"
-msgid_plural "%1 tools"
-msgstr[0] ""
-msgstr[1] ""
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:246
-#, kde-format
-msgid "Tools of MCP server \"%1\" (%2)"
-msgstr ""
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, kde-format
-msgctxt "@action:button"
-msgid "Local Tools (%1)"
-msgstr ""
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:154
 #, fuzzy, kde-format
 #| msgid "Tools"
 msgctxt "@action:button"
 msgid "Local Tools"
 msgstr "Verktyg"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:154
+#, kde-format
+msgctxt "@action:button"
+msgid "Local Tools (%1)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:155
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Tools provided by plugins"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:156
 #, fuzzy, kde-format
 #| msgctxt "@label:textbox"
 #| msgid "Tools:"
@@ -4794,44 +4832,62 @@ msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "Verktyg:"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:565
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:165
+#, kde-format
+msgctxt "@action:button"
+msgid "MCP"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:165
+#, kde-format
+msgctxt "@action:button"
+msgid "MCP (%1)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:166
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Tools provided by MCP servers"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:167
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "MCP servers:"
+msgstr ""
+
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Edit…"
 msgstr "Redigera…"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Stop"
-msgstr "Stoppa"
-
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:583
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Speak"
 msgstr "Läs upp"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:578
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:587
 #: widgets/view/textautogeneratedelegateutils.cpp:71
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Copy"
 msgstr "Kopiera"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:586
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:595
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh"
 msgstr "Uppdatera"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:590
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:599
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Fork"
 msgstr "Dela upp"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:726
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:735
 #, kde-format
 msgid "Block Code copied."
 msgstr "Kodblock kopierat."
@@ -5029,6 +5085,14 @@ msgstr[1] ""
 #, kde-format
 msgid "No result yet."
 msgstr ""
+
+#~ msgctxt "@info:tooltip"
+#~ msgid "Allow to select tools"
+#~ msgstr "Tillåt val av verktyg"
+
+#~ msgctxt "@label:textbox"
+#~ msgid "Tools:"
+#~ msgstr "Verktyg:"
 
 #~ msgctxt "@title"
 #~ msgid "Copy Block Code"

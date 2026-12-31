@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 21:45+0000\n"
+"POT-Creation-Date: 2026-12-30 20:26+0000\n"
 "PO-Revision-Date: 2026-05-05 07:05\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -23,6 +23,12 @@ msgstr ""
 msgid "Initialize request timed out."
 msgstr "初始化请求超时。"
 
+#: core/client/mcpprotocolclientprotocolmanager.cpp:535
+#, fuzzy, kde-format
+#| msgid "Initialize request timed out."
+msgid "Request timed out."
+msgstr "初始化请求超时。"
+
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
 msgid "Invalid server settings."
@@ -39,24 +45,61 @@ msgstr "无法启动客户端。"
 msgid "Unsupported protocol version: %1"
 msgstr "不支持的协议版本：%1"
 
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1363
+#, kde-format
+msgid "Server asked for input too many times."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1541
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1731
+#, fuzzy, kde-format
+#| msgid "Invalid server settings."
+msgid "Invalid task result."
+msgstr "无效的服务器设置。"
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1585
+#, kde-format
+msgid "Task completed without result."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1589
+#, kde-format
+msgid "Task failed."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1592
+#, kde-format
+msgid "Task was cancelled."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1662
+#, kde-format
+msgid "Task expired."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1686
+#, kde-format
+msgid "Input requested by server was not provided."
+msgstr ""
+
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
 msgid "Server does not support protocol version %1."
 msgstr "服务器不支持协议版本 %1。"
 
-#: core/client/mcpserver.cpp:115
+#: core/client/mcpserver.cpp:117
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSE"
 msgstr "SSE"
 
-#: core/client/mcpserver.cpp:117
+#: core/client/mcpserver.cpp:119
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Standard IO"
 msgstr "Standard IO"
 
-#: core/client/mcpserver.cpp:119
+#: core/client/mcpserver.cpp:121
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Streamable HTTP"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:04+0000\n"
+"POT-Creation-Date: 2026-12-31 00:58+0000\n"
 "PO-Revision-Date: 2026-01-01 11:49+0100\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -70,12 +70,12 @@ msgctxt "@title:window"
 msgid "Save File"
 msgstr "Zapisz plik"
 
-#: misc/savefileutils.cpp:73
+#: misc/savefileutils.cpp:69
 #, kde-format
 msgid "Source file no longer exists"
 msgstr ""
 
-#: misc/savefileutils.cpp:73 misc/savefileutils.cpp:79
+#: misc/savefileutils.cpp:69 misc/savefileutils.cpp:79
 #: misc/savefileutils.cpp:84
 #, kde-format
 msgctxt "@title:window"
@@ -157,19 +157,19 @@ msgctxt "@info:tooltip"
 msgid "Configure"
 msgstr "Ustawienia"
 
-#: quicksearchbar/quicksearchbar.cpp:27
+#: quicksearchbar/quicksearchbar.cpp:26
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search… (%1)"
 msgstr "Poszukaj… (%1)"
 
-#: quicksearchbar/quicksearchbar.cpp:40
+#: quicksearchbar/quicksearchbar.cpp:38
 #, kde-format
 msgctxt "Find and go to the next search match"
 msgid "Next"
 msgstr "Następne"
 
-#: quicksearchbar/quicksearchbar.cpp:49
+#: quicksearchbar/quicksearchbar.cpp:47
 #, kde-format
 msgctxt "Find and go to the previous search match"
 msgid "Previous"

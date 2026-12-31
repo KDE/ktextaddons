@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 21:45+0000\n"
+"POT-Creation-Date: 2026-12-30 20:26+0000\n"
 "PO-Revision-Date: 2026-12-12 11:11+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -22,6 +22,12 @@ msgstr ""
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
 msgid "Initialize request timed out."
+msgstr "S'ha exhaurit el temps d'espera de la petició inicial."
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:535
+#, fuzzy, kde-format
+#| msgid "Initialize request timed out."
+msgid "Request timed out."
 msgstr "S'ha exhaurit el temps d'espera de la petició inicial."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
@@ -40,24 +46,61 @@ msgstr "Impossible iniciar el client."
 msgid "Unsupported protocol version: %1"
 msgstr "Versió no admesa del protocol: %1"
 
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1363
+#, kde-format
+msgid "Server asked for input too many times."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1541
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1731
+#, fuzzy, kde-format
+#| msgid "Invalid server settings."
+msgid "Invalid task result."
+msgstr "Configuració no vàlida del servidor."
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1585
+#, kde-format
+msgid "Task completed without result."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1589
+#, kde-format
+msgid "Task failed."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1592
+#, kde-format
+msgid "Task was cancelled."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1662
+#, kde-format
+msgid "Task expired."
+msgstr ""
+
+#: core/client/mcpprotocolclientprotocolmanager.cpp:1686
+#, kde-format
+msgid "Input requested by server was not provided."
+msgstr ""
+
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
 msgid "Server does not support protocol version %1."
 msgstr "El servidor no admet la versió %1 del protocol."
 
-#: core/client/mcpserver.cpp:115
+#: core/client/mcpserver.cpp:117
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "SSE"
 msgstr "SSE"
 
-#: core/client/mcpserver.cpp:117
+#: core/client/mcpserver.cpp:119
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Standard IO"
 msgstr "E/S estàndard"
 
-#: core/client/mcpserver.cpp:119
+#: core/client/mcpserver.cpp:121
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Streamable HTTP"

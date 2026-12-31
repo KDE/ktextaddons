@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextaddonswidgets\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:04+0000\n"
+"POT-Creation-Date: 2026-12-31 00:58+0000\n"
 "PO-Revision-Date: 2026-09-14 20:10+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -67,12 +67,12 @@ msgctxt "@title:window"
 msgid "Save File"
 msgstr "Uložiť súbor"
 
-#: misc/savefileutils.cpp:73
+#: misc/savefileutils.cpp:69
 #, kde-format
 msgid "Source file no longer exists"
 msgstr "Zdrojový súbor už neexistuje"
 
-#: misc/savefileutils.cpp:73 misc/savefileutils.cpp:79
+#: misc/savefileutils.cpp:69 misc/savefileutils.cpp:79
 #: misc/savefileutils.cpp:84
 #, kde-format
 msgctxt "@title:window"
@@ -150,19 +150,19 @@ msgctxt "@info:tooltip"
 msgid "Configure"
 msgstr "Nastaviť"
 
-#: quicksearchbar/quicksearchbar.cpp:27
+#: quicksearchbar/quicksearchbar.cpp:26
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search… (%1)"
 msgstr "Hľadať… (%1)"
 
-#: quicksearchbar/quicksearchbar.cpp:40
+#: quicksearchbar/quicksearchbar.cpp:38
 #, kde-format
 msgctxt "Find and go to the next search match"
 msgid "Next"
 msgstr "Ďalej"
 
-#: quicksearchbar/quicksearchbar.cpp:49
+#: quicksearchbar/quicksearchbar.cpp:47
 #, kde-format
 msgctxt "Find and go to the previous search match"
 msgid "Previous"

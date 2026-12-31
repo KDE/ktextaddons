@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 21:45+0000\n"
+"POT-Creation-Date: 2026-12-30 21:33+0000\n"
 "PO-Revision-Date: 2026-12-24 20:34+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -97,7 +97,6 @@ msgstr ""
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:64
 #: core/mcp/textautogeneratemcptoolcalljob.cpp:187
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:190
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:243
 #, kde-format
 msgid "Error: %1"
 msgstr "Грешка: %1"
@@ -125,7 +124,7 @@ msgstr "Потребителят отказа изпълнението на ин
 msgid "Error: impossible to call tool \"%1\"."
 msgstr "Грешка: невъзможно извикване на инструмент „%1“."
 
-#: core/mcp/textautogeneratemcptoolsmanager.cpp:109
+#: core/mcp/textautogeneratemcptoolsmanager.cpp:110
 #, kde-format
 msgid "Server is invalid or disabled."
 msgstr "Сървърът е невалиден или изключен."
@@ -280,12 +279,12 @@ msgstr ""
 "Вие сте асистент с изкуствен интелект. Бъдете полезен, професионален и "
 "учтив. Не давайте неточна информация."
 
-#: core/textautogeneratetextplugin.cpp:416
+#: core/textautogeneratetextplugin.cpp:430
 #, kde-format
 msgid "Local"
 msgstr "Локално"
 
-#: core/textautogeneratetextplugin.cpp:418
+#: core/textautogeneratetextplugin.cpp:432
 #, kde-format
 msgid "Network"
 msgstr "Мрежа"
@@ -804,7 +803,7 @@ msgid "Please enter model name as \"name:tag\""
 msgstr "Моля, въведете името на модела като \"име:етикет\""
 
 #: plugins/ollama/modelsmanager/ollamamodeldownloadprogresswidget.cpp:50
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:582
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:591
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel"
@@ -3833,50 +3832,44 @@ msgid "Enter a message"
 msgstr "Въведете съобщение"
 
 #: widgets/common/textautogeneratetextlineeditattachmentclickablewidget.cpp:83
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:569
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:578
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Remove"
 msgstr "Премахване"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:55
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:81
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Attach File"
 msgstr "Прикачване на файл"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:70
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:98
 #, kde-format
 msgid "Image file %1"
 msgstr "Файл с изображение %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:73
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:103
 #, kde-format
 msgid "Audio file %1"
 msgstr "Файл с аудио %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:75
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:107
 #, kde-format
 msgid "Text file %1"
 msgstr "Текстов файл %1"
 
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:76
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:110
+#, fuzzy, kde-format
+#| msgid "Audio file %1"
+msgid "All supported files %1"
+msgstr "Файл с аудио %1"
+
+#: widgets/common/textautogeneratetextlineeditwidget.cpp:112
 #, kde-format
 msgctxt "@title:window"
 msgid "Select File"
 msgstr "Избиране на файл"
-
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:106
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Send"
-msgstr "Изпращане"
-
-#: widgets/common/textautogeneratetextlineeditwidget.cpp:164
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Allow to select tools"
-msgstr "Разрешаване на избиране на инструменти"
 
 #: widgets/common/textautogeneratetextopenfilejob.cpp:78
 #, kde-format
@@ -3888,6 +3881,19 @@ msgstr "Невъзможно е да се отвори %1"
 msgctxt "@title:window"
 msgid "Error Opening File"
 msgstr "Грешка при отваряне на файла"
+
+#: widgets/common/textautogeneratetextsendbutton.cpp:39
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Send"
+msgstr "Изпращане"
+
+#: widgets/common/textautogeneratetextsendbutton.cpp:43
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:583
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Stop"
+msgstr "Спиране"
 
 #: widgets/common/textautogeneratetextthinkinglevelcombobox.cpp:15
 #, kde-format
@@ -4049,6 +4055,14 @@ msgctxt "@info:tooltip"
 msgid "Add Instance…"
 msgstr "Добавяне на екземпляр…"
 
+#: widgets/mcp/textautogenerateconfiguremcpserversdialog.cpp:22
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Configure LMStudio"
+msgctxt "@title:window"
+msgid "Configure MCP Servers"
+msgstr "Конфигуриране на LMStudio"
+
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:21
 #, kde-format
 msgctxt "@title:window"
@@ -4148,30 +4162,30 @@ msgid "Enable this server to load the list of its tools."
 msgstr "Разрешаване на този сървър за зареждане на списъка с инструментите му."
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:177
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:225
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:283
 #, kde-format
 msgid "Not connected"
 msgstr "Няма връзка"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:180
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:228
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:286
 #, kde-format
 msgid "Connecting…"
 msgstr "Свързване…"
 
 #: widgets/mcp/textautogeneratemcpservertoolswidget.cpp:186
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:239
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:291
 #, kde-format
 msgid "Loading tools…"
 msgstr "Зареждане на инструменти…"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:23
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:22
 #, kde-format
 msgid "The MCP server \"%1\" wants to run the tool \"%2\"."
 msgstr "MCP сървърът \"%1\" иска да стартира инструмента \"%2\"."
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:24
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:21
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:23
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:20
 #, kde-format
 msgid ""
 "Arguments:\n"
@@ -4180,28 +4194,28 @@ msgstr ""
 "Аргументи:\n"
 "%1"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:42
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:26
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:41
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Tool"
 msgstr "Стартиране на инструмента"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:22
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:27
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:21
 #, kde-format
 msgctxt "@action:button"
 msgid "Allow"
 msgstr "Разрешаване"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:29
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:28
 #, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Server"
 msgstr "Винаги да се позволява този сървър"
 
-#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:30
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:23
+#: widgets/mcp/textautogeneratemcptoolconfirmation.cpp:29
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:22
 #, kde-format
 msgctxt "@action:button"
 msgid "Deny"
@@ -4775,39 +4789,79 @@ msgctxt "@title:window"
 msgid "Search"
 msgstr "Търсене"
 
-#: widgets/textautogeneratewidget.cpp:136
+#: widgets/textautogeneratewidget.cpp:132
 #, kde-format
 msgid "No plugin found."
 msgstr "Не е намерен плъгин."
 
-#: widgets/textautogeneratewidget.cpp:262
+#: widgets/textautogeneratewidget.cpp:248
 #, kde-format
 msgid "Error reported: %1"
 msgstr "Докладвана е грешка: %1"
 
-#: widgets/textautogeneratewidget.cpp:262
+#: widgets/textautogeneratewidget.cpp:248
 #, kde-format
 msgctxt "@title:window"
 msgid "Error"
 msgstr "Грешка"
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:27
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:294
+#, kde-format
+msgid "No tools found"
+msgstr "Няма намерени инструменти"
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:294
+#, kde-format
+msgid "No allowed tools"
+msgstr "Няма разрешени инструменти"
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:298
+#, kde-format
+msgid "1 tool"
+msgid_plural "%1 tools"
+msgstr[0] "1 инструмент"
+msgstr[1] "%1 инструмента"
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:305
+#, fuzzy, kde-format
+#| msgid "1 tool"
+#| msgid_plural "%1 tools"
+msgid "%2 of 1 tool"
+msgid_plural "%2 of %1 tools"
+msgstr[0] "1 инструмент"
+msgstr[1] "%1 инструмента"
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:313
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Error"
+msgctxt "@info:status"
+msgid "Error"
+msgstr "Грешка"
+
+#: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:459
+#, kde-format
+msgctxt "Name of MCP server (status)"
+msgid "%1 (%2)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
 #, kde-format
 msgid "The tool \"%1\" wants to run a command on your computer."
 msgstr "Инструментът „%1“ иска да изпълни команда на вашия компютър."
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:30
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:29
 #, kde-format
 msgctxt "@title:window"
 msgid "Run Command"
 msgstr "Изпълняване на команда"
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:39
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:38
 #, kde-format
 msgid "The tool \"%1\" wants to modify data on your computer."
 msgstr "Инструментът „%1“ иска да промени данни на вашия компютър."
 
-#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:44
+#: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Always Allow This Tool"
@@ -4843,96 +4897,103 @@ msgctxt "@item:inlistbox tool category"
 msgid "Other"
 msgstr "Други"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:40
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:72
 #, kde-format
-msgctxt "@label:textbox"
-msgid "Tools:"
-msgstr "Инструменти:"
+msgctxt "@action:inmenu"
+msgid "No MCP Server Enabled"
+msgstr ""
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:53
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Tools provided by plugins"
-msgstr "Инструменти, предоставени от приставки"
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:76
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Configure…"
+msgctxt "@action:inmenu"
+msgid "Configure MCP Servers…"
+msgstr "Конфигуриране…"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
-#, kde-format
-msgid "No tools found"
-msgstr "Няма намерени инструменти"
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:234
-#, kde-format
-msgid "No allowed tools"
-msgstr "Няма разрешени инструменти"
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:236
-#, kde-format
-msgid "1 tool"
-msgid_plural "%1 tools"
-msgstr[0] "1 инструмент"
-msgstr[1] "%1 инструмента"
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:246
-#, kde-format
-msgid "Tools of MCP server \"%1\" (%2)"
-msgstr "Инструменти на MCP сървър \"%1\" (%2)"
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
-#, kde-format
-msgctxt "@action:button"
-msgid "Local Tools (%1)"
-msgstr "Локални инструменти (%1)"
-
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:321
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:154
 #, kde-format
 msgctxt "@action:button"
 msgid "Local Tools"
 msgstr "Локални инструменти"
 
-#: widgets/toolswidget/textautogeneratetoolswidget.cpp:329
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:154
+#, kde-format
+msgctxt "@action:button"
+msgid "Local Tools (%1)"
+msgstr "Локални инструменти (%1)"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:155
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Tools provided by plugins"
+msgstr "Инструменти, предоставени от приставки"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:156
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools:"
 msgstr "Инструменти:"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:565
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:165
+#, kde-format
+msgctxt "@action:button"
+msgid "MCP"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:165
+#, kde-format
+msgctxt "@action:button"
+msgid "MCP (%1)"
+msgstr ""
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:166
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Tools provided by plugins"
+msgctxt "@info:tooltip"
+msgid "Tools provided by MCP servers"
+msgstr "Инструменти, предоставени от приставки"
+
+#: widgets/toolswidget/textautogeneratetoolswidget.cpp:167
+#, fuzzy, kde-format
+#| msgid "MCP server: %1"
+msgctxt "@info:tooltip"
+msgid "MCP servers:"
+msgstr "MCP сървър: %1"
+
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Edit…"
 msgstr "Редактиране…"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Stop"
-msgstr "Спиране"
-
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:583
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Speak"
 msgstr "Изговаряне"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:578
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:587
 #: widgets/view/textautogeneratedelegateutils.cpp:71
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Copy"
 msgstr "Копиране"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:586
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:595
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh"
 msgstr "Обновяване"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:590
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:599
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Fork"
 msgstr "Форк"
 
-#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:726
+#: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:735
 #, kde-format
 msgid "Block Code copied."
 msgstr "Блок кодът е копиран."
@@ -5126,8 +5187,13 @@ msgstr[1] "Резултат (%1 символа):"
 msgid "No result yet."
 msgstr "Все още няма резултат."
 
-#~ msgid "Calling tool \"%1\": %2"
-#~ msgstr "Извикване на инструмент „%1“: %2"
+#~ msgctxt "@info:tooltip"
+#~ msgid "Allow to select tools"
+#~ msgstr "Разрешаване на избиране на инструменти"
 
-#~ msgid "Calling tool \"%1\"…"
-#~ msgstr "Извикване на инструмент „%1“…"
+#~ msgctxt "@label:textbox"
+#~ msgid "Tools:"
+#~ msgstr "Инструменти:"
+
+#~ msgid "Tools of MCP server \"%1\" (%2)"
+#~ msgstr "Инструменти на MCP сървър \"%1\" (%2)"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-16 01:04+0000\n"
+"POT-Creation-Date: 2026-12-31 00:58+0000\n"
 "PO-Revision-Date: 2026-08-23 06:44+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -70,12 +70,12 @@ msgctxt "@title:window"
 msgid "Save File"
 msgstr "ფაილის შენახვა"
 
-#: misc/savefileutils.cpp:73
+#: misc/savefileutils.cpp:69
 #, kde-format
 msgid "Source file no longer exists"
 msgstr "წყარო ფაილი აღარ არსებობს"
 
-#: misc/savefileutils.cpp:73 misc/savefileutils.cpp:79
+#: misc/savefileutils.cpp:69 misc/savefileutils.cpp:79
 #: misc/savefileutils.cpp:84
 #, kde-format
 msgctxt "@title:window"
@@ -152,19 +152,19 @@ msgctxt "@info:tooltip"
 msgid "Configure"
 msgstr "მორგება"
 
-#: quicksearchbar/quicksearchbar.cpp:27
+#: quicksearchbar/quicksearchbar.cpp:26
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search… (%1)"
 msgstr "ძებნა… (%1)"
 
-#: quicksearchbar/quicksearchbar.cpp:40
+#: quicksearchbar/quicksearchbar.cpp:38
 #, kde-format
 msgctxt "Find and go to the next search match"
 msgid "Next"
 msgstr "შემდეგი"
 
-#: quicksearchbar/quicksearchbar.cpp:49
+#: quicksearchbar/quicksearchbar.cpp:47
 #, kde-format
 msgctxt "Find and go to the previous search match"
 msgid "Previous"
