@@ -83,6 +83,7 @@ protected:
 private:
     TEXTAUTOGENERATETEXTMCPPROTOCOLWIDGETS_NO_EXPORT void slotEditMcpServer(const QModelIndex &index);
     TEXTAUTOGENERATETEXTMCPPROTOCOLWIDGETS_NO_EXPORT void slotExportMcpServer(const QModelIndex &index);
+    TEXTAUTOGENERATETEXTMCPPROTOCOLWIDGETS_NO_EXPORT void slotConfigureServer(const QString &configPath);
     McpServerSortFilterProxyModel *const mSortFilterProxyModel;
     bool mConfigureToolsSupported = false;
 };

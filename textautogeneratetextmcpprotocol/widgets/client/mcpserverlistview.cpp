@@ -51,6 +51,11 @@ void McpServerListView::slotEditMcpServer(const QModelIndex &index)
     }
 }
 
+void McpServerListView::slotConfigureServer(const QString &configPath)
+{
+    // TODO
+}
+
 void McpServerListView::slotExportMcpServer(const QModelIndex &index)
 {
     if (const QByteArray uuid = index.data(TextAutoGenerateTextMcpProtocolCore::McpServerModel::Identifier).toByteArray(); uuid.isEmpty()) {
@@ -98,6 +103,16 @@ void McpServerListView::contextMenuEvent(QContextMenuEvent *event)
             slotExportMcpServer(index);
         });
         menu.addAction(exportAction);
+
+        if (const QString configModulePath = index.data(TextAutoGenerateTextMcpProtocolCore::McpServerModel::ConfigModule).toString();
+            configModulePath.isEmpty()) {
+            menu.addSeparator();
+            auto configureServerAction = new QAction(QIcon::fromTheme(u"configure"_s), i18nc("@action", "Configure Server…"), &menu);
+            connect(configureServerAction, &QAction::triggered, this, [configModulePath, this]() {
+                slotConfigureServer(configModulePath);
+            });
+            menu.addAction(configureServerAction);
+        }
 
         menu.addSeparator();
         auto removeAction = new QAction(QIcon::fromTheme(u"list-remove"_s), i18nc("@action", "Remove Server"), &menu);
