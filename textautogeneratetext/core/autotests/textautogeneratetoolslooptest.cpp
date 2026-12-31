@@ -21,7 +21,7 @@
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
 #include <algorithm>
 using namespace Qt::Literals::StringLiterals;
-QTEST_GUILESS_MAIN(TextAutoGenerateToolsLoopTest)
+QTEST_MAIN(TextAutoGenerateToolsLoopTest)
 
 namespace
 {

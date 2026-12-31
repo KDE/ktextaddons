@@ -15,7 +15,7 @@
 
 using namespace Qt::Literals::StringLiterals;
 
-QTEST_GUILESS_MAIN(TextAutoGenerateManagerTest)
+QTEST_MAIN(TextAutoGenerateManagerTest)
 
 TextAutoGenerateManagerTest::TextAutoGenerateManagerTest(QObject *parent)
     : QObject{parent}

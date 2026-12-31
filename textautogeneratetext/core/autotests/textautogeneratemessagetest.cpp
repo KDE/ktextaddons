@@ -12,7 +12,7 @@
 #include <QJsonObject>
 #include <QTest>
 using namespace Qt::Literals::StringLiterals;
-QTEST_GUILESS_MAIN(TextAutoGenerateMessageTest)
+QTEST_MAIN(TextAutoGenerateMessageTest)
 TextAutoGenerateMessageTest::TextAutoGenerateMessageTest(QObject *parent)
     : QObject{parent}
 {

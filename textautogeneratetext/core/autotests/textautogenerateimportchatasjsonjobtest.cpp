@@ -15,7 +15,7 @@
 
 using namespace Qt::Literals::StringLiterals;
 
-QTEST_GUILESS_MAIN(TextAutoGenerateImportChatAsJsonJobTest)
+QTEST_MAIN(TextAutoGenerateImportChatAsJsonJobTest)
 
 TextAutoGenerateImportChatAsJsonJobTest::TextAutoGenerateImportChatAsJsonJobTest(QObject *parent)
     : QObject{parent}

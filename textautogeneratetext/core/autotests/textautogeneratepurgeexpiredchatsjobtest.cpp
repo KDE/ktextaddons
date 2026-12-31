@@ -11,7 +11,7 @@
 #include <QStandardPaths>
 #include <QTest>
 #include <TextAutoGenerateText/TextAutoGenerateMessage>
-QTEST_GUILESS_MAIN(TextAutoGeneratePurgeExpiredChatsJobTest)
+QTEST_MAIN(TextAutoGeneratePurgeExpiredChatsJobTest)
 
 using namespace Qt::Literals::StringLiterals;
 

@@ -11,7 +11,7 @@
 
 using namespace Qt::Literals::StringLiterals;
 
-QTEST_GUILESS_MAIN(TextAutoGenerateBlockCMarkSupportTest)
+QTEST_MAIN(TextAutoGenerateBlockCMarkSupportTest)
 
 TextAutoGenerateBlockCMarkSupportTest::TextAutoGenerateBlockCMarkSupportTest(QObject *parent)
     : QObject{parent}

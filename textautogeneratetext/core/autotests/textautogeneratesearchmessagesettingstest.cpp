@@ -9,7 +9,7 @@
 #include "core/textautogeneratesearchmessagesettings.h"
 #include <QSignalSpy>
 #include <QTest>
-QTEST_GUILESS_MAIN(TextAutoGenerateSearchMessageSettingsTest)
+QTEST_MAIN(TextAutoGenerateSearchMessageSettingsTest)
 using namespace Qt::Literals::StringLiterals;
 TextAutoGenerateSearchMessageSettingsTest::TextAutoGenerateSearchMessageSettingsTest(QObject *parent)
     : QObject{parent}

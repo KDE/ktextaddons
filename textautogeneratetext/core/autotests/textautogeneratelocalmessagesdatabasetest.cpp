@@ -15,7 +15,7 @@
 #include <QStandardPaths>
 #include <QTest>
 
-QTEST_GUILESS_MAIN(TextAutoGenerateLocalMessagesDatabaseTest)
+QTEST_MAIN(TextAutoGenerateLocalMessagesDatabaseTest)
 
 using namespace Qt::Literals::StringLiterals;
 static QByteArray chatId()
