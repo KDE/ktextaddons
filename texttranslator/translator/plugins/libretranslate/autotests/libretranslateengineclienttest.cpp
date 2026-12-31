@@ -8,6 +8,7 @@
 
 #include "../libretranslateengineclient.h"
 #include "../libretranslateengineutil.h"
+#include "../libretranslatelanguagesjob.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
 #include <QStandardPaths>
@@ -36,6 +37,10 @@ void LibreTranslateEngineClientTest::shouldHaveDefaultValues()
     QVERIFY(!client.supportedFromLanguages().isEmpty());
     QVERIFY(!client.supportedToLanguages().isEmpty());
     QVERIFY(client.hasConfigurationDialog());
+    // Don't read the api key from the real wallet
+    plugin.reset();
+    // LSAN reports a request still running at exit as a leak
+    QTRY_VERIFY(client.findChildren<LibreTranslateLanguagesJob *>().isEmpty());
 }
 
 #include "moc_libretranslateengineclienttest.cpp"
