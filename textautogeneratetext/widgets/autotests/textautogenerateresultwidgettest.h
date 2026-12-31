@@ -19,4 +19,6 @@ private Q_SLOTS:
     void shouldHaveDefaultValues();
     void shouldShowDefaultPromptsWhenChatIsEmpty();
     void shouldEmitSendPrompt();
+    void shouldRefreshDefaultPrompts();
+    void shouldChangeDefaultPromptsWhenOpeningNewChat();
 };

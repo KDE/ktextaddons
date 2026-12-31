@@ -55,6 +55,10 @@ Q_SIGNALS:
      * \a empty is false when there is no model.
      */
     void modelEmptyChanged(bool empty);
+    /*!
+     * Emitted when the view shows another chat, after modelEmptyChanged().
+     */
+    void displayedChatChanged();
 
 private:
     TEXTAUTOGENERATETEXT_NO_EXPORT void handleMouseEvent(QMouseEvent *event) override;

@@ -269,6 +269,7 @@ void TextAutoGenerateListView::updateCurrentModel()
     mCurrentModel = mManager->messagesModelFromChatId(currentChatId);
     setModel(mCurrentModel);
     static_cast<TextAutoGenerateListViewDelegate *>(mDelegate)->setInProgress(mManager->chatInProgress(currentChatId));
+    Q_EMIT displayedChatChanged();
 }
 
 void TextAutoGenerateListView::setSearchText(const QString &str)
