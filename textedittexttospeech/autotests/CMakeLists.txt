@@ -5,11 +5,14 @@ macro(add_textedit_texttospeech_unittest _source)
     ecm_add_test(${_source} ${_name}.h TEST_NAME ${_name}
         NAME_PREFIX "texttospeech-"
         LINK_LIBRARIES Qt::Test KF6::TextEditTextToSpeech Qt::Widgets Qt::TextToSpeech KF6::WidgetsAddons
+        ${ARGN}
     )
 endmacro()
 
 #add_textedit_texttospeech_unittest( texttospeechwidgettest.cpp)
-add_textedit_texttospeech_unittest( texttospeechconfigwidgettest.cpp)
+add_textedit_texttospeech_unittest( texttospeechconfigwidgettest.cpp
+    ENVIRONMENT "LSAN_OPTIONS=suppressions=${CMAKE_SOURCE_DIR}/sanitizers.supp"
+)
 add_textedit_texttospeech_unittest( texttospeechactionstest.cpp)
 add_textedit_texttospeech_unittest( texttospeechsliderwidgettest.cpp)
 add_textedit_texttospeech_unittest( texttospeechutiltest.cpp)
