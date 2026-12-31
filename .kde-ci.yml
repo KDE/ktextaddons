@@ -31,4 +31,5 @@ Options:
   allow-failing-tests-on: ['Windows', 'FreeBSD']
   tests-run-in-parallel: True
   enable-lsan: True
+  enable-ubsan: true
   run-installed-library-check-on: ['Linux', 'FreeBSD'] #TODO: fix windows and re-enable @all
