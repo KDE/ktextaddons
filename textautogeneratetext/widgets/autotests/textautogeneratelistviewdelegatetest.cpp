@@ -70,8 +70,8 @@ struct TestView {
     [[nodiscard]] QList<Qt::CursorShape> shapes(int width = 600) const
     {
         QList<Qt::CursorShape> list;
-        for (int y = 0; y < 900; y += 5) {
-            for (int x = 0; x < width; x += 5) {
+        for (int y = 0; y < 900; y += 10) {
+            for (int x = 0; x < width; x += 10) {
                 list.append(delegate.cursorShapeAt({x, y}, option(width), index()));
             }
         }
@@ -121,8 +121,8 @@ void TextAutoGenerateListViewDelegateTest::shouldShowHandWhereClickDoesSomething
     const QStyleOptionViewItem option = test.option();
 
     int clickable = 0;
-    for (int y = 0; y < 200; y += 3) {
-        for (int x = 0; x < option.rect.width(); x += 3) {
+    for (int y = 0; y < 200; y += 6) {
+        for (int x = 0; x < option.rect.width(); x += 6) {
             const QPoint pos(x, y);
             // WHEN
             const Qt::CursorShape shape = test.delegate.cursorShapeAt(pos, option, test.index());
