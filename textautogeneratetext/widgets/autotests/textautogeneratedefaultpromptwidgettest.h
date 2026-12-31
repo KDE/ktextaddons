@@ -16,4 +16,10 @@ public:
 
 private Q_SLOTS:
     void shouldHaveDefaultValues();
+    void shouldAddPrompts();
+    void shouldIgnoreInvalidPrompts_data();
+    void shouldIgnoreInvalidPrompts();
+    void shouldEmitSendPrompt_data();
+    void shouldEmitSendPrompt();
+    void shouldEmitRefreshListPrompts();
 };
