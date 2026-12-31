@@ -336,7 +336,6 @@ target_link_libraries(
         KF6::TextCustomEditor
         KF6::KIOWidgets
         KF6::IconWidgets
-        KF6::KCMUtils
 )
 
 if(TARGET Qt6::TextToSpeech)

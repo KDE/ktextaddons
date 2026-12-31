@@ -8,8 +8,10 @@
 #include "client/mcpserversortfilterproxymodel.h"
 #include "models/mcpservermodel.h"
 #include "textautogeneratetextmcpprotocol_widgets_debug.h"
+#include <KCMultiDialog>
 #include <KLocalizedString>
 #include <KMessageBox>
+#include <KPluginMetaData>
 #include <QAction>
 #include <QContextMenuEvent>
 #include <QIcon>
@@ -53,7 +55,14 @@ void McpServerListView::slotEditMcpServer(const QModelIndex &index)
 
 void McpServerListView::slotConfigureServer(const QString &configPath)
 {
-    // TODO
+    const KPluginMetaData metaData(configPath);
+    if (metaData.isValid()) {
+        KCMultiDialog dlg(this);
+        dlg.addModule(metaData);
+        dlg.exec();
+    } else {
+        qCWarning(TEXTAUTOGENERATEMCPPROTOCOLWIDGETS_LOG) << "invalid metadata from:" << configPath;
+    }
 }
 
 void McpServerListView::slotExportMcpServer(const QModelIndex &index)
@@ -105,7 +114,7 @@ void McpServerListView::contextMenuEvent(QContextMenuEvent *event)
         menu.addAction(exportAction);
 
         if (const QString configModulePath = index.data(TextAutoGenerateTextMcpProtocolCore::McpServerModel::ConfigModule).toString();
-            configModulePath.isEmpty()) {
+            !configModulePath.isEmpty()) {
             menu.addSeparator();
             auto configureServerAction = new QAction(QIcon::fromTheme(u"configure"_s), i18nc("@action", "Configure Server…"), &menu);
             connect(configureServerAction, &QAction::triggered, this, [configModulePath, this]() {

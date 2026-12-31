@@ -168,6 +168,7 @@ target_link_libraries(
         KF6::TextAddonsWidgets
         KF6::TextAddonsCore
         KF6::CoreAddons
+        KF6::KCMUtils
 )
 
 if(NOT WIN32 AND NOT APPLE)
