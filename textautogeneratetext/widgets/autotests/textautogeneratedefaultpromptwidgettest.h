@@ -21,5 +21,7 @@ private Q_SLOTS:
     void shouldIgnoreInvalidPrompts();
     void shouldEmitSendPrompt_data();
     void shouldEmitSendPrompt();
+    void shouldSendOriginalPrompt();
+    void shouldNotSendPromptWithoutPrompts();
     void shouldEmitRefreshListPrompts();
 };

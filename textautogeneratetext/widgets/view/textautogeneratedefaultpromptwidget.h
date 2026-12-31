@@ -5,6 +5,7 @@
 */
 #pragma once
 #include "textautogeneratetext_private_export.h"
+#include <QStringList>
 #include <QWidget>
 class QPushButton;
 namespace TextAutoGenerateText
@@ -23,6 +24,8 @@ Q_SIGNALS:
     void refreshListPrompts();
 
 private:
+    TEXTAUTOGENERATETEXT_NO_EXPORT void slotSendPrompt(int index);
+    QStringList mPrompts;
     QPushButton *const mFirstButton;
     QPushButton *const mSecondButton;
     QPushButton *const mThirdButton;
