@@ -81,7 +81,8 @@ protected:
     }
 
 private:
-    const QPointer<QDialog> mDialog;
+    // Not QPointer<QDialog>: the QDialog part is already destroyed in ~DialogSizeManager()
+    const QPointer<QWidget> mDialog;
     const QString mKey;
     const QSize mDefaultSize;
     bool mInitialized = false;
