@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 20:26+0000\n"
-"PO-Revision-Date: 2026-12-12 11:11+0100\n"
+"POT-Creation-Date: 2026-12-31 12:44+0000\n"
+"PO-Revision-Date: 2026-12-31 12:55+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -25,10 +25,9 @@ msgid "Initialize request timed out."
 msgstr "S'ha exhaurit el temps d'espera de la petició inicial."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "S'ha exhaurit el temps d'espera de la petició inicial."
+msgstr "S'ha esgotat el temps de la sol·licitud."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -49,39 +48,38 @@ msgstr "Versió no admesa del protocol: %1"
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1363
 #, kde-format
 msgid "Server asked for input too many times."
-msgstr ""
+msgstr "El servidor ha demana l'entrada massa vegades."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "Configuració no vàlida del servidor."
+msgstr "Resultat no vàlid de la tasca."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
 msgid "Task completed without result."
-msgstr ""
+msgstr "La tasca s'ha completat sense resultat."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1589
 #, kde-format
 msgid "Task failed."
-msgstr ""
+msgstr "La tasca ha fallat."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1592
 #, kde-format
 msgid "Task was cancelled."
-msgstr ""
+msgstr "La tasca s'ha cancel·lat."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1662
 #, kde-format
 msgid "Task expired."
-msgstr ""
+msgstr "La tasca ha caducat."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1686
 #, kde-format
 msgid "Input requested by server was not provided."
-msgstr ""
+msgstr "No s'ha proporcionat l'entrada sol·licitada pel servidor."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
@@ -673,50 +671,58 @@ msgstr "Variables d'entorn:"
 msgid "(secret)"
 msgstr "(secret)"
 
-#: widgets/client/mcpserverlistview.cpp:66
+#: widgets/client/mcpserverlistview.cpp:80
 #: widgets/client/mcpserverwidget.cpp:63
 #, kde-format
 msgctxt "@action"
 msgid "Add Server…"
 msgstr "Afegeix un servidor…"
 
-#: widgets/client/mcpserverlistview.cpp:71
+#: widgets/client/mcpserverlistview.cpp:85
 #, kde-format
 msgctxt "@action"
 msgid "Import Server…"
 msgstr "Importa un servidor…"
 
-#: widgets/client/mcpserverlistview.cpp:77
+#: widgets/client/mcpserverlistview.cpp:91
 #, kde-format
 msgctxt "@action"
 msgid "Edit…"
 msgstr "Edita…"
 
-#: widgets/client/mcpserverlistview.cpp:84
+#: widgets/client/mcpserverlistview.cpp:98
 #, kde-format
 msgctxt "@action"
 msgid "Configure Tools…"
 msgstr "Configura les eines…"
 
-#: widgets/client/mcpserverlistview.cpp:96
+#: widgets/client/mcpserverlistview.cpp:110
 #, kde-format
 msgctxt "@action"
 msgid "Export…"
 msgstr "Exporta…"
 
-#: widgets/client/mcpserverlistview.cpp:103
+#: widgets/client/mcpserverlistview.cpp:119
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Configure Tools…"
+msgctxt "@action"
+msgid "Configure Server…"
+msgstr "Configura les eines…"
+
+#: widgets/client/mcpserverlistview.cpp:127
 #, kde-format
 msgctxt "@action"
 msgid "Remove Server"
 msgstr "Elimina el servidor"
 
-#: widgets/client/mcpserverlistview.cpp:110
+#: widgets/client/mcpserverlistview.cpp:134
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to remove this server (%1)?"
 msgstr "Voleu eliminar aquest servidor (%1)?"
 
-#: widgets/client/mcpserverlistview.cpp:111
+#: widgets/client/mcpserverlistview.cpp:135
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove Server"

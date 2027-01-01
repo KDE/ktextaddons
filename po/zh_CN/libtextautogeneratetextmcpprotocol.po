@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 20:26+0000\n"
+"POT-Creation-Date: 2026-12-31 12:44+0000\n"
 "PO-Revision-Date: 2026-05-05 07:05\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -24,10 +24,9 @@ msgid "Initialize request timed out."
 msgstr "初始化请求超时。"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "初始化请求超时。"
+msgstr ""
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -52,10 +51,9 @@ msgstr ""
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "无效的服务器设置。"
+msgstr ""
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
@@ -660,50 +658,58 @@ msgstr "环境变量："
 msgid "(secret)"
 msgstr "(秘密)"
 
-#: widgets/client/mcpserverlistview.cpp:66
+#: widgets/client/mcpserverlistview.cpp:80
 #: widgets/client/mcpserverwidget.cpp:63
 #, kde-format
 msgctxt "@action"
 msgid "Add Server…"
 msgstr "添加服务器…"
 
-#: widgets/client/mcpserverlistview.cpp:71
+#: widgets/client/mcpserverlistview.cpp:85
 #, kde-format
 msgctxt "@action"
 msgid "Import Server…"
 msgstr "导入服务器…"
 
-#: widgets/client/mcpserverlistview.cpp:77
+#: widgets/client/mcpserverlistview.cpp:91
 #, kde-format
 msgctxt "@action"
 msgid "Edit…"
 msgstr "编辑…"
 
-#: widgets/client/mcpserverlistview.cpp:84
+#: widgets/client/mcpserverlistview.cpp:98
 #, kde-format
 msgctxt "@action"
 msgid "Configure Tools…"
 msgstr "配置工具…"
 
-#: widgets/client/mcpserverlistview.cpp:96
+#: widgets/client/mcpserverlistview.cpp:110
 #, kde-format
 msgctxt "@action"
 msgid "Export…"
 msgstr "导出…"
 
-#: widgets/client/mcpserverlistview.cpp:103
+#: widgets/client/mcpserverlistview.cpp:119
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Configure Tools…"
+msgctxt "@action"
+msgid "Configure Server…"
+msgstr "配置工具…"
+
+#: widgets/client/mcpserverlistview.cpp:127
 #, kde-format
 msgctxt "@action"
 msgid "Remove Server"
 msgstr "移除服务器"
 
-#: widgets/client/mcpserverlistview.cpp:110
+#: widgets/client/mcpserverlistview.cpp:134
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to remove this server (%1)?"
 msgstr "您想要移除此服务器 (%1) 吗？"
 
-#: widgets/client/mcpserverlistview.cpp:111
+#: widgets/client/mcpserverlistview.cpp:135
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove Server"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 20:26+0000\n"
+"POT-Creation-Date: 2026-12-31 12:44+0000\n"
 "PO-Revision-Date: 2026-11-26 08:46+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -668,50 +668,58 @@ msgstr "משתני סביבה:"
 msgid "(secret)"
 msgstr "(סוד)"
 
-#: widgets/client/mcpserverlistview.cpp:66
+#: widgets/client/mcpserverlistview.cpp:80
 #: widgets/client/mcpserverwidget.cpp:63
 #, kde-format
 msgctxt "@action"
 msgid "Add Server…"
 msgstr "הוספת שרת…"
 
-#: widgets/client/mcpserverlistview.cpp:71
+#: widgets/client/mcpserverlistview.cpp:85
 #, kde-format
 msgctxt "@action"
 msgid "Import Server…"
 msgstr "ייבוא שרת…"
 
-#: widgets/client/mcpserverlistview.cpp:77
+#: widgets/client/mcpserverlistview.cpp:91
 #, kde-format
 msgctxt "@action"
 msgid "Edit…"
 msgstr "עריכה…"
 
-#: widgets/client/mcpserverlistview.cpp:84
+#: widgets/client/mcpserverlistview.cpp:98
 #, kde-format
 msgctxt "@action"
 msgid "Configure Tools…"
 msgstr "הגדרת כלים…"
 
-#: widgets/client/mcpserverlistview.cpp:96
+#: widgets/client/mcpserverlistview.cpp:110
 #, kde-format
 msgctxt "@action"
 msgid "Export…"
 msgstr "ייצוא…"
 
-#: widgets/client/mcpserverlistview.cpp:103
+#: widgets/client/mcpserverlistview.cpp:119
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Configure Tools…"
+msgctxt "@action"
+msgid "Configure Server…"
+msgstr "הגדרת כלים…"
+
+#: widgets/client/mcpserverlistview.cpp:127
 #, kde-format
 msgctxt "@action"
 msgid "Remove Server"
 msgstr "הסרת שרת"
 
-#: widgets/client/mcpserverlistview.cpp:110
+#: widgets/client/mcpserverlistview.cpp:134
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to remove this server (%1)?"
 msgstr "להסיר את השרת הזה (%1)?"
 
-#: widgets/client/mcpserverlistview.cpp:111
+#: widgets/client/mcpserverlistview.cpp:135
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove Server"

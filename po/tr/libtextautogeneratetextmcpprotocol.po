@@ -1,13 +1,12 @@
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
-#
 # SPDX-FileCopyrightText: 2026 Emir SARI <emir_sari@icloud.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 20:26+0000\n"
-"PO-Revision-Date: 2026-12-29 16:52+0300\n"
+"POT-Creation-Date: 2026-12-31 12:44+0000\n"
+"PO-Revision-Date: 2026-12-31 11:33+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -15,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.12.0\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
@@ -23,10 +22,9 @@ msgid "Initialize request timed out."
 msgstr "İlklendirme isteği zaman aşımına uğradı."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "İlklendirme isteği zaman aşımına uğradı."
+msgstr "İstek zaman aşımına uğradı."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -47,39 +45,38 @@ msgstr "Desteklenmeyen protokol sürümü: %1"
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1363
 #, kde-format
 msgid "Server asked for input too many times."
-msgstr ""
+msgstr "Sunucu çok fazla kez girdi istedi."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "Geçersiz sunucu ayarları"
+msgstr "Geçersiz görev sonucu."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
 msgid "Task completed without result."
-msgstr ""
+msgstr "Görev, sonuç vermeden tamamlandı."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1589
 #, kde-format
 msgid "Task failed."
-msgstr ""
+msgstr "Görev tamamlanamadı."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1592
 #, kde-format
 msgid "Task was cancelled."
-msgstr ""
+msgstr "Görev iptal edildi."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1662
 #, kde-format
 msgid "Task expired."
-msgstr ""
+msgstr "Görevin süresi doldu."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1686
 #, kde-format
 msgid "Input requested by server was not provided."
-msgstr ""
+msgstr "Sunucunun istediği girdi sağlanmadı."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
@@ -665,50 +662,58 @@ msgstr "Ortam değişkenleri:"
 msgid "(secret)"
 msgstr "(gizli)"
 
-#: widgets/client/mcpserverlistview.cpp:66
+#: widgets/client/mcpserverlistview.cpp:80
 #: widgets/client/mcpserverwidget.cpp:63
 #, kde-format
 msgctxt "@action"
 msgid "Add Server…"
 msgstr "Sunucu Ekle…"
 
-#: widgets/client/mcpserverlistview.cpp:71
+#: widgets/client/mcpserverlistview.cpp:85
 #, kde-format
 msgctxt "@action"
 msgid "Import Server…"
 msgstr "Sunucu İçe Aktar…"
 
-#: widgets/client/mcpserverlistview.cpp:77
+#: widgets/client/mcpserverlistview.cpp:91
 #, kde-format
 msgctxt "@action"
 msgid "Edit…"
 msgstr "Düzenle…"
 
-#: widgets/client/mcpserverlistview.cpp:84
+#: widgets/client/mcpserverlistview.cpp:98
 #, kde-format
 msgctxt "@action"
 msgid "Configure Tools…"
 msgstr "Araçları Yapılandır…"
 
-#: widgets/client/mcpserverlistview.cpp:96
+#: widgets/client/mcpserverlistview.cpp:110
 #, kde-format
 msgctxt "@action"
 msgid "Export…"
 msgstr "Dışa Aktar…"
 
-#: widgets/client/mcpserverlistview.cpp:103
+#: widgets/client/mcpserverlistview.cpp:119
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Configure Tools…"
+msgctxt "@action"
+msgid "Configure Server…"
+msgstr "Araçları Yapılandır…"
+
+#: widgets/client/mcpserverlistview.cpp:127
 #, kde-format
 msgctxt "@action"
 msgid "Remove Server"
 msgstr "Sunucuyu Kaldır"
 
-#: widgets/client/mcpserverlistview.cpp:110
+#: widgets/client/mcpserverlistview.cpp:134
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to remove this server (%1)?"
 msgstr "Bu sunucuyu (%1) kaldırmak istiyor musunuz?"
 
-#: widgets/client/mcpserverlistview.cpp:111
+#: widgets/client/mcpserverlistview.cpp:135
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove Server"

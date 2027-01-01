@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 20:26+0000\n"
+"POT-Creation-Date: 2026-12-31 12:44+0000\n"
 "PO-Revision-Date: 2026-12-13 22:52+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -669,50 +669,58 @@ msgstr "Proměnné prostředí:"
 msgid "(secret)"
 msgstr "(tajné)"
 
-#: widgets/client/mcpserverlistview.cpp:66
+#: widgets/client/mcpserverlistview.cpp:80
 #: widgets/client/mcpserverwidget.cpp:63
 #, kde-format
 msgctxt "@action"
 msgid "Add Server…"
 msgstr "Přidat server…"
 
-#: widgets/client/mcpserverlistview.cpp:71
+#: widgets/client/mcpserverlistview.cpp:85
 #, kde-format
 msgctxt "@action"
 msgid "Import Server…"
 msgstr "Importovat server…"
 
-#: widgets/client/mcpserverlistview.cpp:77
+#: widgets/client/mcpserverlistview.cpp:91
 #, kde-format
 msgctxt "@action"
 msgid "Edit…"
 msgstr "Upravit…"
 
-#: widgets/client/mcpserverlistview.cpp:84
+#: widgets/client/mcpserverlistview.cpp:98
 #, kde-format
 msgctxt "@action"
 msgid "Configure Tools…"
 msgstr "Nastavení nástrojů…"
 
-#: widgets/client/mcpserverlistview.cpp:96
+#: widgets/client/mcpserverlistview.cpp:110
 #, kde-format
 msgctxt "@action"
 msgid "Export…"
 msgstr "Exportovat…"
 
-#: widgets/client/mcpserverlistview.cpp:103
+#: widgets/client/mcpserverlistview.cpp:119
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Configure Tools…"
+msgctxt "@action"
+msgid "Configure Server…"
+msgstr "Nastavení nástrojů…"
+
+#: widgets/client/mcpserverlistview.cpp:127
 #, kde-format
 msgctxt "@action"
 msgid "Remove Server"
 msgstr "Odstranit server"
 
-#: widgets/client/mcpserverlistview.cpp:110
+#: widgets/client/mcpserverlistview.cpp:134
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to remove this server (%1)?"
 msgstr "Chcete odstranit tento server (%1)?"
 
-#: widgets/client/mcpserverlistview.cpp:111
+#: widgets/client/mcpserverlistview.cpp:135
 #, kde-format
 msgctxt "@title:window"
 msgid "Remove Server"

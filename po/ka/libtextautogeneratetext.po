@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 21:33+0000\n"
-"PO-Revision-Date: 2026-12-19 06:10+0100\n"
+"POT-Creation-Date: 2026-12-31 12:21+0000\n"
+"PO-Revision-Date: 2026-12-31 05:33+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -3811,6 +3811,78 @@ msgid "Power saver mode is enabled, this will slow down message generation."
 msgstr ""
 "ენერგიის დაზოგვის რეჟიმი ჩართულია. ეს შეტყობინების გენერაციას შეანელებს."
 
+#: widgets/common/textautogenerateresultwidget.cpp:32
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Explain how a neural network works in simple terms"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:33
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Give me five tips to be more productive"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:34
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Suggest a simple recipe for dinner tonight"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:35
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Write a short story about a robot learning to paint"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:36
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Give me ideas for a weekend trip"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:37
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Explain the difference between TCP and UDP"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:38
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Write a polite email to postpone a meeting"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:39
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Suggest three books to read this month"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:40
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Help me to prepare a job interview"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:41
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Tell me a surprising fact about space"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:42
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Propose a 15-minute workout without equipment"
+msgstr ""
+
+#: widgets/common/textautogenerateresultwidget.cpp:43
+#, kde-format
+msgctxt "Prompt sent to the AI assistant"
+msgid "Write a Python script which renames files by date"
+msgstr ""
+
 #: widgets/common/textautogenerateshowmodelinfodialog.cpp:23
 #, kde-format
 msgctxt "@title:window"
@@ -3852,10 +3924,9 @@ msgid "Text file %1"
 msgstr "ტექსტური ფაილი %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:110
-#, fuzzy, kde-format
-#| msgid "Audio file %1"
+#, kde-format
 msgid "All supported files %1"
-msgstr "აუდიოფაილი %1"
+msgstr "ყველა მხარდაჭერილი ფაილი %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:112
 #, kde-format
@@ -4049,12 +4120,10 @@ msgid "Add Instance…"
 msgstr "გაშვებული ასლის დამატება…"
 
 #: widgets/mcp/textautogenerateconfiguremcpserversdialog.cpp:22
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Configure LMStudio"
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure MCP Servers"
-msgstr "LMStudio-ის მორგება"
+msgstr "MCP სერვერების მორგება"
 
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:21
 #, kde-format
@@ -4782,17 +4851,17 @@ msgctxt "@title:window"
 msgid "Search"
 msgstr "ძებნა"
 
-#: widgets/textautogeneratewidget.cpp:132
+#: widgets/textautogeneratewidget.cpp:136
 #, kde-format
 msgid "No plugin found."
 msgstr "დამატებების გარეშე."
 
-#: widgets/textautogeneratewidget.cpp:248
+#: widgets/textautogeneratewidget.cpp:252
 #, kde-format
 msgid "Error reported: %1"
 msgstr "დაფიქსირებული შეცდომა: %1"
 
-#: widgets/textautogeneratewidget.cpp:248
+#: widgets/textautogeneratewidget.cpp:252
 #, kde-format
 msgctxt "@title:window"
 msgid "Error"
@@ -4816,18 +4885,14 @@ msgstr[0] "1 ხელსაწყო"
 msgstr[1] "%1 ხელსაწყო"
 
 #: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:305
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "%2 of 1 tool"
 msgid_plural "%2 of %1 tools"
-msgstr[0] "1 ხელსაწყო"
-msgstr[1] "%1 ხელსაწყო"
+msgstr[0] "%2 ხელსაწყო 1-დან"
+msgstr[1] "%2 ხელსაწყო %1-დან"
 
 #: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:313
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Error"
+#, kde-format
 msgctxt "@info:status"
 msgid "Error"
 msgstr "შეცდომა"
@@ -4836,7 +4901,7 @@ msgstr "შეცდომა"
 #, kde-format
 msgctxt "Name of MCP server (status)"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
 #, kde-format
@@ -4894,15 +4959,13 @@ msgstr "სხვა"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "No MCP Server Enabled"
-msgstr ""
+msgstr "ჩართული MCP სერვერის გარეშე"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:76
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure MCP Servers…"
-msgstr "მორგება…"
+msgstr "MCP სერვერების მორგება…"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:154
 #, kde-format
@@ -4932,28 +4995,25 @@ msgstr "ხელსაწყოები:"
 #, kde-format
 msgctxt "@action:button"
 msgid "MCP"
-msgstr ""
+msgstr "MCP"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:165
 #, kde-format
 msgctxt "@action:button"
 msgid "MCP (%1)"
-msgstr ""
+msgstr "MCP (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:166
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Tools provided by plugins"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by MCP servers"
-msgstr "დამატებების მიერ მოწოდებული ხელსაწყოები"
+msgstr "MCP სერვერების მიერ მოწოდებული ხელსაწყოები"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:167
-#, fuzzy, kde-format
-#| msgid "MCP server: %1"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "MCP servers:"
-msgstr "MCP სერვერი: %1"
+msgstr "MCP სერვერები:"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
 #, kde-format
@@ -5072,6 +5132,12 @@ msgstr "URL-ის კოპირება"
 msgctxt "@action"
 msgid "Select All"
 msgstr "ყველას მონიშვნა"
+
+#: widgets/view/textautogeneratedefaultpromptwidget.cpp:64
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Refresh List of Prompts"
+msgstr ""
 
 #: widgets/view/textautogeneratedelegateutils.cpp:75
 #, kde-format
