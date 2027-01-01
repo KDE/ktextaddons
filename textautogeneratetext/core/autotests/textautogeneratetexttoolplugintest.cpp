@@ -6,6 +6,7 @@
 #include "textautogeneratetexttoolplugintest.h"
 #include "core/tools/textautogeneratetexttoolplugin.h"
 #include <QTest>
+#include <TextAutoGenerateText/TextAutoGenerateTextToolPluginProperty>
 using namespace Qt::Literals::StringLiterals;
 class CustomTextToolPlugin : public TextAutoGenerateText::TextAutoGenerateTextToolPlugin
 {

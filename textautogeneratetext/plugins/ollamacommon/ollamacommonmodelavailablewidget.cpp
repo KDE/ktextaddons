@@ -5,6 +5,7 @@
 */
 
 #include "ollamacommonmodelavailablewidget.h"
+#include "ollamacommonmodelavailableinfo.h"
 #include "ollamacommonmodelavailableinfosmodel.h"
 #include "ollamacommonmodelavailableinfowidget.h"
 #include "ollamacommonmodelavailablelistview.h"

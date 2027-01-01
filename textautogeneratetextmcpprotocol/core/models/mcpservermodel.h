@@ -7,9 +7,9 @@
 
 #include "textautogeneratetextmcpprotocolcore_export.h"
 #include <QAbstractListModel>
-#include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 namespace TextAutoGenerateTextMcpProtocolCore
 {
+class McpServer;
 /*!
  * \class TextAutoGenerateTextMcpProtocolCore::McpServerModel
  * \brief The McpServerModel class

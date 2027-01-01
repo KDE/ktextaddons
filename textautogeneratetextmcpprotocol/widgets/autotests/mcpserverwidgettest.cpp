@@ -5,6 +5,7 @@
 */
 
 #include "mcpserverwidgettest.h"
+#include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 
 #include "client/mcpserverlistview.h"
 #include "client/mcpserverwidget.h"

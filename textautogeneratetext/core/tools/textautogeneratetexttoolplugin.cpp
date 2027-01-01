@@ -6,6 +6,7 @@
 
 #include "textautogeneratetexttoolplugin.h"
 #include <QJsonArray>
+#include <TextAutoGenerateText/TextAutoGenerateTextToolPluginProperty>
 
 using namespace TextAutoGenerateText;
 using namespace Qt::Literals::StringLiterals;

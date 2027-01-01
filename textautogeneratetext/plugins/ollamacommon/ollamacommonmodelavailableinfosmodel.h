@@ -5,11 +5,11 @@
 */
 
 #pragma once
-#include "ollamacommonmodelavailableinfo.h"
 #include "textautogenerateollamacommon_export.h"
 
 #include <QAbstractListModel>
 
+class OllamaCommonModelAvailableInfo;
 class TEXTAUTOGENERATEOLLAMACOMMON_EXPORT OllamaCommonModelAvailableInfosModel : public QAbstractListModel
 {
     Q_OBJECT

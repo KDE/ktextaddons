@@ -4,7 +4,6 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "genericnetworkavailablemodelwidget.h"
-#include "genericnetworkmanager.h"
 #include "modelsmanager/genericnetworkmodelavailablewidget.h"
 #include <QVBoxLayout>
 using namespace Qt::Literals::StringLiterals;

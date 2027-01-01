@@ -11,6 +11,7 @@
 #include <QStandardPaths>
 #include <QTest>
 #include <QVBoxLayout>
+#include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerManager>
 #include <TextAutoGenerateTextMcpProtocolCore/McpServerModel>
 QTEST_MAIN(TextAutoGenerateConfigureMcpServersDialogTest)

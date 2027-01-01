@@ -10,10 +10,10 @@
 #include <QObject>
 #include <TextAutoGenerateText/TextAutoGenerateAttachmentUtils>
 #include <TextAutoGenerateText/TextAutoGenerateReply>
-#include <TextAutoGenerateText/TextAutoGenerateTextToolPluginProperty>
 namespace TextAutoGenerateText
 {
 class TextAutoGenerateTextToolPluginJob;
+class TextAutoGenerateTextToolPluginProperty;
 /*!
  * \class TextAutoGenerateText::TextAutoGenerateTextToolPlugin
  * \brief The TextAutoGenerateTextToolPlugin class

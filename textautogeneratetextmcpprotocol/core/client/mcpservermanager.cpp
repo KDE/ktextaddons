@@ -9,6 +9,7 @@
 #include "models/mcpservermodel.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 #include <kconfig_version.h>
 
 using namespace Qt::Literals::StringLiterals;

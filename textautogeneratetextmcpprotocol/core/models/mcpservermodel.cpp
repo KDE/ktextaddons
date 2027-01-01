@@ -5,6 +5,7 @@
 */
 #include "mcpservermodel.h"
 #include "textautogeneratetextmcpprotocol_core_debug.h"
+#include <TextAutoGenerateTextMcpProtocolCore/McpServer>
 #include <algorithm>
 
 using namespace TextAutoGenerateTextMcpProtocolCore;
