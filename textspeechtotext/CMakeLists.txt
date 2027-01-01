@@ -96,6 +96,15 @@ target_link_libraries(
         speechtotextwhisperinstall
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        KF6TextSpeechToText
+        PRIVATE
+            <QWidget>
+            <QObject>
+    )
+endif()
+
 target_include_directories(
     KF6TextSpeechToText
     INTERFACE

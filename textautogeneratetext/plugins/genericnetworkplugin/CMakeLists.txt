@@ -67,6 +67,17 @@ target_link_libraries(
         KF6::WidgetsAddons
         KF6::TextAddonsWidgets
 )
+
+if(ENABLE_PCH)
+    target_precompile_headers(
+        textautogenerategenericnetwork
+        PRIVATE
+            <QMetaType>
+            <QObject>
+            <QJsonObject>
+    )
+endif()
+
 set_target_properties(
     textautogenerategenericnetwork
     PROPERTIES

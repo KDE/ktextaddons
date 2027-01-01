@@ -171,6 +171,16 @@ target_link_libraries(
         KF6::KCMUtils
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        KF6TextAutoGenerateTextMcpProtocolWidgets
+        PRIVATE
+            <QWidget>
+            <KLocalizedString>
+            <QLineEdit>
+    )
+endif()
+
 if(NOT WIN32 AND NOT APPLE)
     target_link_libraries(KF6TextAutoGenerateTextMcpProtocolWidgets PRIVATE Qt::DBus)
 endif()

@@ -602,6 +602,21 @@ target_link_libraries(
         KF6::Notifications
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        KF6TextAutoGenerateTextMcpProtocolCore
+        PRIVATE
+            <QString>
+            <QList>
+            <QJsonValue>
+            <QMap>
+            <QStringList>
+            <QLoggingCategory>
+            <QDebug>
+            <QJsonObject>
+    )
+endif()
+
 set_target_properties(
     KF6TextAutoGenerateTextMcpProtocolCore
     PROPERTIES

@@ -130,6 +130,20 @@ target_link_libraries(
         KF6::TextAddonsWidgets
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        KF6TextGrammarCheck
+        PRIVATE
+            <QObject>
+            <QWidget>
+            <QLoggingCategory>
+            <QStringList>
+            <QJsonObject>
+            <QColor>
+            <QMetaType>
+    )
+endif()
+
 target_include_directories(
     KF6TextGrammarCheck
     INTERFACE

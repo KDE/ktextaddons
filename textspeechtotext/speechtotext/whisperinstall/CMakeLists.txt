@@ -70,6 +70,20 @@ target_link_libraries(
         KF6::TextAddonsWidgets
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        speechtotextwhisperinstall
+        PRIVATE
+            <QObject>
+            <QStringList>
+            <QLoggingCategory>
+            <QString>
+            <QJsonObject>
+            <QProcess>
+            <QtCore/qtmochelpers.h>
+    )
+endif()
+
 set_target_properties(
     speechtotextwhisperinstall
     PROPERTIES

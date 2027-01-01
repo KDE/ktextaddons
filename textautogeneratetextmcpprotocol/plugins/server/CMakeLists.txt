@@ -47,6 +47,15 @@ target_link_libraries(
         KF6::I18n
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        mcpprotocolserverplugin
+        PRIVATE
+            <QObject>
+            <QLoggingCategory>
+    )
+endif()
+
 set_target_properties(
     mcpprotocolserverplugin
     PROPERTIES

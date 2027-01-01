@@ -42,6 +42,16 @@ generate_export_header(textautogenerateplugincommon BASE_NAME textautogeneratepl
 
 target_link_libraries(textautogenerateplugincommon PUBLIC KF6::TextAutoGenerateText PRIVATE qt6keychain)
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        textautogenerateplugincommon
+        PRIVATE
+            <QString>
+            <QObject>
+            <QVariant>
+    )
+endif()
+
 set_target_properties(
     textautogenerateplugincommon
     PROPERTIES

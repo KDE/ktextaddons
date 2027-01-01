@@ -77,6 +77,17 @@ target_link_libraries(
         textautogenerateplugincommon
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        textautogenerateollamacommon
+        PRIVATE
+            <QObject>
+            <QUrl>
+            <klocalizedstring.h>
+            <QComboBox>
+    )
+endif()
+
 set_target_properties(
     textautogenerateollamacommon
     PROPERTIES

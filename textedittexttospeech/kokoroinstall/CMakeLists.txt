@@ -66,6 +66,17 @@ target_link_libraries(
         KF6::TextAddonsWidgets
 )
 
+if(ENABLE_PCH)
+    target_precompile_headers(
+        kokoroinstalltexttospeech
+        PRIVATE
+            <QStringList>
+            <QLocale>
+            <QJsonObject>
+            <QProcess>
+    )
+endif()
+
 set_target_properties(
     kokoroinstalltexttospeech
     PROPERTIES
