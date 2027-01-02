@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
-# SPDX-FileCopyrightText: 2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2026-2027 Laurent Montel <montel@kde.org>
 
 # Everything needed to check and install the python side of whisper, without
 # the client itself: an application can offer the installation without pulling

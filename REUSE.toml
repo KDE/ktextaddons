@@ -33,35 +33,35 @@ SPDX-License-Identifier = "LGPL-2.0-or-later"
 [[annotations]]
 path = ["README-pre-commit.md"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
 path = ["README-qdoc.md"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
 path = ["CMakePresets.json"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2021-2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2021-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
 path = ["README-ECMInstalledLibraryCheck.md"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
 path = ["textedittexttospeech/kokoro/README.md"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
 path = ["textautogeneratetextmcpprotocol/tests/README.md"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Laurent Montel <montel@kde.org>"
+SPDX-FileCopyrightText = "2026-2027 Laurent Montel <montel@kde.org>"
 SPDX-License-Identifier = "BSD-3-Clause"

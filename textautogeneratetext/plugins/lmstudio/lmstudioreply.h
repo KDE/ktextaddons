@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2023 Loren Burkholder <computersemiexpert@outlook.com>
 // SPDX-FileCopyrightText: 2023 Klarälvdalens Datakonsult AB, a KDAB Group company <info@kdab.com>
-// SPDX-FileCopyrightText: 2025-2026 Laurent Montel <montel@kde.org>
+// SPDX-FileCopyrightText: 2025-2027 Laurent Montel <montel@kde.org>
 // SPDX-FileCopyrightText: 2026 Florian Richer <florian.richer@protonmail.com>
 // Based on Alpaka code and OllamaCommonReply
 // SPDX-License-Identifier: GPL-2.0-or-later

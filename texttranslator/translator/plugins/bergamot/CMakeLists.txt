@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
-# SPDX-FileCopyrightText: 2023-2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2023-2027 Laurent Montel <montel@kde.org>
 # slimt reports i/o failures (missing or unreadable model files) by throwing.
 kde_enable_exceptions()
 

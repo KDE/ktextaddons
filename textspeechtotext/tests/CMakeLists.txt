@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
-# SPDX-FileCopyrightText: 2024-2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2024-2027 Laurent Montel <montel@kde.org>
 add_executable(speechtotextconfigdialog_gui speechtotextconfigdialog_gui.cpp)
 target_link_libraries(
     speechtotextconfigdialog_gui

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
-# SPDX-FileCopyrightText: 2023-2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2023-2027 Laurent Montel <montel@kde.org>
 
 add_library(speechtotextwhisper)
 ecm_qt_declare_logging_category(speechtotextwhisper

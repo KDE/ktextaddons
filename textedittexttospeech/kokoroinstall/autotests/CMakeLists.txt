@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2026-2027 Laurent Montel <montel@kde.org>
 # SPDX-License-Identifier: BSD-3-Clause
 macro(add_texttospeech_kokoroinstall_unittest _source)
     get_filename_component(_name ${_source} NAME_WE)
