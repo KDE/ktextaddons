@@ -1,21 +1,21 @@
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
 #
-# SPDX-FileCopyrightText: 2026 Freek de Kruijf <freekdekruijf@kde.nl>
+# SPDX-FileCopyrightText: 2026-2027 Freek de Kruijf <freekdekruijf@kde.nl>
 msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 12:44+0000\n"
-"PO-Revision-Date: 2026-12-12 18:05+0100\n"
-"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"PO-Revision-Date: 2027-01-01 23:34+0100\n"
+"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.04.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
@@ -23,10 +23,9 @@ msgid "Initialize request timed out."
 msgstr "Tijdslimiet voor initialisatieverzoek is verstreken."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "Tijdslimiet voor initialisatieverzoek is verstreken."
+msgstr "Verzoek kreeg geen reactie binnen de tijdslimiet."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -51,10 +50,9 @@ msgstr ""
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "Ongeldige instellingen voor de server."
+msgstr "Ongeldig resultaat van taak."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
@@ -79,7 +77,7 @@ msgstr ""
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1686
 #, kde-format
 msgid "Input requested by server was not provided."
-msgstr ""
+msgstr "De door de server gevraagde invoer werd niet geleverd."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
@@ -704,12 +702,10 @@ msgid "Export…"
 msgstr "Exporteren…"
 
 #: widgets/client/mcpserverlistview.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Configure Tools…"
+#, kde-format
 msgctxt "@action"
 msgid "Configure Server…"
-msgstr "Hulpmiddelen configureren…"
+msgstr "Server configureren…"
 
 #: widgets/client/mcpserverlistview.cpp:127
 #, kde-format

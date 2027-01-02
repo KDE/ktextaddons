@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 12:21+0000\n"
-"PO-Revision-Date: 2026-12-18 07:47+0200\n"
+"POT-Creation-Date: 2027-01-01 17:16+0000\n"
+"PO-Revision-Date: 2027-01-01 07:51+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -3853,73 +3853,73 @@ msgstr "Включён режим энергосбережения — это з
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Explain how a neural network works in simple terms"
-msgstr ""
+msgstr "Объясни простыми словами, как работает нейронная сеть"
 
 #: widgets/common/textautogenerateresultwidget.cpp:33
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Give me five tips to be more productive"
-msgstr ""
+msgstr "Дай мне пять советов, как стать продуктивнее"
 
 #: widgets/common/textautogenerateresultwidget.cpp:34
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Suggest a simple recipe for dinner tonight"
-msgstr ""
+msgstr "Предложи простой рецепт ужина на сегодня"
 
 #: widgets/common/textautogenerateresultwidget.cpp:35
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Write a short story about a robot learning to paint"
-msgstr ""
+msgstr "Напиши короткий рассказ о роботе, который учится рисовать"
 
 #: widgets/common/textautogenerateresultwidget.cpp:36
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Give me ideas for a weekend trip"
-msgstr ""
+msgstr "Подскажи идеи для поездки на выходные"
 
 #: widgets/common/textautogenerateresultwidget.cpp:37
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Explain the difference between TCP and UDP"
-msgstr ""
+msgstr "Объясни, чем TCP отличается от UDP"
 
 #: widgets/common/textautogenerateresultwidget.cpp:38
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Write a polite email to postpone a meeting"
-msgstr ""
+msgstr "Напиши вежливое письмо с просьбой перенести встречу"
 
 #: widgets/common/textautogenerateresultwidget.cpp:39
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Suggest three books to read this month"
-msgstr ""
+msgstr "Посоветуй три книги, чтобы прочитать в этом месяце"
 
 #: widgets/common/textautogenerateresultwidget.cpp:40
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Help me to prepare a job interview"
-msgstr ""
+msgstr "Помоги мне подготовиться к собеседованию"
 
 #: widgets/common/textautogenerateresultwidget.cpp:41
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Tell me a surprising fact about space"
-msgstr ""
+msgstr "Расскажи удивительный факт о космосе"
 
 #: widgets/common/textautogenerateresultwidget.cpp:42
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Propose a 15-minute workout without equipment"
-msgstr ""
+msgstr "Предложи 15-минутную тренировку без снарядов"
 
 #: widgets/common/textautogenerateresultwidget.cpp:43
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Write a Python script which renames files by date"
-msgstr ""
+msgstr "Напиши скрипт на Python, который переименовывает файлы по дате"
 
 #: widgets/common/textautogenerateshowmodelinfodialog.cpp:23
 #, kde-format
@@ -3962,10 +3962,9 @@ msgid "Text file %1"
 msgstr "Текстовый файл %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:110
-#, fuzzy, kde-format
-#| msgid "Audio file %1"
+#, kde-format
 msgid "All supported files %1"
-msgstr "Звуковой файл %1"
+msgstr "Все поддерживаемые файлы %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:112
 #, kde-format
@@ -4052,25 +4051,25 @@ msgstr "Агенты"
 msgid "Prompt"
 msgstr "Запрос"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:26
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:27
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Description:"
 msgstr "Описание:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:31
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:32
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Arguments:"
 msgstr "Аргументы:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:37
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Information:"
 msgstr "Сведения:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:42
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:43
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show metadata info"
@@ -4159,12 +4158,10 @@ msgid "Add Instance…"
 msgstr "Добавить экземпляр…"
 
 #: widgets/mcp/textautogenerateconfiguremcpserversdialog.cpp:22
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Configure LMStudio"
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure MCP Servers"
-msgstr "Настройка LMStudio"
+msgstr "Настройка серверов MCP"
 
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:21
 #, kde-format
@@ -4927,20 +4924,16 @@ msgstr[2] "%1 инструментов"
 msgstr[3] "1 инструмент"
 
 #: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:305
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "%2 of 1 tool"
 msgid_plural "%2 of %1 tools"
-msgstr[0] "%1 инструмент"
-msgstr[1] "%1 инструмента"
-msgstr[2] "%1 инструментов"
-msgstr[3] "1 инструмент"
+msgstr[0] "%2 из %1 инструмента"
+msgstr[1] "%2 из %1 инструментов"
+msgstr[2] "%2 из %1 инструментов"
+msgstr[3] "%2 из 1 инструмента"
 
 #: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:313
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Error"
+#, kde-format
 msgctxt "@info:status"
 msgid "Error"
 msgstr "Ошибка"
@@ -4949,7 +4942,7 @@ msgstr "Ошибка"
 #, kde-format
 msgctxt "Name of MCP server (status)"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: widgets/toolswidget/textautogeneratetoolpluginconfirmationhandler.cpp:26
 #, kde-format
@@ -5007,15 +5000,13 @@ msgstr "Другое"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "No MCP Server Enabled"
-msgstr ""
+msgstr "Нет включённых серверов MCP"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:76
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure MCP Servers…"
-msgstr "Настроить…"
+msgstr "Настроить серверы MCP…"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:154
 #, kde-format
@@ -5045,28 +5036,25 @@ msgstr "Инструменты:"
 #, kde-format
 msgctxt "@action:button"
 msgid "MCP"
-msgstr ""
+msgstr "MCP"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:165
 #, kde-format
 msgctxt "@action:button"
 msgid "MCP (%1)"
-msgstr ""
+msgstr "MCP (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:166
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Tools provided by plugins"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by MCP servers"
-msgstr "Инструменты, предоставляемые модулями"
+msgstr "Инструменты, предоставляемые серверами MCP"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:167
-#, fuzzy, kde-format
-#| msgid "MCP server: %1"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "MCP servers:"
-msgstr "Сервер MCP: %1"
+msgstr "Серверы MCP:"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
 #, kde-format
@@ -5194,7 +5182,7 @@ msgstr "Выбрать все"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh List of Prompts"
-msgstr ""
+msgstr "Обновить список запросов"
 
 #: widgets/view/textautogeneratedelegateutils.cpp:75
 #, kde-format

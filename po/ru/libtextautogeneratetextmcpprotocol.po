@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: libtextautogeneratetextmcpprotocol\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 12:44+0000\n"
-"PO-Revision-Date: 2026-12-12 07:49+0200\n"
+"PO-Revision-Date: 2027-01-01 07:51+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -23,10 +23,9 @@ msgid "Initialize request timed out."
 msgstr "Истекло время ожидания ответа на запрос инициализации."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "Истекло время ожидания ответа на запрос инициализации."
+msgstr "Истекло время ожидания ответа на запрос."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -47,39 +46,38 @@ msgstr "Неподдерживаемая версия протокола: %1"
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1363
 #, kde-format
 msgid "Server asked for input too many times."
-msgstr ""
+msgstr "Сервер слишком много раз запросил ввод данных."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "Недопустимые параметры сервера."
+msgstr "Недопустимый результат задачи."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
 msgid "Task completed without result."
-msgstr ""
+msgstr "Задача завершена без результата."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1589
 #, kde-format
 msgid "Task failed."
-msgstr ""
+msgstr "Не удалось выполнить задачу."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1592
 #, kde-format
 msgid "Task was cancelled."
-msgstr ""
+msgstr "Задача отменена."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1662
 #, kde-format
 msgid "Task expired."
-msgstr ""
+msgstr "Срок действия задачи истёк."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1686
 #, kde-format
 msgid "Input requested by server was not provided."
-msgstr ""
+msgstr "Данные, запрошенные сервером, не предоставлены."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
@@ -699,12 +697,10 @@ msgid "Export…"
 msgstr "Экспорт…"
 
 #: widgets/client/mcpserverlistview.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Configure Tools…"
+#, kde-format
 msgctxt "@action"
 msgid "Configure Server…"
-msgstr "Настроить инструменты…"
+msgstr "Настроить сервер…"
 
 #: widgets/client/mcpserverlistview.cpp:127
 #, kde-format

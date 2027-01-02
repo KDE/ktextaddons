@@ -1,15 +1,15 @@
 # Spanish translations for libtextautogeneratetext.po package.
-# Copyright (C) 2025-2026 This file is copyright:
+# Copyright (C) 2025-2027 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
 # Automatically generated, 2025.
 #
-# SPDX-FileCopyrightText: 2025-2026 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2025-2027 Eloy Cuadra <ecuadra@eloihr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetext\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 12:21+0000\n"
-"PO-Revision-Date: 2026-12-31 21:11+0100\n"
+"POT-Creation-Date: 2027-01-01 17:16+0000\n"
+"PO-Revision-Date: 2027-01-02 00:06+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -3878,73 +3878,73 @@ msgstr ""
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Explain how a neural network works in simple terms"
-msgstr ""
+msgstr "Explica cómo funciona una red neuronal en términos sencillos"
 
 #: widgets/common/textautogenerateresultwidget.cpp:33
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Give me five tips to be more productive"
-msgstr ""
+msgstr "Dame cinco consejos para ser más productivo"
 
 #: widgets/common/textautogenerateresultwidget.cpp:34
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Suggest a simple recipe for dinner tonight"
-msgstr ""
+msgstr "Sugiere una receta sencilla para cenar esta noche"
 
 #: widgets/common/textautogenerateresultwidget.cpp:35
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Write a short story about a robot learning to paint"
-msgstr ""
+msgstr "Escribe una historia corta sobre un robot que aprende a pintar"
 
 #: widgets/common/textautogenerateresultwidget.cpp:36
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Give me ideas for a weekend trip"
-msgstr ""
+msgstr "Dame ideas para una escapada de fin de semana"
 
 #: widgets/common/textautogenerateresultwidget.cpp:37
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Explain the difference between TCP and UDP"
-msgstr ""
+msgstr "Explica la diferencia entre TCP y UDP"
 
 #: widgets/common/textautogenerateresultwidget.cpp:38
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Write a polite email to postpone a meeting"
-msgstr ""
+msgstr "Escribe un mensaje amable para posponer una reunión"
 
 #: widgets/common/textautogenerateresultwidget.cpp:39
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Suggest three books to read this month"
-msgstr ""
+msgstr "Sugiere tres libros para leer este mes"
 
 #: widgets/common/textautogenerateresultwidget.cpp:40
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Help me to prepare a job interview"
-msgstr ""
+msgstr "Ayúdame a preparar una entrevista de trabajo"
 
 #: widgets/common/textautogenerateresultwidget.cpp:41
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Tell me a surprising fact about space"
-msgstr ""
+msgstr "Dame un dato sorprendente sobre el espacio"
 
 #: widgets/common/textautogenerateresultwidget.cpp:42
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Propose a 15-minute workout without equipment"
-msgstr ""
+msgstr "Propón un entrenamiento de 15 minutos sin equipamiento"
 
 #: widgets/common/textautogenerateresultwidget.cpp:43
 #, kde-format
 msgctxt "Prompt sent to the AI assistant"
 msgid "Write a Python script which renames files by date"
-msgstr ""
+msgstr "Escribe un script en Python que renombre archivos según su fecha"
 
 #: widgets/common/textautogenerateshowmodelinfodialog.cpp:23
 #, kde-format
@@ -4075,25 +4075,25 @@ msgstr "Agentes"
 msgid "Prompt"
 msgstr "Indicaciones"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:26
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:27
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Description:"
 msgstr "Descripción:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:31
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:32
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Arguments:"
 msgstr "Argumentos:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:37
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Information:"
 msgstr "Información:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:42
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:43
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show metadata info"
@@ -5201,7 +5201,7 @@ msgstr "Seleccionar todo"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh List of Prompts"
-msgstr ""
+msgstr "Actualizar la lista de indicaciones"
 
 #: widgets/view/textautogeneratedelegateutils.cpp:75
 #, kde-format

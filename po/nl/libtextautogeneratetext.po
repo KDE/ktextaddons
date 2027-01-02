@@ -1,13 +1,13 @@
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
 #
-# SPDX-FileCopyrightText: 2025-2026 Freek de Kruijf <freekdekruijf@kde.nl>
+# SPDX-FileCopyrightText: 2025-2027 Freek de Kruijf <freekdekruijf@kde.nl>
 msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 12:21+0000\n"
-"PO-Revision-Date: 2026-12-18 11:01+0100\n"
+"POT-Creation-Date: 2027-01-01 17:16+0000\n"
+"PO-Revision-Date: 2027-01-01 23:32+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -3955,10 +3955,9 @@ msgid "Text file %1"
 msgstr "Tekst %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:110
-#, fuzzy, kde-format
-#| msgid "Audio file %1"
+#, kde-format
 msgid "All supported files %1"
-msgstr "Geluidsbestand %1"
+msgstr "Alle ondersteunde bestanden %1"
 
 #: widgets/common/textautogeneratetextlineeditwidget.cpp:112
 #, kde-format
@@ -4045,25 +4044,25 @@ msgstr "Agents"
 msgid "Prompt"
 msgstr "Prompt"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:26
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:27
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Description:"
 msgstr "Beschrijving:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:31
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:32
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Arguments:"
 msgstr "Argumenten:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:37
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Information:"
 msgstr "Informatie:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:42
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:43
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show metadata info"
@@ -4152,12 +4151,10 @@ msgid "Add Instance…"
 msgstr "Exemplaar toevoegen…"
 
 #: widgets/mcp/textautogenerateconfiguremcpserversdialog.cpp:22
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Configure LMStudio"
+#, kde-format
 msgctxt "@title:window"
 msgid "Configure MCP Servers"
-msgstr "LMStudio configureren"
+msgstr "MCP-servers configureren"
 
 #: widgets/mcp/textautogenerateelicitationdialog.cpp:21
 #, kde-format
@@ -4921,18 +4918,14 @@ msgstr[0] "1 hulpmiddel"
 msgstr[1] "%1 hulpmiddelen"
 
 #: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:305
-#, fuzzy, kde-format
-#| msgid "1 tool"
-#| msgid_plural "%1 tools"
+#, kde-format
 msgid "%2 of 1 tool"
 msgid_plural "%2 of %1 tools"
-msgstr[0] "1 hulpmiddel"
-msgstr[1] "%1 hulpmiddelen"
+msgstr[0] "%2 van 1 hulpmiddel"
+msgstr[1] "%2 van %1 hulpmiddelen"
 
 #: widgets/toolswidget/textautogeneratemcpserverswidget.cpp:313
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Error"
+#, kde-format
 msgctxt "@info:status"
 msgid "Error"
 msgstr "Fout"
@@ -5002,12 +4995,10 @@ msgid "No MCP Server Enabled"
 msgstr ""
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:76
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure MCP Servers…"
-msgstr "Configureren…"
+msgstr "MCP-servers configureren…"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:154
 #, kde-format
@@ -5037,28 +5028,25 @@ msgstr "Hulpmiddelen:"
 #, kde-format
 msgctxt "@action:button"
 msgid "MCP"
-msgstr ""
+msgstr "MCP"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:165
 #, kde-format
 msgctxt "@action:button"
 msgid "MCP (%1)"
-msgstr ""
+msgstr "MCP (%1)"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:166
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Tools provided by plugins"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Tools provided by MCP servers"
-msgstr "Hulpmiddelen door plug-ins geleverd"
+msgstr "Hulpmiddelen door MCP-servers geleverd"
 
 #: widgets/toolswidget/textautogeneratetoolswidget.cpp:167
-#, fuzzy, kde-format
-#| msgid "MCP server: %1"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "MCP servers:"
-msgstr "MCP-server: %1"
+msgstr "MCP-servers:"
 
 #: widgets/view/delegate/textautogeneratelistviewdelegate.cpp:574
 #, kde-format

@@ -1,13 +1,13 @@
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
 #
-# SPDX-FileCopyrightText: 2026 Mincho Kondarev <mkondarev@yahoo.de>
+# SPDX-FileCopyrightText: 2026-2027 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 12:44+0000\n"
-"PO-Revision-Date: 2026-12-14 12:36+0100\n"
+"PO-Revision-Date: 2027-01-01 12:16+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
@@ -23,10 +23,9 @@ msgid "Initialize request timed out."
 msgstr "Изтече времето за заявка за инициализиране."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "Изтече времето за заявка за инициализиране."
+msgstr "Изтече времето за заявка."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -47,39 +46,38 @@ msgstr "Неподдържана версия на протокол: %1"
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1363
 #, kde-format
 msgid "Server asked for input too many times."
-msgstr ""
+msgstr "Сървърът е изискал вход твърде много пъти."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "Невалидни настройки на сървъра."
+msgstr "Невалидни резултати от задачата."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
 msgid "Task completed without result."
-msgstr ""
+msgstr "Задачата е завършена без резултат."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1589
 #, kde-format
 msgid "Task failed."
-msgstr ""
+msgstr "Неуспешна задача"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1592
 #, kde-format
 msgid "Task was cancelled."
-msgstr ""
+msgstr "Задачата е отменена"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1662
 #, kde-format
 msgid "Task expired."
-msgstr ""
+msgstr "Изтекла задача"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1686
 #, kde-format
 msgid "Input requested by server was not provided."
-msgstr ""
+msgstr "Не е предоставена изискваната от сървъра входна стойност"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
@@ -702,12 +700,10 @@ msgid "Export…"
 msgstr "Експортиране…"
 
 #: widgets/client/mcpserverlistview.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Configure Tools…"
+#, kde-format
 msgctxt "@action"
 msgid "Configure Server…"
-msgstr "Конфигурация на инструментите…"
+msgstr "Конфигурация на сървъра…"
 
 #: widgets/client/mcpserverlistview.cpp:127
 #, kde-format

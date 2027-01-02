@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 12:21+0000\n"
+"POT-Creation-Date: 2027-01-01 17:16+0000\n"
 "PO-Revision-Date: 2026-09-30 21:14+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -3882,25 +3882,25 @@ msgstr "Argument:"
 msgid "Prompt"
 msgstr "Prompt"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:26
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:27
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Description:"
 msgstr "Beskrivning:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:31
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:32
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Arguments:"
 msgstr "Argument:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:37
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Information:"
 msgstr "Information:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:42
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:43
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show metadata info"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 12:21+0000\n"
+"POT-Creation-Date: 2027-01-01 17:16+0000\n"
 "PO-Revision-Date: 2026-05-10 15:37+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -3426,25 +3426,25 @@ msgstr ""
 msgid "Prompt"
 msgstr ""
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:26
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:27
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Description:"
 msgstr "விவரணம்:"
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:31
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:32
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Arguments:"
 msgstr ""
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:37
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:38
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Information:"
 msgstr ""
 
-#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:42
+#: widgets/configuretoolsplugin/textautogeneratetoolpluginconfigurewidget.cpp:43
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show metadata info"

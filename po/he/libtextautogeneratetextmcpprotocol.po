@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 12:44+0000\n"
-"PO-Revision-Date: 2026-11-26 08:46+0200\n"
+"PO-Revision-Date: 2027-01-01 10:11+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:527
 #, kde-format
@@ -24,10 +24,9 @@ msgid "Initialize request timed out."
 msgstr "תם הזמן שהוקצב לבקשת ההזנקה."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "תם הזמן שהוקצב לבקשת ההזנקה."
+msgstr "תם הזמן שהוקצב לבקשה."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -48,45 +47,43 @@ msgstr "גרסת הפרוטוקול אינה נתמכת: %1"
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1363
 #, kde-format
 msgid "Server asked for input too many times."
-msgstr ""
+msgstr "השרת ביקש קלט יותר מדי פעמים."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "הגדרות השרת שגויות."
+msgstr "תוצאת המשימה שגויה."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
 msgid "Task completed without result."
-msgstr ""
+msgstr "המשימה הושלמה ללא תוצאה."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1589
 #, kde-format
 msgid "Task failed."
-msgstr ""
+msgstr "המשימה נכשלה."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1592
 #, kde-format
 msgid "Task was cancelled."
-msgstr ""
+msgstr "המשימה בוטלה."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1662
 #, kde-format
 msgid "Task expired."
-msgstr ""
+msgstr "תוקף המשימה פג."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1686
 #, kde-format
 msgid "Input requested by server was not provided."
-msgstr ""
+msgstr "הקלט שביקש השרת לא סופק."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
-#, fuzzy, kde-format
-#| msgid "Unsupported protocol version: %1"
+#, kde-format
 msgid "Server does not support protocol version %1."
-msgstr "גרסת הפרוטוקול אינה נתמכת: %1"
+msgstr "השרת לא תומך בגרסה %1 של הפרוטוקול."
 
 #: core/client/mcpserver.cpp:117
 #, kde-format
@@ -110,31 +107,31 @@ msgstr "HTTP שניתן להזרים"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Url where server listens."
-msgstr ""
+msgstr "הכתובת שהשרת מאזין לה."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:24
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools and exit."
-msgstr ""
+msgstr "להציג את כלי ה־MCP הנתמכים ולצאת."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:26
 #, kde-format
 msgctxt "@info:shell"
 msgid "List supported MCP tools with their arguments and exit."
-msgstr ""
+msgstr "להציג את כלי ה־MCP עם הארגומנטים שלהם הנתמכים ולצאת."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:28
 #, kde-format
 msgctxt "@info:shell"
 msgid "Show the description and arguments of the given MCP tool and exit."
-msgstr ""
+msgstr "להציג את התיאור והארגומנטים של ה־MCP שצוין ולצאת."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:31
 #, kde-format
 msgctxt "@info:shell"
 msgid "Replace an existing instance."
-msgstr ""
+msgstr "החלפת עותק קיים."
 
 #: core/server/mcpprotocolservercommandlineparser.cpp:40
 #, kde-format
@@ -142,6 +139,7 @@ msgctxt "@info:shell"
 msgid ""
 "Disable the stateless MCP protocol (2026-07-28): clients must open a session."
 msgstr ""
+"השבתת פרוטוקול ה־MCP שלא שומר על מצב (2026-07-28): לקוחות חייבים לפתוח הפעלה."
 
 #: core/server/mcpprotocolserverconfirmationtool.cpp:104
 #, kde-format
@@ -190,7 +188,7 @@ msgstr "השרת מופעל על %1"
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1070
 #, kde-format
 msgid "Client didn't answer input requests of tool %1"
-msgstr ""
+msgstr "הלקוח לא ענה לקלט של הכלי %1"
 
 #: core/server/mcpprotocolserverprotocolmanager.cpp:1188
 #, kde-format
@@ -215,7 +213,7 @@ msgstr "השרת נעצר"
 #: core/server/mcpprotocolserverutils.cpp:234
 #, kde-format
 msgid "Tool \"%1\" not found."
-msgstr ""
+msgstr "הכלי „%1” לא נמצא."
 
 #: core/server/mcpprotocolserverutils.cpp:238
 #, kde-format
@@ -223,11 +221,9 @@ msgid "List of Tools:"
 msgstr "רשימת כלים:"
 
 #: core/server/mcpprotocolserverutils.cpp:255
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Arguments:"
+#, kde-format
 msgid "No arguments"
-msgstr "ארגומנטים:"
+msgstr "אין ארגומנטים"
 
 #: core/server/mcpprotocolserverutils.cpp:268
 #: widgets/client/mcpregistryserverinfowidget.cpp:98
@@ -238,17 +234,17 @@ msgstr "(חובה)"
 #: core/server/mcpprotocolserverutils.cpp:268
 #, kde-format
 msgid "(optional)"
-msgstr ""
+msgstr "(רשות)"
 
 #: core/server/mcpprotocolserverutils.cpp:273
 #, kde-format
 msgid "[values: %1]"
-msgstr ""
+msgstr "[ערכים: %1]"
 
 #: core/server/mcpprotocolserverutils.cpp:276
 #, kde-format
 msgid "[default: %1]"
-msgstr ""
+msgstr "[ברירת מחדל: %1]"
 
 #: plugins/client/mcpclientutils.cpp:130
 #, kde-format
@@ -370,12 +366,10 @@ msgid "Message received from client is too big."
 msgstr "ההודעה שהתקבלה מהלקוח גדולה מדי."
 
 #: widgets/client/addmcpinstalledserversdialog.cpp:25
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Add Server from MCP Registry"
+#, kde-format
 msgctxt "@title:window"
 msgid "Add Server from Installed Servers"
-msgstr "הוספת שרת מספריית ה־MCP"
+msgstr "הוספת שרת מהשרתים המותקנים"
 
 #: widgets/client/addmcpinstalledserverswidget.cpp:39
 #: widgets/client/addmcpserverwidget.cpp:38
@@ -700,12 +694,10 @@ msgid "Export…"
 msgstr "ייצוא…"
 
 #: widgets/client/mcpserverlistview.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Configure Tools…"
+#, kde-format
 msgctxt "@action"
 msgid "Configure Server…"
-msgstr "הגדרת כלים…"
+msgstr "הגדרת שרת…"
 
 #: widgets/client/mcpserverlistview.cpp:127
 #, kde-format
@@ -747,7 +739,7 @@ msgstr "מספריית MCP…"
 #, kde-format
 msgctxt "@action"
 msgid "From Installed Servers…"
-msgstr ""
+msgstr "משרתים מותקנים…"
 
 #: widgets/client/mcpserverwidget.cpp:75
 #, kde-format

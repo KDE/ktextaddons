@@ -1,7 +1,7 @@
 # Czech translations for ktextaddons package.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
-# SPDX-FileCopyrightText: 2026 Libor Filípek <libor.filipek@gmail.com>
+# SPDX-FileCopyrightText: 2026-2027 Libor Filípek <libor.filipek@gmail.com>
 # Automatically generated, 2026.
 #
 msgid ""
@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: ktextaddons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 12:44+0000\n"
-"PO-Revision-Date: 2026-12-13 22:52+0100\n"
+"PO-Revision-Date: 2027-01-01 16:08+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -25,10 +25,9 @@ msgid "Initialize request timed out."
 msgstr "Došlo k vypršení časového limitu při inicializaci požadavku."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:535
-#, fuzzy, kde-format
-#| msgid "Initialize request timed out."
+#, kde-format
 msgid "Request timed out."
-msgstr "Došlo k vypršení časového limitu při inicializaci požadavku."
+msgstr "Došlo k překročení časového limitu požadavku."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:758
 #, kde-format
@@ -49,39 +48,38 @@ msgstr "Nepodporovaná verze protokolu: %1"
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1363
 #, kde-format
 msgid "Server asked for input too many times."
-msgstr ""
+msgstr "Server požadoval zadání příliš mnohokrát."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1541
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1731
-#, fuzzy, kde-format
-#| msgid "Invalid server settings."
+#, kde-format
 msgid "Invalid task result."
-msgstr "Nesprávné nastavení serveru."
+msgstr "Neplatný výsledek úlohy."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1585
 #, kde-format
 msgid "Task completed without result."
-msgstr ""
+msgstr "Úloha byla dokončena bez výsledku."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1589
 #, kde-format
 msgid "Task failed."
-msgstr ""
+msgstr "Úloha se nezdařila."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1592
 #, kde-format
 msgid "Task was cancelled."
-msgstr ""
+msgstr "Úloha byla zrušena."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1662
 #, kde-format
 msgid "Task expired."
-msgstr ""
+msgstr "Úloha vypršela."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1686
 #, kde-format
 msgid "Input requested by server was not provided."
-msgstr ""
+msgstr "Vstup požadovaný serverem nebyl zadán."
 
 #: core/client/mcpprotocolclientprotocolmanager.cpp:1883
 #, kde-format
@@ -701,12 +699,10 @@ msgid "Export…"
 msgstr "Exportovat…"
 
 #: widgets/client/mcpserverlistview.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Configure Tools…"
+#, kde-format
 msgctxt "@action"
 msgid "Configure Server…"
-msgstr "Nastavení nástrojů…"
+msgstr "Nastavit server…"
 
 #: widgets/client/mcpserverlistview.cpp:127
 #, kde-format

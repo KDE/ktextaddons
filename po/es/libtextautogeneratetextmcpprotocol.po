@@ -1,15 +1,15 @@
 # Spanish translations for libtextautogeneratetextmcpprotocol.po package.
-# Copyright (C) 2026 This file is copyright:
+# Copyright (C) 2026-2027 This file is copyright:
 # This file is distributed under the same license as the ktextaddons package.
 # Automatically generated, 2026.
 #
-# SPDX-FileCopyrightText: 2026 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2026-2027 Eloy Cuadra <ecuadra@eloihr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: libtextautogeneratetextmcpprotocol\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 12:44+0000\n"
-"PO-Revision-Date: 2026-12-31 21:13+0100\n"
+"PO-Revision-Date: 2027-01-02 00:00+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -705,12 +705,10 @@ msgid "Export…"
 msgstr "Exportar…"
 
 #: widgets/client/mcpserverlistview.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Configure Tools…"
+#, kde-format
 msgctxt "@action"
 msgid "Configure Server…"
-msgstr "Configurar herramientas…"
+msgstr "Configurar servidor…"
 
 #: widgets/client/mcpserverlistview.cpp:127
 #, kde-format
